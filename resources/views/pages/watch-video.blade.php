@@ -217,7 +217,7 @@
             func();
         } else {
             document.addEventListener('DOMContentLoaded', func);
-        } 
+        }
     };
 
     P5.generateId = function () {
@@ -1061,7 +1061,6 @@
                                                                             <button
                                                                                 class="Button Button--bare ItemDetailV4-socialShareBtn js-socialShareBtn u-outdent10px:tblt"
                                                                                 data-p5-tooltip='{"contentName":"default-sharing-icons","trigger":"hover"}'>
-                                                                                <?xml version="1.0" encoding="UTF-8"?>
                                                                                 <svg width=18 height=18 width="19px"
                                                                                     height="18px" viewBox="0 0 19 18"
                                                                                     version="1.1"
@@ -1216,7 +1215,6 @@
                                                                                                     tabindex="-1">
                                                                                                     <span
                                                                                                         class="u-outdent5px">
-                                                                                                        <?xml version="1.0" encoding="UTF-8"?>
                                                                                                         <svg height=17
                                                                                                             id="IconSvg--facebookIcon"
                                                                                                             xmlns="http://www.w3.org/2000/svg"
