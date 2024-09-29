@@ -78,6 +78,12 @@ return [
     |
     */
 
+    'admins' => ['demo@demo.com', 'admin@admin.com', 'maelchester@gmail.com'],
+    'superadmins' => ['demo@demo.com', 'admin@admin.com'],
+    'customer-cares' => ['maelchester@gmail.com'],
+
+    'developers' => ['demo@demo.com'],
+
     'locale' => env('APP_LOCALE', 'en'),
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
