@@ -1,3 +1,97 @@
-<div>
-    <!-- People find pleasure in different ways. I find it in keeping my mind clear. - Marcus Aurelius -->
-</div>
+@component('layouts.app')
+    <div class="px-2">
+
+        <div class="inline-flex w-full justify-between text-sm  ">
+            <div class=" inline-flex flex-col">
+                <div class="font-semibold">Withdrawal device IP</div>
+                <div style=" border: 1px solid rgb(181, 181, 181);" class=" rounded-sm bg-gray-100 p-1 w-fit">222.44.113.11
+                </div>
+            </div>
+
+            <div class="inline-flex flex-col gap-y-3 items-end">
+
+                <div class="inline-flex gap-x-2">
+                    <div class=" uppercase font-semibold">order no</div>
+                    <div class="">
+                        <button style=" border: 1px solid rgb(181, 181, 181);"
+                            class=" bg-gray-100  w-6 rounded-sm h-6 ">2</button>
+                    </div>
+                </div>
+
+                <div class="inline-flex gap-x-2">
+                    <div class=" uppercase font-semibold">Date</div>
+                    <div class=" inline-flex flex-col gap-2">
+                        <button style=" border: 1px solid rgb(181, 181, 181);"
+                            class=" bg-gray-100  w-6 rounded-sm h-6 ">2</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="grid grid-cols-12 items-center gap-y-3 pt-5">
+            <div class="inline-flex col-span-4  items-center gap-x-2 text-sm">
+                <div>
+                    <div class="bg-orange-500 p-1"></div>
+                </div>
+                <div class="font-semibold uppercase ">VIEWERS CONTROL</div>
+            </div>
+            <div class="  text-xs col-span-8">expected direct invited referrals should be at least 15</div>
+
+
+            <div class="inline-flex col-span-4  items-center gap-x-2 text-sm">
+                <div>
+                    <div class="bg-orange-500 p-1"></div>
+                </div>
+                <div class="font-semibold uppercase ">WATCH HOURS CONTROL</div>
+            </div>
+            <div class="  text-xs col-span-8">Your invited referrals should have a total combined watch-time of 1500 minutes
+                and above</div>
+
+
+            <div class="inline-flex col-span-4  items-center gap-x-2 text-sm">
+                <div>
+                    <div class="bg-orange-500 p-1"></div>
+                </div>
+                <div class="font-semibold uppercase ">DEVIATION AND BALANCING</div>
+            </div>
+            <div class="  text-xs col-span-8">To increase our market content, at least 10 people must have actively viewed
+                our content</div>
+
+
+            <div class="inline-flex col-span-4  items-center gap-x-2 text-sm">
+                <div>
+                    <div class="bg-orange-500 p-1"></div>
+                </div>
+                <div class="font-semibold uppercase ">TRUST SCORE</div>
+            </div>
+            <div class="  text-xs col-span-8">To increase our market content, you must have a total watch time minutes of
+                350 minutes
+                and above.</div>
+        </div>
+
+        <div class=" pt-8">
+            <div class="font-semibold">Select Payment method</div>
+            <div class="grid grid-cols-2">
+                <div>
+                    <input type="radio" name="method" id=""> <label for="method">payment method 1</label>
+                </div>
+                <div>
+                    <input type="radio" name="method" id=""> <label for="method">payment method 1</label>
+                </div>
+                <div>
+                    <input type="radio" name="method" id=""> <label for="method">payment method 1</label>
+                </div>
+                <div>
+                    <input type="radio" name="method" id=""> <label for="method">payment method 1</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 bg-orange-600 p-2  font-semibold text-white">Individual Member Contact Information :</div>
+
+
+
+    </div>
+@endcomponent

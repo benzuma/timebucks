@@ -99,7 +99,7 @@
             {{-- COLLECTIONS --}}
             {{-- @component('components.collections')
             @endcomponent --}}
-            {{-- 
+            {{--
             @component('components.historics')
             @endcomponent --}}
 

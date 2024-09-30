@@ -452,9 +452,11 @@
                         Log In </button>
                 </div> --}}
                 <div class="Header-loginWrapperMobile">
-                    <a class="Button Button--primary js-signUpLink" data-track-nav-click="Join Now Mobile Button"  href="{{route('register')}}">
+                    <a class="Button Button--primary js-signUpLink" data-track-nav-click="Join Now Mobile Button"
+                        href="{{ route('register') }}">
                         Join Now </a>
-                    <a class="Button Button--secondary js-loginLink" data-track-nav-click="Log In Mobile Button" href="{{route('login')}}">
+                    <a class="Button Button--secondary js-loginLink" data-track-nav-click="Log In Mobile Button"
+                        href="{{ route('login') }}">
                         Log In </a>
                 </div>
             </div>
@@ -486,15 +488,9 @@
 
 
 
-
-
-
-    {{ $slot }}
-
-
-
-
-
+    <div class="pt-20 pb-10">
+        {{ $slot }}
+    </div>
 
 
 
