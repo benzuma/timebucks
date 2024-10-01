@@ -1,5 +1,5 @@
 @component('layouts.app')
-    <div class="px-2">
+    <div class="px-2 pt-20 pb-10">
 
         <div class="inline-flex w-full justify-between text-sm  ">
             <div class=" inline-flex flex-col">
