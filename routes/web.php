@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\TransactionsController;
 use App\Http\Controllers\VideosController;
 use App\Http\Controllers\WithdrawController;
 use Illuminate\Support\Facades\Route;
@@ -19,6 +20,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::get('/watch-video/{id}', [VideosController::class, 'watch']);
     Route::get('/withdraw', [WithdrawController::class, 'index']);
+    Route::get('/transactions', [TransactionsController::class, 'index']);
     Route::get('/credit-card-withdrawal', [WithdrawController::class, 'creditCardWithdrawal']);
 });
 

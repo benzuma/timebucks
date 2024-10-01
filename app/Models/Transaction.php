@@ -1,0 +1,92 @@
+<?php
+
+namespace App\Models;
+
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Transaction extends Model
+{
+    use HasFactory;
+    protected $guarded = [];
+
+    protected $appends = [
+        'status_text',
+        'type_text',
+        'tax_date',
+        'older_than_three_days'
+    ];
+
+    public function getOlderThanThreeDaysAttribute()
+    {
+        return Carbon::parse($this->created_at)->diffInMinutes(now()) > 60 * 48;
+    }
+
+
+    const WITHDRAW = 1;
+    const PLAN_SUBSCRIPTION = 4;
+    const SIGNUP_BONUS = 2;
+    const REFERRAL = 3;
+    const TAX = 5;
+    const MANUAL_WITHDRAWAL = 6;
+    const REFERRAL_PLANS = 7;
+    const  YOUTUBER_PLANS = 8;
+    const  MANUAL_REPORT = 9;
+    const IMMEDIATE_CUSTOMER_SUPPORT = 10;
+    const ALTERNATIVE_PUSH = 11;
+
+    const PENDING = 1;
+    const CANCELLED = 4;
+    const PROCESSING = 3;
+    const COMPLETED = 2;
+
+    const STATUS_TEXT = [
+        Transaction::PENDING => 'PENDING',
+        Transaction::CANCELLED => 'FAILED',
+        Transaction::PROCESSING => 'PROCESSING',
+        Transaction::COMPLETED => 'COMPLETED',
+    ];
+
+    const TYPE_TEXT = [
+        Transaction::WITHDRAW => 'WITHDRAWAL',
+        Transaction::PLAN_SUBSCRIPTION => 'PLAN SUBSCRIPTION',
+        Transaction::REFERRAL_PLANS => 'REFERRAL PLAN',
+        Transaction::SIGNUP_BONUS => 'SIGN UP BONUS',
+        Transaction::YOUTUBER_PLANS => 'YOUTUBER PLANS',
+        Transaction::REFERRAL => 'REFERRAL COMMISSION',
+        Transaction::TAX => 'TAX',
+        Transaction::MANUAL_WITHDRAWAL => 'MANUAL WITHDRAWAL',
+        Transaction::MANUAL_REPORT => 'MANUAL REPORT',
+        Transaction::IMMEDIATE_CUSTOMER_SUPPORT => "IMMEDIATE CUSTOMER SUPPORT",
+        self::ALTERNATIVE_PUSH => "ALTERNATIVE PUSH"
+    ];
+
+
+    public function getStatusTextAttribute()
+    {
+        return Transaction::STATUS_TEXT[$this->status] ?? 'UNKNOWN';
+    }
+
+    public function paymentMethod()
+    {
+        return $this->belongsTo(PaymentMethod::class);
+    }
+
+    public function getTypeTextAttribute()
+    {
+        return Transaction::TYPE_TEXT[$this->type] ?? 'UNKNOWN';
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
+
+
+    public function getTaxDateAttribute()
+    {
+        return Carbon::parse($this->created_at)->format('d/m/Y');
+    }
+}

@@ -1,5 +1,5 @@
 @component('layouts.app')
-    <div class="inline-flex flex-col gap-y-4 w-full">
+    <div class="inline-flex flex-col gap-y-4 w-full pt-24 pb-10 ">
 
         <div class="bg-yellow-600 text-white py-2 px-4">
             To withdraw money to this credit card, you need to complete the form
