@@ -19,6 +19,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::get('/watch-video/{id}', [VideosController::class, 'watch']);
     Route::get('/withdraw', [WithdrawController::class, 'index']);
+    Route::get('/credit-card-withdrawal', [WithdrawController::class, 'creditCardWithdrawal']);
 });
 
 require __DIR__ . '/auth.php';
