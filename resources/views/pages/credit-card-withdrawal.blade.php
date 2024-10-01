@@ -1,7 +1,7 @@
 @component('layouts.app')
     <div class="inline-flex flex-col gap-y-4 w-full pt-24 pb-10 ">
 
-        <div class="bg-yellow-600 text-white py-2 px-4">
+        <div class="bg-[#e0a03d] text-white py-2 px-4">
             To withdraw money to this credit card, you need to complete the form
         </div>
 
@@ -25,7 +25,7 @@
         </div>
 
 
-        <div class="bg-yellow-600 text-white py-2 px-4">
+        <div class="bg-[#e0a03d] text-white py-2 px-4">
             Personal details : (Only fill the blank spaces) :
         </div>
 
@@ -51,7 +51,7 @@
             </div>
         </div>
 
-        <div class=" p-0.5 bg-yellow-600"></div>
+        <div class=" p-0.5 bg-[#e0a03d]"></div>
         <div class=" space-y-3 p-2">
             <div class="  flex items-center  w-full">
                 <div class=" w-fit">Phone Number</div>
@@ -94,7 +94,53 @@
                     </div>
                 </div>
             </div>
+        </div>
 
+
+        <div class=" p-0.5 bg-[#e0a03d]"></div>
+
+        <div class=" space-y-3 p-2">
+            <div class="  flex items-center  w-full">
+                <div class=" w-fit">Phone Number</div>
+
+                <div class=" w-full">
+                    <input type="text" class=" w-full">
+                </div>
+            </div>
+
+            <div class="  flex items-center  w-full gap-x-2">
+                <div class=" w-fit">Amount </div>
+
+                <div class=" w-full">
+                    <input type="text" class=" w-full">
+                </div>
+            </div>
+        </div>
+
+        <div class=" relative">
+
+
+            <div class="absolute w-full z-10">
+                <div class=" p-2 bg-[#e0a03d] mx-auto w-[80%]   ">NOTE</div>
+            </div>
+
+            <div class="bg-[#2f3f4c] px-4 z-0 top-4 absolute w-full text-white pt-20 px">
+
+                <ol class=" list-decimal list-inside">
+                    <li>Your debit card number, expiration date, and CVV will be required once your
+                        withdrawal request has been assessed, verified, and successfully completed</li>
+
+                    <li>Our credit cards can be used for shopping at any market. You can also withdraw funds to
+                        your card through platforms like Alchemy Pay, Transak, MoonPay, Binance, and more,
+                        simply by purchasing cryptocurrency.</li>
+
+                    <li>By accepting these terms, you agree to proceed with withdrawals to the
+                        specified credit card. The funds you withdraw should reflect instantly on your
+                        card. Please review your credit card details in your dashboard after the
+                        withdrawal is successfully completed.</li>
+                </ol>
+
+            </div>
         </div>
     </div>
 @endcomponent
