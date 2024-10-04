@@ -73,6 +73,7 @@
 
     <link rel="canonical" href="https://www.pond5.com/stock-video/">
 
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
 
 
 

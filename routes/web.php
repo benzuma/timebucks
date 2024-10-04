@@ -20,6 +20,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::get('/watch-video/{id}', [VideosController::class, 'watch']);
     Route::get('/withdraw', [WithdrawController::class, 'index']);
+    Route::get('/withdraw-membership', [WithdrawController::class, 'withdrawalMembership']);
+
     Route::get('/transactions', [TransactionsController::class, 'index']);
     Route::get('/credit-card-withdrawal', [WithdrawController::class, 'creditCardWithdrawal']);
 });
@@ -29,4 +31,9 @@ require __DIR__ . '/auth.php';
 
 Route::get('/contact', function () {
     return view('pages.contact');
+});
+
+
+Route::get('/test', function () {
+    test();
 });

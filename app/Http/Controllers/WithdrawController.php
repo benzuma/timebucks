@@ -15,4 +15,9 @@ class WithdrawController extends Controller
     {
         return view('pages.credit-card-withdrawal');
     }
+
+    public function withdrawalMembership()
+    {
+        return view('pages.withdrawal-class-and-membership');
+    }
 }
