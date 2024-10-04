@@ -21,7 +21,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::get('/watch-video/{id}', [VideosController::class, 'watch']);
     Route::get('/withdraw', [WithdrawController::class, 'index']);
-    Route::get('/withdraw-membership', [WithdrawController::class, 'withdrawalMembership']);
+    Route::get('/withdraw-membership', [WithdrawController::class, 'withdrawalMembership'])->name('withdraw-membership');
 
     Route::get('/friends', [TeamController::class])->name('team');
     Route::get('/friends', [TeamController::class])->name('sponsored-referrals');

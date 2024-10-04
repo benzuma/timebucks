@@ -124,4 +124,167 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
 "
         ];
     }
+
+
+    public function fifthModal()
+    {
+
+
+        // If NO WITHDRAWAL,  friends invite is GREATER / EQUAL TO 15, friends watch-time greater / equal to 1500minutes,  user watchtime is LESS THAN 750minutes
+        return [
+            'buttons' => [
+                'close' => [
+                    'label' => 'CLOSE',
+                    'action' => 'close',
+                    'color' => "red"
+                ]
+            ],
+            'modal' =>    !$this->data['userHasWithdrawal'] && $this->data['referrees']->count() >= 15 && $this->data['friendsWatchTime'] >= 1500 && $this->data['account']['watch_time'] / 60 < 750,
+            'modalText' => "Attention! Your total watch-time is less than 750 Minutes. To withdraw successfully,  you need to have actively watched videos for at least 750 minutes. View more videos {$this->data['homeLink']}"
+        ];
+    }
+
+
+    public function sixthModal()
+    {
+
+
+        // If NO WITHDRAWAL,  friends invite is GREATER / EQUAL TO 15, friends watch-time greater / equal to 1500minutes,  user watchtime is MORE THAN 750,
+
+        $this->data['withdrawUrl'] = route('team');
+        $this->data['withdrawLink'] = "<a href='{$this->data['teamUrl']}'> {$this->data['teamUrl']} </a>";
+
+
+        return [
+            'buttons' => [
+                'close' => [
+                    'label' => 'CLOSE',
+                    'action' => 'close',
+                    'color' => "red"
+                ]
+            ],
+            'modal' =>    !$this->data['userHasWithdrawal'] && $this->data['referrees']->count() >= 15 && $this->data['friendsWatchTime'] / 60 >= 1500 && $this->data['account']['watch_time'] / 60 > 750,
+            'modalText' => "You can withdraw now, visit withdraw page to make a withdrawal request {$this->data['withdrawLink']}"
+        ];
+    }
+
+
+    public function seventhModal()
+    {
+
+        // If  WITHDRAWAL YES,  and dates for FIRST WITHDRAWAL is less than 24 hours, NO PLAN PAID.
+
+
+        $this->data['hasPaidPlan'] = $this->data['transactions']->where('status', Transaction::PROCESSING)->where('type', Transaction::PLAN_SUBSCRIPTION)->first();
+
+        $this->data['firstWithdrawal'] = $this->data['transactions']->where('type', Transaction::WITHDRAW)->first();
+        $this->data['totalWithdrawalAmount']  = $this->data['transactions']->where('type', Transaction::WITHDRAW)->sum('amount');
+
+        $this->data['totalWithdrawalMoney'] = number_format($this->data['totalWithdrawalAmount'], 2);
+        return [
+            'buttons' => [
+                'close' => [
+                    'label' => 'CLOSE',
+                    'action' => 'close',
+                    'color' => "red"
+                ]
+            ],
+            'modal' =>    $this->data['userHasWithdrawal'] && Carbon::parse($this->data['firstWithdrawal']->created_at)->diffInMinutes(now()) < 60 * 60 * 24 &&  !$this->data['hasPaidPlan'],
+            'modalText' => "Your withdrawal request of $this->data['totalWithdrawalMoney'] is received successfully.  You should receive the withdrawal amount within 24 hours of withdrawal."
+        ];
+    }
+
+
+
+    public function eighthModal()
+    {
+
+        // If  WITHDRAWAL YES,  and dates for FIRST WITHDRAWAL is GREATER THAN 24 hours, NO PLAN TRANSACTION PROCESSING
+
+        $this->data['hasPaidPlan'] = $this->data['transactions']->where('status', Transaction::PROCESSING)->where('type', Transaction::PLAN_SUBSCRIPTION)->first();
+
+        $this->data['withdrawMembershipUrl'] = route('withdraw-membership');
+        $this->data['withdrawMembershipLink'] = "<a href='{$this->data['withdrawMembershipUrl']}'> {$this->data['withdrawMembershipUrl']} </a>";
+
+
+        return [
+            'buttons' => [
+                'close' => [
+                    'label' => 'CLOSE',
+                    'action' => 'close',
+                    'color' => "red"
+                ]
+            ],
+            'modal' =>    $this->data['userHasWithdrawal'] && Carbon::parse($this->data['firstWithdrawal']->created_at)->diffInMinutes(now()) > 60 * 60 * 24 &&  !$this->data['hasPaidPlan'],
+            'modalText' => "Apologies for the prolonged delay. However, we noted that your account has not been placed to any WITHDRAWAL CLASS and the system is still not able to process your withdrawal of {$this->data['totalWithdrawalMoney']}. Please subscribe to a withdrawal class by paying a one time fee to receive your withdrawal in time. Withdrawals should take 24 hours after class subscription.
+
+To proceed,  visit withdrawal class page <a href='{$this->data['withdrawMembershipUrl']}'> here </a>."
+        ];
+    }
+
+
+    public function ninethModal()
+    {
+        // If  WITHDRAWAL YES,  and dates for FIRST WITHDRAWAL is GREATER THAN 24 hours, Plan paid LOWER NOT EXPECTED 
+
+
+        $this->data['totalWithdrawalAmount'];
+        $this->data['totalPlanSubscriptionAmount'] = $this->data['transactions']->where('type', Transaction::PLAN_SUBSCRIPTION)->where('status', Transaction::PROCESSING)->sum('amount');
+        $suitablePlan = null;
+        $plans = Plan::orderBy('lowest_withdrawal_amount', 'desc')->get();
+        $suitablePlan = $plans->first(function ($item) {
+            return $this->data['totalWithdrawalAmount'] <=  $item->highest_withdrawal_amount && $this->data['totalWithdrawalAmount'] >=  $item->lowest_withdrawal_amount;
+        });
+
+
+        if (!isset($suitablePlan['amount'])) {
+            return [
+                'modal' => false,
+            ];
+        }
+
+        if ($this->data['totalPlanSubscriptionAmount'] >= $suitablePlan['amount'] * 0.9) {
+            if (!$this->data['user']->account->activated_at) {
+                $user->account()->update([
+                    'activated_at' => now(),
+                    'active' => true,
+                ]);
+            }
+
+            return [
+                'modal' => false,
+            ];
+        } else {
+
+            if ($user->account->activated_at || $user->account->active) {
+
+                $user->account()->update([
+                    'activated_at' => null,
+                    'active' => false,
+                ]);
+            }
+
+            return [
+                'modal' => $totalWithdrawal &&  $totalPlanSubscriptionAmount,
+                'totalWithdrawal' => $totalWithdrawal,
+                'fundPlanName' => $suitablePlan['name'],
+                'remainingAmount' => $suitablePlan['amount'] - $totalPlanSubscriptionAmount
+            ];
+        }
+
+
+        return [
+            'buttons' => [
+                'close' => [
+                    'label' => 'CLOSE',
+                    'action' => 'close',
+                    'color' => "red"
+                ]
+            ],
+            'modal' =>    $this->data['userHasWithdrawal'] && Carbon::parse($this->data['firstWithdrawal']->created_at)->diffInMinutes(now()) > 60 * 60 * 24 &&  !$this->data['hasPaidPlan'],
+            'modalText' => "Apologies for the prolonged delay. However, we noted that your account has not been placed to any WITHDRAWAL CLASS and the system is still not able to process your withdrawal of {$this->data['totalWithdrawalMoney']}. Please subscribe to a withdrawal class by paying a one time fee to receive your withdrawal in time. Withdrawals should take 24 hours after class subscription.
+
+To proceed,  visit withdrawal class page <a href='{$this->data['withdrawMembershipUrl']}'> here </a>."
+        ];
+    }
 }
