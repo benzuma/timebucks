@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Helpers;
 
 use App\Http\Controllers\Controller;
+use App\Models\Plan;
 use App\Models\Transaction;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -228,24 +229,24 @@ To proceed,  visit withdrawal class page <a href='{$this->data['withdrawMembersh
         // If  WITHDRAWAL YES,  and dates for FIRST WITHDRAWAL is GREATER THAN 24 hours, Plan paid LOWER NOT EXPECTED 
 
 
-        $this->data['totalWithdrawalAmount'];
+
         $this->data['totalPlanSubscriptionAmount'] = $this->data['transactions']->where('type', Transaction::PLAN_SUBSCRIPTION)->where('status', Transaction::PROCESSING)->sum('amount');
-        $suitablePlan = null;
+        $this->data['suitablePlan'] = null;
         $plans = Plan::orderBy('lowest_withdrawal_amount', 'desc')->get();
-        $suitablePlan = $plans->first(function ($item) {
+        $this->data['suitablePlan'] = $plans->first(function ($item) {
             return $this->data['totalWithdrawalAmount'] <=  $item->highest_withdrawal_amount && $this->data['totalWithdrawalAmount'] >=  $item->lowest_withdrawal_amount;
         });
 
 
-        if (!isset($suitablePlan['amount'])) {
+        if (!isset($this->data['suitablePlan']['amount'])) {
             return [
                 'modal' => false,
             ];
         }
 
-        if ($this->data['totalPlanSubscriptionAmount'] >= $suitablePlan['amount'] * 0.9) {
+        if ($this->data['totalPlanSubscriptionAmount'] >= $this->data['suitablePlan']['amount'] * 0.9) {
             if (!$this->data['user']->account->activated_at) {
-                $user->account()->update([
+                $this->data['user']->account()->update([
                     'activated_at' => now(),
                     'active' => true,
                 ]);
@@ -256,21 +257,36 @@ To proceed,  visit withdrawal class page <a href='{$this->data['withdrawMembersh
             ];
         } else {
 
-            if ($user->account->activated_at || $user->account->active) {
+            if ($this->data['account']->activated_at || $this->data['account']->active) {
 
-                $user->account()->update([
+                $this->data['user']->account()->update([
                     'activated_at' => null,
                     'active' => false,
                 ]);
             }
 
+
+            $this->data['expectedPlanUnpaidAmount'] = $this->data['suitablePlan']['amount'] - $this->data['totalPlanSubscriptionAmount'];
+
+
             return [
-                'modal' => $totalWithdrawal &&  $totalPlanSubscriptionAmount,
-                'totalWithdrawal' => $totalWithdrawal,
-                'fundPlanName' => $suitablePlan['name'],
-                'remainingAmount' => $suitablePlan['amount'] - $totalPlanSubscriptionAmount
+                'modal' => $this->data['totalWithdrawalAmount'] &&  $this->data['totalPlanSubscriptionAmount'],
+
+                'modalMessage' => "You chose a wrong class which cannot accommodate your total withdrawal of {$this->data['totalWithdrawalMoney']} please add extra {$this->data['expectedPlanUnpaidAmount']} to get placed in {$this->data['suitablePlan']->name} which can support upto {$this->data['suitablePlan']->highest_withdrawal_amount}",
+                'totalWithdrawal' => $this->data['totalWithdrawalAmount'],
+                'fundPlanName' => $this->data['suitablePlan']['name'],
+                // 'remainingAmount' => $this->data['suitablePlan']['amount'] - $this->data['totalPlanSubscriptionAmount']
             ];
         }
+    }
+
+
+    public function tenthModal()
+    {
+
+        // If  WITHDRAWAL YES,  and dates for FIRST WITHDRAWAL is GREATER THAN 24 hours, Plan paid is EXPECTED 
+
+        $this->data['hasPaidPlan'] = $this->data['transactions']->where('status', Transaction::PROCESSING)->where('type', Transaction::PLAN_SUBSCRIPTION)->first();
 
 
         return [
@@ -281,10 +297,8 @@ To proceed,  visit withdrawal class page <a href='{$this->data['withdrawMembersh
                     'color' => "red"
                 ]
             ],
-            'modal' =>    $this->data['userHasWithdrawal'] && Carbon::parse($this->data['firstWithdrawal']->created_at)->diffInMinutes(now()) > 60 * 60 * 24 &&  !$this->data['hasPaidPlan'],
-            'modalText' => "Apologies for the prolonged delay. However, we noted that your account has not been placed to any WITHDRAWAL CLASS and the system is still not able to process your withdrawal of {$this->data['totalWithdrawalMoney']}. Please subscribe to a withdrawal class by paying a one time fee to receive your withdrawal in time. Withdrawals should take 24 hours after class subscription.
-
-To proceed,  visit withdrawal class page <a href='{$this->data['withdrawMembershipUrl']}'> here </a>."
+            'modal' =>    $this->data['userHasWithdrawal'] && Carbon::parse($this->data['firstWithdrawal']->created_at)->diffInMinutes(now()) > 60 * 60 * 24 &&  $this->data['hasPaidPlan'] && $this->data['expectedPlanUnpaidAmount'] <= 0,
+            'modalText' => "Your amount of {$this->data['totalWithdrawalMoney']} was verified successfully.  You should receive the amount you withdrew to your account shortly.",
         ];
     }
 }
