@@ -1,0 +1,5 @@
+<?php
+return [
+    'referrals' => [],
+    'transactions' => [],
+];

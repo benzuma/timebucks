@@ -21,18 +21,56 @@ class User extends Authenticatable implements FilamentUser
         return  in_array(auth()->user()->email, config('app.admins'));
     }
 
+    protected $appends = ['firstname'];
+
+    public function getFirstnameAttribute()
+    {
+        return strtok($this->name, ' ');
+    }
+
+
+    public function referees()
+    {
+        return $this->hasMany(Referral::class, 'referrer_id', 'id');
+    }
+
+    public function referral()
+    {
+        return $this->hasOne(Referral::class);
+    }
+
+    public function transactions()
+    {
+        return $this->hasMany(Transaction::class);
+    }
+
+    public function account()
+    {
+        return $this->hasOne(Account::class);
+    }
+
+    public function videos()
+    {
+        return $this->hasMany(VideoUser::class);
+    }
+
+    public function country()
+    {
+        return $this->belongsTo(Country::class);
+    }
 
     /**
      * The attributes that are mass assignable.
      *
      * @var array<int, string>
      */
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-    ];
+    // protected $fillable = [
+    //     'name',
+    //     'email',
+    //     'password',
+    // ];
 
+    protected $guarded = [];
     /**
      * The attributes that should be hidden for serialization.
      *

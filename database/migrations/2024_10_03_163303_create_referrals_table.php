@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('referrer_id')->index()->nullable();
             $table->foreignId('user_id')->index()->nullable();
             $table->string('code')->nullable();
-            $table->boolean('code')->nullable();
+            $table->boolean('completed')->nullable();
             $table->timestamps();
         });
     }
