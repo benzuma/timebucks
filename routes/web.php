@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TransactionsController;
 use App\Http\Controllers\VideosController;
 use App\Http\Controllers\WithdrawController;
@@ -22,7 +23,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/withdraw', [WithdrawController::class, 'index']);
     Route::get('/withdraw-membership', [WithdrawController::class, 'withdrawalMembership']);
 
-    Route::get('/transactions', [TransactionsController::class, 'index']);
+    Route::get('/friends', [TeamController::class])->name('team');
+    Route::get('/friends', [TeamController::class])->name('sponsored-referrals');
+
+    // Route::get('/transactions', [TransactionsController::class, 'index']);
     Route::get('/credit-card-withdrawal', [WithdrawController::class, 'creditCardWithdrawal']);
 });
 
