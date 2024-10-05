@@ -27,7 +27,7 @@ class ModalsHelper extends Controller
         'tenthModal'
     ];
 
-    public function set($user)
+    public function set($user = null)
     {
         $user = $user ?? request()->user();
 
@@ -43,7 +43,20 @@ class ModalsHelper extends Controller
         // $data['user'] = $user;
     }
 
-    public static function activeModal() {}
+    public static function activeDashboardModal($user = null)
+    {
+
+        $class = (new self);
+        $class->set($user);
+
+        foreach ($class->modalMethods as $method) {
+            $modalData =  $class->$method();
+
+            if ($modalData['modal']) {
+                return $modalData;
+            }
+        }
+    }
 
     private function firstModal()
     {
