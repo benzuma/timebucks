@@ -40,7 +40,7 @@ class ModalsHelper extends Controller
 
 
         $this->data = $data;
-        dd($this->data);
+        // dd($this->data);
         // $data['user'] = $user;
     }
 
@@ -73,7 +73,7 @@ class ModalsHelper extends Controller
             'buttons' => [
                 'close' => [
                     'label' => 'CLOSE',
-                    'action' => 'close',
+                    'action' => 'closeModal',
                     'color' => "red"
                 ]
             ],
@@ -99,7 +99,7 @@ To proceed,  please visit {$this->data['homeLink']} to earn now
             'buttons' => [
                 'close' => [
                     'label' => 'CLOSE',
-                    'action' => 'close',
+                    'action' => 'closeModal',
                     'color' => "red"
                 ]
             ],
@@ -122,7 +122,7 @@ To proceed, click this link $this->data['teamLink'].
             'buttons' => [
                 'close' => [
                     'label' => 'CLOSE',
-                    'action' => 'close',
+                    'action' => 'closeModal',
                     'color' => "red"
                 ]
             ],
@@ -145,7 +145,7 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
             'buttons' => [
                 'close' => [
                     'label' => 'CLOSE',
-                    'action' => 'close',
+                    'action' => 'closeModal',
                     'color' => "red"
                 ]
             ],
@@ -167,7 +167,7 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
             'buttons' => [
                 'close' => [
                     'label' => 'CLOSE',
-                    'action' => 'close',
+                    'action' => 'closeModal',
                     'color' => "red"
                 ]
             ],
@@ -191,7 +191,7 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
             'buttons' => [
                 'close' => [
                     'label' => 'CLOSE',
-                    'action' => 'close',
+                    'action' => 'closeModal',
                     'color' => "red"
                 ]
             ],
@@ -217,7 +217,7 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
             'buttons' => [
                 'close' => [
                     'label' => 'CLOSE',
-                    'action' => 'close',
+                    'action' => 'closeModal',
                     'color' => "red"
                 ]
             ],
@@ -243,7 +243,7 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
             'buttons' => [
                 'close' => [
                     'label' => 'CLOSE',
-                    'action' => 'close',
+                    'action' => 'closeModal',
                     'color' => "red"
                 ]
             ],
@@ -324,7 +324,7 @@ To proceed,  visit withdrawal class page <a href='{$this->data['withdrawMembersh
             'buttons' => [
                 'close' => [
                     'label' => 'CLOSE',
-                    'action' => 'close',
+                    'action' => 'closeModal',
                     'color' => "red"
                 ]
             ],

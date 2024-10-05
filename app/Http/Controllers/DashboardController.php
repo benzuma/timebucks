@@ -12,6 +12,6 @@ class DashboardController extends Controller
         handleCorrections();
         $data['activeModal'] = ModalsHelper::activeDashboardModal();
         // dd($data['activeModal']);
-        return view('dashboard');
+        return view('dashboard', compact('data'));
     }
 }

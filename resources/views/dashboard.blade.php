@@ -1,6 +1,25 @@
 <x-app-layout>
 
-    @component('components.dashboard.modal')
+
+
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.store('dashboard', {
+                data: @js($data),
+                dashboardModal: true,
+                closeModal() {
+                    this.dashboardModal = false;
+                },
+                callMethod(method) {
+                    // console.log(method)
+                    this[method]()
+                }
+            });
+        });
+    </script>
+
+
+    @component('components.dashboard.modal', ['data' => $data])
     @endcomponent
 
     <div class=" pt-20 pb-10 px-2 text-white">
