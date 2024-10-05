@@ -29,7 +29,7 @@ class User extends Authenticatable implements FilamentUser
     }
 
 
-    public function referees()
+    public function referrees()
     {
         return $this->hasMany(Referral::class, 'referrer_id', 'id');
     }

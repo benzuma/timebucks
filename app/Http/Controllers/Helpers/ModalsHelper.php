@@ -40,6 +40,7 @@ class ModalsHelper extends Controller
 
 
         $this->data = $data;
+        dd($this->data);
         // $data['user'] = $user;
     }
 
@@ -56,6 +57,8 @@ class ModalsHelper extends Controller
                 return $modalData;
             }
         }
+
+        return null;
     }
 
     private function firstModal()

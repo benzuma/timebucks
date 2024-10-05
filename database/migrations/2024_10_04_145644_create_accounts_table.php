@@ -15,8 +15,8 @@ return new class extends Migration
         Schema::create('accounts', function (Blueprint $table) {
             $table->id();
             $table->foreignIdFor(User::class)->nullable()->index();
-            $table->decimal('balance', 20, 5)->nullable();
-            $table->decimal('watch_time', 20, 5)->nullable();
+            $table->decimal('balance', 20, 5)->nullable()->default(0);
+            $table->decimal('watch_time', 20, 2)->nullable()->default(0);
             $table->boolean('active')->nullable();
             $table->timestamps();
         });
