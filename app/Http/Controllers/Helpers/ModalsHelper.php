@@ -14,6 +14,19 @@ class ModalsHelper extends Controller
 
     private $data;
 
+    private $modalMethods = [
+        'firstModal',
+        'secondModal',
+        'thirdModal',
+        'fourthModal',
+        'fifthModal',
+        'sixthModal',
+        'seventhModal',
+        'eighthModal',
+        'ninethModal',
+        'tenthModal'
+    ];
+
     public function set($user)
     {
         $user = $user ?? request()->user();
@@ -29,6 +42,8 @@ class ModalsHelper extends Controller
         $this->data = $data;
         // $data['user'] = $user;
     }
+
+    public static function activeModal() {}
 
     private function firstModal()
     {

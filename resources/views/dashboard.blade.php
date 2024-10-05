@@ -1,5 +1,8 @@
 <x-app-layout>
 
+    @component('components.dashboard.modal')
+    @endcomponent
+
     <div class=" pt-20 pb-10 px-2 text-white">
         <div class="bg-[#7d71f7] text-xs  rounded-tr-md rounded-bl-md p-4 py-6 ">
             <div>Total Balance</div>
