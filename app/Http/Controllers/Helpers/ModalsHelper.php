@@ -78,9 +78,8 @@ class ModalsHelper extends Controller
                 ]
             ],
             'modalText' => "Welcome back {$this->data['user']->firstname} . We prioritize your support in viewing our paid videos. Also, if  you participate in viewing our paid videos,  you will be paid at the rate of 0.75USD per minute.
-
-To proceed,  please visit {$this->data['homeLink']} to earn now
-            ",
+            
+To proceed,  please visit {$this->data['homeLink']} to earn now.",
         ];
     }
 

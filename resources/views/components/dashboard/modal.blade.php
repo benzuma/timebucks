@@ -8,8 +8,7 @@
                 <div class=" font-semibold">
 
                 </div>
-                <div x-html="$store.dashboard.data.activeModal.modalText">
-                </div>
+                <pre style="white-space: pre-wrap; word-wrap: break-word; font-family: monospace;"><div x-html=" $store.dashboard.data.activeModal.modalText "></div></pre>
 
 
                 <div class="inline-flex  gap-x-2 justify-end w-full">
