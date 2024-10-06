@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TransactionsController;
@@ -8,22 +9,21 @@ use App\Http\Controllers\VideosController;
 use App\Http\Controllers\WithdrawController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth'])->name('dashboard');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-    Route::get('/watch-video/{id}', [VideosController::class, 'watch']);
+    Route::get('/watch-video/{id}', [VideosController::class, 'watch'])->name('watch-video');
     Route::get('/withdraw', [WithdrawController::class, 'index']);
     Route::get('/withdraw-membership', [WithdrawController::class, 'withdrawalMembership'])->name('withdraw-membership');
 
     Route::get('/friends', [TeamController::class])->name('team');
     Route::get('/friends', [TeamController::class])->name('sponsored-referrals');
+    Route::get('/hire-a-marketer', [TeamController::class, 'hireMarketer']);
 
     // Route::get('/transactions', [TransactionsController::class, 'index']);
     Route::get('/credit-card-withdrawal', [WithdrawController::class, 'creditCardWithdrawal']);

@@ -30,7 +30,7 @@ class VideoResource extends Resource
                 TextInput::make('code'),
                 // TextInput::make('amount'),
                 // TextInput::make('period'),
-                Select::make('category_id')->options(Category::get()->pluck('name', 'id'))->searchable()
+                Select::make('category_id')->label('Category')->options(Category::get()->pluck('name', 'id'))->searchable()
             ]);
     }
 

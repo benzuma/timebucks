@@ -93,7 +93,8 @@
                 </div>
             </section>
 
-            @component('components.video-groups')
+            {{-- {{ dd($data) }} --}}
+            @component('components.video-groups', ['data' => $data])
             @endcomponent
 
             {{-- COLLECTIONS --}}
@@ -128,19 +129,4 @@
         </div>
     </div>
 
-    {{-- <a data-lang="de_DE" class="u-isHidden kmLangChange kmLangChange-de_DE"
-    href="https://www.pond5.com/de/stockvideofootage/">
-    Deutsch </a>
-<a data-lang="es_ES" class="u-isHidden kmLangChange kmLangChange-es_ES"
-    href="https://www.pond5.com/es/stock-footage/">
-    Español </a>
-<a data-lang="fr_FR" class="u-isHidden kmLangChange kmLangChange-fr_FR"
-    href="https://www.pond5.com/fr/stock-footage/">
-    Français </a>
-<a data-lang="pt_BR" class="u-isHidden kmLangChange kmLangChange-pt_BR"
-    href="https://www.pond5.com/pt/stock-footage/">
-    Português </a>
-<a data-lang="ru_RU" class="u-isHidden kmLangChange kmLangChange-ru_RU"
-    href="https://www.pond5.com/ru/stock-footage/">
-    Русский </a> --}}
 @endcomponent
