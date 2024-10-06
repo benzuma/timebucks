@@ -40,10 +40,10 @@
 
         <div class=" text-white mx-auto   md:col-span-4    rounded-lg">
             <!-- Category Breadcrumb -->
-            <p class="text-sm  text-white mb-1">FOOTAGE / CALIFORNIA /</p>
+            <p class="text-sm  text-white mb-1"></p>
 
             <!-- Title -->
-            <h1 class="text-xl font-bold mb-1">Aerial: Rodeo Drive, Beverly Hills, Los Angeles, California, Usa Video
+            <h1 class="text-xl font-bold mb-1"> {{ $data['video']->title }}
             </h1>
 
             <!-- Item ID -->

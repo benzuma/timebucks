@@ -51,10 +51,8 @@
                         <div itemscope itemtype="http://schema.org/VideoObject">
                             <meta itemprop="thumbnailURL"
                                 content="https://images.pond5.com/low-drone-flight-4k-over-footage-109594799_iconl.jpeg" />
-                            <meta itemprop="description"
-                                content="low drone flight 4k over autumn trees on a sunny fall day">
-                            <meta itemprop="name"
-                                content   ="low drone flight 4k over autumn trees on a sunny fall day">
+                            <meta itemprop="description" content=" {{ $video->title }}">
+                            <meta itemprop="name" content   ="{{ $video->title }}">
                             <meta itemprop="uploadDate" content="2019-06-12T07:55:04Z">
                             <meta itemprop="contentUrl"
                                 content="https://videos.pond5.com/low-drone-flight-4k-over-footage-109594799_main_xxl.mp4">
@@ -66,8 +64,7 @@
                             <div class="SearchResultDSM-playBtnWrapper">
                                 <div class="SearchResultDSM-playBtn u-isHidden js-thumbPlayBtn"></div>
                             </div>
-                            <a data-engine="db" title="Low Drone Flight 4K Over Autumn Trees On A Sunny Fall Day"
-                                aria-label="Low Drone Flight 4K Over Autumn Trees On A Sunny Fall Day"
+                            <a data-engine="db" title="{{ $video->title }}" aria-label="{{ $video->title }}"
                                 class="SearchResultDSM SearchResultDSM--large Link--dark p5_video js-searchResult js-searchResultLarge js-awProductLink  image-loaded"
                                 href="{{ route('watch-video', ['id' => $video->id]) }}"
                                 formats_data="{&quot;id&quot;:109594799,&quot;oid&quot;:109594799,&quot;title&quot;:&quot;Low Drone Flight 4K Over Autumn Trees On A Sunny Fall Day&quot;,&quot;vs&quot;:10,&quot;gtmCategory&quot;:&quot;Video&quot;,&quot;xs&quot;:640,&quot;ys&quot;:360,&quot;x&quot;:3840,&quot;y&quot;:2160,&quot;p&quot;:1,&quot;artistname&quot;:&quot;BlackBoxGuild&quot;,&quot;prang&quot;:&quot;$159 - $79&quot;,&quot;usd_lo&quot;:159,&quot;usd_hi&quot;:79,&quot;sf&quot;:null,&quot;ed&quot;:0,&quot;cp&quot;:0,&quot;titleEng&quot;:&quot;low drone flight 4k over autumn trees on a sunny fall day&quot;,&quot;puid&quot;:749714,&quot;cat&quot;:&quot;Footage\/2019-06-12&quot;,&quot;variant&quot;:&quot;4K+&quot;,&quot;isFree&quot;:false,&quot;isSubscription&quot;:true,&quot;discountPrang&quot;:&quot;$159 - $79&quot;,&quot;isEditorial&quot;:false,&quot;hasSingleUseLicense&quot;:&quot;f&quot;,&quot;subscriberDownloadable&quot;:false,&quot;isSensitive&quot;:false,&quot;artistExclusive&quot;:false,&quot;isFreshItem&quot;:false,&quot;searchTrackingId&quot;:&quot;fb9ca2f7-f9ea-4251-90e7-8fe881a5779c&quot;,&quot;isExclusive&quot;:false,&quot;isVR360&quot;:false,&quot;isStereoscopic&quot;:false,&quot;isFreeOfTheWeek&quot;:false}"
@@ -99,8 +96,7 @@
                                         <img data-qa="footage_vlp_popular_items_thumbnail-"
                                             class="SearchResultDSM-thumbImg js-thumbImg  " fetchpriority='high'
                                             src="https://img.youtube.com/vi/{{ $video['code'] }}/maxresdefault.jpg"
-                                            alt="Low drone flight 4k over autumn trees on a sunny fall day Stock Footage"
-                                            style="width: 100%; left: 0%; right: 0%;">
+                                            alt="{{ $video->title }}" style="width: 100%; left: 0%; right: 0%;">
                                     </div>
                                     <div class="SearchResultDSM-metadataWrapper is-subscription">
                                         <div class="SearchResultDSM-metadataInnerWrapper">
