@@ -1,5 +1,13 @@
 @component('layouts.app')
-    <div class="  py-8 mt-20 px-4  grid  md:grid-cols-12  bg-[#1d1927] gap-6 grid-cols-1 w-full">
+    <div class="  py-8 mt-20 px-4  grid lg:px-40  md:grid-cols-12  bg-[#1d1927] gap-6 grid-cols-1 w-full"
+        x-data="watchPage" x-init="startPlayer();
+        submitWatchTime();
+        
+        $watch('formTime', () => {
+            if (formTime == 400) {
+                submitWatchTime()
+            }
+        })">
         <!-- Video Section -->
         <div class="md:col-span-8  rounded-lg overflow-hidden">
             <div class="relative w-full h-96">
@@ -8,7 +16,7 @@
                     src="https://image-prod.iol.co.za/16x9/800/?source=https://iol-prod.appspot.com/image/32b6f5b1cc2f2055408b4f90231c500b5496ae60/2000&operation=CROP&offset=0x0&resize=2000x1125"
                     alt="Drone Footage"> --}}
 
-                <div class=" w-full  h-[280px] object-cover" id='player'></div>
+                <div class=" w-full  h-full object-cover" id='player'></div>
 
                 <!-- Watermark text -->
                 {{-- <div class="absolute inset-0 flex items-center justify-center">
@@ -88,7 +96,9 @@
             </p>
         </div>
     </div>
-    <div class="  pt-20 pb-10 px-2">
+    <div class="  ">
+        @component('components.video-groups', ['data' => $data])
+        @endcomponent
     </div>
 
 

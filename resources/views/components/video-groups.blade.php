@@ -160,10 +160,10 @@
                 @endforeach
 
             </div>
-            <div class="PopularItems-btnWrapper">
+            {{-- <div class="PopularItems-btnWrapper">
                 <a data-qa="footage_vlp_popular_view_more" href="https://www.pond5.com/search?kw=&media=footage"
                     class="Button Button--secondary Button--round Button--small">Explore All Footage</a>
-            </div>
+            </div> --}}
         </div>
     </section>
 @endforeach
