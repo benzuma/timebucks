@@ -8,7 +8,9 @@ use Illuminate\Http\Request;
 class VideosController extends Controller
 {
     public function watch($id)
+
     {
-        return view('pages.watch-video');
+        $data['watchTime'] = 200;
+        return view('pages.watch-video', compact('data'));
     }
 }

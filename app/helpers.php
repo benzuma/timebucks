@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Helpers\CountryHelper;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 
@@ -29,4 +31,27 @@ function handleCorrections()
             'uuid' => Str::uuid()->toString(),
         ]);
     }
+}
+
+
+function userCurrency()
+{
+    return auth()->user()->country->currency ?? 'USD';
+}
+
+function userConversionRate()
+{
+    return (float) getRates()[userCurrency()];
+}
+
+
+function getRates()
+{
+    $rates = Cache::get('rates');
+    if ($rates == null) {
+        $rates = CountryHelper::getRates();
+        Cache::put('rates', $rates);
+    }
+
+    return $rates;
 }

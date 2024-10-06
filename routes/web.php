@@ -38,5 +38,5 @@ Route::get('/contact', function () {
 
 
 Route::get('/test', function () {
-    // dd(myvariable);
+    return view('test');
 });
