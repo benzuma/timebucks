@@ -4,7 +4,7 @@
         <div>
             <article class="PromoBanner js-promoBanner">
                 <div class="Container">
-                    <div data-qa="promo_text" class="PromoBanner-text">
+                    <div class="PromoBanner-text">
                         <p>Save up to 20% on your first order • Apply HELLO20</p>
                     </div>
                     <i data-qa="promo_close" class="PromoBanner-close icon-close js-promoBannerClose"></i>
@@ -118,8 +118,7 @@
                         <div class="Trustpilot-widget trustpilot-widget" data-locale="en-US"
                             data-template-id="54ad5defc6454f065c28af8b" data-businessunit-id="491dfc3a000064000503e94a"
                             data-style-height="300px" data-style-width="100%" data-theme="light" data-tags="footage_widget"
-                            data-stars="4,5" data-review-languages="en" data-font-family="Karla"
-                            data-text-color="#1E1927">
+                            data-stars="4,5" data-review-languages="en" data-font-family="Karla" data-text-color="#1E1927">
                             <a href="https://www.trustpilot.com/review/www.pond5.com" target="_blank"
                                 rel="noopener">Visit Pond5's Trustpilot page</a>
                         </div>

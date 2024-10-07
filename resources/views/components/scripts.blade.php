@@ -1,6 +1,6 @@
 <script type='systemjs-importmap'  src='/import-map-f2265b1e40.js' ></script>
 <script src='/sys_24-35b03cbf6d.js'></script>
-{{-- <script>
+<script>
     System["import"]("/js/components/cms/index.js").then(function(module) {
         var exportName = module.default ? "default" : "process";
         var startHandler = function() {
@@ -16,7 +16,7 @@
     })["catch"](function(err) {
         console.error(err.message, err.stack);
     });
-</script> --}}
+</script>
 <div data-js-consent-lib='{"consentLibraryId":"7a2005f2-5cf6-4a56-a809-fff576619514"}'></div>
 {{-- <script src='/cookieConsent-4e0c9ecfe8.js' defer></script> --}}
 <link rel="stylesheet" media="print" href="/app-23355c731e.deferred.css" onload="this.media='all'">
