@@ -490,7 +490,7 @@
 
 
     @if (!request()->routeIs(config('app.footer-exceprion-routes')))
-        {{-- <footer class="SiteFooter  js-siteFooter">
+        <footer class="SiteFooter  js-siteFooter">
             <div class="Container">
                 <div class="SiteFooter-topSection">
                     <div class="SiteFooter-dropdownWrapper">
@@ -769,7 +769,7 @@
                     </div>
                 </div>
             </div>
-        </footer> --}}
+        </footer>
     @endif
 
     <div id="jqnotify" style="display:none">
