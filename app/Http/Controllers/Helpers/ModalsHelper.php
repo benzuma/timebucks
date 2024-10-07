@@ -114,7 +114,7 @@ To proceed, click this link {$this->data['teamLink']}.
     {
         // If user registration date is more than 5 days ago, and invite Friends is LESS THAN 15, and wallet balance NOT EQUAL TO 0, and NO WITHDRAWAL 
         $this->data['sponsoredReferralsUrl'] = route('sponsored-referrals');
-        $this->data['sponsoredReferralsLink'] = "<a href='{$this->data['sponsoredReferralsLink']}'> {$this->data['sponsoredReferralsLink']} </a>";
+        $this->data['sponsoredReferralsLink'] = "<a href='{$this->data['sponsoredReferralsUrl']}'> {$this->data['sponsoredReferralsUrl']} </a>";
         $this->data['moneyBalance'] = number_format($this->data['account']->balance, 2);
 
         return [
