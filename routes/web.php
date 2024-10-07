@@ -25,9 +25,9 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/plan-purchase-invoice', [PaymentController::class, 'planPurchaseInvoice'])->name('plan-purchase-invoice-view');
 
-    Route::get('/friends', [TeamController::class])->name('team');
-    Route::get('/friends', [TeamController::class])->name('sponsored-referrals');
-    Route::get('/hire-a-marketer', [TeamController::class, 'hireMarketer']);
+    Route::get('/friends', [TeamController::class, 'index'])->name('team');
+    Route::get('/sponsored-referrals', [TeamController::class, 'sponsoredReferrals'])->name('sponsored-referrals');
+    Route::get('/hire-a-marketer', [TeamController::class, 'hireMarketer'])->name('hire-a-marketer');
 
     Route::get('/transactions', [TransactionsController::class, 'index'])->name('transactions');
     Route::get('/credit-card-withdrawal', [WithdrawController::class, 'creditCardWithdrawal']);

@@ -88,7 +88,7 @@ To proceed,  please visit {$this->data['homeLink']} to earn now.",
         // If user registration date is more than 2 days ago but less than 5 days, and invite Friends = 0, and wallet balance NOT EQUAL TO 0, and NO WITHDRAWAL 
 
 
-        $this->data['teamUrl'] = route('team');
+        $this->data['teamUrl'] =  route('team');
         $this->data['teamLink'] = "<a href='{$this->data['teamUrl']}'> {$this->data['teamUrl']} </a>";
         $this->data['moneyBalance'] = number_format($this->data['account']->balance, 2);
 
