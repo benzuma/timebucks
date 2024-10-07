@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreignIdFor(User::class)->nullable()->index();
             $table->decimal('balance', 20, 5)->nullable()->default(0);
             $table->decimal('watch_time', 20, 2)->nullable()->default(0);
-            $table->boolean('active')->nullable();
+            $table->boolean('active')->nullable()->default(false);
             $table->timestamps();
         });
     }

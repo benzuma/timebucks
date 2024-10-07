@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Referral;
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
@@ -31,7 +32,7 @@ class RegisteredUserController extends Controller
     {
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:' . User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
@@ -40,6 +41,31 @@ class RegisteredUserController extends Controller
             'email' => $request->email,
             'password' => Hash::make($request->password),
         ]);
+
+
+
+        $referrerCode = $request->referral_code;
+        $referrer = null;
+
+        $user->account()->create();
+
+        if ($referrerCode) {
+            $referrer = Referral::where('code', 'like', $referrerCode)->first();
+        }
+
+        if ($referrer) {
+            $user->referral()->create([
+                'code' => fake()->randomNumber(8),
+                'referrer_id' => $referrer->user_id,
+            ]);
+        } else {
+            $user->referral()->create([
+                'code' => fake()->randomNumber(8),
+            ]);
+        }
+
+        setUserCountry();
+
 
         event(new Registered($user));
 

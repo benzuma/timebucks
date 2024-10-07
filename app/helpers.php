@@ -1,7 +1,10 @@
 <?php
 
 use App\Http\Controllers\Helpers\CountryHelper;
+use App\Models\Country;
+use App\Models\User;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 
 
@@ -54,4 +57,28 @@ function getRates()
     }
 
     return $rates;
+}
+
+
+function setUserCountry()
+{
+
+    try {
+
+        if (auth()->check() && !auth()->user()->ip_address) {
+            User::find(auth()->id())->update(['ip_address' => request()->ip()]);
+        }
+
+
+        if (auth()->check()) {
+            $response = Http::get('http://ip-api.com/json/' . request()->ip());
+            $country =  Country::where('name', 'like', '%' . (isset($response->json()['country']) ? $response->json()['country'] : 'heheh') . '%')->first();
+
+            if ($country) {
+                User::find(auth()->id())->update(['ip_address' => request()->ip(), 'country_id' => $country['id'] ?? null]);
+            }
+        }
+    } catch (Exception $e) {
+        return false;
+    }
 }

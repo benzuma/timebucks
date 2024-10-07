@@ -105,7 +105,7 @@ To proceed,  please visit {$this->data['homeLink']} to earn now.",
             'modal' =>  Carbon::parse($this->data['user']->created_at)->diffInHours(now()) > 24 * 2 &&  Carbon::parse($this->data['user']->created_at)->diffInHours(now()) < 24 * 5 && $this->data['referrees']->count() == 0 && $this->data['account']->balance != 0 &&  !$this->data['userHasWithdrawal'],
             'modalText' => "Congratulations for watching our paid videos to earn {$this->data['moneyBalance']}. However,  as we need to spread our videos to more and more people, we advise you to invite at least 15 Friends to open your transaction capacity. Also, encourage them to view more videos like you. 
 
-To proceed, click this link $this->data['teamLink'].
+To proceed, click this link {$this->data['teamLink']}.
 ",
         ];
     }
