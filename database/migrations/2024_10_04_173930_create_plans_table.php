@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('plans', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->text('specs');
+            $table->decimal('amount');
+            $table->decimal('highest_withdrawal_amount', 20, 4)->nullable();
+            $table->decimal('lowest_withdrawal_amount', 20, 4)->nullable();
             $table->timestamps();
         });
     }
