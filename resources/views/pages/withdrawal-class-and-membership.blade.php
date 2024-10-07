@@ -7,10 +7,10 @@
     </style>
 
     <!-- Main Container -->
-    <div class=" mx-auto border p-8 bg-white shadow-lg">
+    <div class=" mx-auto border p-8 bg-white shadow-lg px-2 pt-20 pb-10">
 
         <!-- To: and Manager Information -->
-        <div class="text-left mb-6">
+        <div class="text-left mb-6 font-bold">
             <p class="text-xl font-bold">To: full name</p>
             <p class="text-lg">Company’s Manager</p>
         </div>
@@ -141,6 +141,19 @@
 
                 <div>
                     Thank you for choosing us as your trusted platform
+                </div>
+
+
+                <div class=" pt-12 w-full justify-end inline-flex flex-col  items-end">
+                    <!-- Sincerely Section -->
+                    <p class="text-lg font-bold ">Sincerely,</p>
+
+                    <!-- Cursive Signature Section -->
+                    <p class="signature text-2xl italic ">ezra Sebastian</p>
+
+                    <!-- Normal Signature Section -->
+                    <p class="text-xl font-bold">ezra Sebastian</p>
+                    <p class="text-sm italic text-gray-500">Secretary</p>
                 </div>
             </div>
 
