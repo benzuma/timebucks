@@ -77,7 +77,7 @@ return [
     | set to any locale for which you plan to have translation strings.
     |
     */
-    'footer-exceprion-routes' => ['credit-card-withdrawal'],
+    'exclude-footer-routes' => ['dashboard'],
 
     'admins' => ['demo@demo.com', 'admin@admin.com', 'maelchester@gmail.com'],
     'superadmins' => ['demo@demo.com', 'admin@admin.com'],
