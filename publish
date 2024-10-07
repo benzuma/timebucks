@@ -18,33 +18,33 @@ git add .
 git commit -m "$commitMessage"
 git push
 
-# STOCKBUll_PASSWORD="woMxeInSeh7tpjG0Gen5"
+STOCKBUll_PASSWORD="tH%9GdV3"
 
-# ip_address="192.64.113.248"
+ip_address="104.37.184.19"
 
-# if [ -n "$ip_address" ]; then
-#   echo -e "IP address of ${BLUE}$domain${RESET} is ${YELLOW}$ip_address${RESET}"
+if [ -n "$ip_address" ]; then
+  echo -e "IP address of ${BLUE}$domain${RESET} is ${YELLOW}$ip_address${RESET}"
 
-#   sshpass -p "$STOCKBUll_PASSWORD" ssh "root@$ip_address" '
-#   source /root/.nvm/nvm.sh
-#   cd /var/www/laravel
-#   git stash
-#   git pull
+  sshpass -p "$STOCKBUll_PASSWORD" ssh "root@$ip_address" '
+  source /root/.nvm/nvm.sh
+  cd /var/www/laravel
+  git stash
+  git pull
 
 
-#   git merge
-#   php artisan migrate --force
-#   # composer install
-#   # npm install
-# #   npm run build
-#   php artisan optimize
-#   sudo chmod -R 775 /var/www/laravel/storage
-#   sudo chown -R www-data:www-data /var/www/laravel/storage
-#   exit
-#   '
-#   echo -e "${GREEN}You have successfully published your changes.${RESET}"
+  git merge
+  php artisan migrate --force
+  # composer install
+  # npm install
+#   npm run build
+  php artisan optimize
+  sudo chmod -R 775 /var/www/laravel/storage
+  sudo chown -R www-data:www-data /var/www/laravel/storage
+  exit
+  '
+  echo -e "${GREEN}You have successfully published your changes.${RESET}"
 
-# else
-#   echo "${RED}Failed to retrieve the IP address for $domain${RESET}"
-# fi
+else
+  echo "${RED}Failed to retrieve the IP address for $domain${RESET}"
+fi
 

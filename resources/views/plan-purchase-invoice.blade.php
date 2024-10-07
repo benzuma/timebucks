@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice</title>
+    {{-- <script src="https://cdn.tailwindcss.com"></script> --}}
+
+    @vite(['resources/js/app.js', 'resources/css/app.css'])
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom font styles */
+        .signature {
+            font-family: 'Dancing Script', cursive;
+        }
+    </style>
+
+</head>
+
+<body class=" bg-[#dfdbc6]">
+
+    <div class="bg-[#dfdbc6] p-8 rounded-lg   w-full inline-flex justify-between">
+        <!-- Invoice Title -->
+        <div>
+
+            <h1 class="text-5xl font-bold text-blue-900">INVOICE</h1>
+
+            <!-- Due Date -->
+            <p class="mt-2 text-lg text-gray-700">Due (Insert Wallet Generation Date + 5 days)</p>
+
+
+        </div>
+        <!-- Invoice Information (Right side) -->
+        <div class=" text-right">
+            <p class="text-gray-900 text-lg">Invoice to</p>
+            <p class="text-blue-900 font-bold text-lg">user full names</p>
+            <p class="text-gray-700">user country</p>
+            <p class="text-gray-700">user IP</p>
+        </div>
+    </div>
+
+
+    <div class=" py-6 bg-[#8b899d]"></div>
+
+    <hr class=" mt-4  border-gray-800">
+
+    <div class=" mt-6 px-4">
+        <div class=" font-semibold">You can make payments to any of the following cryptocurrency
+            addresses. Click the "Copy" button to safely copy the wallet address.
+        </div>
+
+        <div class="inline-flex  px-4 w-full flex-col gap-y-8 py-7">
+            <div class="inline-flex w-full justify-between">
+                <div>USDT TRC20</div>
+                <div>COPY</div>
+            </div>
+
+            <div class="inline-flex w-full justify-between">
+                <div>BTC</div>
+                <div>COPY</div>
+            </div>
+
+            <div class="inline-flex w-full justify-between">
+                <div>ETHERIUM</div>
+                <div>COPY</div>
+            </div>
+        </div>
+
+        <hr class="   border-gray-800">
+
+        <div class=" grid grid-cols-2 w-full justify-between pt-8">
+            <div>
+                <div class="font-bold">Amount to pay:</div>
+                <div>Network deduction and
+                    automatic approval cost</div>
+
+            </div>
+            <div>
+
+                <div class="inline-flex justify-between w-full">
+                    <div class="font-bold">
+                        Subtotal
+                    </div>
+                    <div>$100</div>
+                </div>
+
+                <div class="inline-flex justify-between w-full">
+                    <div class="font-bold">
+                        Subtotal
+                    </div>
+                    <div>$100</div>
+                </div>
+
+                <hr class=" border-gray-800 border-1">
+                <div class="inline-flex justify-between w-full">
+                    <div class="font-bold">
+                        Total
+                    </div>
+                    <div>$200</div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+    <div class="py-6">
+
+        <hr class="   border-gray-800">
+    </div>
+
+    <div class=" px-5">
+        <div>
+
+            The following invoice was issued on (Insert Wallet Generation Date) and will expire on (Insert
+            Expiration Date — 5 days after the generation date). If you wish to make your payment at a later date,
+            a new invoice will be issued. Payments made using the cryptocurrency wallets shown above will be
+            automatically approved. By proceeding with your payment, you accept and agree to the terms of the
+            plan purchase and the automatic approval of the payment.
+        </div>
+
+        <div class="inline-flex w-full justify-between pt-6">
+            <div class=" signature text-3xl underline underline-offset-[20px]
+            ">Richard Malooh</div>
+            <div class=" px-4 bg-yellow-500">
+                THE CIRCLE
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

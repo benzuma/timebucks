@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TransactionsController;
@@ -20,6 +21,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/watch-video/{id}', [VideosController::class, 'watch'])->name('watch-video');
     Route::get('/withdraw', [WithdrawController::class, 'index']);
     Route::get('/withdraw-membership', [WithdrawController::class, 'withdrawalMembership'])->name('withdraw-membership');
+
+
+    Route::get('/plan-purchase-invoice', [PaymentController::class, 'planPurchaseInvoice'])->name('plan-purchase-invoice-view');
 
     Route::get('/friends', [TeamController::class])->name('team');
     Route::get('/friends', [TeamController::class])->name('sponsored-referrals');

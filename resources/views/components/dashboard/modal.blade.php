@@ -20,7 +20,7 @@
 
     <div class="  bg-yellow-600 p-2 border rounded-md text-white  mb-5">
 
-        <pre style="white-space: pre-wrap; word-wrap: break-word; font-family: monospace;" class=" "><div x-html=" $store.dashboard.data.activeModal.modalText "></div></pre>
+        <pre style="white-space: pre-wrap; word-wrap: break-word; " class="    font-serif "><div x-html=" $store.dashboard.data.activeModal.modalText "></div></pre>
     </div>
 
 

@@ -25,7 +25,7 @@
         @endcomponent
         <div class="bg-[#7d71f7] text-xs  rounded-tr-md rounded-bl-md p-4 py-6 ">
             <div>Total Balance</div>
-            <div class="font-bold text-3xl py-6">$ 20,500.05</div>
+            <div class="font-bold text-3xl py-6">${{ number_format($data['account']->balance, 2) }} </div>
             <div class="grid grid-cols-3 justify-between gap-y-3">
                 <div>Replenishment</div>
                 <div>Budget</div>
