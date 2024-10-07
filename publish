@@ -33,7 +33,7 @@ if [ -n "$ip_address" ]; then
 
 
   git merge
-  php artisan migrate:fresh --force
+#   php artisan migrate:fresh --force
   # composer install
   # npm install
   npm run build
