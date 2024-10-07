@@ -2,7 +2,7 @@
     <footer class="SiteFooter  js-siteFooter">
         <div class="Container">
             <div class="SiteFooter-topSection">
-                <div class="SiteFooter-dropdownWrapper">
+                {{-- <div class="SiteFooter-dropdownWrapper">
                     <div class="NativeSelectFloatLabel NativeSelectFloatLabel--small">
                         <label class="u-isHiddenVisually" for="languageSelector">Select a language</label>
                         <select id="languageSelector"
@@ -22,8 +22,8 @@
                         </select>
                         <span class="NativeSelectFloatLabel-icon icon-down"></span>
                     </div>
-                </div>
-                <div class="SiteFooter-dropdownWrapper">
+                </div> --}}
+                {{-- <div class="SiteFooter-dropdownWrapper">
                     <div class="NativeSelectFloatLabel NativeSelectFloatLabel--small" data-qa="currency-selector">
                         <label class="u-isHiddenVisually" for="currencySelector">Select a currency</label>
                         <select id="currencySelector"
@@ -59,7 +59,7 @@
                         </select>
                         <span class="NativeSelectFloatLabel-icon icon-down"></span>
                     </div>
-                </div>
+                </div> --}}
             </div>
 
             <div class="SiteFooter-linksSection">
@@ -72,10 +72,10 @@
                         <ul class="Collapse-content SiteFooter-content">
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="https://www.pond5.com/about-us" target="_self">About Us</a></li>
-                            <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
+                            {{-- <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="https://www.pond5.com/legal" target="_self">Legal</a></li>
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://explore.pond5.com/careers/" target="_self">Careers</a></li>
+                                    href="https://explore.pond5.com/careers/" target="_self">Careers</a></li> --}}
                         </ul>
                     </section>
                     <section class="FooterNavGrid-help Collapse-item SiteFooter-item Collapse-item--paddingTopDesktop">
@@ -86,11 +86,11 @@
                         <ul class="Collapse-content SiteFooter-content">
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="https://www.pond5.com/contact-us" target="_self">Contact us</a></li>
-                            <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
+                            {{-- <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="https://help.pond5.com/hc/en-us/" target="_self">Help Center</a></li>
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="https://explore.pond5.com/web-accessibility/" target="_self">Accessibility</a>
-                            </li>
+                            </li> --}}
                         </ul>
                     </section>
                     <section class="FooterNavGrid-mediaType Collapse-item SiteFooter-item">
@@ -101,7 +101,7 @@
                         <ul class="Collapse-content SiteFooter-content">
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="https://www.pond5.com/stock-footage/" target="_self">Footage</a></li>
-                            <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
+                            {{-- <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="https://www.pond5.com/royalty-free-music/" target="_self">Music</a></li>
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="https://www.pond5.com/after-effects/" target="_self">After Effects</a>
@@ -113,7 +113,7 @@
                                     href="https://www.pond5.com/stock-images/" target="_self">Photos</a></li>
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="https://www.pond5.com/stock-images/" target="_self">Illustrations</a>
-                            </li>
+                            </li> --}}
                         </ul>
                     </section>
                     <section class="FooterNavGrid-featuredCollections Collapse-item SiteFooter-item">
@@ -130,7 +130,7 @@
                                     <span aria-hidden="true">Exclusive</span>
                                 </a>
                             </li>
-                            <li>
+                            {{-- <li>
                                 <a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="https://www.pond5.com/editorial" target="_self">
                                     <span class="u-isHiddenVisually">Visit the following collection page -
@@ -153,7 +153,7 @@
                                         Media</span>
                                     <span aria-hidden="true">Free Media</span>
                                 </a>
-                            </li>
+                            </li> --}}
                         </ul>
                     </section>
                     <section class="FooterNavGrid-buyerResources Collapse-item SiteFooter-item">
@@ -164,7 +164,7 @@
                         <ul class="Collapse-content SiteFooter-content">
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="https://www.pond5.com/pricing" target="_self">Pricing</a></li>
-                            <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
+                            {{-- <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="https://help.pond5.com/hc/en-us/articles/360029928151" target="_self">Best
                                     price
                                     guarantee</a></li>
@@ -182,7 +182,7 @@
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="https://explore.pond5.com/free-quote/" target="_self">Free project
                                     help</a>
-                            </li>
+                            </li> --}}
                         </ul>
                     </section>
                     <section class="FooterNavGrid-contributor Collapse-item SiteFooter-item">
@@ -195,7 +195,7 @@
                                     href="https://www.pond5.com/sell-stock-footage" target="_self">Sell Your
                                     Media</a>
                             </li>
-                            <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
+                            {{-- <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="https://www.pond5.com/community" target="_self">Pond5 Forums</a></li>
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="https://contributor.pond5.com/" target="_blank">Contributor Portal</a>
@@ -203,7 +203,7 @@
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="https://contributor.pond5.com/data-trends/footage/" target="_blank">Data
                                     &
-                                    Trends</a></li>
+                                    Trends</a></li> --}}
                         </ul>
                     </section>
                     <section
@@ -225,8 +225,8 @@
                         <ul class="Collapse-content SiteFooter-content">
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="https://www.pond5.com/referral" target="_self">Refer & Earn</a></li>
-                            <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    rel='noopener noreferrer' href="https://blog.pond5.com" target="_blank">Blog</a>
+                            {{-- <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft" rel='noopener noreferrer'
+                                    href="https://blog.pond5.com" target="_blank">Blog</a>
                             </li>
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     rel='noopener noreferrer' href="https://www.facebook.com/pond5"
@@ -242,7 +242,7 @@
                                     target="_blank">Youtube</a></li>
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     rel='noopener noreferrer' href="https://www.linkedin.com/company/pond5/"
-                                    target="_blank">Linkedin</a></li>
+                                    target="_blank">Linkedin</a></li> --}}
                         </ul>
                     </section>
                 </nav>
