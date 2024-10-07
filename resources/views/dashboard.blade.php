@@ -21,8 +21,11 @@
 
 
     <div class=" pt-20 pb-10 px-2 text-white">
-        @component('components.dashboard.modal', ['data' => $data])
-        @endcomponent
+        @if ($data['activeModal'])
+
+            @component('components.dashboard.modal', ['data' => $data])
+            @endcomponent
+        @endif
         <div class="bg-[#7d71f7] text-xs  rounded-tr-md rounded-bl-md p-4 py-6 ">
             <div>Total Balance</div>
             <div class="font-bold text-3xl py-6">${{ number_format($data['account']->balance, 2) }} </div>

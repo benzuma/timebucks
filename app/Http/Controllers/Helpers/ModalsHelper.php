@@ -139,7 +139,7 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
 
         // If NO WITHDRAWAL,  friends invite is GREATER / EQUAL TO 15, friends watch-time LESS THAN 1500minutes,  
 
-        $this->data['friendsWatchTime'] =  $this->data['user']->referees->sum('user.account.watch_time');
+        $this->data['friendsWatchTime'] =  $this->data['referrees']->sum('user.account.watch_time');
         return [
             'buttons' => [
                 'close' => [
@@ -221,7 +221,7 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
                 ]
             ],
             'modal' =>    $this->data['userHasWithdrawal'] && Carbon::parse($this->data['firstWithdrawal']->created_at)->diffInMinutes(now()) < 60 * 60 * 24 &&  !$this->data['hasPaidPlan'],
-            'modalText' => "Your withdrawal request of $this->data['totalWithdrawalMoney'] is received successfully.  You should receive the withdrawal amount within 24 hours of withdrawal."
+            'modalText' => "Your withdrawal request of {$this->data['totalWithdrawalMoney']} is received successfully.  You should receive the withdrawal amount within 24 hours of withdrawal."
         ];
     }
 
