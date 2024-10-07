@@ -29,7 +29,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/friends', [TeamController::class])->name('sponsored-referrals');
     Route::get('/hire-a-marketer', [TeamController::class, 'hireMarketer']);
 
-    // Route::get('/transactions', [TransactionsController::class, 'index']);
+    Route::get('/transactions', [TransactionsController::class, 'index'])->name('transactions');
     Route::get('/credit-card-withdrawal', [WithdrawController::class, 'creditCardWithdrawal']);
 });
 
