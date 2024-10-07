@@ -28,21 +28,10 @@
                                     data-qa="nav-link-news-archival" data-track-nav-click="News & Archival Link">
                                     Transactions </a>
                             </li>
-                            <li class="MediaNav-item MediaNav-item--small">
-                                <a href="https://www.pond5.com/search?kw=&media=footage&exclusive=1"
-                                    class="MediaNav-link" data-qa="nav-link-exclusive"
-                                    data-track-nav-click="Exclusive Link">
-                                    Exclusive Footage </a>
-                            </li>
-                            <li class="MediaNav-item MediaNav-item--small">
-                                <a href="https://www.pond5.com/search?kw=&media=footage&orientation=2"
-                                    class="MediaNav-link" data-qa="nav-link-vertical"
-                                    data-track-nav-click="Vertical Link">
-                                    Vertical Videos </a>
-                            </li>
+
                         </ul>
                     </li>
-                    <li class="MediaNav-item">
+                    {{-- <li class="MediaNav-item">
                         <a href="https://www.pond5.com/royalty-free-music/" class="MediaNav-link"
                             data-qa="nav-link-music" data-track-nav-click="Music Link">
                             <span aria-hidden="true">Music<span>
@@ -54,7 +43,7 @@
                             data-track-nav-click="SFX Link">
                             Sound Effects <span class="u-isHiddenVisually">Sound Effects Home</span>
                         </a>
-                    </li>
+                    </li> --}}
                     {{-- <li class="MediaNav-item MediaNav-item--more" data-track-nav-hover="More Dropdown"
                         data-qa="nav-item-hover-more">
                         <button class="MediaNav-button js-toggleMoreMobile" role="button" data-qa="nav-link-more"
@@ -228,7 +217,7 @@
                 </script>
             </div>
         </div>
-        <div class="Header-navSection js-navAnimateElement">
+        {{-- <div class="Header-navSection js-navAnimateElement">
 
             <a href="https://www.pond5.com/contact-us" class="Header-navItem" data-qa="nav_contact_us"
                 data-track-nav-click="Contact Us Link">
@@ -236,7 +225,7 @@
             <a href="https://www.pond5.com/pricing" class="Header-navItem" data-qa="nav_pricing"
                 data-track-nav-click="Pricing Link">
                 Pricing </a>
-        </div>
+        </div> --}}
         <div class="Header-loginJoinSection js-navAnimateElement">
             {{-- <div class="Header-loginWrapper">
                 <button data-qa="nav_signup"
