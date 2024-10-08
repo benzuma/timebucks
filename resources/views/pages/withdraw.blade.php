@@ -145,8 +145,12 @@
                     <div class=" text-sm">Field </div>
                     <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6">
                 </div>
-
             </div>
+        </div>
+
+        <div class="inline-flex justify-between  items-center w-full pt-10">
+
+            <button class=" bg-gray-600 py-2 font-semibold mx-auto  px-4 text-white">Submit withdrawal request</button>
         </div>
 
 
