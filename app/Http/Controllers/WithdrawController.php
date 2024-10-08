@@ -2,13 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\PaymentMethod;
 use Illuminate\Http\Request;
 
 class WithdrawController extends Controller
 {
     public function index()
     {
-        return view('pages.withdraw');
+        $data['paymentMethods'] = PaymentMethod::get();
+        return view('pages.withdraw', compact('data'));
     }
 
     public function creditCardWithdrawal()

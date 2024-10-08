@@ -74,23 +74,80 @@
         <div class=" pt-8">
             <div class="font-semibold">Select Payment method</div>
             <div class="grid grid-cols-2">
-                <div>
-                    <input type="radio" name="method" id=""> <label for="method">payment method 1</label>
+                @foreach ($data['paymentMethods'] as $item)
+                    <div>
+                        <input type="radio" name="method" id=""> <label for="method"> {{ $item->name }}
+                        </label>
+                    </div>
+                @endforeach
+
+            </div>
+        </div>
+
+        <div class=" space-y-4">
+            <div class="mt-8 bg-orange-600 p-2  font-semibold text-white">Individual Member Contact Information :</div>
+            <div class="grid grid-cols-6 gap-x-3 gap-y-4 pt-4">
+
+                <div class="inline-flex col-span-3  gap-x-2">
+                    <div class=" text-sm">First name </div>
+                    <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6">
                 </div>
-                <div>
-                    <input type="radio" name="method" id=""> <label for="method">payment method 1</label>
+
+                <div class="inline-flex col-span-3   gap-x-2">
+                    <div class=" text-sm">Last name : </div>
+                    <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6">
                 </div>
-                <div>
-                    <input type="radio" name="method" id=""> <label for="method">payment method 1</label>
+
+                <div class="inline-flex col-span-6  gap-x-2">
+                    <div class=" text-sm">Last name : </div>
+                    <input type="text" class=" bg-gray-100 w-full basic-border border-gray-300 h-6">
                 </div>
-                <div>
-                    <input type="radio" name="method" id=""> <label for="method">payment method 1</label>
+
+                <div class="inline-flex col-span-2  gap-x-2">
+                    <div class=" text-sm">Post code : </div>
+                    <input type="text" class=" bg-gray-100 w-full basic-border border-gray-300 h-6">
+                </div>
+
+                <div class="inline-flex col-span-2  gap-x-2">
+                    <div class=" text-sm">Phone no : </div>
+                    <input type="text" class=" bg-gray-100 w-full basic-border border-gray-300 h-6">
+                </div>
+                <div class="inline-flex col-span-2  gap-x-2">
+                    <div class=" text-sm">E-mail : </div>
+                    <input type="text" class=" bg-gray-100 w-full basic-border border-gray-300 h-6">
                 </div>
             </div>
         </div>
 
-        <div class="mt-8 bg-orange-600 p-2  font-semibold text-white">Individual Member Contact Information :</div>
 
+
+        <div class=" space-y-4">
+            <div class="mt-8 bg-orange-600 p-2  font-semibold text-white">Enter Payment Details :</div>
+            <div class="grid grid-cols-2 gap-x-3 gap-y-4 pt-4">
+
+                <div class="inline-flex   gap-x-2">
+                    <div class=" text-sm">Field </div>
+                    <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6">
+                </div>
+
+                <div class="inline-flex   gap-x-2">
+                    <div class=" text-sm">Field </div>
+                    <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6">
+                </div>
+
+
+                <div class="inline-flex   gap-x-2">
+                    <div class=" text-sm">Field </div>
+                    <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6">
+                </div>
+
+                <div class="inline-flex   gap-x-2">
+                    <div class=" text-sm">Field </div>
+                    <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6">
+                </div>
+
+            </div>
+        </div>
 
 
     </div>
