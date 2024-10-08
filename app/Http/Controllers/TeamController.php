@@ -10,4 +10,9 @@ class TeamController extends Controller
     {
         return view('pages.hire-marketer');
     }
+
+    public function index()
+    {
+        return view('pages.team');
+    }
 }

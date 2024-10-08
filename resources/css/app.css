@@ -4,5 +4,11 @@
 
 
 a {
-    @apply text-blue-500 hover:text-blue-700 underline; /* Example styles */
+    @apply text-blue-500 hover:text-blue-700 ; /* Example styles */
+  }
+
+
+  @layer base {
+    .basic-border {
+        border: 1px solid;    }
   }
