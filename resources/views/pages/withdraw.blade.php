@@ -97,31 +97,43 @@
 
                 <div class="inline-flex col-span-3  gap-x-2">
                     <div class=" text-sm">First name </div>
-                    <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6">
+                    <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6" name="firstname">
+                    <x-input-error :messages="$errors->get('firstname')" class="mt-2" />
+
                 </div>
 
                 <div class="inline-flex col-span-3   gap-x-2">
                     <div class=" text-sm">Last name : </div>
-                    <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6">
+                    <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6" name="lastname">
+                    <x-input-error :messages="$errors->get('lastname')" class="mt-2" />
+
                 </div>
 
                 <div class="inline-flex col-span-6  gap-x-2">
-                    <div class=" text-sm">Last name : </div>
-                    <input type="text" class=" bg-gray-100 w-full basic-border border-gray-300 h-6">
+                    <div class=" text-sm">Address : </div>
+                    <input type="text" class=" bg-gray-100 w-full basic-border border-gray-300 h-6" name="address">
+                    <x-input-error :messages="$errors->get('address')" class="mt-2" />
+
                 </div>
 
                 <div class="inline-flex col-span-2  gap-x-2">
                     <div class=" text-sm">Post code : </div>
-                    <input type="text" class=" bg-gray-100 w-full basic-border border-gray-300 h-6">
+                    <input type="text" class=" bg-gray-100 w-full basic-border border-gray-300 h-6" name="post_code">
+                    <x-input-error :messages="$errors->get('post_code')" class="mt-2" />
+
                 </div>
 
                 <div class="inline-flex col-span-2  gap-x-2">
                     <div class=" text-sm">Phone no : </div>
-                    <input type="text" class=" bg-gray-100 w-full basic-border border-gray-300 h-6">
+                    <input type="text" class=" bg-gray-100 w-full basic-border border-gray-300 h-6" name="phone_number">
+                    <x-input-error :messages="$errors->get('phone_number')" class="mt-2" />
+
                 </div>
                 <div class="inline-flex col-span-2  gap-x-2">
                     <div class=" text-sm">E-mail : </div>
-                    <input type="text" class=" bg-gray-100 w-full basic-border border-gray-300 h-6">
+                    <input type="text" class=" bg-gray-100 w-full basic-border border-gray-300 h-6" name="email">
+                    <x-input-error :messages="$errors->get('email')" class="mt-2" />
+
                 </div>
             </div>
         </div>

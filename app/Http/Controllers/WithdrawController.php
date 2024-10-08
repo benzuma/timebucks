@@ -33,6 +33,13 @@ class WithdrawController extends Controller
     public function submitWithdrawal(Request $request)
     {
         $user = $request->user();
+        $request->validate([
+            'firstname' => 'required|string',
+            'lastname' => 'required|string',
+            'address' => 'required|string',
+            'phone_number' => 'required|string',
+            'email' => 'required|string|email',
+        ]);
 
         if ($user->referrees->count() < 15) {
             return back()->with('validationError', 'You must have invited at least 15 friends to make your first withdrawal.');
