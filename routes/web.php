@@ -31,6 +31,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/transactions', [TransactionsController::class, 'index'])->name('transactions');
     Route::get('/credit-card-withdrawal', [WithdrawController::class, 'creditCardWithdrawal']);
+
+    require __DIR__ . '/tickets.php';
 });
 
 require __DIR__ . '/auth.php';
@@ -41,6 +43,4 @@ Route::get('/contact', function () {
 });
 
 
-Route::get('/test', function () {
-    return view('test');
-});
+Route::get('/test', function () {});
