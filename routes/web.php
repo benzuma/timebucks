@@ -20,6 +20,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::get('/watch-video/{id}', [VideosController::class, 'watch'])->name('watch-video');
     Route::get('/withdraw', [WithdrawController::class, 'index'])->name('withdraw');
+    Route::post('/withdraw', [WithdrawController::class, 'submitWithdrawal'])->name('withdraw.submit');
     Route::get('/withdraw-membership', [WithdrawController::class, 'withdrawalMembership'])->name('withdraw-membership');
 
 

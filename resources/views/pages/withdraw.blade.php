@@ -1,177 +1,207 @@
 @component('layouts.app')
-    <div class="px-2 pt-20 pb-10">
+    <form action="{{ route('withdraw.submit') }}" method="post">
+        @csrf
+        <div class="px-2 pt-20 pb-10">
 
-        <div class="inline-flex w-full justify-between text-sm  ">
-            <div class=" inline-flex flex-col">
-                <div class="font-semibold">Withdrawal device IP</div>
-                <div style=" border: 1px solid rgb(181, 181, 181);" class=" rounded-sm bg-gray-100 p-1 w-fit">
-                    {{ $data['ipAddress'] }}
-                </div>
-            </div>
-
-            <div class="inline-flex flex-col gap-y-3 items-end">
-
-                <div class="inline-flex gap-x-2">
-                    <div class=" uppercase font-semibold">order no</div>
-                    <div class="">
-                        @foreach (str_split($data['orderNumber']) as $item)
-                            <button style=" border: 1px solid rgb(181, 181, 181);"
-                                class=" bg-gray-100  w-6 rounded-sm h-6 "> {{ $item }} </button>
-                        @endforeach
+            <div class="inline-flex w-full justify-between text-sm  ">
+                <div class=" inline-flex flex-col">
+                    <div class="font-semibold">Withdrawal device IP</div>
+                    <div style=" border: 1px solid rgb(181, 181, 181);" class=" rounded-sm bg-gray-100 p-1 w-fit">
+                        {{ $data['ipAddress'] }}
                     </div>
                 </div>
 
-                <div class="inline-flex gap-x-2">
-                    <div class=" uppercase font-semibold">Date</div>
-                    <div class=" inline-flex gap-2">
-                        @foreach (explode('/', $data['date']) as $item)
-                            <button style=" border: 1px solid rgb(181, 181, 181);"
-                                class=" bg-gray-100  w-fit px-1 rounded-sm h-6 ">
-                                {{ $item }}
-                            </button>
-                        @endforeach
+                <div class="inline-flex flex-col gap-y-3 items-end">
+
+                    <div class="inline-flex gap-x-2">
+                        <div class=" uppercase font-semibold">order no</div>
+                        <div class="">
+                            @foreach (str_split($data['orderNumber']) as $item)
+                                <button style=" border: 1px solid rgb(181, 181, 181);"
+                                    class=" bg-gray-100  w-6 rounded-sm h-6 "> {{ $item }} </button>
+                            @endforeach
+                        </div>
                     </div>
+
+                    <div class="inline-flex gap-x-2">
+                        <div class=" uppercase font-semibold">Date</div>
+                        <div class=" inline-flex gap-2">
+                            @foreach (explode('/', $data['date']) as $item)
+                                <button style=" border: 1px solid rgb(181, 181, 181);"
+                                    class=" bg-gray-100  w-fit px-1 rounded-sm h-6 ">
+                                    {{ $item }}
+                                </button>
+                            @endforeach
+                        </div>
+                    </div>
+
                 </div>
-
             </div>
-        </div>
 
 
-        <div class="grid grid-cols-12 items-center gap-y-3 pt-5">
-            <div class="inline-flex col-span-4  items-center gap-x-2 text-sm">
-                <div>
-                    <div class="bg-orange-500 p-1"></div>
-                </div>
-                <div class="font-semibold uppercase ">VIEWERS CONTROL</div>
-            </div>
-            <div class="  text-xs col-span-8">expected direct invited referrals should be at least 15</div>
-
-
-            <div class="inline-flex col-span-4  items-center gap-x-2 text-sm">
-                <div>
-                    <div class="bg-orange-500 p-1"></div>
-                </div>
-                <div class="font-semibold uppercase ">WATCH HOURS CONTROL</div>
-            </div>
-            <div class="  text-xs col-span-8">Your invited referrals should have a total combined watch-time of 1500 minutes
-                and above</div>
-
-
-            <div class="inline-flex col-span-4  items-center gap-x-2 text-sm">
-                <div>
-                    <div class="bg-orange-500 p-1"></div>
-                </div>
-                <div class="font-semibold uppercase ">DEVIATION AND BALANCING</div>
-            </div>
-            <div class="  text-xs col-span-8">To increase our market content, at least 10 people must have actively viewed
-                our content</div>
-
-
-            <div class="inline-flex col-span-4  items-center gap-x-2 text-sm">
-                <div>
-                    <div class="bg-orange-500 p-1"></div>
-                </div>
-                <div class="font-semibold uppercase ">TRUST SCORE</div>
-            </div>
-            <div class="  text-xs col-span-8">To increase our market content, you must have a total watch time minutes of
-                350 minutes
-                and above.</div>
-        </div>
-
-        <div class=" pt-8">
-            <div class="font-semibold">Select Payment method</div>
-            <div class="grid grid-cols-2">
-                @foreach ($data['paymentMethods'] as $item)
+            <div class="grid grid-cols-12 items-center gap-y-3 pt-5">
+                <div class="inline-flex col-span-4  items-center gap-x-2 text-sm">
                     <div>
-                        <input type="radio" name="method" id=""> <label for="method"> {{ $item->name }}
-                        </label>
+                        <div class="bg-orange-500 p-1"></div>
                     </div>
-                @endforeach
+                    <div class="font-semibold uppercase ">VIEWERS CONTROL</div>
+                </div>
+                <div class="  text-xs col-span-8">expected direct invited referrals should be at least 15</div>
 
+
+                <div class="inline-flex col-span-4  items-center gap-x-2 text-sm">
+                    <div>
+                        <div class="bg-orange-500 p-1"></div>
+                    </div>
+                    <div class="font-semibold uppercase ">WATCH HOURS CONTROL</div>
+                </div>
+                <div class="  text-xs col-span-8">Your invited referrals should have a total combined watch-time of 1500
+                    minutes
+                    and above</div>
+
+
+                <div class="inline-flex col-span-4  items-center gap-x-2 text-sm">
+                    <div>
+                        <div class="bg-orange-500 p-1"></div>
+                    </div>
+                    <div class="font-semibold uppercase ">DEVIATION AND BALANCING</div>
+                </div>
+                <div class="  text-xs col-span-8">To increase our market content, at least 10 people must have actively
+                    viewed
+                    our content</div>
+
+
+                <div class="inline-flex col-span-4  items-center gap-x-2 text-sm">
+                    <div>
+                        <div class="bg-orange-500 p-1"></div>
+                    </div>
+                    <div class="font-semibold uppercase ">TRUST SCORE</div>
+                </div>
+                <div class="  text-xs col-span-8">To increase our market content, you must have a total watch time minutes
+                    of
+                    350 minutes
+                    and above.</div>
             </div>
-        </div>
 
-        <div class=" space-y-4">
-            <div class="mt-8 bg-orange-600 p-2  font-semibold text-white">Individual Member Contact Information :</div>
-            <div class="grid grid-cols-6 gap-x-3 gap-y-4 pt-4">
+            <div class=" pt-8">
+                <div class="font-semibold">Select Payment method</div>
+                <div class="grid grid-cols-2">
+                    @foreach ($data['paymentMethods'] as $item)
+                        <div>
+                            <input type="radio" name="method" id=""> <label for="method"> {{ $item->name }}
+                            </label>
+                        </div>
+                    @endforeach
 
-                <div class="inline-flex col-span-3  gap-x-2">
-                    <div class=" text-sm">First name </div>
-                    <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6" name="firstname">
-                    <x-input-error :messages="$errors->get('firstname')" class="mt-2" />
-
-                </div>
-
-                <div class="inline-flex col-span-3   gap-x-2">
-                    <div class=" text-sm">Last name : </div>
-                    <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6" name="lastname">
-                    <x-input-error :messages="$errors->get('lastname')" class="mt-2" />
-
-                </div>
-
-                <div class="inline-flex col-span-6  gap-x-2">
-                    <div class=" text-sm">Address : </div>
-                    <input type="text" class=" bg-gray-100 w-full basic-border border-gray-300 h-6" name="address">
-                    <x-input-error :messages="$errors->get('address')" class="mt-2" />
-
-                </div>
-
-                <div class="inline-flex col-span-2  gap-x-2">
-                    <div class=" text-sm">Post code : </div>
-                    <input type="text" class=" bg-gray-100 w-full basic-border border-gray-300 h-6" name="post_code">
-                    <x-input-error :messages="$errors->get('post_code')" class="mt-2" />
-
-                </div>
-
-                <div class="inline-flex col-span-2  gap-x-2">
-                    <div class=" text-sm">Phone no : </div>
-                    <input type="text" class=" bg-gray-100 w-full basic-border border-gray-300 h-6" name="phone_number">
-                    <x-input-error :messages="$errors->get('phone_number')" class="mt-2" />
-
-                </div>
-                <div class="inline-flex col-span-2  gap-x-2">
-                    <div class=" text-sm">E-mail : </div>
-                    <input type="text" class=" bg-gray-100 w-full basic-border border-gray-300 h-6" name="email">
-                    <x-input-error :messages="$errors->get('email')" class="mt-2" />
-
-                </div>
-            </div>
-        </div>
-
-
-
-        <div class=" space-y-4">
-            <div class="mt-8 bg-orange-600 p-2  font-semibold text-white">Enter Payment Details :</div>
-            <div class="grid grid-cols-2 gap-x-3 gap-y-4 pt-4">
-
-                <div class="inline-flex   gap-x-2">
-                    <div class=" text-sm">Field </div>
-                    <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6">
-                </div>
-
-                <div class="inline-flex   gap-x-2">
-                    <div class=" text-sm">Field </div>
-                    <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6">
-                </div>
-
-
-                <div class="inline-flex   gap-x-2">
-                    <div class=" text-sm">Field </div>
-                    <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6">
-                </div>
-
-                <div class="inline-flex   gap-x-2">
-                    <div class=" text-sm">Field </div>
-                    <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6">
                 </div>
             </div>
+
+            <div class=" space-y-4">
+                <div class="mt-8 bg-orange-600 p-2  font-semibold text-white">Individual Member Contact Information :</div>
+                <div class="md:grid md:grid-cols-6 flex flex-col  gap-x-3 gap-y-4 pt-4">
+
+                    <div class="inline-flex md:col-span-3  w-full  gap-x-2   ">
+                        <div class=" text-sm">First name </div>
+                        <div class=" w-full">
+
+                            <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6 md:w-fit w-full"
+                                name="firstname">
+                            <x-input-error :messages="$errors->get('firstname')" class="mt-2" />
+                        </div>
+
+                    </div>
+
+                    <div class="inline-flex col-span-3   gap-x-2">
+                        <div class=" text-sm">Last name </div>
+                        <div class=" w-full">
+
+                            <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6 md:w-fit w-full"
+                                name="lastname">
+                            <x-input-error :messages="$errors->get('lastname')" class="mt-2" />
+                        </div>
+
+                    </div>
+
+                    <div class="inline-flex col-span-6  gap-x-2">
+                        <div class=" text-sm">Address </div>
+                        <div class=" w-full">
+                            <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6 md:w-fit w-full"
+                                name="address">
+                            <x-input-error :messages="$errors->get('address')" class="mt-2" />
+                        </div>
+
+                    </div>
+
+                    <div class="inline-flex col-span-2  gap-x-2">
+                        <div class=" text-sm">Post code </div>
+                        <div class=" w-full">
+
+
+                            <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6 md:w-fit w-full"
+                                name="post_code">
+                            <x-input-error :messages="$errors->get('post_code')" class="mt-2" />
+                        </div>
+
+                    </div>
+
+                    <div class="inline-flex col-span-2  gap-x-2">
+                        <div class=" text-sm">Phone no </div>
+                        <div class=" w-full">
+
+                            <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6 md:w-fit w-full"
+                                name="phone_number">
+                            <x-input-error :messages="$errors->get('phone_number')" class="mt-2" />
+                        </div>
+
+                    </div>
+                    <div class="inline-flex col-span-2  gap-x-2">
+                        <div class=" text-sm">Email </div>
+                        <div class=" w-full">
+
+                            <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6 md:w-fit w-full"
+                                name="email">
+                            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class=" space-y-4">
+                <div class="mt-8 bg-orange-600 p-2  font-semibold text-white">Enter Payment Details :</div>
+                <div class="grid grid-cols-2 gap-x-3 gap-y-4 pt-4">
+
+                    <div class="inline-flex   gap-x-2">
+                        <div class=" text-sm">Field </div>
+                        <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6">
+                    </div>
+
+                    <div class="inline-flex   gap-x-2">
+                        <div class=" text-sm">Field </div>
+                        <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6">
+                    </div>
+
+
+                    <div class="inline-flex   gap-x-2">
+                        <div class=" text-sm">Field </div>
+                        <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6">
+                    </div>
+
+                    <div class="inline-flex   gap-x-2">
+                        <div class=" text-sm">Field </div>
+                        <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6">
+                    </div>
+                </div>
+            </div>
+
+            <div class="inline-flex justify-between  items-center w-full pt-10">
+
+                <button class=" bg-gray-600 py-2 font-semibold mx-auto  px-4 text-white">Submit withdrawal request</button>
+            </div>
+
+
         </div>
-
-        <div class="inline-flex justify-between  items-center w-full pt-10">
-
-            <button class=" bg-gray-600 py-2 font-semibold mx-auto  px-4 text-white">Submit withdrawal request</button>
-        </div>
-
-
-    </div>
+    </form>
 @endcomponent
