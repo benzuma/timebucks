@@ -55,12 +55,16 @@
             </div>
 
             <div class="space-y-2 basic-border text-center py-2 bg-white  border-gray-200">
-                <div class=" font-semibold text-gray-500">TOTAL REFERRALS JOINED</div>
+                <div class=" font-semibold text-gray-500">TOTAL REFERRAL TRANSACTIONS
+
+                </div>
                 <div class="font-bold">0</div>
             </div>
             <div class="space-y-2 basic-border text-center py-2 bg-white  border-gray-200">
-                <div class=" font-semibold text-gray-500">TOTAL REFERRALS JOINED</div>
-                <div class="font-bold">0</div>
+                <div class=" font-semibold text-gray-500">TOTAL REFERRAL EARNINGS
+
+                </div>
+                <div class="font-bold">$0</div>
             </div>
         </div>
     </div>
