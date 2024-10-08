@@ -10,6 +10,13 @@ class WithdrawController extends Controller
     public function index()
     {
         $data['paymentMethods'] = PaymentMethod::get();
+        $data['ipAddress'] = request()->ip();
+        $data['orderNumber'] = fake()->randomNumber(8);
+        $data['date'] = now()->format('d/m/Y');
+
+        // dd($data['date']);
+        // dd();
+
         return view('pages.withdraw', compact('data'));
     }
 

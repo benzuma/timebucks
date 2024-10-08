@@ -4,7 +4,8 @@
         <div class="inline-flex w-full justify-between text-sm  ">
             <div class=" inline-flex flex-col">
                 <div class="font-semibold">Withdrawal device IP</div>
-                <div style=" border: 1px solid rgb(181, 181, 181);" class=" rounded-sm bg-gray-100 p-1 w-fit">222.44.113.11
+                <div style=" border: 1px solid rgb(181, 181, 181);" class=" rounded-sm bg-gray-100 p-1 w-fit">
+                    {{ $data['ipAddress'] }}
                 </div>
             </div>
 
@@ -13,16 +14,22 @@
                 <div class="inline-flex gap-x-2">
                     <div class=" uppercase font-semibold">order no</div>
                     <div class="">
-                        <button style=" border: 1px solid rgb(181, 181, 181);"
-                            class=" bg-gray-100  w-6 rounded-sm h-6 ">2</button>
+                        @foreach (str_split($data['orderNumber']) as $item)
+                            <button style=" border: 1px solid rgb(181, 181, 181);"
+                                class=" bg-gray-100  w-6 rounded-sm h-6 "> {{ $item }} </button>
+                        @endforeach
                     </div>
                 </div>
 
                 <div class="inline-flex gap-x-2">
                     <div class=" uppercase font-semibold">Date</div>
-                    <div class=" inline-flex flex-col gap-2">
-                        <button style=" border: 1px solid rgb(181, 181, 181);"
-                            class=" bg-gray-100  w-6 rounded-sm h-6 ">2</button>
+                    <div class=" inline-flex gap-2">
+                        @foreach (explode('/', $data['date']) as $item)
+                            <button style=" border: 1px solid rgb(181, 181, 181);"
+                                class=" bg-gray-100  w-fit px-1 rounded-sm h-6 ">
+                                {{ $item }}
+                            </button>
+                        @endforeach
                     </div>
                 </div>
 
