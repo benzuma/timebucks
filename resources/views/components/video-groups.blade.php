@@ -100,11 +100,10 @@
                                     </div>
                                     <div class="SearchResultDSM-metadataWrapper is-subscription">
                                         <div class="SearchResultDSM-metadataInnerWrapper">
-                                            <div class="SearchResultDSM-metadata js-metadata is-footage">
+                                            <div class="SearchResultDSM-metadata js-metadata videis-footage">
                                                 <div lang="en"
                                                     class="SearchResultDSM-metadata--title js-titleText">
                                                     {{ $video->title }}</div>
-                                                {{-- <div class="SearchResultDSM-metadata--duration">00:10</div> --}}
                                                 <div class="SearchResultDSM-metadata--price js-itemPrice"></div>
                                             </div>
                                             <div class="SearchResultDSM-metadataVideo">
