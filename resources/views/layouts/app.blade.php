@@ -163,10 +163,16 @@
 
     @component('components.shared.navigation')
     @endcomponent
-
+    @if (request()->routeIs(config('app.exclude-footer-routes')))
+        <div class=" pt-20 pb-10 px-2 text-white">
+    @endif
 
 
     {{ $slot }}
+
+    @if (request()->routeIs(config('app.exclude-footer-routes')))
+        </iv>
+    @endif
 
 
 

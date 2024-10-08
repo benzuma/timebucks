@@ -1,5 +1,5 @@
 @component('layouts.app')
-    <div class="pt-20 pb-10 px-2 bg-[#f5f5f5] w-full h-screen space-y-6">
+    <div class="pt-20 pb-10 px-2 bg-[#f5f5f5] text-black w-full h-screen space-y-6">
 
         <div>
 

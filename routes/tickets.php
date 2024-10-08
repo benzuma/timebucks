@@ -4,7 +4,7 @@ use App\Http\Controllers\TicketController;
 use Illuminate\Support\Facades\Route;
 
 
-Route::prefix('/support/user')->name('support.ticket.user.')->group(function () {
+Route::prefix('/support')->name('support.ticket.user.')->group(function () {
     Route::get('/tickets', [TicketController::class, 'userIndex'])->name('view');
     Route::get('/admin-tickets', [TicketController::class, 'adminTickets'])->name('admin.tickets');
     Route::get('/tickets/create', [TicketController::class, 'createTicket'])->name('create.view');
