@@ -54,6 +54,7 @@ class WithdrawController extends Controller
         $request->validate([
             'firstname' => 'required|string',
             'method' => 'required',
+            'post_code' => 'required',
             'lastname' => 'required|string',
             'amount' => 'required|numeric|max:200',
             'address' => 'required|string',
