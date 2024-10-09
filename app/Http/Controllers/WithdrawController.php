@@ -57,6 +57,72 @@ class WithdrawController extends Controller
 
     function withdrawalInformationAndApproval()
     {
-        return view('withdrawal-information-and-approval');
+        $data['details'] = [
+
+
+
+            'subject' => 'Withdrawal Attempt – Active Viewer Requirement Not Yet Met',
+            'content' => "
+Thank you for attempting to withdraw your video earnings. We’re pleased to inform you that you have met the requirements for 350 minutes of personal watch time, 15 direct referrals, and a combined referral watch time of 1500 minutes. However, there is one more condition that needs to be fulfilled.
+
+To proceed with your withdrawal, at least 10 of your referrals must have actively viewed our sponsored content. Currently, the number of active viewers among your referrals is below this requirement.
+
+Please encourage your referrals to engage with more of our sponsored content. Once this condition is met, your withdrawal will be eligible for approval.
+
+If you need assistance or have any questions, feel free to contact our support team. We’re here to help you succeed on THE CIRCLE.
+",
+
+        ];
+
+        return view('withdrawal-information-and-approval', compact('data'));
+    }
+
+    function handleWithxdrawalError()
+    {
+        $request = request();
+        $data['details']['firstname'] = $request->firstname;
+        $data['details']['lastname'] = $request->lastname;
+
+        $user = $request->user();
+
+        if ($user->account->watch_time / 60 < 350) {
+            $data['details']['subject'] = "Withdrawal Attempt – Requirement Not Yet Met";
+            $data['details']['content'] = "
+Thank you for attempting to withdraw your video earnings. However, before your withdrawal can be processed, one of the conditions for earning withdrawal has not yet been met.
+
+To help increase our market content, you need to accumulate a total watch time of at least 350 minutes of the sponsored videos provided by THE CIRCLE. Currently, your watch time is (GET USER TOTAL WATCH TIME).
+
+Once you reach the required watch time, your withdrawal will be eligible for approval. We encourage you to continue watching more of our sponsored videos to meet the goal.
+
+If you have any questions, feel free to contact our support team for assistance.";
+        }
+
+
+        if (($user->account->watch_time / 60 < 350) && !($user->referrees->count() < 15)) {
+            $data['details']['subject'] = 'Withdrawal Attempt – Referral Requirement Not Yet Met';
+            $data['details']['content'] = "
+Thank you for your continued participation and for attempting to withdraw your video earnings. While we’re glad to inform you that you have met the required watch time of 350 minutes, there is one additional condition you need to fulfill before your withdrawal can be processed.
+
+To qualify for withdrawal, you need to have at least 15 direct invited referrals. Currently, you have (GET REFERRAL USER NUMBER) referrals.
+
+Please continue inviting others to join THE CIRCLE. Once you reach 15 direct referrals, your withdrawal will be eligible for approval.
+
+If you have any questions or need assistance, don’t hesitate to contact our support team.";
+        }
+
+        if (($user->account->watch_time / 60 < 350) && ($user->referrees->count() < 15) && !($user->referrees->sum('user.account.watch_time') / 60 < 1500)) {
+            $data['details']['subject'] = ' Referral Watch Time Requirement Not Yet Met';
+            $data['details']['content'] = "
+Thank you for attempting to withdraw your video earnings. We’re pleased to inform you that you have met both the 350 minutes of personal watch time and the requirement of 15 direct referrals. However, there is another condition that still needs to be fulfilled.
+
+Your invited referrals must have a combined total watch time of at least 1500 minutes. Currently, the total watch time of your referrals is below this requirement.
+
+Please encourage your referrals to continue watching our sponsored content. Once the required total watch time is met, your withdrawal will be eligible for approval.
+
+If you need any assistance, feel free to reach out to our support team. We’re here to help you succeed on THE CIRCLE.
+            ";
+        }
+
+        return back();
     }
 }
