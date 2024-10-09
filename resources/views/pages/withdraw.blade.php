@@ -1,7 +1,11 @@
 @component('layouts.app')
     <form action="{{ route('withdraw.submit') }}" method="post" x-data="{
         data: @js($data),
-        selectedPaymentMethod: {},
+        selectedPaymentMethod: $persist({}),
+        errors: @js($errors->getMessages()),
+        init() {
+            console.log(this.errors)
+        },
     }">
         @csrf
         <div class="px-2 pt-20 pb-10">
@@ -97,7 +101,7 @@
 
                         <div>
                             <input @click="selectedPaymentMethod = item" type="radio" :value="item.id"
-                                name="method" id="">
+                                :checked="selectedPaymentMethod.id == item.id" name="method" id="">
                             <label x-text="item.name" for="method">
 
                             </label>
@@ -111,8 +115,8 @@
             </div>
 
             <div class=" space-y-4">
-                <div class="mt-8 bg-orange-600 p-2  font-semibold text-white">Individual Member Contact Information :</div>
-                <div class="md:grid md:grid-cols-6 flex flex-col  gap-x-3 gap-y-4 pt-4">
+                <div class="mt-12 bg-orange-600 p-2  font-semibold text-white">Individual Member Contact Information :</div>
+                <div class="md:grid md:grid-cols-6 flex flex-col  gap-x-3 gap-y-4 ">
 
                     <div class="inline-flex col-span-6 md:flex-row flex-col  gap-x-2 ">
                         <div class=" text-sm">First name </div>
@@ -195,16 +199,27 @@
 
 
             <div class=" space-y-4">
-                <div class="mt-8 bg-orange-600 p-2  font-semibold text-white">Enter Payment Details :</div>
-                <div class="grid grid-cols-2 gap-x-3 gap-y-4 pt-4">
+                <div class="mt-8 bg-orange-600 p-2 mt-12  font-semibold text-white">Enter Payment Details :</div>
+                <div class="grid grid-cols-2 gap-x-3 gap-y-4 ">
 
                     <template x-for="type,name in selectedPaymentMethod.inputs">
 
-                        <div class="inline-flex   gap-x-2">
-                            <div class=" text-sm" x-text="name"> </div>
-                            <input :type="type" class=" bg-gray-100 basic-border border-gray-300 h-6">
+                        <div class="inline-flex flex-col   gap-x-2">
+                            <div class=" text-sm capitalize" x-text="name"> </div>
+                            <input :type="type" class=" bg-gray-100 basic-border border-gray-300 h-6"
+                                :name="name.toLowerCase().replace(/ /g, '_')">
+                            <template x-for="item,index in errors[name.toLowerCase().replace(/ /g, '_')]">
+                                <div class=" text-sm text-red-600" x-text="item"></div>
+                            </template>
+                            {{-- <div x-text="name.toLowerCase().replace(/ /g, '_')"></div> --}}
                         </div>
                     </template>
+
+
+                    {{-- <x-input-error :messages="$errors->get('amount')" class="mt-2" /> --}}
+
+
+
 
 
                 </div>

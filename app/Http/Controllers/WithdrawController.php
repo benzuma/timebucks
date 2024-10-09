@@ -36,11 +36,11 @@ class WithdrawController extends Controller
         // return $this->handleWithxdrawalError();
 
         // dd($request->all());
-        // dd($request->method);
+        // dd($request->all());
+        $paymentMethodInputsValidation = [];
         if ($request->method) {
             $method = PaymentMethod::find($request->method);
 
-            $paymentMethodInputsValidation = [];
             foreach ($method->inputs  as $inputName => $type) {
                 $name = str_replace(' ', '_', strtolower($inputName));
                 $paymentMethodInputsValidation[$name] = 'required';
