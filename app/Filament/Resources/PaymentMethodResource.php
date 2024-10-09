@@ -8,6 +8,7 @@ use App\Models\Country;
 use App\Models\PaymentMethod;
 use Filament\Forms;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\KeyValue;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -37,7 +38,9 @@ class PaymentMethodResource extends Resource
                 FileUpload::make('image')->image()->imageEditor()->imageCropAspectRatio('16:9')
                     ->imageResizeTargetWidth('1920')
                     ->imageResizeTargetHeight('1080'),
-                TextInput::make('parameter'),
+                // TextInput::make('parameter'),
+                KeyValue::make('parameter')->keyLabel('Input name')->valueLabel('Input type')->reorderable(),
+
                 Toggle::make('is_available'),
                 Select::make('countries')->options(Country::get()->pluck('name', 'id'))->multiple()->searchable(),
                 RichEditor::make('instructions'),

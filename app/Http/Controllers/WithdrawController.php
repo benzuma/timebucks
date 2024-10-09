@@ -16,6 +16,7 @@ class WithdrawController extends Controller
 
         // dd($data['date']);
         // dd();
+        // dd($data['paymentMethods']->first()->inputs);
 
         return view('pages.withdraw', compact('data'));
     }
@@ -35,10 +36,26 @@ class WithdrawController extends Controller
         // return $this->handleWithxdrawalError();
 
         // dd($request->all());
+        // dd($request->method);
+        $method = PaymentMethod::find($request->method);
+
+        $paymentMethodInputsValidation = [];
+        foreach ($method->inputs  as $inputName => $type) {
+            $name = str_replace(' ', '_', strtolower($inputName));
+            $paymentMethodInputsValidation[$name] = 'required';
+            // array_push($paymentMethodInputsValidation, [$name => 'required']);
+        }
+
+        dd($paymentMethodInputsValidation);
+
+
+
         $user = $request->user();
         $request->validate([
             'firstname' => 'required|string',
+            'method' => 'required',
             'lastname' => 'required|string',
+            'amount' => 'required|numeric|max:200',
             'address' => 'required|string',
             'phone_number' => 'required|string',
             'email' => 'required|string|email',

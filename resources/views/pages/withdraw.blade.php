@@ -1,5 +1,8 @@
 @component('layouts.app')
-    <form action="{{ route('withdraw.submit') }}" method="post">
+    <form action="{{ route('withdraw.submit') }}" method="post" x-data="{
+        data: @js($data),
+        selectedPaymentMethod: {},
+    }">
         @csrf
         <div class="px-2 pt-20 pb-10">
 
@@ -87,13 +90,22 @@
 
             <div class=" pt-8">
                 <div class="font-semibold">Select Payment method</div>
+                <x-input-error :messages="$errors->get('method')" class="mt-2" />
                 <div class="grid grid-cols-2">
-                    @foreach ($data['paymentMethods'] as $item)
+                    {{-- @foreach ($data['paymentMethods'] as $item) --}}
+                    <template x-for="item,index  in data['paymentMethods']" :key="index">
+
                         <div>
-                            <input type="radio" name="method" id=""> <label for="method"> {{ $item->name }}
+                            <input @click="selectedPaymentMethod = item" type="radio" :value="item.id"
+                                name="method" id="">
+                            <label x-text="item.name" for="method">
+
                             </label>
                         </div>
-                    @endforeach
+                    </template>
+                    <input type="hidden" name="method" x-model="selectedPaymentMethod.id">
+
+                    {{-- @endforeach --}}
 
                 </div>
             </div>
@@ -166,6 +178,17 @@
                         </div>
 
                     </div>
+
+                    <div class="inline-flex col-span-6 md:flex-row flex-col  gap-x-2">
+                        <div class=" text-sm">Amount </div>
+                        <div class=" w-full">
+
+                            <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6 md:w-fit w-full"
+                                value="{{ old('amount') }}" name="amount">
+                            <x-input-error :messages="$errors->get('amount')" class="mt-2" />
+                        </div>
+
+                    </div>
                 </div>
             </div>
 
@@ -175,26 +198,15 @@
                 <div class="mt-8 bg-orange-600 p-2  font-semibold text-white">Enter Payment Details :</div>
                 <div class="grid grid-cols-2 gap-x-3 gap-y-4 pt-4">
 
-                    <div class="inline-flex   gap-x-2">
-                        <div class=" text-sm">Field </div>
-                        <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6">
-                    </div>
+                    <template x-for="type,name in selectedPaymentMethod.inputs">
 
-                    <div class="inline-flex   gap-x-2">
-                        <div class=" text-sm">Field </div>
-                        <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6">
-                    </div>
+                        <div class="inline-flex   gap-x-2">
+                            <div class=" text-sm" x-text="name"> </div>
+                            <input :type="type" class=" bg-gray-100 basic-border border-gray-300 h-6">
+                        </div>
+                    </template>
 
 
-                    <div class="inline-flex   gap-x-2">
-                        <div class=" text-sm">Field </div>
-                        <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6">
-                    </div>
-
-                    <div class="inline-flex   gap-x-2">
-                        <div class=" text-sm">Field </div>
-                        <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6">
-                    </div>
                 </div>
             </div>
 

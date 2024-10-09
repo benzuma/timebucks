@@ -10,8 +10,16 @@ class PaymentMethod extends Model
     use HasFactory;
     protected $fillable = [];
     protected $casts = [
-        'countries' => 'array'
+        'countries' => 'array',
+        'parameter' => 'array',
     ];
+
+    protected $appends = ['inputs'];
+
+    public function getInputsAttribute()
+    {
+        return $this->parameter;
+    }
 
     protected $guarded = [];
 }
