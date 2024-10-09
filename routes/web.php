@@ -22,7 +22,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/withdraw', [WithdrawController::class, 'index'])->name('withdraw');
     Route::post('/withdraw', [WithdrawController::class, 'submitWithdrawal'])->name('withdraw.submit');
     Route::get('/withdraw-membership', [WithdrawController::class, 'withdrawalMembership'])->name('withdraw-membership');
-
+    Route::get('/withdrawal-information-and-approval', [WithdrawController::class, 'withdrawalInformationAndApproval']);
 
     Route::get('/plan-purchase-invoice', [PaymentController::class, 'planPurchaseInvoice'])->name('plan-purchase-invoice-view');
 

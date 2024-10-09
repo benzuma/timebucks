@@ -54,4 +54,9 @@ class WithdrawController extends Controller
             return back()->with('validationError', '3. To increase our market content, you must have a total watch time minutes of 350 minutes and above.');
         }
     }
+
+    function withdrawalInformationAndApproval()
+    {
+        return view('withdrawal-information-and-approval');
+    }
 }

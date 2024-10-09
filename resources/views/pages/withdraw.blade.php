@@ -100,66 +100,66 @@
                 <div class="mt-8 bg-orange-600 p-2  font-semibold text-white">Individual Member Contact Information :</div>
                 <div class="md:grid md:grid-cols-6 flex flex-col  gap-x-3 gap-y-4 pt-4">
 
-                    <div class="inline-flex md:col-span-3  w-full  gap-x-2   ">
+                    <div class="inline-flex col-span-6 md:flex-row flex-col  gap-x-2 ">
                         <div class=" text-sm">First name </div>
                         <div class=" w-full">
 
                             <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6 md:w-fit w-full"
-                                name="firstname">
+                                value="{{ old('firstname') }}" name="firstname">
                             <x-input-error :messages="$errors->get('firstname')" class="mt-2" />
                         </div>
 
                     </div>
 
-                    <div class="inline-flex col-span-3   gap-x-2">
+                    <div class="inline-flex col-span-6 md:flex-row flex-col  gap-x-2">
                         <div class=" text-sm">Last name </div>
                         <div class=" w-full">
 
-                            <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6 md:w-fit w-full"
-                                name="lastname">
+                            <input type="text" value="{{ old('lastname') }}"
+                                class=" bg-gray-100 basic-border border-gray-300 h-6 md:w-fit w-full" name="lastname">
                             <x-input-error :messages="$errors->get('lastname')" class="mt-2" />
                         </div>
 
                     </div>
 
-                    <div class="inline-flex col-span-6  gap-x-2">
+                    <div class="inline-flex col-span-6 md:flex-row flex-col  gap-x-2">
                         <div class=" text-sm">Address </div>
                         <div class=" w-full">
-                            <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6 md:w-fit w-full"
-                                name="address">
+                            <input type="text" value="{{ old('address') }}"
+                                class=" bg-gray-100 basic-border border-gray-300 h-6 md:w-fit w-full" name="address">
                             <x-input-error :messages="$errors->get('address')" class="mt-2" />
                         </div>
 
                     </div>
 
-                    <div class="inline-flex col-span-2  gap-x-2">
+                    <div class="inline-flex col-span-6 md:flex-row flex-col  gap-x-2">
                         <div class=" text-sm">Post code </div>
                         <div class=" w-full">
 
 
                             <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6 md:w-fit w-full"
-                                name="post_code">
+                                value="{{ old('post_code') }}" name="post_code">
                             <x-input-error :messages="$errors->get('post_code')" class="mt-2" />
                         </div>
 
                     </div>
 
-                    <div class="inline-flex col-span-2  gap-x-2">
+                    <div class="inline-flex col-span-6 md:flex-row flex-col  gap-x-2">
                         <div class=" text-sm">Phone no </div>
                         <div class=" w-full">
 
                             <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6 md:w-fit w-full"
-                                name="phone_number">
+                                value="{{ old('phone_number') }}" name="phone_number">
                             <x-input-error :messages="$errors->get('phone_number')" class="mt-2" />
                         </div>
 
                     </div>
-                    <div class="inline-flex col-span-2  gap-x-2">
+                    <div class="inline-flex col-span-6 md:flex-row flex-col  gap-x-2">
                         <div class=" text-sm">Email </div>
                         <div class=" w-full">
 
                             <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6 md:w-fit w-full"
-                                name="email">
+                                value="{{ old('email') }}" name="email">
                             <x-input-error :messages="$errors->get('email')" class="mt-2" />
                         </div>
 
