@@ -32,7 +32,7 @@ class WithdrawController extends Controller
 
     public function submitWithdrawal(Request $request)
     {
-        return $this->handleWithxdrawalError();
+        // return $this->handleWithxdrawalError();
 
         $user = $request->user();
         $request->validate([
@@ -126,7 +126,10 @@ Thank you for attempting to withdraw your video earnings. We’re pleased to inf
 To proceed with your withdrawal, at least 10 of your referrals must have actively viewed our sponsored content. Currently, the number of active viewers among your referrals is below this requirement.
 
 Please encourage your referrals to engage with more of our sponsored content. Once this condition is met, your withdrawal will be eligible for approval.
-                    ";
+
+If you need assistance or have any questions, feel free to contact our support team. We’re here to help you succeed on THE CIRCLE.
+
+";
         }
 
         return  redirect()->route('withdrawal-information-and-approval')->with('data', $data);
