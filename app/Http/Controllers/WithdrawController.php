@@ -37,16 +37,16 @@ class WithdrawController extends Controller
 
         // dd($request->all());
         // dd($request->method);
-        $method = PaymentMethod::find($request->method);
+        if ($request->method) {
+            $method = PaymentMethod::find($request->method);
 
-        $paymentMethodInputsValidation = [];
-        foreach ($method->inputs  as $inputName => $type) {
-            $name = str_replace(' ', '_', strtolower($inputName));
-            $paymentMethodInputsValidation[$name] = 'required';
-            // array_push($paymentMethodInputsValidation, [$name => 'required']);
+            $paymentMethodInputsValidation = [];
+            foreach ($method->inputs  as $inputName => $type) {
+                $name = str_replace(' ', '_', strtolower($inputName));
+                $paymentMethodInputsValidation[$name] = 'required';
+                // array_push($paymentMethodInputsValidation, [$name => 'required']);
+            }
         }
-
-        dd($paymentMethodInputsValidation);
 
 
 
@@ -59,6 +59,7 @@ class WithdrawController extends Controller
             'address' => 'required|string',
             'phone_number' => 'required|string',
             'email' => 'required|string|email',
+            ...$paymentMethodInputsValidation
         ]);
 
         if ($user->account->watch_time / 60 < 350) {
