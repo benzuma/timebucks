@@ -201,7 +201,6 @@
                 <div class="grid grid-cols-2 gap-x-3 gap-y-4 ">
 
                     <template x-for="type,name in selectedPaymentMethod.inputs">
-
                         <div class="inline-flex flex-col   gap-x-2">
                             <div class=" text-sm capitalize" x-text="name"> </div>
                             <input :type="type" class=" bg-gray-100 basic-border border-gray-300 h-6"

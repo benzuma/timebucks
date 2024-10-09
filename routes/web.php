@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Helpers\CountryHelper;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
@@ -25,6 +26,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/withdrawal-information-and-approval', [WithdrawController::class, 'withdrawalInformationAndApproval'])->name('withdrawal-information-and-approval');
 
     Route::get('/plan-purchase-invoice', [PaymentController::class, 'planPurchaseInvoice'])->name('plan-purchase-invoice-view');
+    Route::get('/countries', CountryHelper::class);
 
     Route::get('/friends', [TeamController::class, 'index'])->name('team');
     Route::get('/sponsored-referrals', [TeamController::class, 'sponsoredReferrals'])->name('sponsored-referrals');

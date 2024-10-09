@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Country;
 use App\Models\PaymentMethod;
 use Illuminate\Http\Request;
 
@@ -9,10 +10,14 @@ class WithdrawController extends Controller
 {
     public function index()
     {
-        $data['paymentMethods'] = PaymentMethod::get();
+        $countryId = auth()->user()->country->id ?? Country::where('name', 'like', 'united states')->first()['id'];
+        $data['paymentMethods'] =  PaymentMethod::get()->filter(function ($item, $key) use ($countryId) {
+            return count($item['countries']) < 1 || in_array($countryId, $item['countries']);
+        });
         $data['ipAddress'] = request()->ip();
         $data['orderNumber'] = fake()->randomNumber(8);
         $data['date'] = now()->format('d/m/Y');
+
 
         // dd($data['date']);
         // dd();
