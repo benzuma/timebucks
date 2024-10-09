@@ -41,17 +41,16 @@ class WithdrawController extends Controller
             'email' => 'required|string|email',
         ]);
 
-        if ($user->referrees->count() < 15) {
-            return back()->with('validationError', 'You must have invited at least 15 friends to make your first withdrawal.');
-        }
-
-
-        if ($user->referrees->sum('user.account.watch_time') / 60 < 1500) {
-            return back()->with('validationError', 'Your invited referrals should have a total combined watch-time of 1500 minutes and above.');
-        }
-
         if ($user->account->watch_time / 60 < 350) {
-            return back()->with('validationError', '3. To increase our market content, you must have a total watch time minutes of 350 minutes and above.');
+            return $this->handleWithxdrawalError();
+        }
+
+        if (($user->account->watch_time / 60 < 350) && !($user->referrees->count() < 15)) {
+            return $this->handleWithxdrawalError();
+        }
+
+        if (($user->account->watch_time / 60 < 350) && ($user->referrees->count() < 15) && !($user->referrees->sum('user.account.watch_time') / 60 < 1500)) {
+            return $this->handleWithxdrawalError();
         }
     }
 
