@@ -25,17 +25,19 @@
             </div>
         </div>
         <div class="bg-black py-2 pr-4 text-white text-end font-bold text-sm">
-            {{ $data['details']['subject'] }} </div>
+            {{-- {{ dd(session()->get('data')) }} --}}
+            {{ session()->get('data')['details']['subject'] }} </div>
     </div>
 
     <div class="px-3 mt-16">
 
         <div>
             <div>To</div>
-            <div class="text-green-900 font-semibold capitalize">James Mon</div>
-            <div>Address</div>
-            <div>Transaction ID: 33444555</div>
-            <div>Current dates and time</div>
+            <div class="text-green-900 font-semibold capitalize"> {{ session()->get('data')['details']['firstname'] }}
+            </div>
+            <div>{{ session()->get('data')['details']['address'] ?? '' }}</div>
+            <div>Transaction ID: {{ session()->get('data')['details']['orderNumber'] ?? '' }}</div>
+            <div> {{ now() }} </div>
         </div>
 
 
@@ -44,7 +46,7 @@
         </div>
 
         <div class="  text-sm  text-gray-950">
-            <pre style="white-space: pre-wrap; word-wrap: break-word;" class="  font-sans bg-transparent text-gray-950">{{ $data['details']['content'] }}</pre>
+            <pre style="white-space: pre-wrap; word-wrap: break-word;" class="  font-sans bg-transparent text-gray-950">{{ session()->get('data')['details']['content'] }}</pre>
         </div>
 
         <div class="font-bold pt-6 pb-3">Sincerely,</div>
