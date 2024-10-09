@@ -9,6 +9,7 @@
                     <div style=" border: 1px solid rgb(181, 181, 181);" class=" rounded-sm bg-gray-100 p-1 w-fit">
                         {{ $data['ipAddress'] }}
                     </div>
+                    <input type="hidden" name="withdrawIp" value="{{ $data['ipAddress'] }}">
                 </div>
 
                 <div class="inline-flex flex-col gap-y-3 items-end">

@@ -15,7 +15,11 @@ class Transaction extends Model
         'status_text',
         'type_text',
         'tax_date',
-        'older_than_three_days'
+        'older_than_three_days',
+
+    ];
+    protected $casts = [
+        'data' => 'json',
     ];
 
     public function getOlderThanThreeDaysAttribute()

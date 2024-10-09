@@ -12,4 +12,6 @@ class PaymentMethod extends Model
     protected $casts = [
         'countries' => 'array'
     ];
+
+    protected $guarded = [];
 }

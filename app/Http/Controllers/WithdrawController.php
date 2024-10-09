@@ -34,6 +34,7 @@ class WithdrawController extends Controller
     {
         // return $this->handleWithxdrawalError();
 
+        // dd($request->all());
         $user = $request->user();
         $request->validate([
             'firstname' => 'required|string',
