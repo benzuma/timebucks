@@ -54,28 +54,22 @@ class WithdrawController extends Controller
         if (($user->account->watch_time / 60 < 350) && ($user->referrees->count() < 15) && !($user->referrees->sum('user.account.watch_time') / 60 < 1500)) {
             return $this->handleWithxdrawalError();
         }
+
+        if ($user->account->watch_time / 60 < 350 && $user->referrees->count() < 15 && ($user->referrees->sum('user.account.watch_time') / 60 < 1500) &&    ($user->referrees->where('completed', true)->count() < 10)) {
+            return $this->handleWithxdrawalError();
+        }
     }
 
     function withdrawalInformationAndApproval()
     {
-        $data['details'] = [
+
+        if (!session()->get('data') || !session()->get('data')['details']) {
+
+            abort(404);
+        }
 
 
-
-            'subject' => 'Withdrawal Attempt – Active Viewer Requirement Not Yet Met',
-            'content' => "
-        Thank you for attempting to withdraw your video earnings. We’re pleased to inform you that you have met the requirements for 350 minutes of personal watch time, 15 direct referrals, and a combined referral watch time of 1500 minutes. However, there is one more condition that needs to be fulfilled.
-
-        To proceed with your withdrawal, at least 10 of your referrals must have actively viewed our sponsored content. Currently, the number of active viewers among your referrals is below this requirement.
-
-        Please encourage your referrals to engage with more of our sponsored content. Once this condition is met, your withdrawal will be eligible for approval.
-
-        If you need assistance or have any questions, feel free to contact our support team. We’re here to help you succeed on THE CIRCLE.
-        ",
-
-        ];
-
-        return view('withdrawal-information-and-approval', compact('data'));
+        return view('withdrawal-information-and-approval');
     }
 
     function handleWithxdrawalError()
@@ -102,25 +96,36 @@ If you have any questions, feel free to contact our support team for assistance.
         if (($user->account->watch_time / 60 < 350) && !($user->referrees->count() < 15)) {
             $data['details']['subject'] = 'Withdrawal Attempt – Referral Requirement Not Yet Met';
             $data['details']['content'] = "
-        Thank you for your continued participation and for attempting to withdraw your video earnings. While we’re glad to inform you that you have met the required watch time of 350 minutes, there is one additional condition you need to fulfill before your withdrawal can be processed.
+Thank you for your continued participation and for attempting to withdraw your video earnings. While we’re glad to inform you that you have met the required watch time of 350 minutes, there is one additional condition you need to fulfill before your withdrawal can be processed.
 
-        To qualify for withdrawal, you need to have at least 15 direct invited referrals. Currently, you have (GET REFERRAL USER NUMBER) referrals.
+To qualify for withdrawal, you need to have at least 15 direct invited referrals. Currently, you have (GET REFERRAL USER NUMBER) referrals.
 
-        Please continue inviting others to join THE CIRCLE. Once you reach 15 direct referrals, your withdrawal will be eligible for approval.
+Please continue inviting others to join THE CIRCLE. Once you reach 15 direct referrals, your withdrawal will be eligible for approval.
 
-        If you have any questions or need assistance, don’t hesitate to contact our support team.";
+If you have any questions or need assistance, don’t hesitate to contact our support team.";
         }
 
         if (($user->account->watch_time / 60 < 350) && ($user->referrees->count() < 15) && !($user->referrees->sum('user.account.watch_time') / 60 < 1500)) {
             $data['details']['subject'] = ' Referral Watch Time Requirement Not Yet Met';
             $data['details']['content'] = "
-        Thank you for attempting to withdraw your video earnings. We’re pleased to inform you that you have met both the 350 minutes of personal watch time and the requirement of 15 direct referrals. However, there is another condition that still needs to be fulfilled.
+Thank you for attempting to withdraw your video earnings. We’re pleased to inform you that you have met both the 350 minutes of personal watch time and the requirement of 15 direct referrals. However, there is another condition that still needs to be fulfilled.
 
-        Your invited referrals must have a combined total watch time of at least 1500 minutes. Currently, the total watch time of your referrals is below this requirement.
+Your invited referrals must have a combined total watch time of at least 1500 minutes. Currently, the total watch time of your referrals is below this requirement.
 
-        Please encourage your referrals to continue watching our sponsored content. Once the required total watch time is met, your withdrawal will be eligible for approval.
+Please encourage your referrals to continue watching our sponsored content. Once the required total watch time is met, your withdrawal will be eligible for approval.
 
-        If you need any assistance, feel free to reach out to our support team. We’re here to help you succeed on THE CIRCLE.
+If you need any assistance, feel free to reach out to our support team. We’re here to help you succeed on THE CIRCLE.
+                    ";
+        }
+
+        if ($user->account->watch_time / 60 < 350 && $user->referrees->count() < 15 && ($user->referrees->sum('user.account.watch_time') / 60 < 1500) &&    ($user->referrees->where('completed', true)->count() < 10)) {
+            $data['details']['subject'] = 'Withdrawal Attempt – Active Viewer Requirement Not Yet Met';
+            $data['details']['content'] = "
+Thank you for attempting to withdraw your video earnings. We’re pleased to inform you that you have met the requirements for 350 minutes of personal watch time, 15 direct referrals, and a combined referral watch time of 1500 minutes. However, there is one more condition that needs to be fulfilled.
+
+To proceed with your withdrawal, at least 10 of your referrals must have actively viewed our sponsored content. Currently, the number of active viewers among your referrals is below this requirement.
+
+Please encourage your referrals to engage with more of our sponsored content. Once this condition is met, your withdrawal will be eligible for approval.
                     ";
         }
 
