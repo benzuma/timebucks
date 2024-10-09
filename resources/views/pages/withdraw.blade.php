@@ -34,6 +34,7 @@
                             @endforeach
                         </div>
                     </div>
+                    <input type="hidden" name="orderNumber" value="{{ $data['orderNumber'] }}">
 
                 </div>
             </div>
