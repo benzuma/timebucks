@@ -20,7 +20,7 @@
 
 
 
-    <div class=" pt-20 pb-10 px-2 text-white">
+    <div class="  text-white">
         @if ($data['activeModal'])
 
             @component('components.dashboard.modal', ['data' => $data])
