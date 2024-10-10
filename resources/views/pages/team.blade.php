@@ -24,7 +24,7 @@
         </div>
 
 
-        <div class="bg-white space-y-3 py-4 px-3">
+        {{-- <div class="bg-white space-y-3 py-4 px-3">
             <div class="font-semibold">Generate A Custom Link
 
             </div>
@@ -36,16 +36,16 @@
 
             </div>
 
-            {{-- <div class="inline-flex w-full items-center justify-between border p-2  basic-border">
+            <div class="inline-flex w-full items-center justify-between border p-2  basic-border">
                 <div> {{ auth()->user()->referral->link }} </div>
                 <div class=" text-sm text-blue-500">Copy</div>
-            </div> --}}
+            </div>
 
             <div class="inline-flex w-full">
                 <input type="text" placeholder=" Enter any Pond5 URL here" class=" w-full">
                 <button class=" bg-black text-white px-5">Submit</button>
             </div>
-        </div>
+        </div> --}}
 
         <hr>
         <div class=" space-y-4">
