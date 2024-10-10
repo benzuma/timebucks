@@ -19,7 +19,21 @@
                             <div class="Hero-subHeading">
                                 <p>Discover authentic, high quality content you can't find anywhere else.</p>
                             </div>
-                            <div class="Hero-search dsm">
+
+
+                            <div class="  inline-flex">
+                                <input type="text" class="   text-gray-900 rounded-l-md border-0"
+                                    placeholder="Try 4k or timelapse">
+                                <button class=" bg-slate-900 px-3 rounded-r-md">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="size-6">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                                    </svg>
+
+                                </button>
+                            </div>
+                            {{-- <div class="Hero-search dsm">
                                 <form class="SiteSearch  js-siteSearch js-autocomplete " method="post">
                                     <div class="SiteSearch-fields">
                                         <button class="SiteSearch-backButton">
@@ -33,9 +47,7 @@
                                         <div class="SiteSearch-inputBox FormControlBox">
                                             <input id="search_input_default"
                                                 class="SiteSearch-input FormControlBox-input SiteSearch-input--noBorderFocus ga-globalSearchInput js-siteSearchInput js-siteSearchInput--autocomplete  js-searchInputOnScroll"
-                                                type="text" placeholder="Try 4k or timelapse" value=""
-                                                autocapitalize="off" autocomplete="off" data-first-time-bm="15"
-                                                data-force-search-bm="15">
+                                                type="text" value="">
                                             <button class="SiteSearch-clearButton js-clearSearchInput">
                                                 <i class="SiteSearch-clearIcon icon-close"></i>
                                             </button>
@@ -64,8 +76,8 @@
                                         <span class="Button-text">Search</span>
                                     </button>
                                 </form>
-                            </div>
-                            <section class="Hero-searchTerms">
+                            </div> --}}
+                            {{-- <section class="Hero-searchTerms">
                                 <span class="Hero-searchTermsHeading">Popular Searches:</span>
                                 <a class="Tag Tag--dark" data-qa="footage_vlp_popular_search_0"
                                     href="https://www.pond5.com/search?kw=4k&media=footage">4K</a>
@@ -79,7 +91,7 @@
                                     href="https://www.pond5.com/search?kw=technology&media=footage">Technology</a>
                                 <a class="Tag Tag--dark" data-qa="footage_vlp_popular_search_5"
                                     href="https://www.pond5.com/search?kw=background&media=footage">Background</a>
-                            </section>
+                            </section> --}}
                         </div>
                     </div>
                     <div class="Hero-backgroundWrapper">
@@ -104,7 +116,7 @@
             @component('components.historics')
             @endcomponent --}}
 
-            <article class="Section Trustpilot  u-isHiddenVisually js-trustpilotComponent">
+            {{-- <article class="Section Trustpilot  u-isHiddenVisually js-trustpilotComponent">
                 <div class="Trustpilot-headerWrap">
                     <div class="Container">
                         <h2 class="Section-title">
@@ -119,12 +131,12 @@
                             data-template-id="54ad5defc6454f065c28af8b" data-businessunit-id="491dfc3a000064000503e94a"
                             data-style-height="300px" data-style-width="100%" data-theme="light" data-tags="footage_widget"
                             data-stars="4,5" data-review-languages="en" data-font-family="Karla" data-text-color="#1E1927">
-                            <a href="https://www.trustpilot.com/review/www.pond5.com" target="_blank"
-                                rel="noopener">Visit Pond5's Trustpilot page</a>
+                            <a href="https://www.trustpilot.com/review/www.pond5.com" target="_blank" rel="noopener">Visit
+                                Pond5's Trustpilot page</a>
                         </div>
                     </div>
                 </div>
-            </article>
+            </article> --}}
         </div>
     </div>
 

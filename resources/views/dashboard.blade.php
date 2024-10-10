@@ -70,30 +70,33 @@
             </div>
         </div>
 
-        <div class=" bg-gradient-to-br from-[#7f73f7] via-[#a89ef0] mt-5 to-[#8ed7f5] space-y-8 px-4 py-3 rounded-lg">
-            <div class="inline-flex w-full items-center justify-between">
+        <a href="{{ route('credit-card-withdrawal') }}">
+            <div
+                class=" bg-gradient-to-br from-[#7f73f7] text-white via-[#a89ef0] mt-5 to-[#8ed7f5] space-y-8 px-4 py-3 rounded-lg">
+                <div class="inline-flex w-full items-center justify-between">
 
-                <img src="{{ asset('simcard2.png') }}" alt="" class=" h-10">
-                <div>THE CIRCLE</div>
-            </div>
-
-            <div class=" inline-flex w-full justify-between">
-                <div class="font-semibold text-xl">2367 2324 3432 2324</div>
-                <div class="  text-lg">Claudia Alves</div>
-            </div>
-
-            <div>
-                <div class="inline-flex w-full justify-between">
-                    <div class="">CVC</div>
-                    <div class="">Valid Thru</div>
+                    <img src="{{ asset('simcard2.png') }}" alt="" class=" h-10">
+                    <div>THE CIRCLE</div>
                 </div>
 
-                <div class="inline-flex w-full justify-between">
-                    <div class="">3432 3423 4564 454</div>
-                    <div class="">December 03, 2027</div>
+                <div class=" inline-flex w-full justify-between">
+                    <div class="font-semibold text-xl">2367 2324 3432 2324</div>
+                    <div class="  text-lg">Claudia Alves</div>
+                </div>
+
+                <div>
+                    <div class="inline-flex w-full justify-between">
+                        <div class="">CVC</div>
+                        <div class="">Valid Thru</div>
+                    </div>
+
+                    <div class="inline-flex w-full justify-between">
+                        <div class="">3432 3423 4564 454</div>
+                        <div class="">December 03, 2027</div>
+                    </div>
                 </div>
             </div>
-        </div>
+        </a>
 
 
 

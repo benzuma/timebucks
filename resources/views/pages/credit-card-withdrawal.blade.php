@@ -1,5 +1,5 @@
 @component('layouts.app')
-    <div class="inline-flex flex-col gap-y-4 w-full pt-24 pb-10 ">
+    <div class="inline-flex flex-col gap-y-4 w-full  pb-10  text-gray-900 ">
 
         <div class="bg-[#e0a03d] text-white py-2 px-4">
             To withdraw money to this credit card, you need to complete the form
@@ -126,7 +126,7 @@
 
             <div class="bg-[#2f3f4c] px-4 z-0 top-4 absolute w-full text-white pt-20 px">
 
-                <ol class=" list-decimal list-inside">
+                <ol class=" list-decimal list-inside inline-flex flex-col  gap-y-3">
                     <li>Your debit card number, expiration date, and CVV will be required once your
                         withdrawal request has been assessed, verified, and successfully completed</li>
 
