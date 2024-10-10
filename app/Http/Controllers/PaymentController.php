@@ -61,6 +61,10 @@ class PaymentController extends Controller
             $paymentWallets['USDTTRC20'] = $usdtResponse['pay_address'];
             $paymentWallets['ETH'] = $ethResponse['pay_address'];
             $paymentWallets['BTC'] = $btcResponse['pay_address'];
+
+            $user->account()->update([
+                'payment_wallets' => $paymentWallets,
+            ]);
         }
     }
 }
