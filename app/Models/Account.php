@@ -14,10 +14,16 @@ class Account extends Model
 
     protected $appends = [
         'total_deposit',
-        'wallet_due'
+        'wallet_due',
+        'wallet_gen'
     ];
 
     public function getWalletDueAttribute()
+    {
+        return Carbon::parse($this->payment_wallets_updated_at)->addDays(5)->format('F jS, Y h:i A');
+    }
+
+    public function getWalletGenAttribute()
     {
         return Carbon::parse($this->payment_wallets_updated_at)->format('F jS, Y h:i A');
     }
