@@ -13,6 +13,8 @@ class TeamController extends Controller
 
     public function index()
     {
-        return view('pages.team');
+        $data['user'] = auth()->user();
+        $data['referrees'] = $data['user']->referrees;
+        return view('pages.team', compact('data'));
     }
 }
