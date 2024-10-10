@@ -1,9 +1,9 @@
 @component('layouts.app')
-    <div class=" pt-24 pb-10 px-2 ">
+    <div class=" pt- pb-10 px-2 ">
 
-        <div class="uppercase text-lg font-semibold">MY transactions</div>
+        <div class="uppercase text-lg font-semibold text-gray-800">MY transactions</div>
 
-        <div class=" space-y-3">
+        <div class=" space-y-3 text-gray-800">
             <div class=" inline-flex  flex-col w-full">
                 <div class="inline-flex w-full  justify-between font-semibold">
                     <div>Type</div>
