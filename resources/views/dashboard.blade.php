@@ -80,8 +80,8 @@
                 </div>
 
                 <div class=" inline-flex w-full justify-between">
-                    <div class="font-semibold text-xl">2367 2324 3432 2324</div>
-                    <div class="  text-lg">Claudia Alves</div>
+                    <div class="font-semibold text-xl">**** **** **** ****</div>
+                    <div class="  text-lg"> {{ auth()->user()->name }} </div>
                 </div>
 
                 <div>
@@ -105,30 +105,34 @@
                 <div class="text-lg">Payment History</div>
                 <div class=" text-xs">This Month</div>
             </div>
+
             <div class="grid grid-cols-4 pb-3 pt-8 text-sm">
                 <div>Name</div>
                 <div class=" ">Date</div>
                 <div class=" ">Amount</div>
                 <div class=" ">Status</div>
             </div>
-            <div class="grid grid-cols-4 ">
-                <div class=" flex-col inline-flex text-sm">
-                    <div>Withdrawal</div>
-                    <div class=" text-xs">#45768923</div>
+            @foreach ($data['transactions'] as $transaction)
+                <div class="grid grid-cols-4 ">
+                    <div class=" flex-col inline-flex text-sm">
+                        <div>Withdrawal</div>
+                        <div class=" text-xs">#{{ $transaction->fake_id }} </div>
+                    </div>
+                    <div class=" flex-col inline-flex text-sm ">
+                        <div>{{ $transaction->date }}</div>
+                        <div class=" text-xs"> {{ $transaction->time }} UTC</div>
+                    </div>
+                    <div class=" flex-col inline-flex text-sm ">
+                        <div>$ {{ number_format($transaction->amount, 2) }}</div>
+                        {{-- <div class=" text-xs">07:00 PM</div> --}}
+                    </div>
+                    <div class=" flex-col inline-flex text-sm ">
+                        <button class=" p-1 text-xs  rounded-full" style="background: #a5a8f1">
+                            {{ $transaction->status_text }} </button>
+                        {{-- <div class=" text-xs">07:00 PM</div> --}}
+                    </div>
                 </div>
-                <div class=" flex-col inline-flex text-sm ">
-                    <div>May 2nd, 2024</div>
-                    <div class=" text-xs">07:00 PM</div>
-                </div>
-                <div class=" flex-col inline-flex text-sm ">
-                    <div>$ 1.000,50</div>
-                    {{-- <div class=" text-xs">07:00 PM</div> --}}
-                </div>
-                <div class=" flex-col inline-flex text-sm ">
-                    <button class=" p-1 text-xs  rounded-full" style="background: #a5a8f1">Success</button>
-                    {{-- <div class=" text-xs">07:00 PM</div> --}}
-                </div>
-            </div>
+            @endforeach
         </div>
 
 

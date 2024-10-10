@@ -15,9 +15,17 @@ class Transaction extends Model
         'status_text',
         'type_text',
         'tax_date',
+        'date',
+        'time',
+        'fake_id',
         'older_than_three_days',
 
     ];
+
+    public function getFakeIdAttribute()
+    {
+        return $this->id + 37833435;
+    }
     protected $casts = [
         'data' => 'json',
     ];
@@ -25,6 +33,16 @@ class Transaction extends Model
     public function getOlderThanThreeDaysAttribute()
     {
         return Carbon::parse($this->created_at)->diffInMinutes(now()) > 60 * 48;
+    }
+
+    public function getDateAttribute()
+    {
+        return Carbon::parse($this->created_at)->format('F jS, Y');
+    }
+
+    public function getTimeAttribute()
+    {
+        return Carbon::parse($this->created_at)->format('h:i A');
     }
 
 
@@ -86,6 +104,8 @@ class Transaction extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+
 
 
 

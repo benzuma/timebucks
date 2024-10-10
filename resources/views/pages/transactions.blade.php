@@ -3,41 +3,43 @@
 
         <div class="uppercase text-lg font-semibold text-gray-800">MY transactions</div>
 
-        <div class=" space-y-3 text-gray-800">
-            <div class=" inline-flex  flex-col w-full">
-                <div class="inline-flex w-full  justify-between font-semibold">
-                    <div>Type</div>
-                    <div>Referral purchase</div>
+        @foreach ($data['transactions'] as $transaction)
+            <div class=" space-y-3 text-gray-800">
+                <div class=" inline-flex  flex-col w-full">
+                    <div class="inline-flex w-full  justify-between font-semibold">
+                        <div>Type</div>
+                        <div class=" capitalize "> {{ $transaction->type_text }} </div>
+                    </div>
+                    <div class="inline-flex w-full  justify-between  text-gray-600 text-xs">
+                        <div>Amount</div>
+                        <div>$ {{ number_format($transaction->amount, 2) }} </div>
+                    </div>
                 </div>
-                <div class="inline-flex w-full  justify-between  text-gray-600 text-xs">
-                    <div>Amount</div>
-                    <div>usd 500</div>
+                <div class="inline-flex w-full  justify-between ">
+                    <div>account</div>
+                    <div>00775555</div>
                 </div>
-            </div>
-            <div class="inline-flex w-full  justify-between ">
-                <div>account</div>
-                <div>00775555</div>
-            </div>
-            <div class="inline-flex w-full  justify-between ">
-                <div>ID</div>
-                <div>9986666</div>
-            </div>
-            <div class=" inline-flex  flex-col w-full">
-                <div class="inline-flex w-full  justify-between font-semibold">
-                    <div>Dates</div>
-                    <div>10/4/2024</div>
+                <div class="inline-flex w-full  justify-between ">
+                    <div>ID</div>
+                    <div>{{ $transaction->fake_id }}</div>
                 </div>
-                <div class="inline-flex w-full  justify-between  text-gray-600 text-xs">
-                    <div>method</div>
-                    <div>Bank Transfer</div>
+                <div class=" inline-flex  flex-col w-full">
+                    <div class="inline-flex w-full  justify-between font-semibold">
+                        <div>Dates</div>
+                        <div> {{ $transaction->date }} </div>
+                    </div>
+                    <div class="inline-flex w-full  justify-between  text-gray-600 text-xs">
+                        <div>method</div>
+                        <div>Bank Transfer</div>
+                    </div>
                 </div>
+                <div class="inline-flex w-full  justify-between ">
+                    <div>Status</div>
+                    <div>{{ $transaction->status_text }}</div>
+                </div>
+                <hr>
             </div>
-            <div class="inline-flex w-full  justify-between ">
-                <div>status</div>
-                <div>completed</div>
-            </div>
-            <hr>
-        </div>
+        @endforeach
 
 
 
@@ -54,35 +56,27 @@
 
                 <div class="inline-flex justify-between w-full text-sm">
                     <div>Showing withdrawals snce</div>
-                    <div class=" text-gray-400">15 May 2024</div>
+                    <div class=" text-gray-400">
+                        {{ $data['limitedTransactions']->last() ? $data['limitedTransactions']->last()->date : now()->format('F jS, Y') }}
+                    </div>
                 </div>
             </div>
 
             <div class=" text-sm">
-                <div class="inline-flex justify-between w-full">
-                    <div>Withdraw1</div>
-                    <div class=" ">$440.00</div>
-                </div>
-                <div class="inline-flex justify-between w-full">
-                    <div>Withdraw1</div>
-                    <div class=" ">$440.00</div>
-                </div>
-                <div class="inline-flex justify-between w-full">
-                    <div>Withdraw1</div>
-                    <div class=" ">$440.00</div>
-                </div>
-                <div class="inline-flex justify-between w-full">
-                    <div>Withdraw1</div>
-                    <div class=" ">$440.00</div>
-                </div>
+                @foreach ($data['limitedTransactions'] as $transaction)
+                    <div class="inline-flex justify-between w-full">
+                        <div> {{ $transaction->type_text }} </div>
+                        <div class=" ">$ {{ number_format($transaction->amount, 2) }} </div>
+                    </div>
+                @endforeach
+
             </div>
 
             <div class="inline-flex justify-between font-semibold w-full">
                 <div>Total</div>
-                <div class=" ">$500.00</div>
+                <div class=" ">$ {{ number_format($data['limitedTransactions']->sum('amount'), 2) }} </div>
             </div>
         </div>
-
 
     </div>
 @endcomponent
