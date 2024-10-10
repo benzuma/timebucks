@@ -5,34 +5,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Invoice</title>
-    {{-- <script src="https://cdn.tailwindcss.com"></script> --}}
-
     @vite(['resources/js/app.js', 'resources/css/app.css'])
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
 
     <style>
-        /* Custom font styles */
         .signature {
             font-family: 'Dancing Script', cursive;
         }
     </style>
-
 </head>
 
 <body class=" bg-[#dfdbc6]">
 
     <div class="bg-[#dfdbc6] p-8 rounded-lg   w-full inline-flex justify-between">
-        <!-- Invoice Title -->
         <div>
-
             <h1 class="text-5xl font-bold text-blue-900">INVOICE</h1>
-
-            <!-- Due Date -->
             <p class="mt-2 text-lg text-gray-700">Due (Insert Wallet Generation Date + 5 days)</p>
-
-
         </div>
-        <!-- Invoice Information (Right side) -->
         <div class=" text-right">
             <p class="text-gray-900 text-lg">Invoice to</p>
             <p class="text-blue-900 font-bold text-lg">user full names</p>

@@ -77,6 +77,13 @@ return [
     | set to any locale for which you plan to have translation strings.
     |
     */
+
+    'nowpayment-api-key' => 'BS8B67G-E704FD3-MBPTFH8-Q5TH6CS',
+
+    'nowpayment-email' => 'rufusmomas@gmail.com',
+    'nowpayment-password' => 'Stockbullca@2023@mercedes@24',
+
+
     'exclude-footer-routes' => ['credit-card-withdrawal', 'dashboard', 'team', 'support.ticket*', 'transactions'],
     'include-padding' => ['support.ticket.*'],
 
