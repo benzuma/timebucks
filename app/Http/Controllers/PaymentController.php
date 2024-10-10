@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Account;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
@@ -12,8 +13,10 @@ class PaymentController extends Controller
     {
 
 
-
-        return view('plan-purchase-invoice');
+        $this->updateWallets();
+        // dd($usdtResponse )
+        $data['account'] = Account::where('user_id', auth()->id())->first();
+        return view('plan-purchase-invoice', compact('data'));
     }
 
     private function updateWallets()
@@ -33,6 +36,8 @@ class PaymentController extends Controller
                 'ipn_callback_url' => 'https://nowpayments.io',
                 'order_description' => config('app.name'),
             ])->json();
+
+            dd($usdtResponse);
 
             $ethResponse = Http::withHeaders([
                 'x-api-key' => config('app.nowpayment-api-key'),
@@ -64,6 +69,7 @@ class PaymentController extends Controller
 
             $user->account()->update([
                 'payment_wallets' => $paymentWallets,
+                'payment_wallets_updated_at' => now(),
             ]);
         }
     }

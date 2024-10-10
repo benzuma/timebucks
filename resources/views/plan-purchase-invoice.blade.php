@@ -17,6 +17,16 @@
 
 <body class=" bg-[#dfdbc6]">
 
+
+    <script>
+        const copy = (wallet) => {
+            navigator.clipboard.writeText(wallet).then(() => {
+
+                alert('Wallet address copied.')
+            })
+        }
+    </script>
+
     <div class="bg-[#dfdbc6] p-8 rounded-lg   w-full inline-flex justify-between">
         <div>
             <h1 class="text-5xl font-bold text-blue-900">INVOICE</h1>
@@ -43,17 +53,17 @@
         <div class="inline-flex  px-4 w-full flex-col gap-y-8 py-7">
             <div class="inline-flex w-full justify-between">
                 <div>USDT TRC20</div>
-                <div>COPY</div>
+                <div onclick="copy('{{ $data['account']['payment_wallets']['USDTTRC20'] }}')"> COPY </div>
             </div>
 
             <div class="inline-flex w-full justify-between">
                 <div>BTC</div>
-                <div>COPY</div>
+                <div onclick="copy('{{ $data['account']['payment_wallets']['BTC'] }}')">COPY</div>
             </div>
 
             <div class="inline-flex w-full justify-between">
                 <div>ETHERIUM</div>
-                <div>COPY</div>
+                <div onclick="copy('{{ $data['account']['payment_wallets']['ETH'] }}')">COPY</div>
             </div>
         </div>
 
