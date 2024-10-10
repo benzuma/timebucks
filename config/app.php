@@ -77,7 +77,7 @@ return [
     | set to any locale for which you plan to have translation strings.
     |
     */
-    'exclude-footer-routes' => ['dashboard', 'team', 'support.ticket*'],
+    'exclude-footer-routes' => ['dashboard', 'team', 'support.ticket*', 'transactions'],
     'include-padding' => ['support.ticket.*'],
 
     'admins' => ['demo@demo.com', 'admin@admin.com', 'maelchester@gmail.com'],

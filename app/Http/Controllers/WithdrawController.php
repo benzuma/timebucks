@@ -49,7 +49,6 @@ class WithdrawController extends Controller
             foreach ($method->inputs  as $inputName => $type) {
                 $name = str_replace(' ', '_', strtolower($inputName));
                 $paymentMethodInputsValidation[$name] = 'required';
-                // array_push($paymentMethodInputsValidation, [$name => 'required']);
             }
         }
 

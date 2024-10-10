@@ -512,7 +512,7 @@
             <div class="js-cartLinkWrapper u-relative">
                 <a data-qa="nav_cart_link" class="Header-cartWrapper js-cartLink" aria-label="Go to Cart"
                     href="https://www.pond5.com/cart" data-track-nav-click="Cart Link">
-                    <i class="Header-cartIcon icon-cart-filled"></i>
+                    {{-- <i class="Header-cartIcon icon-cart-filled"></i> --}}
                     <div class="Header-cartCountWrapper js-cartCountBg is-empty">
 
                         <div class="Header-cartCount js-cartCount">0</div>
@@ -1068,15 +1068,15 @@
         <!--//
         -->
     <![CDATA[//><!--
-                    window.sessionStorage.removeItem('requestedPageForLogin');var legacyDomReadyHandler = function() {try{
-                    P5FormatSelector.on_init_ready();
-                    }catch(e){}
-                    };
-                    if (document.readyState !== 'loading') {
-                        legacyDomReadyHandler();
-                    } else {
-                        document.addEventListener('DOMContentLoaded', legacyDomReadyHandler);
-                    }//--><!]]>
+                        window.sessionStorage.removeItem('requestedPageForLogin');var legacyDomReadyHandler = function() {try{
+                        P5FormatSelector.on_init_ready();
+                        }catch(e){}
+                        };
+                        if (document.readyState !== 'loading') {
+                            legacyDomReadyHandler();
+                        } else {
+                            document.addEventListener('DOMContentLoaded', legacyDomReadyHandler);
+                        }//--><!]]>
     </script>
 
     <div
