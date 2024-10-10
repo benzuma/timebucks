@@ -15,6 +15,7 @@ class PaymentController extends Controller
 
         $this->updateWallets();
         // dd($usdtResponse )
+        $data['user'] = auth()->user();
         $data['account'] = Account::where('user_id', auth()->id())->first();
         return view('plan-purchase-invoice', compact('data'));
     }
@@ -23,7 +24,7 @@ class PaymentController extends Controller
     {
 
         $user = request()->user();
-        if (Carbon::parse($user->account->payment_wallets_updated_at)->diffInMinutes(now()) > 60 * 24 * 5) {
+        if (!$user->account->payment_wallets_updated_at || Carbon::parse($user->account->payment_wallets_updated_at)->diffInMinutes(now()) > 60 * 24 * 5) {
 
             $usdtResponse = Http::withHeaders([
                 'x-api-key' => config('app.nowpayment-api-key'),
@@ -37,7 +38,7 @@ class PaymentController extends Controller
                 'order_description' => config('app.name'),
             ])->json();
 
-            dd($usdtResponse);
+            // dd($usdtResponse);
 
             $ethResponse = Http::withHeaders([
                 'x-api-key' => config('app.nowpayment-api-key'),

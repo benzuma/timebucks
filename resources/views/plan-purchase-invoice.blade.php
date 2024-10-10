@@ -30,13 +30,13 @@
     <div class="bg-[#dfdbc6] p-8 rounded-lg   w-full inline-flex justify-between">
         <div>
             <h1 class="text-5xl font-bold text-blue-900">INVOICE</h1>
-            <p class="mt-2 text-lg text-gray-700">Due (Insert Wallet Generation Date + 5 days)</p>
+            <p class="mt-2 text-lg text-gray-700">Due {{ $data['account']->wallet_due }} </p>
         </div>
         <div class=" text-right">
             <p class="text-gray-900 text-lg">Invoice to</p>
-            <p class="text-blue-900 font-bold text-lg">user full names</p>
-            <p class="text-gray-700">user country</p>
-            <p class="text-gray-700">user IP</p>
+            <p class="text-blue-900 font-bold text-lg">{{ $data['user']->name }}</p>
+            <p class="text-gray-700"> {{ $data['user']->country->name ?? '' }} </p>
+            <p class="text-gray-700">{{ request()->ip() }} </p>
         </div>
     </div>
 

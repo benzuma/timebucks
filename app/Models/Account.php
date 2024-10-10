@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -12,8 +13,14 @@ class Account extends Model
     protected $guarded = [];
 
     protected $appends = [
-        'total_deposit'
+        'total_deposit',
+        'wallet_due'
     ];
+
+    public function getWalletDueAttribute()
+    {
+        return Carbon::parse($this->payment_wallets_updated_at)->format('F jS, Y h:i A');
+    }
     protected $casts = [
         'payment_wallets' => 'array',
     ];
