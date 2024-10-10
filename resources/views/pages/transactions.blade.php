@@ -41,7 +41,7 @@
 
 
 
-        <div class=" bg-[#252525] text-white p-4 rounded-md space-y-5 absolute bottom-2 w-full">
+        <div class=" bg-[#252525] text-white p-4 rounded-md space-y-5  mt-20 bottom-2 w-full">
             <div>
                 <div class="inline-flex justify-between w-full items-center">
                     <div class="font-bold">Summary</div>
