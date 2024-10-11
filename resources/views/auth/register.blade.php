@@ -38,14 +38,8 @@
             </div>
         </div>
 
-        <div class="dsm js-loginSignUpModal-loginContent u-isHidden">
-            <button
-                class="LoginModal-mainButton Button Button--primary js-loginBtnAction js-recaptchaLoginBtn">Register</button>
-            <div class="LoginModal-switchTab">Don't have an account? <button
-                    class="Button Button--text Button--textSmall js-loginSignupLink" data-link-target="signUp">Join
-                    Now</button></div>
-        </div>
-        <button class="LoginModal-mainButton Button Button--primary js-signUpBtnAction">Log in</button>
+
+        <button class="LoginModal-mainButton Button Button--primary js-signUpBtnAction">Register</button>
         <div class="LoginModal-switchTab">Already have an account?
             <a class=" text-black underline font-semibold" href="{{ route('login') }}">
                 Log in
