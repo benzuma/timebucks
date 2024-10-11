@@ -72,9 +72,9 @@ class ModalsHelper extends Controller
         return [
             'modal' => Carbon::parse($this->data['user']->created_at)->diffInHours(now()) > 24 * 3 && $this->data['account']->balance == 0 && !$this->data['userHasWithdrawal'],
             'colors' => [
-                'border' => '#04f700',
-                'text' => 'white',
-                'background' => '#38fc6c',
+                'border' => '#fcd703',
+                'text' => '#fcba03',
+                'background' => 'rgba(252, 215, 3, 0.3)',
             ],
             'buttons' => [
                 'close' => [
@@ -102,9 +102,9 @@ To proceed,  please visit {$this->data['homeLink']} to earn now.",
 
         return [
             'colors' => [
-                'border' => '#04f700',
-                'text' => 'white',
-                'background' => '#38fc6c',
+                'border' => '#fcd703',
+                'text' => '#fcba03',
+                'background' => 'rgba(252, 215, 3, 0.3)',
             ],
             'buttons' => [
                 'close' => [
@@ -137,9 +137,9 @@ To proceed, click this link {$this->data['teamLink']}.
                 ]
             ],
             'colors' => [
-                'border' => '#04f700',
-                'text' => 'white',
-                'background' => '#38fc6c',
+                'border' => '#fcd703',
+                'text' => '#fcba03',
+                'background' => 'rgba(252, 215, 3, 0.3)',
             ],
             'modal' =>    Carbon::parse($this->data['user']->created_at)->diffInHours(now()) > 24 * 5 && $this->data['referrees']->count() < 15 && $this->data['account']->balance != 0 &&  !$this->data['userHasWithdrawal'],
             'modalText' => "Congratulations for watching our paid videos to earn {$this->data['moneyBalance']}. However,  you have not been able to invite at least 15 friends.  If you have no capacity to invite a friend,  you can purchase this service from our able marketers
@@ -165,9 +165,9 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
                 ]
             ],
             'colors' => [
-                'border' => '#04f700',
-                'text' => 'white',
-                'background' => '#38fc6c',
+                'border' => '#fcd703',
+                'text' => '#fcba03',
+                'background' => 'rgba(252, 215, 3, 0.3)',
             ],
             'modal' =>    !$this->data['userHasWithdrawal'] && $this->data['referrees']->count() >= 15 && $this->data['friendsWatchTime'] < 1500,
             'modalText' => "Congratulations for watching our paid videos to earn {$this->data['moneyBalance']}. However,  you have not been able to invite at least 15 friends.  If you have no capacity to invite a friend,  you can purchase this service from our able marketers
@@ -192,9 +192,9 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
                 ]
             ],
             'colors' => [
-                'border' => '#04f700',
-                'text' => 'white',
-                'background' => '#38fc6c',
+                'border' => '#fcd703',
+                'text' => '#fcba03',
+                'background' => 'rgba(252, 215, 3, 0.3)',
             ],
             'modal' =>    !$this->data['userHasWithdrawal'] && $this->data['referrees']->count() >= 15 && $this->data['friendsWatchTime'] >= 1500 && $this->data['account']['watch_time'] / 60 < 750,
             'modalText' => "Attention! Your total watch-time is less than 750 Minutes. To withdraw successfully,  you need to have actively watched videos for at least 750 minutes. View more videos {$this->data['homeLink']}"
@@ -221,9 +221,9 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
                 ]
             ],
             'colors' => [
-                'border' => '#04f700',
-                'text' => 'white',
-                'background' => '#38fc6c',
+                'border' => '#fcd703',
+                'text' => '#fcba03',
+                'background' => 'rgba(252, 215, 3, 0.3)',
             ],
             'modal' =>    !$this->data['userHasWithdrawal'] && $this->data['referrees']->count() >= 15 && $this->data['friendsWatchTime'] / 60 >= 1500 && $this->data['account']['watch_time'] / 60 > 750,
             'modalText' => "You can withdraw now, visit withdraw page to make a withdrawal request {$this->data['withdrawLink']}"
@@ -252,9 +252,9 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
                 ]
             ],
             'colors' => [
-                'border' => '#04f700',
-                'text' => 'green',
-                'background' => 'rgba(28, 252, 3, 0.5)',
+                'border' => '#fcd703',
+                'text' => '#fcba03',
+                'background' => 'rgba(252, 215, 3, 0.3)',
             ],
             'modal' =>    $this->data['userHasWithdrawal'] && Carbon::parse($this->data['firstWithdrawal']->created_at)->diffInMinutes(now()) < 60 * 60 * 24 &&  !$this->data['hasPaidPlan'],
             'modalText' => "Your withdrawal request of {$this->data['totalWithdrawalMoney']} is received successfully.  You should receive the withdrawal amount within 24 hours of withdrawal."
@@ -283,9 +283,9 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
                 ]
             ],
             'colors' => [
-                'border' => '#04f700',
-                'text' => 'white',
-                'background' => '#38fc6c',
+                'border' => '#fcd703',
+                'text' => '#fcba03',
+                'background' => 'rgba(252, 215, 3, 0.3)',
             ],
             'modal' =>    $this->data['userHasWithdrawal'] && Carbon::parse($this->data['firstWithdrawal']->created_at)->diffInMinutes(now()) > 60 * 60 * 24 &&  !$this->data['hasPaidPlan'],
             'modalText' => "Apologies for the prolonged delay. However, we noted that your account has not been placed to any WITHDRAWAL CLASS and the system is still not able to process your withdrawal of {$this->data['totalWithdrawalMoney']}. Please subscribe to a withdrawal class by paying a one time fee to receive your withdrawal in time. Withdrawals should take 24 hours after class subscription.
@@ -375,9 +375,9 @@ To proceed,  visit withdrawal class page <a href='{$this->data['withdrawMembersh
             ],
             'modal' =>    $this->data['userHasWithdrawal'] && Carbon::parse($this->data['firstWithdrawal']->created_at)->diffInMinutes(now()) > 60 * 60 * 24 &&  $this->data['hasPaidPlan'] && $this->data['expectedPlanUnpaidAmount'] <= 0,
             'colors' => [
-                'border' => '#04f700',
-                'text' => 'white',
-                'background' => '#38fc6c',
+                'border' => '#fcd703',
+                'text' => '#fcba03',
+                'background' => 'rgba(252, 215, 3, 0.3)',
             ],
             'modalText' => "Your amount of {$this->data['totalWithdrawalMoney']} was verified successfully.  You should receive the amount you withdrew to your account shortly.",
         ];

@@ -94,8 +94,6 @@ class WithdrawController extends Controller
             'code' => $request->orderNumber,
             'address' => $request->address,
             'method' => $method->name,
-
-
         ]);
     }
 
