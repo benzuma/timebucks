@@ -39,8 +39,8 @@
         </div>
 
         <div class="dsm js-loginSignUpModal-loginContent u-isHidden">
-            <button class="LoginModal-mainButton Button Button--primary js-loginBtnAction js-recaptchaLoginBtn">Log
-                In</button>
+            <button
+                class="LoginModal-mainButton Button Button--primary js-loginBtnAction js-recaptchaLoginBtn">Register</button>
             <div class="LoginModal-switchTab">Don't have an account? <button
                     class="Button Button--text Button--textSmall js-loginSignupLink" data-link-target="signUp">Join
                     Now</button></div>
