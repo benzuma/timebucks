@@ -163,21 +163,21 @@
 
     @component('components.shared.navigation')
     @endcomponent
-    @if (request()->routeIs(config('app.exclude-footer-routes')))
-        <div class=" pt-20 pb-10 px-2 text-white">
+    @if (request()->routeIs(config('app.include-padding')))
+        <div class=" pt-20 pb-10 px-2 ">
     @endif
-
 
     {{ $slot }}
 
-    @if (request()->routeIs(config('app.exclude-footer-routes')))
-        </iv>
+    @if (request()->routeIs(config('app.include-padding')))
+        </div>
     @endif
 
+    @if (!request()->routeIs(config('app.exclude-footer-routes')))
 
-
-    @component('components.shared.footer')
-    @endcomponent
+        @component('components.shared.footer')
+        @endcomponent
+    @endif
 
 
     <div id="jqnotify" style="display:none">

@@ -54,6 +54,7 @@ class ModalsHelper extends Controller
             $modalData =  $class->$method();
 
             if ($modalData['modal']) {
+                $modalData['modalMethod'] = $method;
                 return $modalData;
             }
         }
@@ -70,6 +71,11 @@ class ModalsHelper extends Controller
 
         return [
             'modal' => Carbon::parse($this->data['user']->created_at)->diffInHours(now()) > 24 * 3 && $this->data['account']->balance == 0 && !$this->data['userHasWithdrawal'],
+            'colors' => [
+                'border' => '#04f700',
+                'text' => 'white',
+                'background' => '#38fc6c',
+            ],
             'buttons' => [
                 'close' => [
                     'label' => 'CLOSE',
@@ -78,14 +84,14 @@ class ModalsHelper extends Controller
                 ]
             ],
             'modalText' => "Welcome back {$this->data['user']->firstname} . We prioritize your support in viewing our paid videos. Also, if  you participate in viewing our paid videos,  you will be paid at the rate of 0.75USD per minute.
-            
+
 To proceed,  please visit {$this->data['homeLink']} to earn now.",
         ];
     }
 
     public function secondModal()
     {
-        // If user registration date is more than 2 days ago but less than 5 days, and invite Friends = 0, and wallet balance NOT EQUAL TO 0, and NO WITHDRAWAL 
+        // If user registration date is more than 2 days ago but less than 5 days, and invite Friends = 0, and wallet balance NOT EQUAL TO 0, and NO WITHDRAWAL
 
 
         $this->data['teamUrl'] =  route('team');
@@ -95,6 +101,11 @@ To proceed,  please visit {$this->data['homeLink']} to earn now.",
 
 
         return [
+            'colors' => [
+                'border' => '#04f700',
+                'text' => 'white',
+                'background' => '#38fc6c',
+            ],
             'buttons' => [
                 'close' => [
                     'label' => 'CLOSE',
@@ -103,7 +114,7 @@ To proceed,  please visit {$this->data['homeLink']} to earn now.",
                 ]
             ],
             'modal' =>  Carbon::parse($this->data['user']->created_at)->diffInHours(now()) > 24 * 2 &&  Carbon::parse($this->data['user']->created_at)->diffInHours(now()) < 24 * 5 && $this->data['referrees']->count() == 0 && $this->data['account']->balance != 0 &&  !$this->data['userHasWithdrawal'],
-            'modalText' => "Congratulations for watching our paid videos to earn {$this->data['moneyBalance']}. However,  as we need to spread our videos to more and more people, we advise you to invite at least 15 Friends to open your transaction capacity. Also, encourage them to view more videos like you. 
+            'modalText' => "Congratulations for watching our paid videos to earn {$this->data['moneyBalance']}. However,  as we need to spread our videos to more and more people, we advise you to invite at least 15 Friends to open your transaction capacity. Also, encourage them to view more videos like you.
 
 To proceed, click this link {$this->data['teamLink']}.
 ",
@@ -112,7 +123,7 @@ To proceed, click this link {$this->data['teamLink']}.
 
     public function thirdModal()
     {
-        // If user registration date is more than 5 days ago, and invite Friends is LESS THAN 15, and wallet balance NOT EQUAL TO 0, and NO WITHDRAWAL 
+        // If user registration date is more than 5 days ago, and invite Friends is LESS THAN 15, and wallet balance NOT EQUAL TO 0, and NO WITHDRAWAL
         $this->data['sponsoredReferralsUrl'] = route('sponsored-referrals');
         $this->data['sponsoredReferralsLink'] = "<a href='{$this->data['sponsoredReferralsUrl']}'> {$this->data['sponsoredReferralsUrl']} </a>";
         $this->data['moneyBalance'] = number_format($this->data['account']->balance, 2);
@@ -125,8 +136,13 @@ To proceed, click this link {$this->data['teamLink']}.
                     'color' => "red"
                 ]
             ],
+            'colors' => [
+                'border' => '#04f700',
+                'text' => 'white',
+                'background' => '#38fc6c',
+            ],
             'modal' =>    Carbon::parse($this->data['user']->created_at)->diffInHours(now()) > 24 * 5 && $this->data['referrees']->count() < 15 && $this->data['account']->balance != 0 &&  !$this->data['userHasWithdrawal'],
-            'modalText' => "Congratulations for watching our paid videos to earn {$this->data['moneyBalance']}. However,  you have not been able to invite at least 15 friends.  If you have no capacity to invite a friend,  you can purchase this service from our able marketers 
+            'modalText' => "Congratulations for watching our paid videos to earn {$this->data['moneyBalance']}. However,  you have not been able to invite at least 15 friends.  If you have no capacity to invite a friend,  you can purchase this service from our able marketers
 
 To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
 "
@@ -137,7 +153,7 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
     {
 
 
-        // If NO WITHDRAWAL,  friends invite is GREATER / EQUAL TO 15, friends watch-time LESS THAN 1500minutes,  
+        // If NO WITHDRAWAL,  friends invite is GREATER / EQUAL TO 15, friends watch-time LESS THAN 1500minutes,
 
         $this->data['friendsWatchTime'] =  $this->data['referrees']->sum('user.account.watch_time');
         return [
@@ -148,8 +164,13 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
                     'color' => "red"
                 ]
             ],
+            'colors' => [
+                'border' => '#04f700',
+                'text' => 'white',
+                'background' => '#38fc6c',
+            ],
             'modal' =>    !$this->data['userHasWithdrawal'] && $this->data['referrees']->count() >= 15 && $this->data['friendsWatchTime'] < 1500,
-            'modalText' => "Congratulations for watching our paid videos to earn {$this->data['moneyBalance']}. However,  you have not been able to invite at least 15 friends.  If you have no capacity to invite a friend,  you can purchase this service from our able marketers 
+            'modalText' => "Congratulations for watching our paid videos to earn {$this->data['moneyBalance']}. However,  you have not been able to invite at least 15 friends.  If you have no capacity to invite a friend,  you can purchase this service from our able marketers
 
 To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
 "
@@ -169,6 +190,11 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
                     'action' => 'closeModal',
                     'color' => "red"
                 ]
+            ],
+            'colors' => [
+                'border' => '#04f700',
+                'text' => 'white',
+                'background' => '#38fc6c',
             ],
             'modal' =>    !$this->data['userHasWithdrawal'] && $this->data['referrees']->count() >= 15 && $this->data['friendsWatchTime'] >= 1500 && $this->data['account']['watch_time'] / 60 < 750,
             'modalText' => "Attention! Your total watch-time is less than 750 Minutes. To withdraw successfully,  you need to have actively watched videos for at least 750 minutes. View more videos {$this->data['homeLink']}"
@@ -193,6 +219,11 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
                     'action' => 'closeModal',
                     'color' => "red"
                 ]
+            ],
+            'colors' => [
+                'border' => '#04f700',
+                'text' => 'white',
+                'background' => '#38fc6c',
             ],
             'modal' =>    !$this->data['userHasWithdrawal'] && $this->data['referrees']->count() >= 15 && $this->data['friendsWatchTime'] / 60 >= 1500 && $this->data['account']['watch_time'] / 60 > 750,
             'modalText' => "You can withdraw now, visit withdraw page to make a withdrawal request {$this->data['withdrawLink']}"
@@ -220,6 +251,11 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
                     'color' => "red"
                 ]
             ],
+            'colors' => [
+                'border' => '#04f700',
+                'text' => 'white',
+                'background' => '#38fc6c',
+            ],
             'modal' =>    $this->data['userHasWithdrawal'] && Carbon::parse($this->data['firstWithdrawal']->created_at)->diffInMinutes(now()) < 60 * 60 * 24 &&  !$this->data['hasPaidPlan'],
             'modalText' => "Your withdrawal request of {$this->data['totalWithdrawalMoney']} is received successfully.  You should receive the withdrawal amount within 24 hours of withdrawal."
         ];
@@ -246,6 +282,11 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
                     'color' => "red"
                 ]
             ],
+            'colors' => [
+                'border' => '#04f700',
+                'text' => 'white',
+                'background' => '#38fc6c',
+            ],
             'modal' =>    $this->data['userHasWithdrawal'] && Carbon::parse($this->data['firstWithdrawal']->created_at)->diffInMinutes(now()) > 60 * 60 * 24 &&  !$this->data['hasPaidPlan'],
             'modalText' => "Apologies for the prolonged delay. However, we noted that your account has not been placed to any WITHDRAWAL CLASS and the system is still not able to process your withdrawal of {$this->data['totalWithdrawalMoney']}. Please subscribe to a withdrawal class by paying a one time fee to receive your withdrawal in time. Withdrawals should take 24 hours after class subscription.
 
@@ -256,7 +297,7 @@ To proceed,  visit withdrawal class page <a href='{$this->data['withdrawMembersh
 
     public function ninethModal()
     {
-        // If  WITHDRAWAL YES,  and dates for FIRST WITHDRAWAL is GREATER THAN 24 hours, Plan paid LOWER NOT EXPECTED 
+        // If  WITHDRAWAL YES,  and dates for FIRST WITHDRAWAL is GREATER THAN 24 hours, Plan paid LOWER NOT EXPECTED
 
 
 
@@ -302,6 +343,11 @@ To proceed,  visit withdrawal class page <a href='{$this->data['withdrawMembersh
             return [
                 'modal' => $this->data['totalWithdrawalAmount'] &&  $this->data['totalPlanSubscriptionAmount'],
 
+                'colors' => [
+                    'border' => 'green',
+                    'text' => 'green',
+                    'background' => 'green',
+                ],
                 'modalMessage' => "You chose a wrong class which cannot accommodate your total withdrawal of {$this->data['totalWithdrawalMoney']} please add extra {$this->data['expectedPlanUnpaidAmount']} to get placed in {$this->data['suitablePlan']->name} which can support upto {$this->data['suitablePlan']->highest_withdrawal_amount}",
                 'totalWithdrawal' => $this->data['totalWithdrawalAmount'],
                 'fundPlanName' => $this->data['suitablePlan']['name'],
@@ -314,7 +360,7 @@ To proceed,  visit withdrawal class page <a href='{$this->data['withdrawMembersh
     public function tenthModal()
     {
 
-        // If  WITHDRAWAL YES,  and dates for FIRST WITHDRAWAL is GREATER THAN 24 hours, Plan paid is EXPECTED 
+        // If  WITHDRAWAL YES,  and dates for FIRST WITHDRAWAL is GREATER THAN 24 hours, Plan paid is EXPECTED
 
         $this->data['hasPaidPlan'] = $this->data['transactions']->where('status', Transaction::PROCESSING)->where('type', Transaction::PLAN_SUBSCRIPTION)->first();
 
@@ -328,6 +374,11 @@ To proceed,  visit withdrawal class page <a href='{$this->data['withdrawMembersh
                 ]
             ],
             'modal' =>    $this->data['userHasWithdrawal'] && Carbon::parse($this->data['firstWithdrawal']->created_at)->diffInMinutes(now()) > 60 * 60 * 24 &&  $this->data['hasPaidPlan'] && $this->data['expectedPlanUnpaidAmount'] <= 0,
+            'colors' => [
+                'border' => '#04f700',
+                'text' => 'white',
+                'background' => '#38fc6c',
+            ],
             'modalText' => "Your amount of {$this->data['totalWithdrawalMoney']} was verified successfully.  You should receive the amount you withdrew to your account shortly.",
         ];
     }
