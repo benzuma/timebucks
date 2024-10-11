@@ -253,8 +253,8 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
             ],
             'colors' => [
                 'border' => '#04f700',
-                'text' => 'white',
-                'background' => '#38fc6c',
+                'text' => 'green',
+                'background' => 'rgba(28, 252, 3, 0.5)',
             ],
             'modal' =>    $this->data['userHasWithdrawal'] && Carbon::parse($this->data['firstWithdrawal']->created_at)->diffInMinutes(now()) < 60 * 60 * 24 &&  !$this->data['hasPaidPlan'],
             'modalText' => "Your withdrawal request of {$this->data['totalWithdrawalMoney']} is received successfully.  You should receive the withdrawal amount within 24 hours of withdrawal."

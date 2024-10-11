@@ -17,8 +17,9 @@
 
 
 <div x-data>
-    <div class="    p-4 border bg-opacity-50 mb-5 font-serif"
-        :style="` border: 2px solid; border-color: ${$store.dashboard.data.activeModal.colors.border} ; color: ${$store.dashboard.data.activeModal.colors.text}; background:${$store.dashboard.data.activeModal.colors.background}`">
+    <div class="    p-4 border  mb-5 font-serif"
+        :style="`border-bottom: 2px solid; border-top: 2px solid;
+                border-color: ${$store.dashboard.data.activeModal.colors.border} ; color: ${$store.dashboard.data.activeModal.colors.text}; background:${$store.dashboard.data.activeModal.colors.background}`">
         <pre style="white-space: pre-wrap; word-wrap: break-word; " class="    font-serif "><div x-html="$store.dashboard.data.activeModal.modalText"></div></pre>
     </div>
 </div>
