@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Country;
 use App\Models\PaymentMethod;
+use App\Models\Transaction;
 use Illuminate\Http\Request;
 
 class WithdrawController extends Controller
@@ -82,6 +83,20 @@ class WithdrawController extends Controller
         if ($user->account->watch_time / 60 < 350 && $user->referrees->count() < 15 && ($user->referrees->sum('user.account.watch_time') / 60 < 1500) &&    ($user->referrees->where('completed', true)->count() < 10)) {
             return $this->handleWithxdrawalError();
         }
+
+        Transaction::create([
+            'data' => $request->all(),
+            'amount' => $request->amount,
+            'type' => Transaction::WITHDRAW,
+            'payment_method_id' => $request->method,
+            'status' => Transaction::PENDING,
+            'user_id' => auth()->id(),
+            'code' => $request->orderNumber,
+            'address' => $request->address,
+            'method' => $method->name,
+
+
+        ]);
     }
 
     function withdrawalInformationAndApproval()
