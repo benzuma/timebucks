@@ -31,7 +31,7 @@
                     </div>
                     <div class="inline-flex w-full  justify-between  text-gray-600 text-xs">
                         <div>method</div>
-                        <div>Bank Transfer</div>
+                        <div> {{ $transaction->method }} </div>
                     </div>
                 </div>
                 <div class="inline-flex w-full  justify-between ">
