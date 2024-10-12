@@ -1,5 +1,5 @@
 @component('layouts.app')
-    <div class=" px-2  pb-5">
+    <div class=" px-2  pb-5 pt-20">
 
         <div class="uppercase text-lg font-semibold text-gray-800">MY transactions</div>
 
