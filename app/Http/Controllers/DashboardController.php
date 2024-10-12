@@ -11,6 +11,7 @@ class DashboardController extends Controller
     public function index(Request $request)
     {
         handleCorrections();
+        setUserCountry();
         $data['activeModal'] = ModalsHelper::activeDashboardModal();
         $data['user'] =  $request->user();
         $data['account'] = $data['user']->account;
