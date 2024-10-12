@@ -53,7 +53,7 @@ class VideosController extends Controller
             if ($account) {
                 Account::where('user_id', $user->id)->update([
                     'watch_time' => $this->data['time'] + $account->watch_time,
-                    'balance' => ($this->data['time'] / 60) + $account->balance,
+                    'balance' => (($this->data['time'] / 60) * 0.75) + $account->balance,
                 ]);
             }
 

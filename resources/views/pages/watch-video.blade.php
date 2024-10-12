@@ -4,7 +4,7 @@
         submitWatchTime();
         
         $watch('formTime', () => {
-            if (formTime == 400) {
+            if (formTime == 10) {
                 submitWatchTime()
             }
         })">
