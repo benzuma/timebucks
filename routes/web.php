@@ -9,6 +9,8 @@ use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TransactionsController;
 use App\Http\Controllers\VideosController;
 use App\Http\Controllers\WithdrawController;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -51,4 +53,17 @@ Route::get('/contact', function () {
 });
 
 
-Route::get('/test', function () {});
+Route::get('/test', function () {
+
+    $user = User::create([
+        'name' => fake()->firstName(),
+        'email' => fake()->email,
+        'password' => Hash::make('demodemo'),
+    ]);
+
+    $user->account()->create();
+
+    $user->referral()->create([
+        'code' => fake()->randomNumber(8),
+    ]);
+});
