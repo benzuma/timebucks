@@ -139,12 +139,13 @@ class WithdrawController extends Controller
 
         $user = $request->user();
 
+        $watchTime = number_format($user->account->watch_time / 60, 0);
         if ($user->account->watch_time / 60 < 350) {
             $data['details']['subject'] = "Withdrawal Attempt – Requirement Not Yet Met";
             $data['details']['content'] = "
 Thank you for attempting to withdraw your video earnings. However, before your withdrawal can be processed, one of the conditions for earning withdrawal has not yet been met.
 
-To help increase our market content, you need to accumulate a total watch time of at least 350 minutes of the sponsored videos provided by THE CIRCLE. Currently, your watch time is (GET USER TOTAL WATCH TIME).
+To help increase our market content, you need to accumulate a total watch time of at least 350 minutes of the sponsored videos provided by THE CIRCLE. Currently, your watch time is $watchTime minutes.
 
 Once you reach the required watch time, your withdrawal will be eligible for approval. We encourage you to continue watching more of our sponsored videos to meet the goal.
 
@@ -154,12 +155,13 @@ If you have any questions, feel free to contact our support team for assistance.
         }
 
 
+        $referrees = number_format($user->referrees->count());
         if (($user->account->watch_time / 60 < 350) && !($user->referrees->count() < 15)) {
             $data['details']['subject'] = 'Withdrawal Attempt – Referral Requirement Not Yet Met';
             $data['details']['content'] = "
 Thank you for your continued participation and for attempting to withdraw your video earnings. While we’re glad to inform you that you have met the required watch time of 350 minutes, there is one additional condition you need to fulfill before your withdrawal can be processed.
 
-To qualify for withdrawal, you need to have at least 15 direct invited referrals. Currently, you have (GET REFERRAL USER NUMBER) referrals.
+To qualify for withdrawal, you need to have at least 15 direct invited referrals. Currently, you have $referrees referrals.
 
 Please continue inviting others to join THE CIRCLE. Once you reach 15 direct referrals, your withdrawal will be eligible for approval.
 
