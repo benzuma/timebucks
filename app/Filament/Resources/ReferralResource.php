@@ -61,7 +61,7 @@ class ReferralResource extends Resource
                             ->pluck('email', 'id')->toArray()
                     ),
 
-                TextInput::make('clicks'),
+                // TextInput::make('clicks'),
                 TextInput::make('code'),
                 TextInput::make('completed'),
                 DateTimePicker::make('created_at'),
