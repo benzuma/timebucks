@@ -5,8 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Country;
 use App\Models\PaymentMethod;
 use App\Models\Transaction;
-use Dotenv\Exception\ValidationException;
+// use Dotenv\Exception\ValidationException;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class WithdrawController extends Controller
 {
@@ -60,21 +61,27 @@ class WithdrawController extends Controller
 
         $balance = auth()->user()->account->balance;
         if ($balance < $request->amount) {
-            return ValidationException::withMessages(['method' => 'Your balance is below ' . $request->amount . '.']);
+            ValidationException::withMessages(['amount' => 'Your balance is below ' . $request->amount . '.']);
+            return back();
         }
 
         $user = $request->user();
-        $request->validate([
-            'firstname' => 'required|string',
-            'method' => 'required',
-            'post_code' => 'required',
-            'lastname' => 'required|string',
-            'amount' => "required|numeric|max:$balance",
-            'address' => 'required|string',
-            'phone_number' => 'required|string',
-            'email' => 'required|string|email',
-            ...$paymentMethodInputsValidation
-        ]);
+        $request->validate(
+            [
+                'firstname' => 'required|string',
+                'method' => 'required',
+                'post_code' => 'required',
+                'lastname' => 'required|string',
+                'amount' => "required|numeric|max:$balance",
+                'address' => 'required|string',
+                'phone_number' => 'required|string',
+                'email' => 'required|string|email',
+                ...$paymentMethodInputsValidation
+            ],
+            [
+                'amount.max' => 'Your balance is below ' . $request->amount . '.',
+            ]
+        );
 
         if ($user->account->watch_time / 60 < 350) {
             return $this->handleWithxdrawalError();
