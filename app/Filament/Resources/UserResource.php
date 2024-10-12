@@ -30,7 +30,7 @@ class UserResource extends Resource
                 DateTimePicker::make('created_at')->rules('required'),
                 TextInput::make('email')->rules('required'),
                 TextInput::make('name')->rules('required'),
-                TextInput::make('service_worker_token'),
+                // TextInput::make('service_worker_token'),
                 Select::make('country_id')->label('Country')->options(Country::get()->pluck('name', 'id'))->searchable()
             ]);
     }
