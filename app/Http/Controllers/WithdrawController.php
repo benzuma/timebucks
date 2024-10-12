@@ -65,11 +65,12 @@ class WithdrawController extends Controller
         // }
 
         $user = $request->user();
-        // dd($user->referrees->count());
-        if (($user->account->watch_time / 60 < 350) && $user->referrees->count() < 15) {
-            // dd('wdwd');
+
+
+        if ($user->account->watch_time / 60 < 350) {
             return $this->handleWithxdrawalError();
         }
+
 
         $request->validate(
             [
