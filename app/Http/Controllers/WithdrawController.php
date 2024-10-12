@@ -46,9 +46,6 @@ class WithdrawController extends Controller
         // dd($request->all());
         $paymentMethodInputsValidation = [];
         if ($request->method) {
-
-
-
             $method = PaymentMethod::find($request->method);
             if (!$method) {
                 return ValidationException::withMessages(['method' => 'Please select a valid method']);
@@ -61,6 +58,10 @@ class WithdrawController extends Controller
         }
 
 
+        $balance = auth()->user()->account->balance;
+        if ($balance < $request->amount) {
+            return ValidationException::withMessages(['method' => 'Your balance is below ' . $request->amount . '.']);
+        }
 
         $user = $request->user();
         $request->validate([
@@ -68,7 +69,7 @@ class WithdrawController extends Controller
             'method' => 'required',
             'post_code' => 'required',
             'lastname' => 'required|string',
-            'amount' => 'required|numeric|max:200',
+            'amount' => "required|numeric|max:$balance",
             'address' => 'required|string',
             'phone_number' => 'required|string',
             'email' => 'required|string|email',
