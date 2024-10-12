@@ -115,6 +115,8 @@ class WithdrawController extends Controller
             'address' => $request->address,
             'method' => $method->name,
         ]);
+
+        return back()->with('success', 'Your withdrawal request was sent successfully');
     }
 
     function withdrawalInformationAndApproval()
