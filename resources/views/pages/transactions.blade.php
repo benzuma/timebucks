@@ -1,7 +1,8 @@
 @component('layouts.app')
-    <div class=" px-2 ">
+    <div class=" px-2  pb-5">
 
         <div class="uppercase text-lg font-semibold text-gray-800">MY transactions</div>
+
 
         @foreach ($data['transactions'] as $transaction)
             <div class=" space-y-3 text-gray-800">
@@ -42,39 +43,41 @@
         @endforeach
 
 
+        <div class="pb-20">
 
-        <div class=" bg-[#252525] text-white p-4 rounded-md space-y-5  mt-20 bottom-2 w-full">
-            <div>
-                <div class="inline-flex justify-between w-full items-center">
-                    <div class="font-bold">Summary</div>
-                    <div><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white"
-                            class="bi bi-three-dots" viewBox="0 0 16 16">
-                            <path
-                                d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3" />
-                        </svg></div>
-                </div>
+            <div class=" bg-[#252525] text-white p-4 rounded-md space-y-5  mt-20 bottom-2 w-full">
+                <div>
+                    <div class="inline-flex justify-between w-full items-center">
+                        <div class="font-bold">Summary</div>
+                        <div><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white"
+                                class="bi bi-three-dots" viewBox="0 0 16 16">
+                                <path
+                                    d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3" />
+                            </svg></div>
+                    </div>
 
-                <div class="inline-flex justify-between w-full text-sm">
-                    <div>Showing withdrawals snce</div>
-                    <div class=" text-gray-400">
-                        {{ $data['limitedTransactions']->last() ? $data['limitedTransactions']->last()->date : now()->format('F jS, Y') }}
+                    <div class="inline-flex justify-between w-full text-sm">
+                        <div>Showing withdrawals snce</div>
+                        <div class=" text-gray-400">
+                            {{ $data['limitedTransactions']->last() ? $data['limitedTransactions']->last()->date : now()->format('F jS, Y') }}
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class=" text-sm">
-                @foreach ($data['limitedTransactions'] as $transaction)
-                    <div class="inline-flex justify-between w-full">
-                        <div> {{ $transaction->type_text }} </div>
-                        <div class=" ">$ {{ number_format($transaction->amount, 2) }} </div>
-                    </div>
-                @endforeach
+                <div class=" text-sm">
+                    @foreach ($data['limitedTransactions'] as $transaction)
+                        <div class="inline-flex justify-between w-full">
+                            <div> {{ $transaction->type_text }} </div>
+                            <div class=" ">$ {{ number_format($transaction->amount, 2) }} </div>
+                        </div>
+                    @endforeach
 
-            </div>
+                </div>
 
-            <div class="inline-flex justify-between font-semibold w-full">
-                <div>Total</div>
-                <div class=" ">$ {{ number_format($data['limitedTransactions']->sum('amount'), 2) }} </div>
+                <div class="inline-flex justify-between font-semibold w-full">
+                    <div>Total</div>
+                    <div class=" ">$ {{ number_format($data['limitedTransactions']->sum('amount'), 2) }} </div>
+                </div>
             </div>
         </div>
 

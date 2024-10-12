@@ -64,10 +64,10 @@ class Transaction extends Model
     const COMPLETED = 2;
 
     const STATUS_TEXT = [
-        Transaction::PENDING => 'PENDING',
-        Transaction::CANCELLED => 'FAILED',
-        Transaction::PROCESSING => 'PROCESSING',
-        Transaction::COMPLETED => 'COMPLETED',
+        Transaction::PENDING => 'UNDER REVIEW',
+        Transaction::CANCELLED => 'REVOKED',
+        Transaction::PROCESSING => 'ONGOING',
+        Transaction::COMPLETED => 'FULFILLED',
     ];
 
     const TYPE_TEXT = [
