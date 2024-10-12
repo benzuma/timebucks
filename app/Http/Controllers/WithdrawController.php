@@ -65,7 +65,7 @@ class WithdrawController extends Controller
         // }
 
         $user = $request->user();
-        dd($user->referrees->count());
+        // dd($user->referrees->count());
         $request->validate(
             [
                 'firstname' => 'required|string',
