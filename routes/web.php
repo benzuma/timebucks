@@ -55,15 +55,18 @@ Route::get('/contact', function () {
 
 Route::get('/test', function () {
 
-    $user = User::create([
-        'name' => fake()->firstName(),
-        'email' => fake()->email,
-        'password' => Hash::make('demodemo'),
-    ]);
+    for ($i = 0; $i < 3; $i++) {
 
-    $user->account()->create();
+        $user = User::create([
+            'name' => fake()->firstName(),
+            'email' => fake()->email,
+            'password' => Hash::make('demodemo'),
+        ]);
 
-    $user->referral()->create([
-        'code' => fake()->randomNumber(8),
-    ]);
+        $user->account()->create();
+
+        $user->referral()->create([
+            'code' => fake()->randomNumber(8),
+        ]);
+    }
 });
