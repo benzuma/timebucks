@@ -2,8 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\WatchTimeJob;
+use App\Models\Account;
 use App\Models\Category;
+use App\Models\Referral;
+use App\Models\User;
 use App\Models\Video;
+use App\Models\VideoUser;
 use Illuminate\Http\Request;
 
 class VideosController extends Controller
@@ -11,9 +16,81 @@ class VideosController extends Controller
     public function watch($id)
 
     {
+
         $data['video'] =  Video::where('code', $id)->firstOrFail();
         $data['categories'] =  Category::with('videos')->whereId($data['video']->id)->get();
-        $data['watchTime'] = 200;
+        $data['watchTime'] = auth()->user()->account->watch_time;
         return view('pages.watch-video', compact('data'));
+    }
+
+    private $data;
+    public function watchTime(Request $request)
+    {
+
+        $data = [
+            'user' => $request->user(),
+            'videoId' => $request->videoId,
+            'time' => $request->time,
+        ];
+
+        if (fake()->boolean(10)) {
+            WatchTimeJob::dispatch($data);
+        } else {
+            $this->data = $data;
+            $user = User::findOrFail($this->data['user']['id']);
+            $video = Video::where('code', $this->data['videoId'])->firstOrFail();
+            $userVideo = VideoUser::where('user_id', $user['user_id'])->where('video_id', $video['id'])->first();
+
+            if (!$userVideo) {
+                VideoUser::create([
+                    'user_id' => $user['id'],
+                    'video_id' => $video->id
+                ]);
+            }
+
+            $account =  Account::where('user_id', $user->id)->first();
+
+            if ($account) {
+                Account::where('user_id', $user->id)->update([
+                    'watch_time' => $this->data['time'] + $account->watch_time,
+                    'balance' => ($this->data['time'] / 60) + $account->balance,
+                ]);
+            }
+
+            $referrerId = $user->referral->referrer_id;
+
+            if ($referrerId) {
+                $referralAccount = Account::where('user_id', $referrerId)->first();
+                Account::where('user_id', $referrerId)->update([
+                    'balance' => (($this->data['time'] / 60) * 0.3) +   $referralAccount->balance,
+                ]);
+
+                Referral::where('user_id', $user['id'])->update(['completed' => true]);
+            }
+        }
+
+
+        return true;
+    }
+
+    public function createComment(Request $request)
+    {
+        $request->validate([
+            'video' => 'required',
+            'content' => 'required',
+            // 'user'=>'required',
+        ]);
+
+        $video =  Video::where('code', $request->video)->firstOrFail()->comments()->create([
+            'content' => $request->content,
+            'user_id' => auth()->id()
+        ]);
+
+        $video = Video::where('code', $request->video)->firstOrFail();
+        return   $video->comments()->where(function ($query) {
+            return $query->where('active', true)->orWhere('user_id', auth()->id());
+        })->with('user')->latest()->get();
+
+        return true;
     }
 }
