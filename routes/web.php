@@ -25,6 +25,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/withdraw-membership', [WithdrawController::class, 'withdrawalMembership'])->name('withdraw-membership');
     Route::get('/withdrawal-information-and-approval', [WithdrawController::class, 'withdrawalInformationAndApproval'])->name('withdrawal-information-and-approval');
 
+
+
+    Route::post('/watch-time', [VideosController::class, 'watchTime']);
+
+
     Route::get('/plan-purchase-invoice', [PaymentController::class, 'planPurchaseInvoice'])->name('plan-purchase-invoice-view');
     Route::get('/countries', CountryHelper::class);
 
