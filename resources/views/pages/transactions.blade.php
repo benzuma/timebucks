@@ -16,10 +16,10 @@
                         <div>$ {{ number_format($transaction->amount, 2) }} </div>
                     </div>
                 </div>
-                <div class="inline-flex w-full  justify-between ">
+                {{-- <div class="inline-flex w-full  justify-between ">
                     <div>account</div>
                     <div>00775555</div>
-                </div>
+                </div> --}}
                 <div class="inline-flex w-full  justify-between ">
                     <div>ID</div>
                     <div>{{ $transaction->fake_id }}</div>
@@ -30,7 +30,7 @@
                         <div> {{ $transaction->date }} </div>
                     </div>
                     <div class="inline-flex w-full  justify-between  text-gray-600 text-xs">
-                        <div>method</div>
+                        <div>Method</div>
                         <div> {{ $transaction->method }} </div>
                     </div>
                 </div>
