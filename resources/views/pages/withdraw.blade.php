@@ -223,6 +223,11 @@
 
 
                 </div>
+                <div>
+
+                    <div class="font-semibold text-sm">INSTRUCTIONS</div>
+                    <div class=" text-xs" x-html="selectedPaymentMethod.instructions"></div>
+                </div>
             </div>
 
             <div class="inline-flex justify-between  items-center w-full pt-10">
