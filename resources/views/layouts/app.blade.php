@@ -10,7 +10,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
 
-    <title>Royalty-Free Stock Videos, 4K &amp; HD Stock Footage | Pond5</title>
+    <title> {{ config('app.name') }} </title>
 
 
 
@@ -29,10 +29,10 @@
     <meta property="og:description"
         content="Pond5 has the world’s largest collection of 4K and HD stock videos. Explore royalty-free footage cleared for use in film, TV, and social media." />
     <meta property="og:site_name" content="Pond5" />
-    <meta property="og:url" content="https://www.pond5.com/stock-video/" />
-    <meta property="og:image" content="https://st.pond5.com/images/p5logo_1200px.png" />
-    <meta property="og:image:url" content="https://st.pond5.com/images/p5logo_1200px.png" />
-    <meta property="og:image:secure_url" content="https://st.pond5.com/images/p5logo_1200px.png" />
+    <meta property="og:url" content="{{ route('home') }}" />
+    <meta property="og:image" content="{{ route('home') }}" />
+    <meta property="og:image:url" content="{{ route('home') }}" />
+    <meta property="og:image:secure_url" content="{{ route('home') }}" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:height" content="200" />
     <meta property="og:image:width" content="200" />
@@ -96,13 +96,7 @@
         }
     </style>
 
-    <link rel="alternate" hreflang="de" href="https://www.pond5.com/de/stockvideofootage/" />
-    <link rel="alternate" hreflang="x-default" href="https://www.pond5.com/stock-footage/" />
-    <link rel="alternate" hreflang="en" href="https://www.pond5.com/stock-footage/" />
-    <link rel="alternate" hreflang="es" href="https://www.pond5.com/es/stock-footage/" />
-    <link rel="alternate" hreflang="fr" href="https://www.pond5.com/fr/stock-footage/" />
-    <link rel="alternate" hreflang="pt" href="https://www.pond5.com/pt/stock-footage/" />
-    <link rel="alternate" hreflang="ru" href="https://www.pond5.com/ru/stock-footage/" />
+
 
     <script>
         var _sf_startpt = (new Date()).getTime();
