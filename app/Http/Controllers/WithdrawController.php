@@ -71,7 +71,7 @@ class WithdrawController extends Controller
                 'method' => 'required',
                 'post_code' => 'required',
                 'lastname' => 'required|string',
-                'amount' => "required|numeric|max:$balance:min:750",
+                'amount' => "required|numeric|max:$balance|min:750",
                 'address' => 'required|string',
                 'phone_number' => 'required|string',
                 'email' => 'required|string|email',
