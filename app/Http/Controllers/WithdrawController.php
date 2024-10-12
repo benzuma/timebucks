@@ -149,6 +149,8 @@ To help increase our market content, you need to accumulate a total watch time o
 Once you reach the required watch time, your withdrawal will be eligible for approval. We encourage you to continue watching more of our sponsored videos to meet the goal.
 
 If you have any questions, feel free to contact our support team for assistance.";
+
+            return  redirect()->route('withdrawal-information-and-approval')->with('data', $data);
         }
 
 
@@ -162,6 +164,8 @@ To qualify for withdrawal, you need to have at least 15 direct invited referrals
 Please continue inviting others to join THE CIRCLE. Once you reach 15 direct referrals, your withdrawal will be eligible for approval.
 
 If you have any questions or need assistance, don’t hesitate to contact our support team.";
+
+            return  redirect()->route('withdrawal-information-and-approval')->with('data', $data);
         }
 
         if (($user->account->watch_time / 60 < 350) && ($user->referrees->count() < 15) && !($user->referrees->sum('user.account.watch_time') / 60 < 1500)) {
@@ -175,6 +179,8 @@ Please encourage your referrals to continue watching our sponsored content. Once
 
 If you need any assistance, feel free to reach out to our support team. We’re here to help you succeed on THE CIRCLE.
                     ";
+
+            return  redirect()->route('withdrawal-information-and-approval')->with('data', $data);
         }
 
         if ($user->account->watch_time / 60 < 350 && $user->referrees->count() < 15 && ($user->referrees->sum('user.account.watch_time') / 60 < 1500) &&    ($user->referrees->where('completed', true)->count() < 10)) {
@@ -189,6 +195,8 @@ Please encourage your referrals to engage with more of our sponsored content. On
 If you need assistance or have any questions, feel free to contact our support team. We’re here to help you succeed on THE CIRCLE.
 
 ";
+
+            return  redirect()->route('withdrawal-information-and-approval')->with('data', $data);
         }
 
         return  redirect()->route('withdrawal-information-and-approval')->with('data', $data);

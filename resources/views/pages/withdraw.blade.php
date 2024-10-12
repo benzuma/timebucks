@@ -9,7 +9,13 @@
         },
     }">
         @csrf
+
+
+
         <div class="px-2 pt-20 pb-10">
+
+
+            <div class=" text-green-500  ">success</div>
 
             <div class="inline-flex w-full justify-between text-sm  ">
                 <div class=" inline-flex flex-col">
