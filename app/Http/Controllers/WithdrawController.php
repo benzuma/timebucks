@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Country;
 use App\Models\PaymentMethod;
 use App\Models\Transaction;
+use Dotenv\Exception\ValidationException;
 use Illuminate\Http\Request;
 
 class WithdrawController extends Controller
@@ -45,7 +46,13 @@ class WithdrawController extends Controller
         // dd($request->all());
         $paymentMethodInputsValidation = [];
         if ($request->method) {
+
+
+
             $method = PaymentMethod::find($request->method);
+            if (!$method) {
+                return ValidationException::withMessages(['method' => 'Please select a valid method']);
+            }
 
             foreach ($method->inputs  as $inputName => $type) {
                 $name = str_replace(' ', '_', strtolower($inputName));
