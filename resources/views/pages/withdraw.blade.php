@@ -180,7 +180,7 @@
                         {{-- @foreach ($data['paymentMethods'] as $item) --}}
                         <template x-for="item,index  in data['paymentMethods']" :key="index">
 
-                            <div>
+                            <div class=" inline-flex items-center gap-x-2">
                                 <input @click="selectedPaymentMethod = item" type="radio" :value="item.id"
                                     :checked="selectedPaymentMethod.id == item.id" name="method" id="">
                                 <label x-text="item.name" for="method">
