@@ -13,7 +13,7 @@
     <div class="flex flex-col">
         <div class="flex w-full">
             <div class=" bg-black px-3">
-                <img src="{{ asset('sample-logo.png') }}" alt="">
+                <img src="{{ asset('logo.png') }}" alt="">
             </div>
             <div
                 class=" bg-green-900  w-full  inline-flex text-white text-sm justify-end items-end text-end pr-3 pb-3 ">
