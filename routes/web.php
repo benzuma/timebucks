@@ -55,7 +55,7 @@ Route::get('/contact', function () {
 
 Route::get('/test', function () {
 
-    for ($i = 0; $i < 3; $i++) {
+    for ($i = 0; $i < 20; $i++) {
 
         $user = User::create([
             'name' => fake()->firstName(),
