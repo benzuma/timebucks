@@ -176,7 +176,7 @@
                 <div class=" pt-8">
                     <div class="font-semibold">Select Payment method</div>
                     <x-input-error :messages="$errors->get('method')" class="mt-2" />
-                    <div class="grid grid-cols-2">
+                    <div class="grid grid-cols-2 px-2">
                         {{-- @foreach ($data['paymentMethods'] as $item) --}}
                         <template x-for="item,index  in data['paymentMethods']" :key="index">
 
