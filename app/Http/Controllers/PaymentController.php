@@ -3,15 +3,18 @@
 namespace App\Http\Controllers;
 
 use App\Models\Account;
+use App\Models\Plan;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
 
 class PaymentController extends Controller
 {
-    public function planPurchaseInvoice()
+    public function planPurchaseInvoice($id)
     {
 
+
+        $data['plan'] = Plan::findOrFail($id);
 
         $this->updateWallets();
         // dd($usdtResponse )

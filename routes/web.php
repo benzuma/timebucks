@@ -32,7 +32,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/watch-time', [VideosController::class, 'watchTime']);
 
 
-    Route::get('/plan-purchase-invoice', [PaymentController::class, 'planPurchaseInvoice'])->name('plan-purchase-invoice-view');
+    Route::get('/plan-purchase-invoice/{id}', [PaymentController::class, 'planPurchaseInvoice'])->name('plan-purchase-invoice-view');
     Route::get('/countries', CountryHelper::class);
 
     Route::get('/friends', [TeamController::class, 'index'])->name('team');
