@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Country;
 use App\Models\PaymentMethod;
+use App\Models\Plan;
 use App\Models\Transaction;
 // use Dotenv\Exception\ValidationException;
 use Illuminate\Http\Request;
@@ -36,7 +37,11 @@ class WithdrawController extends Controller
 
     public function withdrawalMembership()
     {
-        return view('pages.withdrawal-class-and-membership');
+        $data['user'] = auth()->user();
+
+        $data['plans'] = Plan::orderBy('amount', 'asc')->get();
+        $data['totalWithdrawal'] = $data['user']->transactions->where('type', Transaction::WITHDRAW)->sum('amount');
+        return view('pages.withdrawal-class-and-membership', compact('data'));
     }
 
     public function submitWithdrawal(Request $request)

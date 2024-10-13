@@ -76,7 +76,7 @@
             <div></div>
             <div class="text-right">
                 <p class="text-lg font-bold">Total withdrawal:</p>
-                <p class="text-2xl font-extrabold">20,000</p>
+                <p class="text-2xl font-extrabold"> ${{ number_format($data['totalWithdrawal'], 2) }} </p>
             </div>
         </div>
 
@@ -84,7 +84,7 @@
         <div class="mt-6">
             <p class="text-sm font-bold">Subject: Upgrade Your Membership for Enhanced Services</p>
 
-            <div class=" pt-3">Dear [Customer's Name],</div>
+            <div class=" pt-3">Dear {{ $data['user']->name }},</div>
 
             <div class="inline-flex flex-col gap-y-3 text-xs">
                 <div>We hope this message finds you well. As you continue your journey with us, we want to ensure you
@@ -96,41 +96,14 @@
                     transaction processing and access to priority customer support. We offer thefollowing membership
                     options, each tailored to meet your specific needs:</div>
 
-                <div>
 
-                    <span class="font-bold text-sm">
+                @foreach ($data['plans'] as $item)
+                    <a href="" class=" text-black">
+                        <div>{!! $item->specs !!}</div>
+                    </a>
+                @endforeach
 
-                        Class A: With a one-time activation fee of $50,
-                    </span>
-                    you can withdraw up to $1,000 per month. Your
-                    withdrawals will be processed within 24 hours, and you will have accesstoourstandard customer
-                    support.
-                </div>
 
-                <div>
-                    <span class="font-bold text-sm">
-                        Class B: For a fee of $150,
-                    </span>
-                    this class allows withdrawals up to $5,000 monthly, with 24-hour
-                    priority processing. You will also gain access to our live chat support for fasterassistance
-                </div>
-
-                <div>
-                    <span class="font-bold text-sm">
-                        Class C: Available for $250,
-                    </span>
-                    this premium membership offers withdrawals up to $10,000 monthly with
-                    12-hour expedited processing and a dedicated customer supportspecialist for personalized help.
-                </div>
-
-                <div>
-                    <span class="font-bold text-sm">
-                        Class D: At $450,
-                    </span>
-                    this VIP membership provides instant transaction processing, unlimited withdrawal
-                    access, and a personal account manager. As a VIP member, youwill alsohave early access to new
-                    features and exclusive services.
-                </div>
 
                 <div>By selecting the membership class that best suits your needs, you will ensure seamless account
                     operations and enjoy a smoother experienc</div>
