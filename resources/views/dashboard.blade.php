@@ -141,7 +141,15 @@
                         </div>
                         <div class=" flex-col inline-flex text-sm ">
                             <div>$ {{ number_format($transaction->amount, 2) }}</div>
-                            {{-- <div class=" text-xs">07:00 PM</div> --}}
+                            <div class=" text-xs">
+
+
+                                <span class="text-xs">
+
+                                    ({{ number_format($transaction->amount * $data['userConversionRate'], 2) }}
+                                    {{ $data['userCurrency'] }})
+                                </span>
+                            </div>
                         </div>
                         <div class=" flex-col inline-flex text-sm ">
                             <button class=" p-1 text-xs  rounded-full" style="background: #a5a8f1">
