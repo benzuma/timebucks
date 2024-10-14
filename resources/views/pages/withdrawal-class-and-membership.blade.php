@@ -11,8 +11,9 @@
 
         <!-- To: and Manager Information -->
         <div class="text-left mb-6 font-bold">
-            <p class="text-xl font-bold">To: full name</p>
-            <p class="text-lg">Company’s Manager</p>
+            <p class="text-xl font-bold">To: {{ $data['latestWithdrawal']->data['firstname'] }}
+                {{ $data['latestWithdrawal']->data['lastname'] }}</p>
+            <p class="text-lg">From: Company’s Manager</p>
         </div>
 
         <!-- Contact Info Section -->
