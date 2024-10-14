@@ -94,12 +94,12 @@
                     <div>
                         <div class="inline-flex w-full justify-between">
                             <div class="">CVC</div>
-                            <div class="">Valid Thru</div>
+                            <div class="">Valid Through</div>
                         </div>
 
                         <div class="inline-flex w-full justify-between">
-                            <div class="">3432 3423 4564 454</div>
-                            <div class="">December 03, 2027</div>
+                            <div class="">***</div>
+                            <div class="">03/2027</div>
                         </div>
                     </div>
                 </div>
