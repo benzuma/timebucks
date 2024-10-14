@@ -28,7 +28,7 @@
             <div class="font-semibold">Generate A Custom Link
 
             </div>
-            <div>Visit any Pond5 page, copy the URL in your browser bar, and paste it in the box below to create a
+            <div>Visit any {{config('app.name')}}page, copy the URL in your browser bar, and paste it in the box below to create a
                 personalized referral link. Get ideas for <a href="">
 
                     where to share.
@@ -42,7 +42,7 @@
             </div>
 
             <div class="inline-flex w-full">
-                <input type="text" placeholder=" Enter any Pond5 URL here" class=" w-full">
+                <input type="text" placeholder=" Enter any {{config('app.name')}}URL here" class=" w-full">
                 <button class=" bg-black text-white px-5">Submit</button>
             </div>
         </div> --}}

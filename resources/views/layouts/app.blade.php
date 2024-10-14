@@ -15,7 +15,7 @@
 
 
     <meta name="description"
-        content="Pond5 has the world’s largest collection of 4K and HD stock videos. Explore royalty-free footage cleared for use in film, TV, and social media.">
+        content="{{ config('app.name') }}has the world’s largest collection of 4K and HD stock videos. Explore royalty-free footage cleared for use in film, TV, and social media.">
 
 
 
@@ -27,7 +27,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Royalty-Free Stock Videos, 4K &amp; HD Stock Footage | Pond5" />
     <meta property="og:description"
-        content="Pond5 has the world’s largest collection of 4K and HD stock videos. Explore royalty-free footage cleared for use in film, TV, and social media." />
+        content="{{ config('app.name') }}has the world’s largest collection of 4K and HD stock videos. Explore royalty-free footage cleared for use in film, TV, and social media." />
     <meta property="og:site_name" content="Pond5" />
     <meta property="og:url" content="https://www.pond5.com/stock-video/" />
     <meta property="og:image" content="https://st.pond5.com/images/p5logo_1200px.png" />
@@ -36,19 +36,19 @@
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:height" content="200" />
     <meta property="og:image:width" content="200" />
-    <meta property="og:image:alt" content="Logo for Pond5 Stock Video Site" />
+    <meta property="og:image:alt" content="Logo for {{ config('app.name') }}Stock Video Site" />
     <meta property="twitter:card" content="summary" />
     <meta property="twitter:site" content="@Pond5" />
     <meta property="twitter:title" content="Royalty-Free Stock Videos, 4K &amp; HD Stock Footage | Pond5" />
     <meta property="twitter:description"
-        content="Pond5 has the world’s largest collection of 4K and HD stock videos. Explore royalty-free footage cleared for use in film, TV, and social media." />
+        content="{{ config('app.name') }}has the world’s largest collection of 4K and HD stock videos. Explore royalty-free footage cleared for use in film, TV, and social media." />
     <meta name="sailthru.title" content="Royalty-Free Stock Videos, 4K &amp; HD Stock Footage | Pond5" />
 
     <meta property="fb:app_id" content="242423962451250" />
 
 
     <meta name="sailthru.description"
-        content="Pond5 has the world’s largest collection of 4K and HD stock videos. Explore royalty-free footage cleared for use in film, TV, and social media." />
+        content="{{ config('app.name') }}has the world’s largest collection of 4K and HD stock videos. Explore royalty-free footage cleared for use in film, TV, and social media." />
 
     <script>
         window.ddjskey = '20C88B2BC78C721B76E00CD0FD65F0';
@@ -145,7 +145,7 @@
 <body class="Site Site:dsktp js-siteBody  has-headerSearchHidden js-isDSM">
 
     <button class="ZendeskButton">
-        <span class="u-isHiddenVisually">Chat with Pond5 support</span>
+        <span class="u-isHiddenVisually">Chat with {{ config('app.name') }}support</span>
         <div class="ZendeskButton-wrapper">
             <svg class="ZendeskButton-svg" width="24px" height="24px" viewBox="0 0 24 24"
                 xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">

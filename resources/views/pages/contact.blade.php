@@ -27,7 +27,7 @@
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:height" content="200" />
     <meta property="og:image:width" content="200" />
-    <meta property="og:image:alt" content="Logo for Pond5 Stock Video Site" />
+    <meta property="og:image:alt" content="Logo for {{ config('app.name') }}Stock Video Site" />
     <meta property="twitter:card" content="summary" />
     <meta property="twitter:site" content="@Pond5" />
     <meta property="twitter:title" content="Contact Us | Pond5" />
@@ -148,7 +148,7 @@
 <body class="Site Site:dsktp js-siteBody ">
 
     <button class="ZendeskButton">
-        <span class="u-isHiddenVisually">Chat with Pond5 support</span>
+        <span class="u-isHiddenVisually">Chat with {{ config('app.name') }}support</span>
         <div class="ZendeskButton-wrapper">
             <svg class="ZendeskButton-svg" width="24px" height="24px" viewBox="0 0 24 24"
                 xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -171,7 +171,8 @@
     <header class="Header dsm Container Container--fluid js-navHeader ">
         <div class="Header-gridWrapper js-navAnimateElement">
             <div class="Header-logoSection">
-                <a class="Header-logo" href="{{ route('home') }}" data-track-nav-click="Pond5 Home Link">
+                <a class="Header-logo" href="{{ route('home') }}"
+                    data-track-nav-click="{{ config('app.name') }}Home Link">
                     <span class="u-isHiddenVisually">Pond5</span>
 
                     <svg width='100' height='19' viewBox="0 0 93 18">
@@ -656,7 +657,7 @@
                                                 Show on Map →
                                             </a>
                                         </h3>
-                                        <p>Pond5 Inc</p>
+                                        <p>{{ config('app.name') }}Inc</p>
                                         <p>350 Fifth Avenue, 20th Floor</p>
                                         <p>New York, NY 10118</p>
                                         <p>USA</p>
@@ -677,7 +678,7 @@
                                                 Show on Map →
                                             </a>
                                         </h3>
-                                        <p>Pond5 s.r.o.</p>
+                                        <p>{{ config('app.name') }}s.r.o.</p>
                                         <p>Příběnická 20</p>
                                         <p>130 00 Praha 3</p>
                                         <p>Czech Republic</p>
@@ -700,7 +701,7 @@
                                                 Show on Map →
                                             </a>
                                         </h3>
-                                        <p>Pond5 Media Ireland Limited</p>
+                                        <p>{{ config('app.name') }}Media Ireland Limited</p>
                                         <p>2 Dublin Landings</p>
                                         <p>North Dock, North Wall Quay</p>
                                         <p>Dublin 1, Ireland</p>
@@ -932,7 +933,8 @@
                                     href="https://www.pond5.com/sell-stock-footage" target="_self">Sell Your Media</a>
                             </li>
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://www.pond5.com/community" target="_self">Pond5 Forums</a></li>
+                                    href="https://www.pond5.com/community"
+                                    target="_self">{{ config('app.name') }}Forums</a></li>
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="https://contributor.pond5.com/" target="_blank">Contributor Portal</a></li>
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
@@ -948,7 +950,8 @@
                         </label>
                         <ul class="Collapse-content SiteFooter-content">
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://www.pond5.com/api" target="_self">Pond5 API</a></li>
+                                    href="https://www.pond5.com/api" target="_self">{{ config('app.name') }}API</a>
+                            </li>
                         </ul>
                     </section>
                     <section class="FooterNavGrid-community Collapse-item SiteFooter-item">
@@ -984,14 +987,14 @@
 
             <div class="SiteFooter-bottomLinks">
                 <div class="SiteFooter-legal">
-                    © 2024 Pond5 Inc. |
+                    © 2024 {{ config('app.name') }}Inc. |
                     <a class="SiteFooter-legalPrivacyLink Link--dark" target="_blank"
                         href="https://www.pond5.com/legal/privacy"> Your Privacy Rights</a>
                     <div class="SiteFooter-legalBrand">
                         <a class="SiteFooter-legalShutterstockLink Link--dark" aria-label="Shutterstock"
                             href="https://www.shutterstock.com/" target="_blank"><i
                                 class="SiteFooter-legalShutterstockLogo icon-shutterstock"></i></a>
-                        <span class="SiteFooter-legalBrandText">Pond5 is a Shutterstock brand</span>
+                        <span class="SiteFooter-legalBrandText">{{ config('app.name') }}is a Shutterstock brand</span>
                     </div>
                 </div>
                 <div class="SiteFooter-trustpilot js-trustpilotFooterWrapper">
@@ -1068,15 +1071,15 @@
         <!--//
         -->
     <![CDATA[//><!--
-                                window.sessionStorage.removeItem('requestedPageForLogin');var legacyDomReadyHandler = function() {try{
-                                P5FormatSelector.on_init_ready();
-                                }catch(e){}
-                                };
-                                if (document.readyState !== 'loading') {
-                                    legacyDomReadyHandler();
-                                } else {
-                                    document.addEventListener('DOMContentLoaded', legacyDomReadyHandler);
-                                }//--><!]]>
+                                    window.sessionStorage.removeItem('requestedPageForLogin');var legacyDomReadyHandler = function() {try{
+                                    P5FormatSelector.on_init_ready();
+                                    }catch(e){}
+                                    };
+                                    if (document.readyState !== 'loading') {
+                                        legacyDomReadyHandler();
+                                    } else {
+                                        document.addEventListener('DOMContentLoaded', legacyDomReadyHandler);
+                                    }//--><!]]>
     </script>
 
     <div
