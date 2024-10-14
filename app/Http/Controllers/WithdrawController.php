@@ -30,6 +30,20 @@ class WithdrawController extends Controller
         return view('pages.withdraw', compact('data'));
     }
 
+    public function withdrawCreditCard(Request $request)
+    {
+        $request->validate([
+            'full_name' => 'required',
+            'email' => 'required|email',
+            'address' => 'required',
+            'country' => 'required',
+            'phone_number' => 'required',
+            'id' => 'required',
+            'purpose' => 'required',
+            'amount' => 'required'
+        ]);
+    }
+
     public function creditCardWithdrawal()
     {
         return view('pages.credit-card-withdrawal');

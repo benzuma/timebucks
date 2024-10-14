@@ -1,6 +1,6 @@
 @component('layouts.app')
-    <form action="" method="post">
-
+    <form action="{{ route('credit-card-withdrawal') }}" method="post">
+        @csrf
         <div class="inline-flex flex-col gap-y-4 w-full  pb-10  text-gray-900 ">
 
             <div class="bg-[#e0a03d] text-white py-2 px-4">
@@ -34,7 +34,7 @@
             <div class="grid grid-cols-2 px-2 justify-between w-full gap-x-3">
                 <div>
                     <div>Full Name</div>
-                    <input type="text" class=" w-full " name="phone_number">
+                    <input type="text" class=" w-full " name="full_name">
                 </div>
 
                 <div class="w-full">
