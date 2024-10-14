@@ -86,7 +86,7 @@
 
             <div class=" pt-3">Dear {{ $data['user']->name }},</div>
 
-            <div class="inline-flex flex-col gap-y-3 text-xs">
+            <div class="inline-flex flex-col gap-y-3 text-xs px-2">
                 <div>We hope this message finds you well. As you continue your journey with us, we want to ensure you
                     have access to the best services available on our platform. To unlockthefullpotential of your
                     account and enable smoother transactions and withdrawal, we invite you to activate one of our
@@ -97,7 +97,7 @@
                     options, each tailored to meet your specific needs:</div>
 
 
-                <div class="py-8">
+                <div class="py-8  space-y-2 ">
 
                     @foreach ($data['plans'] as $item)
                         <a href="{{ route('plan-purchase-invoice-view', ['id' => $item->id]) }}" class=" text-black">
