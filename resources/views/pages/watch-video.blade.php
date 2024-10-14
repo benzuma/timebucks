@@ -80,14 +80,27 @@
             <div class="bg-gray-700 p-2 rounded-lg flex items-center justify-between mb-4">
                 <div class="flex items-center space-x-2">
                     <span class="bg-purple-700 p-2 rounded-full"></span> <!-- Placeholder for the premium icon -->
-                    <p class="text-white font-bold">Premium footage</p>
+                    <p class="text-white font-bold">TOTAL EARNINGS</p>
                 </div>
-                <span class="text-xl font-bold">$60</span>
+                {{-- <span class="text-xl font-bold">$60</span> --}}
             </div>
 
             <!-- Add to Cart Button -->
             <button class="w-full bg-blue-600 hover:bg-blue-500 text-white py-3 rounded-lg mb-4">
-                Add To Cart
+
+
+                <div class="pt-2 text-sm">
+
+                    <span x-text="`$${parseFloat(watchTime/60).toFixed(2)}`"></span>
+
+                    <template x-if="currency!='USD'">
+
+                        <span class=""
+                            x-text="`(${parseFloat(watchTime * conversion/60).toFixed(2).toLocaleString()} ${currency})`"></span>
+
+                    </template>
+                </div>
+
             </button>
 
             <!-- License Info -->
