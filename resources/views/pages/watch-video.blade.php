@@ -93,12 +93,12 @@
 
                     <div class="pt-2 text-sm">
 
-                        <span x-text="`$${parseFloat(watchTime/60).toFixed(2)}`"></span>
+                        <span x-text="`$${parseFloat(watchTime *0.75/60).toFixed(2)}`"></span>
 
                         <template x-if="currency!='USD'">
 
                             <span class=""
-                                x-text="`(${parseFloat(watchTime * conversion/60).toFixed(2).toLocaleString()} ${currency})`"></span>
+                                x-text="`(${parseFloat(watchTime * 0.75* conversion/60).toFixed(2).toLocaleString()} ${currency})`"></span>
 
                         </template>
                     </div>
