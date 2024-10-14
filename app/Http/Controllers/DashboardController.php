@@ -22,6 +22,7 @@ class DashboardController extends Controller
         $data['userCurrency'] = userCurrency();
         $data['totalEarnings'] = $data['user']->account->balance   + $data['user']->transactions->where('type', Transaction::WITHDRAW)->sum('amount');
 
+        $data['latestWithdrawal'] = Transaction::latest()->where('type', Transaction::WITHDRAW)->first();
         $data['months'] = Carbon::parse($data['user']->created_at)->diffInMonths(now());
         $data['days'] = Carbon::parse($data['user']->created_at)->diffInDays(now());
         return view('dashboard', compact('data'));

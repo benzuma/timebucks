@@ -53,12 +53,14 @@
                     <div class=" inline-flex flex-col">
                         <div class="inline-flex gap-x-2">
                             <div class="text-gray-300">Joined</div>
-                            <div>April 2nd, 2024</div>
+                            <div> {{ Carbon\Carbon::parse(auth()->user()->created_at)->format('F jS, Y') }} </div>
                         </div>
 
                         <div class="inline-flex gap-x-2">
                             <div class="text-gray-300">Last withdrawal</div>
-                            <div>April 2nd, 2024</div>
+                            <div>
+                                {{ $data['latestWithdrawal'] ? Carbon\Carbon::parse($data['latestWithdrawal']->created_at)->format('F jS, Y') : '' }}
+                            </div>
                         </div>
                     </div>
 
