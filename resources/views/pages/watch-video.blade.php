@@ -63,7 +63,7 @@
                         <input type="radio" name="resolution" class="text-blue-500" checked>
                         <span class="text-white">HD</span>
                     </div>
-                    <p class="text-sm text-gray-400">1920 x 1080 / mov / 4.9MB / H.264</p>
+                    <p class="text-sm text-gray-400">1920 x 1080 </p>
                 </div>
 
                 <!-- 4K Option -->
@@ -72,7 +72,7 @@
                         <input type="radio" name="resolution" class="text-blue-500">
                         <span class="text-white">4K</span>
                     </div>
-                    <p class="text-sm text-gray-400">3840 x 2160 / mov / 138.8MB / H.264</p>
+                    <p class="text-sm text-gray-400">3840 x 2160 </p>
                 </div>
             </div>
 
@@ -80,7 +80,7 @@
             <div class="bg-gray-700 p-2 rounded-lg flex items-center justify-between mb-4">
                 <div class="flex items-center space-x-2">
                     <span class="bg-purple-700 p-2 rounded-full"></span> <!-- Placeholder for the premium icon -->
-                    <p class="text-white font-bold">TOTAL EARNINGS</p>
+                    <p class="text-white font-bold">TOTAL LIVE EARNINGS</p>
                 </div>
                 {{-- <span class="text-xl font-bold">$60</span> --}}
             </div>
