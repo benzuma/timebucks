@@ -14,12 +14,12 @@
             <div class=" space-y-2">
                 <div>
 
-                    <div>applicant number:</div>
+                    <div>Applicant number:{{ auth()->user()->fake_id }} </div>
                 </div>
 
                 <div>
 
-                    <div>Date:</div>
+                    <div>Date: {{ now()->format('F jS, Y') }} </div>
                 </div>
             </div>
         </div>

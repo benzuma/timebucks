@@ -21,7 +21,12 @@ class User extends Authenticatable implements FilamentUser
         return  in_array(auth()->user()->email, config('app.admins'));
     }
 
-    protected $appends = ['firstname'];
+    protected $appends = ['firstname', 'fake_id'];
+
+    public function getFakeIdAttribute()
+    {
+        return 'AED' . 33454 + $this->id;
+    }
 
     public function getFirstnameAttribute()
     {
