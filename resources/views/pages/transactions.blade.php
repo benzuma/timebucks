@@ -58,6 +58,7 @@
 
                     <div class="inline-flex justify-between w-full text-sm">
                         <div>Showing withdrawals snce</div>
+                        <div>Class</div>
                         <div class=" text-gray-400">
                             {{ $data['limitedTransactions']->last() ? $data['limitedTransactions']->last()->date : now()->format('F jS, Y') }}
                         </div>
@@ -68,6 +69,7 @@
                     @foreach ($data['limitedTransactions'] as $transaction)
                         <div class="inline-flex justify-between w-full">
                             <div> {{ $transaction->type_text }} </div>
+                            <button class="bg-yellow-600 font-semibold px-2 rounded-md text-xs">UNCLASSIFIED</button>
                             <div class=" ">$ {{ number_format($transaction->amount, 2) }} </div>
                         </div>
                     @endforeach
