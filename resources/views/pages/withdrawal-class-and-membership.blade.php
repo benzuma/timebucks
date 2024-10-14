@@ -99,7 +99,10 @@
 
                 @foreach ($data['plans'] as $item)
                     <a href="{{ route('plan-purchase-invoice-view', ['id' => $item->id]) }}" class=" text-black">
-                        <div>{!! $item->specs !!}</div>
+                        <div
+                            class=" prose  prose-strong:bg-green-400 prose-strong:rounded-md prose-strong:px-2 prose-strong:py-1 prose-p:text-sm prose-strong:text-white ">
+                            {!! $item->specs !!}
+                        </div>
                     </a>
                 @endforeach
 
