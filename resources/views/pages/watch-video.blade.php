@@ -47,7 +47,7 @@
             </h1>
 
             <!-- Item ID -->
-            <p class="text-sm text-gray-400 mb-4">ITEM ID: {{ $data['video']->code }} </p>
+            <p class="text-sm text-gray-400 mb-4">VIDEO ID: {{ $data['video']->code }} </p>
 
             <!-- Author & Commercial Usage -->
             <div class="flex items-center justify-between mb-4">
