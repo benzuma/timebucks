@@ -47,12 +47,12 @@
             </h1>
 
             <!-- Item ID -->
-            <p class="text-sm text-gray-400 mb-4">ITEM ID: 156527865</p>
+            <p class="text-sm text-gray-400 mb-4">ITEM ID: {{ $data['video']->code }} </p>
 
             <!-- Author & Commercial Usage -->
             <div class="flex items-center justify-between mb-4">
-                <p class="text-sm text-gray-400">By: <span class="text-blue-400">zenstratuspremium</span></p>
-                <span class="text-gray-400 text-sm">Commercial Usage</span>
+                <p class="text-sm text-gray-400">By: <span class="text-blue-400"> {{ $data['video']->author }} </span></p>
+                {{-- <span class="text-gray-400 text-sm">Commercial Usage</span> --}}
             </div>
 
             <!-- Resolution Options -->
