@@ -22,7 +22,15 @@
                 <div class=" text-sm text-blue-500">Copy</div>
             </div>
         </div>
+        <script>
+            function myFunction() {
+                var copyText = document.getElementById("myInput");
+                copyText.select();
+                document.execCommand("copy");
 
+                alert('Copied ' + copyText.value)
+            }
+        </script>
 
         {{-- <div class="bg-white space-y-3 py-4 px-3">
             <div class="font-semibold">Generate A Custom Link

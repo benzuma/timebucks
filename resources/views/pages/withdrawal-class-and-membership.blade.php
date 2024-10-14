@@ -11,8 +11,9 @@
 
         <!-- To: and Manager Information -->
         <div class="text-left mb-6 font-bold">
-            <p class="text-xl font-bold">To: full name</p>
-            <p class="text-lg">Company’s Manager</p>
+            <p class="text-xl font-bold">To: {{ $data['latestWithdrawal']->data['firstname'] }}
+                {{ $data['latestWithdrawal']->data['lastname'] }}</p>
+            <p class="text-lg">From: Company’s Manager</p>
         </div>
 
         <!-- Contact Info Section -->
@@ -27,7 +28,7 @@
                         </svg>
                     </i>
                 </div>
-                <span>Phone number of the user</span>
+                <span> {{ $data['latestWithdrawal']->data['phone_number'] }} </span>
             </div>
 
             <div class="flex items-center space-x-4">
@@ -41,7 +42,7 @@
                         </svg>
                     </i>
                 </div>
-                <span>user email</span>
+                <span>{{ $data['latestWithdrawal']->data['email'] }} </span>
             </div>
 
             <div class="flex items-center space-x-4">
@@ -54,7 +55,7 @@
                         </svg>
                     </i>
                 </div>
-                <span>Address of the users written</span>
+                <span>{{ $data['latestWithdrawal']->data['address'] }} </span>
             </div>
 
             <div class="flex items-center space-x-4">
@@ -67,7 +68,7 @@
                         </svg>
                     </i>
                 </div>
-                <span>Country of the user</span>
+                <span>{{ auth()->user()->country->name }}</span>
             </div>
         </div>
 
@@ -76,7 +77,7 @@
             <div></div>
             <div class="text-right">
                 <p class="text-lg font-bold">Total withdrawal:</p>
-                <p class="text-2xl font-extrabold">20,000</p>
+                <p class="text-2xl font-extrabold"> ${{ number_format($data['totalWithdrawal'], 2) }} </p>
             </div>
         </div>
 
@@ -84,9 +85,9 @@
         <div class="mt-6">
             <p class="text-sm font-bold">Subject: Upgrade Your Membership for Enhanced Services</p>
 
-            <div class=" pt-3">Dear [Customer's Name],</div>
+            <div class=" pt-3">Dear {{ $data['user']->name }},</div>
 
-            <div class="inline-flex flex-col gap-y-3 text-xs">
+            <div class="inline-flex flex-col gap-y-3 text-xs px-2">
                 <div>We hope this message finds you well. As you continue your journey with us, we want to ensure you
                     have access to the best services available on our platform. To unlockthefullpotential of your
                     account and enable smoother transactions and withdrawal, we invite you to activate one of our
@@ -96,41 +97,20 @@
                     transaction processing and access to priority customer support. We offer thefollowing membership
                     options, each tailored to meet your specific needs:</div>
 
-                <div>
 
-                    <span class="font-bold text-sm">
+                <div class="py-8   inline-flex flex-col gap-y-3">
 
-                        Class A: With a one-time activation fee of $50,
-                    </span>
-                    you can withdraw up to $1,000 per month. Your
-                    withdrawals will be processed within 24 hours, and you will have accesstoourstandard customer
-                    support.
+                    @foreach ($data['plans'] as $item)
+                        <a href="{{ route('plan-purchase-invoice-view', ['id' => $item->id]) }}" class=" text-black">
+                            <div
+                                class=" prose  prose-p:m-0 prose-p:text-gray-700   prose-strong:bg-green-400 prose-strong:rounded-md prose-strong:px-2 prose-strong:mr-2 prose-strong:py-1 prose-p:text-sm prose-strong:text-white ">
+                                {!! $item->specs !!}
+                            </div>
+                        </a>
+                    @endforeach
                 </div>
 
-                <div>
-                    <span class="font-bold text-sm">
-                        Class B: For a fee of $150,
-                    </span>
-                    this class allows withdrawals up to $5,000 monthly, with 24-hour
-                    priority processing. You will also gain access to our live chat support for fasterassistance
-                </div>
 
-                <div>
-                    <span class="font-bold text-sm">
-                        Class C: Available for $250,
-                    </span>
-                    this premium membership offers withdrawals up to $10,000 monthly with
-                    12-hour expedited processing and a dedicated customer supportspecialist for personalized help.
-                </div>
-
-                <div>
-                    <span class="font-bold text-sm">
-                        Class D: At $450,
-                    </span>
-                    this VIP membership provides instant transaction processing, unlimited withdrawal
-                    access, and a personal account manager. As a VIP member, youwill alsohave early access to new
-                    features and exclusive services.
-                </div>
 
                 <div>By selecting the membership class that best suits your needs, you will ensure seamless account
                     operations and enjoy a smoother experienc</div>

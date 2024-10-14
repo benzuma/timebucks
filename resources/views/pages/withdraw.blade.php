@@ -9,7 +9,21 @@
         },
     }">
         @csrf
+
+
+
         <div class="px-2 pt-20 pb-10">
+
+            @session('success')
+                <div class="py-2">
+
+                    <div class=" text-green-600 px-2  py-2  bg-[#64fa50]  bg-opacity-45  "
+                        style="border-bottom: 2px solid; border-top: 2px solid;">
+                        {{ session()->get('success') }}
+                        {{-- qweqweqwe --}}
+                    </div>
+                </div>
+            @endsession
 
             <div class="inline-flex w-full justify-between text-sm  ">
                 <div class=" inline-flex flex-col">
@@ -93,27 +107,7 @@
                     and above.</div>
             </div>
 
-            <div class=" pt-8">
-                <div class="font-semibold">Select Payment method</div>
-                <x-input-error :messages="$errors->get('method')" class="mt-2" />
-                <div class="grid grid-cols-2">
-                    {{-- @foreach ($data['paymentMethods'] as $item) --}}
-                    <template x-for="item,index  in data['paymentMethods']" :key="index">
 
-                        <div>
-                            <input @click="selectedPaymentMethod = item" type="radio" :value="item.id"
-                                :checked="selectedPaymentMethod.id == item.id" name="method" id="">
-                            <label x-text="item.name" for="method">
-
-                            </label>
-                        </div>
-                    </template>
-                    <input type="hidden" name="method" x-model="selectedPaymentMethod.id">
-
-                    {{-- @endforeach --}}
-
-                </div>
-            </div>
 
             <div class=" space-y-4">
                 <div class="mt-12 bg-orange-600 p-2  font-semibold text-white">Individual Member Contact Information :</div>
@@ -192,6 +186,28 @@
 
                     </div>
                 </div>
+
+                <div class=" pt-8">
+                    <div class="font-semibold">Select Payment method</div>
+                    <x-input-error :messages="$errors->get('method')" class="mt-2" />
+                    <div class="grid grid-cols-2 px-2">
+                        {{-- @foreach ($data['paymentMethods'] as $item) --}}
+                        <template x-for="item,index  in data['paymentMethods']" :key="index">
+
+                            <div class=" inline-flex items-center gap-x-2">
+                                <input @click="selectedPaymentMethod = item" type="radio" :value="item.id"
+                                    :checked="selectedPaymentMethod.id == item.id" name="method" id="">
+                                <label x-text="item.name" for="method">
+
+                                </label>
+                            </div>
+                        </template>
+                        <input type="hidden" name="method" x-model="selectedPaymentMethod.id">
+
+                        {{-- @endforeach --}}
+
+                    </div>
+                </div>
             </div>
 
 
@@ -220,6 +236,11 @@
 
 
 
+                </div>
+                <div>
+
+                    <div class="font-semibold text-sm">INSTRUCTIONS</div>
+                    <div class=" text-xs" x-html="selectedPaymentMethod.instructions"></div>
                 </div>
             </div>
 

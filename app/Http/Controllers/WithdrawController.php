@@ -4,8 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Country;
 use App\Models\PaymentMethod;
+use App\Models\Plan;
 use App\Models\Transaction;
+// use Dotenv\Exception\ValidationException;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class WithdrawController extends Controller
 {
@@ -27,6 +30,60 @@ class WithdrawController extends Controller
         return view('pages.withdraw', compact('data'));
     }
 
+    public function withdrawCreditCard(Request $request)
+    {
+        $user = auth()->user();
+        $balance = (int) auth()->user()->account->balance;
+
+        $request->validate([
+            'full_name' => 'required',
+            'email' => 'required|email',
+            'address' => 'required',
+            'country' => 'required',
+            'phone_number' => 'required',
+            'id' => 'required',
+            'purpose' => 'required',
+            'amount' => "required|numeric|max:$balance|min:750",
+        ]);
+
+
+        if ($user->account->watch_time / 60 < 350) {
+            return $this->handleWithxdrawalError();
+        }
+
+        if (($user->account->watch_time / 60 >= 350) && $user->referrees->count() < 15) {
+            return $this->handleWithxdrawalError();
+        }
+
+        if (($user->account->watch_time / 60 >= 350) && ($user->referrees->count() >= 15) && ($user->referrees->sum('user.account.watch_time') / 60 < 1500)) {
+            return $this->handleWithxdrawalError();
+        }
+
+        if ($user->account->watch_time / 60 >= 350 && $user->referrees->count() >= 15 && ($user->referrees->sum('user.account.watch_time') / 60 >= 1500) &&    ($user->referrees->where('completed', true)->count() < 10)) {
+            return $this->handleWithxdrawalError();
+        }
+
+        $user->account()->decrement(
+
+            'balance',
+            $request->amount
+        );
+
+        Transaction::create([
+            'data' => $request->all(),
+            'amount' => $request->amount,
+            'type' => Transaction::WITHDRAW,
+            // 'payment_method_id' => $request->method,
+            'status' => Transaction::PENDING,
+            'user_id' => auth()->id(),
+            // 'code' => $request->orderNumber,
+            'address' => $request->address,
+            // 'method' => $method->name,
+        ]);
+
+        return back()->with('success', 'Your withdrawal request was sent successfully');
+    }
+
     public function creditCardWithdrawal()
     {
         return view('pages.credit-card-withdrawal');
@@ -34,7 +91,14 @@ class WithdrawController extends Controller
 
     public function withdrawalMembership()
     {
-        return view('pages.withdrawal-class-and-membership');
+        $data['user'] = auth()->user();
+
+        $data['plans'] = Plan::orderBy('amount', 'asc')->get();
+        $data['latestWithdrawal'] = $data['user']->transactions()->where('type', Transaction::WITHDRAW)->latest()->firstOrFail();
+        // dd($data['plans']);
+        // dd($data['latestWithdrawal']);
+        $data['totalWithdrawal'] = $data['user']->transactions->where('type', Transaction::WITHDRAW)->sum('amount');
+        return view('pages.withdrawal-class-and-membership', compact('data'));
     }
 
     public function submitWithdrawal(Request $request)
@@ -46,6 +110,9 @@ class WithdrawController extends Controller
         $paymentMethodInputsValidation = [];
         if ($request->method) {
             $method = PaymentMethod::find($request->method);
+            if (!$method) {
+                return ValidationException::withMessages(['method' => 'Please select a valid method']);
+            }
 
             foreach ($method->inputs  as $inputName => $type) {
                 $name = str_replace(' ', '_', strtolower($inputName));
@@ -54,35 +121,63 @@ class WithdrawController extends Controller
         }
 
 
+        $balance = (int) auth()->user()->account->balance;
+        // if ($balance < $request->amount) {
+        //     return            ValidationException::withMessages(['amount' => 'Your balance is below ' . $request->amount . '.']);
+        // }
 
         $user = $request->user();
-        $request->validate([
-            'firstname' => 'required|string',
-            'method' => 'required',
-            'post_code' => 'required',
-            'lastname' => 'required|string',
-            'amount' => 'required|numeric|max:200',
-            'address' => 'required|string',
-            'phone_number' => 'required|string',
-            'email' => 'required|string|email',
-            ...$paymentMethodInputsValidation
-        ]);
+
+
+        if (($user->account->watch_time / 60 >= 350) && $user->referrees->count() < 15) {
+            return $this->handleWithxdrawalError();
+        }
+
+
+        // dd(($user->account->watch_time / 60 >= 350), ($user->referrees->count() >= 15), ($user->referrees->sum('user.account.watch_time') / 60 < 1500));
+        // if (($user->account->watch_time / 60 >= 350) && ($user->referrees->count() >= 15) && ($user->referrees->sum('user.account.watch_time') / 60 < 1500)) {
+
+        //     return $this->handleWithxdrawalError();
+        // }
+        // dd($user->referrees->sum('user.account.watch_time'));
+        $request->validate(
+            [
+                'firstname' => 'required|string',
+                'method' => 'required',
+                'post_code' => 'required',
+                'lastname' => 'required|string',
+                'amount' => "required|numeric|max:$balance|min:750",
+                'address' => 'required|string',
+                'phone_number' => 'required|string',
+                'email' => 'required|string|email',
+                ...$paymentMethodInputsValidation
+            ],
+            [
+                'amount.max' => 'Your balance is below ' . $request->amount . '.',
+            ]
+        );
 
         if ($user->account->watch_time / 60 < 350) {
             return $this->handleWithxdrawalError();
         }
 
-        if (($user->account->watch_time / 60 < 350) && !($user->referrees->count() < 15)) {
+        if (($user->account->watch_time / 60 >= 350) && $user->referrees->count() < 15) {
             return $this->handleWithxdrawalError();
         }
 
-        if (($user->account->watch_time / 60 < 350) && ($user->referrees->count() < 15) && !($user->referrees->sum('user.account.watch_time') / 60 < 1500)) {
+        if (($user->account->watch_time / 60 >= 350) && ($user->referrees->count() >= 15) && ($user->referrees->sum('user.account.watch_time') / 60 < 1500)) {
             return $this->handleWithxdrawalError();
         }
 
-        if ($user->account->watch_time / 60 < 350 && $user->referrees->count() < 15 && ($user->referrees->sum('user.account.watch_time') / 60 < 1500) &&    ($user->referrees->where('completed', true)->count() < 10)) {
+        if ($user->account->watch_time / 60 >= 350 && $user->referrees->count() >= 15 && ($user->referrees->sum('user.account.watch_time') / 60 >= 1500) &&    ($user->referrees->where('completed', true)->count() < 10)) {
             return $this->handleWithxdrawalError();
         }
+
+        $user->account()->decrement(
+
+            'balance',
+            $request->amount
+        );
 
         Transaction::create([
             'data' => $request->all(),
@@ -95,7 +190,10 @@ class WithdrawController extends Controller
             'address' => $request->address,
             'method' => $method->name,
         ]);
+
+        return back()->with('success', 'Your withdrawal request was sent successfully');
     }
+
 
     function withdrawalInformationAndApproval()
     {
@@ -117,32 +215,38 @@ class WithdrawController extends Controller
 
         $user = $request->user();
 
+        $watchTime = number_format($user->account->watch_time / 60, 0);
         if ($user->account->watch_time / 60 < 350) {
             $data['details']['subject'] = "Withdrawal Attempt – Requirement Not Yet Met";
             $data['details']['content'] = "
 Thank you for attempting to withdraw your video earnings. However, before your withdrawal can be processed, one of the conditions for earning withdrawal has not yet been met.
 
-To help increase our market content, you need to accumulate a total watch time of at least 350 minutes of the sponsored videos provided by THE CIRCLE. Currently, your watch time is (GET USER TOTAL WATCH TIME).
+To help increase our market content, you need to accumulate a total watch time of at least 350 minutes of the sponsored videos provided by THE CIRCLE. Currently, your watch time is $watchTime minutes.
 
 Once you reach the required watch time, your withdrawal will be eligible for approval. We encourage you to continue watching more of our sponsored videos to meet the goal.
 
 If you have any questions, feel free to contact our support team for assistance.";
+
+            return  redirect()->route('withdrawal-information-and-approval')->with('data', $data);
         }
 
 
-        if (($user->account->watch_time / 60 < 350) && !($user->referrees->count() < 15)) {
+        $referrees = ($user->referrees->count());
+        if (($user->account->watch_time / 60 >= 350) && ($user->referrees->count() < 15)) {
             $data['details']['subject'] = 'Withdrawal Attempt – Referral Requirement Not Yet Met';
             $data['details']['content'] = "
 Thank you for your continued participation and for attempting to withdraw your video earnings. While we’re glad to inform you that you have met the required watch time of 350 minutes, there is one additional condition you need to fulfill before your withdrawal can be processed.
 
-To qualify for withdrawal, you need to have at least 15 direct invited referrals. Currently, you have (GET REFERRAL USER NUMBER) referrals.
+To qualify for withdrawal, you need to have at least 15 direct invited referrals. Currently, you have $referrees referrals.
 
 Please continue inviting others to join THE CIRCLE. Once you reach 15 direct referrals, your withdrawal will be eligible for approval.
 
 If you have any questions or need assistance, don’t hesitate to contact our support team.";
+
+            return  redirect()->route('withdrawal-information-and-approval')->with('data', $data);
         }
 
-        if (($user->account->watch_time / 60 < 350) && ($user->referrees->count() < 15) && !($user->referrees->sum('user.account.watch_time') / 60 < 1500)) {
+        if (($user->account->watch_time / 60 >= 350) && ($user->referrees->count() >= 15) && ($user->referrees->sum('user.account.watch_time') / 60 < 1500)) {
             $data['details']['subject'] = ' Referral Watch Time Requirement Not Yet Met';
             $data['details']['content'] = "
 Thank you for attempting to withdraw your video earnings. We’re pleased to inform you that you have met both the 350 minutes of personal watch time and the requirement of 15 direct referrals. However, there is another condition that still needs to be fulfilled.
@@ -153,9 +257,11 @@ Please encourage your referrals to continue watching our sponsored content. Once
 
 If you need any assistance, feel free to reach out to our support team. We’re here to help you succeed on THE CIRCLE.
                     ";
+
+            return  redirect()->route('withdrawal-information-and-approval')->with('data', $data);
         }
 
-        if ($user->account->watch_time / 60 < 350 && $user->referrees->count() < 15 && ($user->referrees->sum('user.account.watch_time') / 60 < 1500) &&    ($user->referrees->where('completed', true)->count() < 10)) {
+        if ($user->account->watch_time / 60 >= 350 && $user->referrees->count() >= 15 && ($user->referrees->sum('user.account.watch_time') / 60 >= 1500) &&    ($user->referrees->where('completed', true)->count() < 10)) {
             $data['details']['subject'] = 'Withdrawal Attempt – Active Viewer Requirement Not Yet Met';
             $data['details']['content'] = "
 Thank you for attempting to withdraw your video earnings. We’re pleased to inform you that you have met the requirements for 350 minutes of personal watch time, 15 direct referrals, and a combined referral watch time of 1500 minutes. However, there is one more condition that needs to be fulfilled.
@@ -167,6 +273,8 @@ Please encourage your referrals to engage with more of our sponsored content. On
 If you need assistance or have any questions, feel free to contact our support team. We’re here to help you succeed on THE CIRCLE.
 
 ";
+
+            return  redirect()->route('withdrawal-information-and-approval')->with('data', $data);
         }
 
         return  redirect()->route('withdrawal-information-and-approval')->with('data', $data);

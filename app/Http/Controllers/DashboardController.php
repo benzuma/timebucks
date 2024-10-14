@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Helpers\ModalsHelper;
 use App\Models\Transaction;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -11,13 +12,23 @@ class DashboardController extends Controller
     public function index(Request $request)
     {
         handleCorrections();
+        setUserCountry();
         $data['activeModal'] = ModalsHelper::activeDashboardModal();
         $data['user'] =  $request->user();
         $data['account'] = $data['user']->account;
         $data['transactions'] = Transaction::latest()->limit(5)->get();
         // dd($data['activeModal']);
+        $data['userConversionRate'] = userConversionRate();
+        $data['userCurrency'] = userCurrency();
+        $data['totalEarnings'] = $data['user']->account->balance   + $data['user']->transactions->where('type', Transaction::WITHDRAW)->sum('amount');
+        // dd($data['user']->account->balance, $data['user']->transactions->where('type', Transaction::WITHDRAW)->sum('amount'));
 
+        $data['latestWithdrawal'] = Transaction::latest()->where('type', Transaction::WITHDRAW)->first();
+        $data['months'] = max(1, floor(\Carbon\Carbon::parse($data['user']->created_at)->diffInMonths(now())));
 
+        // dd($data['months']);
+        $data['days'] = max(1, floor(\Carbon\Carbon::parse($data['user']->created_at)->diffInDays(now())));
+        // dd($data['days']);
         return view('dashboard', compact('data'));
     }
 }

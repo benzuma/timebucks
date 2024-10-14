@@ -13,14 +13,14 @@
     <div class="flex flex-col">
         <div class="flex w-full">
             <div class=" bg-black px-3">
-                <img src="{{ asset('sample-logo.png') }}" alt="">
+                <img src="{{ asset('logo.png') }}" alt="">
             </div>
             <div
                 class=" bg-green-900  w-full  inline-flex text-white text-sm justify-end items-end text-end pr-3 pb-3 ">
                 <div>
-                    <div>123-456-7890</div>
-                    <div>123-456-7890</div>
-                    <div>123 Anywhere St., Any City</div>
+                    <div>7036 Mulholland Dr</div>
+                    <div>Los Angeles, CA 90068</div>
+                    <div>Mulholland Drive</div>
                 </div>
             </div>
         </div>

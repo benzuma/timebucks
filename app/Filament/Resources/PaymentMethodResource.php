@@ -51,7 +51,7 @@ class PaymentMethodResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('name'),
+                TextColumn::make('name')->searchable(),
                 TextColumn::make('parameter'),
                 ImageColumn::make('image'),
                 ToggleColumn::make('is_available'),

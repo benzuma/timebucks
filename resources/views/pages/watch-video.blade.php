@@ -47,12 +47,12 @@
             </h1>
 
             <!-- Item ID -->
-            <p class="text-sm text-gray-400 mb-4">ITEM ID: 156527865</p>
+            <p class="text-sm text-gray-400 mb-4">VIDEO ID: {{ $data['video']->code }} </p>
 
             <!-- Author & Commercial Usage -->
             <div class="flex items-center justify-between mb-4">
-                <p class="text-sm text-gray-400">By: <span class="text-blue-400">zenstratuspremium</span></p>
-                <span class="text-gray-400 text-sm">Commercial Usage</span>
+                <p class="text-sm text-gray-400">By: <span class="text-blue-400"> {{ $data['video']->author }} </span></p>
+                {{-- <span class="text-gray-400 text-sm">Commercial Usage</span> --}}
             </div>
 
             <!-- Resolution Options -->
@@ -63,7 +63,7 @@
                         <input type="radio" name="resolution" class="text-blue-500" checked>
                         <span class="text-white">HD</span>
                     </div>
-                    <p class="text-sm text-gray-400">1920 x 1080 / mov / 4.9MB / H.264</p>
+                    <p class="text-sm text-gray-400">1920 x 1080 </p>
                 </div>
 
                 <!-- 4K Option -->
@@ -72,7 +72,7 @@
                         <input type="radio" name="resolution" class="text-blue-500">
                         <span class="text-white">4K</span>
                     </div>
-                    <p class="text-sm text-gray-400">3840 x 2160 / mov / 138.8MB / H.264</p>
+                    <p class="text-sm text-gray-400">3840 x 2160 </p>
                 </div>
             </div>
 
@@ -80,19 +80,37 @@
             <div class="bg-gray-700 p-2 rounded-lg flex items-center justify-between mb-4">
                 <div class="flex items-center space-x-2">
                     <span class="bg-purple-700 p-2 rounded-full"></span> <!-- Placeholder for the premium icon -->
-                    <p class="text-white font-bold">Premium footage</p>
+                    <p class="text-white font-bold">TOTAL LIVE EARNINGS</p>
                 </div>
-                <span class="text-xl font-bold">$60</span>
+                {{-- <span class="text-xl font-bold">$60</span> --}}
             </div>
 
             <!-- Add to Cart Button -->
-            <button class="w-full bg-blue-600 hover:bg-blue-500 text-white py-3 rounded-lg mb-4">
-                Add To Cart
-            </button>
+            <template x-if="formattedTime">
+
+                <button class="w-full bg-blue-600 hover:bg-blue-500 font-semibold text-white py-3 rounded-lg mb-4">
+
+
+                    <div class="pt-2 text-sm">
+
+                        <span x-text="`$${parseFloat(watchTime *0.75/60).toFixed(2)}`"></span>
+
+                        <template x-if="currency!='USD'">
+
+                            <span class=""
+                                x-text="`(${parseFloat(watchTime * 0.75* conversion/60).toFixed(2).toLocaleString()} ${currency})`"></span>
+
+                        </template>
+                    </div>
+
+                </button>
+            </template>
 
             <!-- License Info -->
             <p class="text-sm text-gray-400">
-                Individual License Included | <a href="#" class="text-blue-400">Upgrade</a>
+                Earning rate: $0.75/minute
+                {{-- | <a href="#" class="text-blue-400">Upgrade</a> --}}
+
             </p>
         </div>
     </div>
@@ -144,6 +162,7 @@
                             `${String(days).padStart(2, '0')}D ${String(hours).padStart(2, '0')}H ${String(minutes).padStart(2, '0')}M ${String(seconds).padStart(2, '0')}S`;
 
 
+                        console.log(this.watchTime)
                         this.interval = setTimeout(() => {
                             this.startTimer();
                         }, 1000);

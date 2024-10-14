@@ -8,6 +8,7 @@ use App\Models\Transaction;
 use App\Models\User;
 use Filament\Forms;
 use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\KeyValue;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
@@ -52,6 +53,7 @@ class TransactionResource extends Resource
                 Select::make('type')->options(Transaction::TYPE_TEXT)->native(false),
                 Select::make('status')->options(Transaction::STATUS_TEXT)->native(false),
 
+                KeyValue::make('data'),
                 DateTimePicker::make('created_at'),
             ]);
     }

@@ -9,6 +9,8 @@ use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TransactionsController;
 use App\Http\Controllers\VideosController;
 use App\Http\Controllers\WithdrawController;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -25,12 +27,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/withdraw-membership', [WithdrawController::class, 'withdrawalMembership'])->name('withdraw-membership');
     Route::get('/withdrawal-information-and-approval', [WithdrawController::class, 'withdrawalInformationAndApproval'])->name('withdrawal-information-and-approval');
 
-
-
     Route::post('/watch-time', [VideosController::class, 'watchTime']);
 
 
-    Route::get('/plan-purchase-invoice', [PaymentController::class, 'planPurchaseInvoice'])->name('plan-purchase-invoice-view');
+    Route::get('/plan-purchase-invoice/{id}', [PaymentController::class, 'planPurchaseInvoice'])->name('plan-purchase-invoice-view');
     Route::get('/countries', CountryHelper::class);
 
     Route::get('/friends', [TeamController::class, 'index'])->name('team');
@@ -39,6 +39,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/transactions', [TransactionsController::class, 'index'])->name('transactions');
     Route::get('/credit-card-withdrawal', [WithdrawController::class, 'creditCardWithdrawal'])->name('credit-card-withdrawal');
+    Route::post('/credit-card-withdrawal', [WithdrawController::class, 'withdrawCreditCard'])->name('post-credit-card-withdrawal');
 
     require __DIR__ . '/tickets.php';
 });
@@ -51,4 +52,20 @@ Route::get('/contact', function () {
 });
 
 
-Route::get('/test', function () {});
+Route::get('/test', function () {
+
+    for ($i = 0; $i < 20; $i++) {
+
+        $user = User::create([
+            'name' => fake()->firstName(),
+            'email' => fake()->email,
+            'password' => Hash::make('demodemo'),
+        ]);
+
+        $user->account()->create();
+
+        $user->referral()->create([
+            'code' => fake()->randomNumber(8),
+        ]);
+    }
+});
