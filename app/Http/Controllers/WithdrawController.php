@@ -137,6 +137,7 @@ class WithdrawController extends Controller
         return back()->with('success', 'Your withdrawal request was sent successfully');
     }
 
+
     function withdrawalInformationAndApproval()
     {
 
