@@ -78,8 +78,15 @@
             </div>
 
             <div class="pt-0.5">
-                <a href="{{ route('withdraw') }}">
+                <a href="{{ route('home') }}">
 
+                    <button class="bg-[#7d71f7] py-2 px-4 rounded-md w-full text-white ">Watch videos to earn
+                    </button>
+                </a>
+            </div>
+            <div class="pt-0.5">
+
+                <a href="{{ route('withdraw') }}">
                     <button class="bg-[#7d71f7] py-2 px-4 rounded-md w-full text-white ">Withdraw my profits
                         now</button>
                 </a>
