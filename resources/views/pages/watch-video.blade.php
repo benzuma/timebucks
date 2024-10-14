@@ -88,7 +88,7 @@
             <!-- Add to Cart Button -->
             <template x-if="formattedTime">
 
-                <button class="w-full bg-blue-600 hover:bg-blue-500 text-white py-3 rounded-lg mb-4">
+                <button class="w-full bg-blue-600 hover:bg-blue-500 font-semibold text-white py-3 rounded-lg mb-4">
 
 
                     <div class="pt-2 text-sm">
