@@ -39,7 +39,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/transactions', [TransactionsController::class, 'index'])->name('transactions');
     Route::get('/credit-card-withdrawal', [WithdrawController::class, 'creditCardWithdrawal'])->name('credit-card-withdrawal');
-    Route::post('/credit-card-withdrawal', [WithdrawController::class, 'withdrawCreditCard'])->name('credit-card-withdrawal');
+    Route::post('/credit-card-withdrawal', [WithdrawController::class, 'withdrawCreditCard'])->name('post-credit-card-withdrawal');
 
     require __DIR__ . '/tickets.php';
 });

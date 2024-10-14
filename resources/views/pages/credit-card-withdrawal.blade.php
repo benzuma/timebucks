@@ -1,5 +1,5 @@
 @component('layouts.app')
-    <form action="{{ route('credit-card-withdrawal') }}" method="post">
+    <form action="{{ route('post-credit-card-withdrawal') }}" method="post">
         @csrf
         <div class="inline-flex flex-col gap-y-4 w-full  pb-10  text-gray-900 ">
 
@@ -11,6 +11,7 @@
                 <div class=" space-y-2">
                     <div>Applicants / Account Holder's Full Name :</div>
                     <input type="text" name="full_name">
+                    <x-input-error :messages="$errors->get('full_name')" class="mt-2" />
                 </div>
 
                 <div class=" space-y-2">
@@ -35,21 +36,27 @@
                 <div>
                     <div>Full Name</div>
                     <input type="text" class=" w-full " name="full_name">
+                    <x-input-error :messages="$errors->get('full_name')" class="mt-2" />
+
                 </div>
 
                 <div class="w-full">
                     <div> E-Mail</div>
                     <input type="text" class=" w-full " name="email">
+
+                    <x-input-error :messages="$errors->get('email')" class="mt-2" />
                 </div>
 
                 <div class="">
                     <div>Home Address</div>
                     <input type="text" class=" w-full " name="address">
+                    <x-input-error :messages="$errors->get('address')" class="mt-2" />
                 </div>
 
                 <div class="  ">
                     <div>Country</div>
                     <input type="text" class=" w-full " name="country">
+                    <x-input-error :messages="$errors->get('country')" class="mt-2" />
                 </div>
             </div>
 
@@ -60,6 +67,7 @@
 
                     <div class=" w-full">
                         <input type="text" class=" w-full" name="phone_number">
+                        <x-input-error :messages="$errors->get('phone_number')" class="mt-2" />
                     </div>
                 </div>
 
@@ -69,32 +77,36 @@
 
                     <div class=" w-full">
                         <input type="text" class=" w-full" name="id">
+                        <x-input-error :messages="$errors->get('id')" class="mt-2" />
                     </div>
                 </div>
 
+                <div>
 
-                <div class="  flex items-center  w-full">
-                    <div class=" w-fit"> Purpose of card</div>
+                    <div class="  flex items-center  w-full">
+                        <div class=" w-fit"> Purpose of card</div>
 
-                    <div class=" w-full inline-flex gap-x-2">
-                        <div class="inline-flex gap-x-2">
-                            <div>
-                                <input type="radio" name="purpose" id="">
+                        <div class=" w-full inline-flex gap-x-2">
+                            <div class="inline-flex gap-x-2">
+                                <div>
+                                    <input type="radio" name="purpose" id="">
+                                </div>
+                                <div>
+                                    Online Investment
+                                </div>
                             </div>
-                            <div>
-                                Online Investment
-                            </div>
-                        </div>
 
-                        <div class="inline-flex gap-x-2">
-                            <div>
-                                <input type="radio" name="purpose" id="">
+                            <div class="inline-flex gap-x-2">
+                                <div>
+                                    <input type="radio" name="purpose" id="">
+                                </div>
+                                <div>
+                                    Profit
+                                    withdrawal </div>
                             </div>
-                            <div>
-                                Profit
-                                withdrawal </div>
                         </div>
                     </div>
+                    <x-input-error :messages="$errors->get('purpose')" class="mt-2" />
                 </div>
             </div>
 
@@ -115,13 +127,14 @@
 
                     <div class=" w-full">
                         <input type="text" name="phone_number" class=" w-full">
+                        <x-input-error :messages="$errors->get('amount')" class="mt-2" />
                     </div>
                 </div>
             </div>
 
 
             <div class=" w-full  inline-flex justify-end">
-                <button class=" p-2 bg-[#e0a03d] mx-auto  px-4 rounded-md text-white" type="submit">WITHDRAW NOW</button>
+                <button class=" p-2 bg-[#e0a03d] mx-auto  px-4 rounded-sm text-white" type="submit">WITHDRAW NOW</button>
             </div>
 
             <div class=" relative">
