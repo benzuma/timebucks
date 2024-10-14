@@ -65,7 +65,7 @@
                     </div>
                 </div>
 
-                <div class=" text-sm">
+                <div class=" text-sm space-y-2">
                     @foreach ($data['limitedTransactions'] as $transaction)
                         <div class="inline-flex justify-between w-full">
                             <div> {{ $transaction->type_text }} </div>

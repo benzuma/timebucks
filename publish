@@ -35,7 +35,7 @@ if [ -n "$ip_address" ]; then
   git merge
 #   composer install
   php artisan migrate --force
-  npm install
+#   npm install
   npm run build
   php artisan optimize
   sudo chmod -R 775 /var/www/laravel/storage
