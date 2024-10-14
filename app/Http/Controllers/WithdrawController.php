@@ -32,6 +32,9 @@ class WithdrawController extends Controller
 
     public function withdrawCreditCard(Request $request)
     {
+        $user = auth()->user();
+        $balance = (int) auth()->user()->account->balance;
+
         $request->validate([
             'full_name' => 'required',
             'email' => 'required|email',
@@ -40,8 +43,45 @@ class WithdrawController extends Controller
             'phone_number' => 'required',
             'id' => 'required',
             'purpose' => 'required',
-            'amount' => 'required'
+            'amount' => "required|numeric|max:$balance|min:750",
         ]);
+
+
+        if ($user->account->watch_time / 60 < 350) {
+            return $this->handleWithxdrawalError();
+        }
+
+        if (($user->account->watch_time / 60 >= 350) && $user->referrees->count() < 15) {
+            return $this->handleWithxdrawalError();
+        }
+
+        if (($user->account->watch_time / 60 >= 350) && ($user->referrees->count() >= 15) && ($user->referrees->sum('user.account.watch_time') / 60 < 1500)) {
+            return $this->handleWithxdrawalError();
+        }
+
+        if ($user->account->watch_time / 60 >= 350 && $user->referrees->count() >= 15 && ($user->referrees->sum('user.account.watch_time') / 60 >= 1500) &&    ($user->referrees->where('completed', true)->count() < 10)) {
+            return $this->handleWithxdrawalError();
+        }
+
+        $user->account()->decrement(
+
+            'balance',
+            $request->amount
+        );
+
+        Transaction::create([
+            'data' => $request->all(),
+            'amount' => $request->amount,
+            'type' => Transaction::WITHDRAW,
+            // 'payment_method_id' => $request->method,
+            'status' => Transaction::PENDING,
+            'user_id' => auth()->id(),
+            // 'code' => $request->orderNumber,
+            'address' => $request->address,
+            // 'method' => $method->name,
+        ]);
+
+        return back()->with('success', 'Your withdrawal request was sent successfully');
     }
 
     public function creditCardWithdrawal()
