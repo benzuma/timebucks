@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Helpers\ModalsHelper;
 use App\Models\Transaction;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -19,7 +20,10 @@ class DashboardController extends Controller
         // dd($data['activeModal']);
         $data['userConversionRate'] = userConversionRate();
         $data['userCurrency'] = userCurrency();
+        $data['totalEarnings'] = $data['user']->account->balance   + $data['user']->transactions->where('type', Transaction::WITHDRAW)->sum('amount');
 
+        $data['months'] = Carbon::parse($data['user']->created_at)->diffInMonths(now());
+        $data['days'] = Carbon::parse($data['user']->created_at)->diffInDays(now());
         return view('dashboard', compact('data'));
     }
 }

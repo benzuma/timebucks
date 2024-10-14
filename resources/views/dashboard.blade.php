@@ -46,22 +46,22 @@
                         )
                     </span>
                 </div>
-                <div class="grid grid-cols-3 justify-between gap-y-3">
+                <div class="grid grid-cols-2 justify-between gap-y-3">
                     <div>Replenishment</div>
-                    <div>Budget</div>
+                    {{-- <div>Budget</div> --}}
                     <div>Income</div>
-                    <div>
+                    <div class=" inline-flex flex-col">
                         <div class="inline-flex gap-x-2">
-                            <div class="text-gray-300">Last</div>
+                            <div class="text-gray-300">Joined</div>
                             <div>April 2nd, 2024</div>
                         </div>
 
                         <div class="inline-flex gap-x-2">
-                            <div class="text-gray-300">previous</div>
+                            <div class="text-gray-300">Last withdrawal</div>
                             <div>April 2nd, 2024</div>
                         </div>
                     </div>
-                    +
+                    {{--
                     <div>
                         <div class="inline-flex gap-x-2">
                             <div class="text-gray-300">Daily</div>
@@ -72,16 +72,20 @@
                             <div class="text-gray-300">Monthly</div>
                             <div>$ 5,000</div>
                         </div>
-                    </div>
-                    <div>
-                        <div class="inline-flex gap-x-2">
+                    </div> --}}
+                    <div class=" inline-flex flex-col">
+                        {{-- <div class="inline-flex gap-x-2">
                             <div class="text-gray-300">Last Month </div>
                             <div> $ 10,000</div>
-                        </div>
+                        </div> --}}
 
                         <div class="inline-flex gap-x-2">
-                            <div class="text-gray-300">This Month </div>
-                            <div> $ 15,000</div>
+                            <div class="text-gray-300">Monthly </div>
+                            <div> ${{ number_format($data['totalEarnings'] / $data['months'], 2) }}</div>
+                        </div>
+                        <div class="inline-flex gap-x-2">
+                            <div class="text-gray-300">Daily </div>
+                            <div> ${{ number_format($data['totalEarnings'] / $data['days'], 2) }}</div>
                         </div>
                     </div>
                 </div>
@@ -123,7 +127,7 @@
                     <div class=" text-xs">This Month</div>
                 </div>
 
-                <div class="grid grid-cols-4 pb-3 pt-8 text-sm">
+                <div class="grid grid-cols-4 pb-3 pt-8 textxs">
                     <div>Name</div>
                     <div class=" ">Date</div>
                     <div class=" ">Amount</div>
@@ -131,15 +135,15 @@
                 </div>
                 @foreach ($data['transactions'] as $transaction)
                     <div class="grid grid-cols-4 ">
-                        <div class=" flex-col inline-flex text-sm">
+                        <div class=" flex-col inline-flex text-xs">
                             <div>Withdrawal</div>
                             <div class=" text-xs">#{{ $transaction->fake_id }} </div>
                         </div>
-                        <div class=" flex-col inline-flex text-sm ">
+                        <div class=" flex-col inline-flex text-xs ">
                             <div>{{ $transaction->date }}</div>
                             <div class=" text-xs"> {{ $transaction->time }} UTC</div>
                         </div>
-                        <div class=" flex-col inline-flex text-sm ">
+                        <div class=" flex-col inline-flex text-xs ">
                             <div>$ {{ number_format($transaction->amount, 2) }}</div>
                             <div class=" text-xs">
 
@@ -151,7 +155,7 @@
                                 </span>
                             </div>
                         </div>
-                        <div class=" flex-col inline-flex text-sm ">
+                        <div class=" flex-col inline-flex text-xs ">
                             <button class=" p-1 text-xs  rounded-full" style="background: #a5a8f1">
                                 {{ $transaction->status_text }} </button>
                             {{-- <div class=" text-xs">07:00 PM</div> --}}
