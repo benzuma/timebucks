@@ -11,7 +11,7 @@ class TransactionsController extends Controller
     {
 
         $data['transactions'] = Transaction::latest()->get();
-        $data['limitedTransactions'] = Transaction::latest()->get();
+        $data['limitedTransactions'] = Transaction::where('type', Transaction::WITHDRAW)->latest()->get();
 
         return view('pages.transactions', compact('data'));
     }

@@ -17,7 +17,8 @@ class DashboardController extends Controller
         $data['account'] = $data['user']->account;
         $data['transactions'] = Transaction::latest()->limit(5)->get();
         // dd($data['activeModal']);
-
+        $data['userConversionRate'] = userConversionRate();
+        $data['userCurrency'] = userCurrency();
 
         return view('dashboard', compact('data'));
     }
