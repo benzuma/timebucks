@@ -14,15 +14,16 @@
 
         <div class="px-2 pt-20 pb-10">
 
-            {{-- @session('success') --}}
-            <div class="py-2">
+            @session('success')
+                <div class="py-2">
 
-                <div class=" text-green-600 px-2  py-2  bg-[#64fa50]  bg-opacity-45  "
-                    style="border-bottom: 2px solid; border-top: 2px solid;">
-                    {{-- {{ session()->get('success') }} --}}
-                    qweqweqwe </div>
-            </div>
-            {{-- @endsession --}}
+                    <div class=" text-green-600 px-2  py-2  bg-[#64fa50]  bg-opacity-45  "
+                        style="border-bottom: 2px solid; border-top: 2px solid;">
+                        {{ session()->get('success') }}
+                        {{-- qweqweqwe --}}
+                    </div>
+                </div>
+            @endsession
 
             <div class="inline-flex w-full justify-between text-sm  ">
                 <div class=" inline-flex flex-col">
