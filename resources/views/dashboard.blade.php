@@ -77,6 +77,14 @@
                 </div>
             </div>
 
+            <div class="pt-0.5">
+                <a href="{{ route('withdraw') }}">
+
+                    <button class="bg-[#7d71f7] py-2 px-4 rounded-md w-full text-white ">Withdraw my profits
+                        now</button>
+                </a>
+            </div>
+
             {{-- <a href="{{ route('credit-card-withdrawal') }}"> --}}
             <div
                 class=" bg-gradient-to-br from-[#7f73f7] text-white via-[#a89ef0] mt-5 to-[#8ed7f5] space-y-8 px-4 py-3 rounded-lg">
