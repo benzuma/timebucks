@@ -86,22 +86,25 @@
             </div>
 
             <!-- Add to Cart Button -->
-            <button class="w-full bg-blue-600 hover:bg-blue-500 text-white py-3 rounded-lg mb-4">
+            <template x-if="formattedTime">
+
+                <button class="w-full bg-blue-600 hover:bg-blue-500 text-white py-3 rounded-lg mb-4">
 
 
-                <div class="pt-2 text-sm">
+                    <div class="pt-2 text-sm">
 
-                    <span x-text="`$${parseFloat(watchTime/60).toFixed(2)}`"></span>
+                        <span x-text="`$${parseFloat(watchTime/60).toFixed(2)}`"></span>
 
-                    <template x-if="currency!='USD'">
+                        <template x-if="currency!='USD'">
 
-                        <span class=""
-                            x-text="`(${parseFloat(watchTime * conversion/60).toFixed(2).toLocaleString()} ${currency})`"></span>
+                            <span class=""
+                                x-text="`(${parseFloat(watchTime * conversion/60).toFixed(2).toLocaleString()} ${currency})`"></span>
 
-                    </template>
-                </div>
+                        </template>
+                    </div>
 
-            </button>
+                </button>
+            </template>
 
             <!-- License Info -->
             <p class="text-sm text-gray-400">
@@ -157,6 +160,7 @@
                             `${String(days).padStart(2, '0')}D ${String(hours).padStart(2, '0')}H ${String(minutes).padStart(2, '0')}M ${String(seconds).padStart(2, '0')}S`;
 
 
+                        console.log(this.watchTime)
                         this.interval = setTimeout(() => {
                             this.startTimer();
                         }, 1000);
