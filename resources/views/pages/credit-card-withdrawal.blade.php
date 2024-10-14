@@ -100,13 +100,13 @@
         <div class=" p-0.5 bg-[#e0a03d]"></div>
 
         <div class=" space-y-3 p-2">
-            <div class="  flex items-center  w-full">
+            {{-- <div class="  flex items-center  w-full">
                 <div class=" w-fit">Phone Number</div>
 
                 <div class=" w-full">
                     <input type="text" class=" w-full" name="phone_number">
                 </div>
-            </div>
+            </div> --}}
 
             <div class="  flex items-center  w-full gap-x-2">
                 <div class=" w-fit">Amount </div>
@@ -115,6 +115,11 @@
                     <input type="text" name="phone_number" class=" w-full">
                 </div>
             </div>
+        </div>
+
+
+        <div class=" w-full  inline-flex justify-end">
+            <button class=" p-2 bg-[#e0a03d] mx-auto  px-4 rounded-md text-white   ">WITHDRAW NOW</button>
         </div>
 
         <div class=" relative">
