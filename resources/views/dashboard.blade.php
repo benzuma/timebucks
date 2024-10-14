@@ -164,7 +164,7 @@
 
             <div
                 class=" from-[#7f73f7] via-[#a99ff0] bg-gradient-to-br rounded-lg  mt-5 to-[#8dd9f5]  space-y-3 text-white  py-4 px-3">
-                <div class="font-semibold">Share Your Unique Link
+                <div class="font-semibold">Share Your referral Link
                 </div>
 
                 <div class="inline-flex w-full items-center justify-between border p-2  basic-border">
