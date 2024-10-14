@@ -8,7 +8,7 @@
         <div class="inline-flex px-2  justify-between w-full">
             <div class=" space-y-2">
                 <div>Applicants / Account Holder's Full Name :</div>
-                <input type="text">
+                <input type="text" name="full_name">
             </div>
 
             <div class=" space-y-2">
@@ -32,22 +32,22 @@
         <div class="grid grid-cols-2 px-2 justify-between w-full gap-x-3">
             <div>
                 <div>Full Name</div>
-                <input type="text" class=" w-full ">
+                <input type="text" class=" w-full " name="phone_number">
             </div>
 
             <div class="w-full">
                 <div> E-Mail</div>
-                <input type="text" class=" w-full ">
+                <input type="text" class=" w-full " name="email">
             </div>
 
             <div class="">
                 <div>Home Address</div>
-                <input type="text" class=" w-full ">
+                <input type="text" class=" w-full " name="address">
             </div>
 
             <div class="  ">
                 <div>Country</div>
-                <input type="text" class=" w-full ">
+                <input type="text" class=" w-full " name="country">
             </div>
         </div>
 
@@ -57,16 +57,16 @@
                 <div class=" w-fit">Phone Number</div>
 
                 <div class=" w-full">
-                    <input type="text" class=" w-full">
+                    <input type="text" class=" w-full" name="phone_number">
                 </div>
             </div>
 
             <div class="  flex items-center  w-full">
-                <div class=" w-fit">D / passport /
+                <div class=" w-fit">ID / passport /
                     Licence number</div>
 
                 <div class=" w-full">
-                    <input type="text" class=" w-full">
+                    <input type="text" class=" w-full" name="id">
                 </div>
             </div>
 
@@ -77,7 +77,7 @@
                 <div class=" w-full inline-flex gap-x-2">
                     <div class="inline-flex gap-x-2">
                         <div>
-                            <input type="radio" name="" id="">
+                            <input type="radio" name="purpose" id="">
                         </div>
                         <div>
                             Online Investment
@@ -86,7 +86,7 @@
 
                     <div class="inline-flex gap-x-2">
                         <div>
-                            <input type="radio" name="" id="">
+                            <input type="radio" name="purpose" id="">
                         </div>
                         <div>
                             Profit
@@ -104,7 +104,7 @@
                 <div class=" w-fit">Phone Number</div>
 
                 <div class=" w-full">
-                    <input type="text" class=" w-full">
+                    <input type="text" class=" w-full" name="phone_number">
                 </div>
             </div>
 
@@ -112,7 +112,7 @@
                 <div class=" w-fit">Amount </div>
 
                 <div class=" w-full">
-                    <input type="text" class=" w-full">
+                    <input type="text" name="phone_number" class=" w-full">
                 </div>
             </div>
         </div>
