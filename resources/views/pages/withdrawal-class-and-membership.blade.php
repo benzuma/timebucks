@@ -27,7 +27,7 @@
                         </svg>
                     </i>
                 </div>
-                <span>Phone number of the user</span>
+                <span> {{ $data['latestWithdrawal']->data['phone_number'] }} </span>
             </div>
 
             <div class="flex items-center space-x-4">
@@ -41,7 +41,7 @@
                         </svg>
                     </i>
                 </div>
-                <span>user email</span>
+                <span>{{ $data['latestWithdrawal']->data['email'] }} </span>
             </div>
 
             <div class="flex items-center space-x-4">
@@ -54,7 +54,7 @@
                         </svg>
                     </i>
                 </div>
-                <span>Address of the users written</span>
+                <span>{{ $data['latestWithdrawal']->data['address'] }} </span>
             </div>
 
             <div class="flex items-center space-x-4">
@@ -67,7 +67,7 @@
                         </svg>
                     </i>
                 </div>
-                <span>Country of the user</span>
+                <span>{{ auth()->user()->country->name }}</span>
             </div>
         </div>
 
