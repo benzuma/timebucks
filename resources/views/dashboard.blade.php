@@ -162,8 +162,27 @@
             </div>
 
 
+            <div
+                class=" from-[#7f73f7] via-[#a99ff0] bg-gradient-to-br rounded-lg  mt-5 to-[#8dd9f5]  space-y-3 text-white  py-4 px-3">
+                <div class="font-semibold">Share Your Unique Link
+                </div>
 
+                <div class="inline-flex w-full items-center justify-between border p-2  basic-border">
+                    <div id="referalLink"> {{ auth()->user()->referral->link }} </div>
+                    <div class=" text-sm text-blue-500" onclick="copy('{{ auth()->user()->referral->link }}')">Copy
+                    </div>
+                </div>
+            </div>
 
+            <script>
+                function copy(text) {
+
+                    navigator.clipboard.writeText(text).then(() => {
+
+                        alert('Copied ' + text)
+                    })
+                }
+            </script>
             <div class="inline-flex w-full gap-x-3 pt-5">
                 <button class="bg-[#7d71f7] py-2 px-4 rounded-md w-full ">Transfer Points</button>
                 <button class="bg-[#aaa0f0] py-2 px-4 rounded-md  w-full">Request</button>
