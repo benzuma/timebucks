@@ -61,24 +61,8 @@
                             <div>April 2nd, 2024</div>
                         </div>
                     </div>
-                    {{--
-                    <div>
-                        <div class="inline-flex gap-x-2">
-                            <div class="text-gray-300">Daily</div>
-                            <div> $ 200</div>
-                        </div>
 
-                        <div class="inline-flex gap-x-2">
-                            <div class="text-gray-300">Monthly</div>
-                            <div>$ 5,000</div>
-                        </div>
-                    </div> --}}
                     <div class=" inline-flex flex-col">
-                        {{-- <div class="inline-flex gap-x-2">
-                            <div class="text-gray-300">Last Month </div>
-                            <div> $ 10,000</div>
-                        </div> --}}
-
                         <div class="inline-flex gap-x-2">
                             <div class="text-gray-300">Monthly </div>
                             <div> ${{ number_format($data['totalEarnings'] / $data['months'], 2) }}</div>
