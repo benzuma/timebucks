@@ -28,7 +28,7 @@ class DashboardController extends Controller
 
         // dd($data['months']);
         $data['days'] = max(1, floor(\Carbon\Carbon::parse($data['user']->created_at)->diffInDays(now())));
-        dd($data['days']);
+        // dd($data['days']);
         return view('dashboard', compact('data'));
     }
 }
