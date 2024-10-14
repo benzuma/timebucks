@@ -33,7 +33,12 @@
         <div class="   px-2 text-white">
             <div class="bg-[#7d71f7] text-xs  rounded-tr-md rounded-bl-md p-4 py-6 ">
                 <div>Total Balance</div>
-                <div class="font-bold text-3xl py-6">${{ number_format($data['account']->balance, 2) }}
+                <div class="font-bold text-3xl py-6 inline-flex items-center gap-x-3">
+
+                    <span>
+
+                        ${{ number_format($data['account']->balance, 2) }}
+                    </span>
                     <span class="text-xs">
 
                         ({{ number_format($data['account']->balance * $data['userConversionRate'], 2) }}
