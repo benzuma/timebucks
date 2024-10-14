@@ -108,7 +108,7 @@
 
             <!-- License Info -->
             <p class="text-sm text-gray-400">
-                Individual License Included | <a href="#" class="text-blue-400">Upgrade</a>
+                Earning rate: $0.75/minute | <a href="#" class="text-blue-400">Upgrade</a>
             </p>
         </div>
     </div>
