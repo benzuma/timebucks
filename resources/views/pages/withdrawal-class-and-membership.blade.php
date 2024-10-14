@@ -97,7 +97,7 @@
                     options, each tailored to meet your specific needs:</div>
 
 
-                <div class="py-8  space-y-3 ">
+                <div class="py-8   inline-flex flex-col gap-y-3">
 
                     @foreach ($data['plans'] as $item)
                         <a href="{{ route('plan-purchase-invoice-view', ['id' => $item->id]) }}" class=" text-black">
