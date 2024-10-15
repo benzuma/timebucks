@@ -42,7 +42,7 @@
         <div>
         </div> --}}
 
-    <div class="inline-flex min-h-screen w-full justify-end items-center  pr-[10%]">
+    <div class="inline-flex min-h-screen w-full justify-end items-center  pr-[10%] px-2">
 
         {{-- <div class="  "> --}}
 
