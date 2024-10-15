@@ -22,7 +22,7 @@
 
 
                             <div class="  inline-flex">
-                                <form action="{{ route('home') }}" class=" inline-flex">
+                                <form action="{{ route('search-results') }}" class=" inline-flex">
 
                                     <input type="text" class="   text-gray-900 rounded-l-md border-0" name="search"
                                         placeholder="Try 4k or timelapse">

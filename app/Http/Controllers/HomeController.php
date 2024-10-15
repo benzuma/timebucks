@@ -19,12 +19,11 @@ class HomeController extends Controller
     public function searchResults(Request $request)
     {
         $search = $request->search;
-        $data['categories'] = Category::when($request->search, function ($query) use ($search) {
-            $query->with(['videos' => function ($query) use ($search) {
-                $query->where('name', 'like', "%$search%");
-            }]);
+
+        $data['videos'] = Video::when($search, function ($query, $search) {
+            // dd('ddd');
+            $query->where('title', 'like', "%$search%");
         })->get();
-        $data['videos'] = Video::get();
         return view('pages.search-results', compact('data'));
     }
 }
