@@ -25,7 +25,9 @@ class CategoryResource extends Resource
     {
         return $form
             ->schema([
-                TextInput::make('name')
+                TextInput::make('name'),
+                TextColumn::make('description'),
+
             ]);
     }
 
@@ -33,7 +35,8 @@ class CategoryResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('name')->searchable()
+                TextColumn::make('name')->searchable(),
+                TextColumn::make('description')->words(3),
             ])
             ->filters([
                 //
