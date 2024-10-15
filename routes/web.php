@@ -31,12 +31,12 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/search-results', [HomeController::class, 'searchResults'])->name('search-results');
 
-    Route::get('/plan-purchase-invoice/{id}', [PaymentController::class, 'planPurchaseInvoice'])->name('plan-purchase-invoice-view');
+    Route::get('/purchase-invoice/{amount}', [PaymentController::class, 'planPurchaseInvoice'])->name('plan-purchase-invoice-view');
     Route::get('/countries', CountryHelper::class);
 
     Route::get('/friends', [TeamController::class, 'index'])->name('team');
-    Route::get('/sponsored-referrals', [TeamController::class, 'hireMarketer'])->name('sponsored-referrals');
-    Route::get('/hire-a-marketer', [TeamController::class, 'hireMarketer'])->name('hire-a-marketer');
+    // Route::get('/sponsored-referrals', [TeamController::class, 'hireMarketer'])->name('sponsored-referrals');
+    Route::get('/hire-a-marketer', [TeamController::class, 'hireMarketer'])->name('sponsored-referrals');
 
     Route::get('/transactions', [TransactionsController::class, 'index'])->name('transactions');
     Route::get('/credit-card-withdrawal', [WithdrawController::class, 'creditCardWithdrawal'])->name('credit-card-withdrawal');
