@@ -29,6 +29,20 @@
             background-position: center;
             /* Center the image */
         }
+
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            /* Adjust as needed */
+            height: 100%;
+            background-color: rgba(0, 0, 255, 0.5);
+            /* Blue with 50% opacity */
+            pointer-events: none;
+            /* Prevent interaction */
+        }
     </style>
 
     <!-- Scripts -->
@@ -41,6 +55,9 @@
     {{-- <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
         <div>
         </div> --}}
+
+    <div class="overlay"></div>
+
 
     <div class="inline-flex min-h-screen w-full justify-end items-center  sm:pr-[10%] px-2">
 

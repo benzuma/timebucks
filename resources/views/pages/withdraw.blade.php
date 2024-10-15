@@ -9,14 +9,9 @@
         },
     }">
         @csrf
-
-
-
         <div class="px-2 pt-20 pb-10">
-
             @session('success')
                 <div class="py-2">
-
                     <div class=" text-green-600 px-2  py-2  bg-[#64fa50]  bg-opacity-45  "
                         style="border-bottom: 2px solid; border-top: 2px solid;">
                         {{ session()->get('success') }}
@@ -236,6 +231,12 @@
 
 
                     {{-- <x-input-error :messages="$errors->get('amount')" class="mt-2" /> --}}
+
+
+
+
+
+
 
 
 
