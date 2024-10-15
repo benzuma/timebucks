@@ -210,10 +210,15 @@
                 </div>
             </div>
 
+            <div>
+                <div class="font-semibold text-sm">INSTRUCTIONS</div>
+                <div class=" text-xs" x-html="selectedPaymentMethod.instructions"></div>
+            </div>
+
 
 
             <div class=" space-y-4">
-                <div class="mt-8 bg-orange-600 p-2 mt-12  font-semibold text-white">Enter Payment Details :</div>
+                <div class=" bg-orange-600 p-2 mt-12  font-semibold text-white">Enter Payment Details :</div>
                 <div class="grid grid-cols-2 gap-x-3 gap-y-4 ">
 
                     <template x-for="type,name in selectedPaymentMethod.inputs">
@@ -237,11 +242,7 @@
 
 
                 </div>
-                <div>
 
-                    <div class="font-semibold text-sm">INSTRUCTIONS</div>
-                    <div class=" text-xs" x-html="selectedPaymentMethod.instructions"></div>
-                </div>
             </div>
 
             <div class="inline-flex justify-between  items-center w-full pt-10">
