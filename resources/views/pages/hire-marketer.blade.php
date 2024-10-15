@@ -19,7 +19,7 @@
                 <div class="bg-yellow-200 rounded-lg p-6 text-center relative">
                     <div
                         class="w-20 h-20 rounded-full border-4 overflow-hidden border-dashed border-yellow-500 mx-auto mb-4">
-                        <img src="{{ asset('simcard.png') }}" class=" h-full w-full" alt="">
+                        <img src="{{ asset('/storage/' . $plan->image) }}" class=" h-full w-full" alt="">
                     </div>
                     <h2 class="text-xl font-semibold mb-4">{{ $plan->name }}</h2>
                     <button class="bg-blue-200 rounded-lg px-6 py-2 shadow-lg">Hire at {{ $plan->amount }} USD</button>
