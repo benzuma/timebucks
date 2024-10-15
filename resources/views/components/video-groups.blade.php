@@ -3,8 +3,7 @@
         <div class="Container">
             <h2 class="Section-title">{{ $category['name'] }}</h2>
             <div class="Section-subtitle">
-                <p>Explore our library of over 43 million stock videos, including 4k and HD, to find the perfect
-                    video for your project.</p>
+                <p> {{ $category->description }} </p>
             </div>
             <div class="u-isHidden">
                 <svg id="IconSvg--exclusive-badge-standalone" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 169 38"

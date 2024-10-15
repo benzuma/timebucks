@@ -18,7 +18,11 @@ class VideosController extends Controller
     {
 
         $data['video'] =  Video::where('code', $id)->firstOrFail();
-        $data['categories'] =  Category::with('videos')->whereId($data['video']->category_id)->get();
+        $data['categories'] =  Category::with('videos')->whereId($data['video']->category_id)->get()->map(function ($item) {
+
+            $item->name = 'Related videos';
+            return $item;
+        });
         $data['watchTime'] = (int) auth()->user()->account->watch_time;
         return view('pages.watch-video', compact('data'));
     }
