@@ -14,9 +14,9 @@
     <style>
         html,
         body {
-            height: 100%;
+            /* height: 100%; */
             /* Ensure the body takes up the full height */
-            margin: 0;
+            /* margin: 0; */
             /* Remove default margin */
         }
 
@@ -37,7 +37,7 @@
     @endcomponent
 </head>
 
-<body class="font-sans text-gray-900 antialiased ">
+<body class="font-sans text-gray-900 antialiased  min-h-screen">
     {{-- <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
         <div>
         </div> --}}
