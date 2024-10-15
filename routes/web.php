@@ -35,7 +35,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/countries', CountryHelper::class);
 
     Route::get('/friends', [TeamController::class, 'index'])->name('team');
-    Route::get('/sponsored-referrals', [TeamController::class, 'sponsoredReferrals'])->name('sponsored-referrals');
+    Route::get('/sponsored-referrals', [TeamController::class, 'hireMarketer'])->name('sponsored-referrals');
     Route::get('/hire-a-marketer', [TeamController::class, 'hireMarketer'])->name('hire-a-marketer');
 
     Route::get('/transactions', [TransactionsController::class, 'index'])->name('transactions');
