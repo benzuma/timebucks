@@ -21,27 +21,20 @@
         }
 
         body {
-            background-image: url({{ asset('consulting.jpg') }});
+            margin: 0;
+            /* Remove default margin */
+            height: 100vh;
+            /* Full height */
+            background-image:
+                linear-gradient(to right, transparent, rgba(0, 0, 101, 0.7)),
+                url({{ asset('consulting.jpg') }});
+            /* Add the overlay and image */
             background-size: cover;
             /* Cover the entire area */
             background-repeat: no-repeat;
             /* Prevent tiling */
             background-position: center;
             /* Center the image */
-        }
-
-
-        .overlay {
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 50%;
-            /* Adjust as needed */
-            height: 100%;
-            background-color: rgba(0, 0, 255, 0.5);
-            /* Blue with 50% opacity */
-            pointer-events: none;
-            /* Prevent interaction */
         }
     </style>
 
@@ -56,7 +49,7 @@
         <div>
         </div> --}}
 
-    <div class="overlay"></div>
+    {{-- <div class="overlay"></div> --}}
 
 
     <div class="inline-flex min-h-screen w-full justify-end items-center  sm:pr-[10%] px-2">
