@@ -255,12 +255,21 @@
                     Log In </button>
             </div> --}}
             <div class="Header-loginWrapperMobile">
-                <a class="Button Button--primary js-signUpLink" data-track-nav-click="Join Now Mobile Button"
-                    href="{{ route('register') }}">
-                    Join Now </a>
-                <a class="Button Button--secondary js-loginLink" data-track-nav-click="Log In Mobile Button"
-                    href="{{ route('login') }}">
-                    Log In </a>
+                @auth
+
+                    <a class="Button Button--primary js-signUpLink" data-track-nav-click="Join Now Mobile Button"
+                        href="{{ route('register') }}">
+                        Join Now </a>
+                    <a class="Button Button--secondary js-loginLink" data-track-nav-click="Log In Mobile Button"
+                        href="{{ route('login') }}">
+                        Log In </a>
+                @endauth
+
+                @guest
+                    <a class="Button  border-red-600 rounded-md text-red-600 js-loginLink"
+                        data-track-nav-click="Log In Mobile Button" href="{{ route('logout') }}">
+                        Log Out</a>
+                @endguest
             </div>
         </div>
         <div class="js-cartLinkWrapper u-relative">
