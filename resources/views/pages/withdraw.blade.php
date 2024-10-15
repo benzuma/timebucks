@@ -210,7 +210,7 @@
                 </div>
             </div>
 
-            <div>
+            <div class=" pt-5">
                 <div class="font-semibold text-sm">INSTRUCTIONS</div>
                 <div class=" text-xs" x-html="selectedPaymentMethod.instructions"></div>
             </div>
