@@ -26,7 +26,7 @@
             height: 100vh;
             /* Full height */
             background-image:
-                linear-gradient(to right, transparent, rgba(0, 0, 101, 0.7)),
+                linear-gradient(to right, transparent, rgba(0, 0, 101, 0.8)),
                 url({{ asset('consulting.jpg') }});
             /* Add the overlay and image */
             background-size: cover;
