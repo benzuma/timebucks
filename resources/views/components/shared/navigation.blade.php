@@ -1,7 +1,7 @@
 <header class="Header dsm Container Container--fluid js-navHeader ">
     <div class="Header-gridWrapper js-navAnimateElement">
         <div class="Header-logoSection">
-            <a class="Header-logo" href="{{ route('home') }}" data-track-nav-click="Pond5 Home Link">
+            <a class="Header-logo" href="{{ route('home') }}" data-track-nav-click="{{ config('app.name') }}Home Link">
                 {{-- <span class="u-isHiddenVisually">Pond5</span> --}}
                 <svg width='100' height='1px'>
                 </svg>

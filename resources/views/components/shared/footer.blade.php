@@ -196,7 +196,7 @@
                                     Media</a>
                             </li>
                             {{-- <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://www.pond5.com/community" target="_self">Pond5 Forums</a></li>
+                                    href="https://www.pond5.com/community" target="_self">{{config('app.name')}}Forums</a></li>
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="https://contributor.pond5.com/" target="_blank">Contributor Portal</a>
                             </li>
@@ -214,7 +214,7 @@
                         </label>
                         <ul class="Collapse-content SiteFooter-content">
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://www.pond5.com/api" target="_self">Pond5 API</a></li>
+                                    href="https://www.pond5.com/api" target="_self">{{ config('app.name') }}API</a></li>
                         </ul>
                     </section>
                     <section class="FooterNavGrid-community Collapse-item SiteFooter-item">
@@ -250,14 +250,14 @@
 
             <div class="SiteFooter-bottomLinks">
                 <div class="SiteFooter-legal">
-                    © 2024 Pond5 Inc. |
+                    © 2024 {{ config('app.name') }}Inc. |
                     <a class="SiteFooter-legalPrivacyLink Link--dark" target="_blank"
                         href="https://www.pond5.com/legal/privacy"> Your Privacy Rights</a>
                     <div class="SiteFooter-legalBrand">
                         <a class="SiteFooter-legalShutterstockLink Link--dark" aria-label="Shutterstock"
                             href="https://www.shutterstock.com/" target="_blank"><i
                                 class="SiteFooter-legalShutterstockLogo icon-shutterstock"></i></a>
-                        <span class="SiteFooter-legalBrandText">Pond5 is a Shutterstock brand</span>
+                        <span class="SiteFooter-legalBrandText">{{ config('app.name') }}is a Shutterstock brand</span>
                     </div>
                 </div>
                 <div class="SiteFooter-trustpilot js-trustpilotFooterWrapper">

@@ -122,7 +122,7 @@
                         <h2 class="Section-title">
                             Our newest customer reviews </h2>
                         <div class="Section-subtitle">
-                            Don't take it from us. See what real Pond5 customers have to say. </div>
+                            Don't take it from us. See what real {{config('app.name')}}customers have to say. </div>
                     </div>
                 </div>
                 <div class="Trustpilot-widgetWrap">
