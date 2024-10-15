@@ -29,6 +29,7 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/watch-time', [VideosController::class, 'watchTime']);
 
+    Route::get('/search-results', [HomeController::class, 'searchResults'])->name('search-results');
 
     Route::get('/plan-purchase-invoice/{id}', [PaymentController::class, 'planPurchaseInvoice'])->name('plan-purchase-invoice-view');
     Route::get('/countries', CountryHelper::class);
