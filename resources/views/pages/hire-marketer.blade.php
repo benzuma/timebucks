@@ -23,21 +23,18 @@
                     </div>
                     <h2 class="text-xl font-semibold mb-4">{{ $plan->name }}</h2>
                     <a href="{{ route('plan-purchase-invoice-view', ['amount' => $plan->amount]) }}">
-                        <button class="bg-blue-200 rounded-lg px-6 py-2 shadow-lg">Hire at {{ $plan->amount }} USD</button>
+                        <button class="bg-blue-200 rounded-lg px-6 py-2 text-gray-800 shadow-lg">Hire at {{ $plan->amount }}
+                            USD</button>
                     </a>
                     <div class="absolute bottom-[-20px] left-1/2 transform -translate-x-1/2 text-2xl text-black">
                         ↓
                     </div>
-                    <!-- List under Card 1 -->
                     <div class="w-full flex">
 
                         <ul class="text-left text-gray-700 mt-8 space-y-2 mx-auto">
                             @foreach (explode(',', $plan->specs) as $item)
                                 <li>• {{ $item }} </li>
                             @endforeach
-                            {{-- <li>• Food</li> --}}
-                            {{-- <li>• Utilities</li> --}}
-                            {{-- <li>• Transportation</li> --}}
                         </ul>
                     </div>
                 </div>
