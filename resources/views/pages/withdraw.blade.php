@@ -9,14 +9,9 @@
         },
     }">
         @csrf
-
-
-
         <div class="px-2 pt-20 pb-10">
-
             @session('success')
                 <div class="py-2">
-
                     <div class=" text-green-600 px-2  py-2  bg-[#64fa50]  bg-opacity-45  "
                         style="border-bottom: 2px solid; border-top: 2px solid;">
                         {{ session()->get('success') }}
@@ -210,10 +205,15 @@
                 </div>
             </div>
 
+            <div class=" pt-5">
+                <div class="font-semibold text-sm">INSTRUCTIONS</div>
+                <div class=" text-xs" x-html="selectedPaymentMethod.instructions"></div>
+            </div>
+
 
 
             <div class=" space-y-4">
-                <div class="mt-8 bg-orange-600 p-2 mt-12  font-semibold text-white">Enter Payment Details :</div>
+                <div class=" bg-orange-600 p-2 mt-12  font-semibold text-white">Enter Payment Details :</div>
                 <div class="grid grid-cols-2 gap-x-3 gap-y-4 ">
 
                     <template x-for="type,name in selectedPaymentMethod.inputs">
@@ -236,12 +236,14 @@
 
 
 
-                </div>
-                <div>
 
-                    <div class="font-semibold text-sm">INSTRUCTIONS</div>
-                    <div class=" text-xs" x-html="selectedPaymentMethod.instructions"></div>
+
+
+
+
+
                 </div>
+
             </div>
 
             <div class="inline-flex justify-between  items-center w-full pt-10">

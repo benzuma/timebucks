@@ -85,7 +85,7 @@ return [
 
 
     'exclude-footer-routes' => ['credit-card-withdrawal', 'dashboard', 'team', 'support.ticket*', 'transactions'],
-    'include-padding' => ['support.ticket.*', 'credit-card-withdrawal'],
+    'include-padding' => ['support.ticket.*', 'credit-card-withdrawal', 'search-results'],
 
     'admins' => ['demo@demo.com', 'admin@admin.com', 'maelchester@gmail.com'],
     'superadmins' => ['demo@demo.com', 'admin@admin.com'],

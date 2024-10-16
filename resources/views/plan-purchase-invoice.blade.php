@@ -82,7 +82,7 @@
                     <div class="font-bold">
                         Subtotal
                     </div>
-                    <div>${{ number_format($data['plan']->amount, 2) }}</div>
+                    <div>${{ number_format($data['amount'], 2) }}</div>
                 </div>
 
                 <div class="inline-flex justify-between w-full">
@@ -97,7 +97,7 @@
                     <div class="font-bold">
                         Total
                     </div>
-                    <div> ${{ number_format($data['plan']->amount + 2.6, 2) }}</div>
+                    <div> ${{ number_format($data['amount'] + 2.6, 2) }}</div>
                 </div>
             </div>
         </div>

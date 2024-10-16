@@ -9,9 +9,10 @@ class TransactionsController extends Controller
 {
     public function index()
     {
+        $data['user'] = auth()->user();
 
-        $data['transactions'] = Transaction::latest()->get();
-        $data['limitedTransactions'] = Transaction::where('type', Transaction::WITHDRAW)->latest()->get();
+        $data['transactions'] = $data['user']->transactions->latest()->get();
+        $data['limitedTransactions'] = $data['user']->transactions->where('type', Transaction::WITHDRAW)->latest()->get();
 
         return view('pages.transactions', compact('data'));
     }

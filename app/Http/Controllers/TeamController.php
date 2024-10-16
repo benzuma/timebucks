@@ -2,13 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ReferralPlan;
 use Illuminate\Http\Request;
 
 class TeamController extends Controller
 {
     public function hireMarketer()
     {
-        return view('pages.hire-marketer');
+        $data['plans'] = ReferralPlan::get();
+        // dd($data['plans']);
+        return view('pages.hire-marketer', compact('data'));
     }
 
     public function index()

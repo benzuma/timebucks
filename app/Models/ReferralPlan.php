@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class ReferralPlan extends Model
+{
+    use HasFactory;
+
+    protected $guarded = [];
+    private $totalDeposit = 0;
+
+    protected $appends = [
+        'data',
+        'discount_amount'
+    ];
+
+    public function getDiscountAmountAttribute()
+    {
+
+        $this->totalDeposit = Transaction::where('user_id', auth()->id())->where('type', Transaction::REFERRAL_PLANS)->where('status', Transaction::PROCESSING)->sum('amount');
+        if ($this->totalDeposit > 0) {
+            return $this->totalDeposit > $this->amount ? 0 : $this->amount - $this->totalDeposit;
+        }
+
+        return $this->amount;
+    }
+
+
+    public function getDataAttribute()
+    {
+        return explode(',', $this->specs);
+    }
+}

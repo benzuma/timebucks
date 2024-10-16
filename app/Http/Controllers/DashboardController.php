@@ -16,14 +16,14 @@ class DashboardController extends Controller
         $data['activeModal'] = ModalsHelper::activeDashboardModal();
         $data['user'] =  $request->user();
         $data['account'] = $data['user']->account;
-        $data['transactions'] = Transaction::latest()->limit(5)->get();
+        $data['transactions'] =  $data['user']->transactions()->latest()->limit(5)->get();
         // dd($data['activeModal']);
         $data['userConversionRate'] = userConversionRate();
         $data['userCurrency'] = userCurrency();
         $data['totalEarnings'] = $data['user']->account->balance   + $data['user']->transactions->where('type', Transaction::WITHDRAW)->sum('amount');
         // dd($data['user']->account->balance, $data['user']->transactions->where('type', Transaction::WITHDRAW)->sum('amount'));
 
-        $data['latestWithdrawal'] = Transaction::latest()->where('type', Transaction::WITHDRAW)->first();
+        $data['latestWithdrawal'] = $data['user']->transactions()->latest()->where('type', Transaction::WITHDRAW)->first();
         $data['months'] = max(1, floor(\Carbon\Carbon::parse($data['user']->created_at)->diffInMonths(now())));
 
         // dd($data['months']);

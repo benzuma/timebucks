@@ -71,9 +71,9 @@
                         </label>
                         <ul class="Collapse-content SiteFooter-content">
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://www.pond5.com/about-us" target="_self">About Us</a></li>
+                                    href="{{ config('app.url') }}/about-us" target="_self">About Us</a></li>
                             {{-- <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://www.pond5.com/legal" target="_self">Legal</a></li>
+                                    href="{{config('app.name')}}/legal" target="_self">Legal</a></li>
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="https://explore.pond5.com/careers/" target="_self">Careers</a></li> --}}
                         </ul>
@@ -85,7 +85,7 @@
                         </label>
                         <ul class="Collapse-content SiteFooter-content">
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://www.pond5.com/contact-us" target="_self">Contact us</a></li>
+                                    href="{{ config('app.url') }}/contact-us" target="_self">Contact us</a></li>
                             {{-- <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="https://help.pond5.com/hc/en-us/" target="_self">Help Center</a></li>
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
@@ -100,20 +100,22 @@
                         </label>
                         <ul class="Collapse-content SiteFooter-content">
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://www.pond5.com/stock-footage/" target="_self">Footage</a></li>
+                                    href="{{ config('app.url') }}/stock-footage/" target="_self">Footage</a></li>
                             {{-- <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://www.pond5.com/royalty-free-music/" target="_self">Music</a></li>
+                                    href="{{config('app.name')}}/royalty-free-music/" target="_self">Music</a></li>
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://www.pond5.com/after-effects/" target="_self">After Effects</a>
+                                    href="{{config('app.name')}}/after-effects/" target="_self">After Effects</a>
                             </li>
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://www.pond5.com/sound-effects/" target="_self">Sound Effects</a>
+                                    href="{{config('app.name')}}/sound-effects/" target="_self">Sound Effects</a>
                             </li>
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://www.pond5.com/stock-images/" target="_self">Photos</a></li>
+                                    href="{{config('app.name')}}/stock-images/" target="_self">Photos</a></li>
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://www.pond5.com/stock-images/" target="_self">Illustrations</a>
+                                    href="{{config('app.name')}}/stock-images/" target="_self">Illustrations</a>
                             </li> --}}
+
+
                         </ul>
                     </section>
                     <section class="FooterNavGrid-featuredCollections Collapse-item SiteFooter-item">
@@ -124,7 +126,7 @@
                         <ul class="Collapse-content SiteFooter-content">
                             <li>
                                 <a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://www.pond5.com/search?kw=&media=footage&exclusive=1" target="_self">
+                                    href="{{ config('app.url') }}/search?kw=&media=footage&exclusive=1" target="_self">
                                     <span class="u-isHiddenVisually">Visit the following collection page -
                                         Exclusive</span>
                                     <span aria-hidden="true">Exclusive</span>
@@ -132,7 +134,7 @@
                             </li>
                             {{-- <li>
                                 <a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://www.pond5.com/editorial" target="_self">
+                                    href="{{config('app.name')}}/editorial" target="_self">
                                     <span class="u-isHiddenVisually">Visit the following collection page -
                                         Editorial</span>
                                     <span aria-hidden="true">Editorial</span>
@@ -140,7 +142,7 @@
                             </li>
                             <li>
                                 <a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://www.pond5.com/archival" target="_self">
+                                    href="{{config('app.name')}}/archival" target="_self">
                                     <span class="u-isHiddenVisually">Visit the following collection page -
                                         Archival</span>
                                     <span aria-hidden="true">Archival</span>
@@ -148,7 +150,7 @@
                             </li>
                             <li>
                                 <a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://www.pond5.com/free" target="_self">
+                                    href="{{config('app.name')}}/free" target="_self">
                                     <span class="u-isHiddenVisually">Visit the following collection page - Free
                                         Media</span>
                                     <span aria-hidden="true">Free Media</span>
@@ -163,18 +165,18 @@
                         </label>
                         <ul class="Collapse-content SiteFooter-content">
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://www.pond5.com/pricing" target="_self">Pricing</a></li>
+                                    href="{{ config('app.url') }}/pricing" target="_self">Pricing</a></li>
                             {{-- <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="https://help.pond5.com/hc/en-us/articles/360029928151" target="_self">Best
                                     price
                                     guarantee</a></li>
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://www.pond5.com/our-licenses" target="_self">Our Licenses</a></li>
+                                    href="{{config('app.name')}}/our-licenses" target="_self">Our Licenses</a></li>
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://www.pond5.com/credit-packages" target="_self">Credit packs</a>
+                                    href="{{config('app.name')}}/credit-packages" target="_self">Credit packs</a>
                             </li>
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://www.pond5.com/subscriptions" target="_self">Subscriptions</a>
+                                    href="{{config('app.name')}}/subscriptions" target="_self">Subscriptions</a>
                             </li>
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="https://explore.pond5.com/enterprise/" target="_self">Enterprise</a>
@@ -192,11 +194,11 @@
                         </label>
                         <ul class="Collapse-content SiteFooter-content">
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://www.pond5.com/sell-stock-footage" target="_self">Sell Your
+                                    href="{{ config('app.url') }}/sell-stock-footage" target="_self">Sell Your
                                     Media</a>
                             </li>
                             {{-- <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://www.pond5.com/community" target="_self">{{config('app.name')}}Forums</a></li>
+                                    href="{{config('app.name')}}/community" target="_self">{{config('app.name')}}Forums</a></li>
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="https://contributor.pond5.com/" target="_blank">Contributor Portal</a>
                             </li>
@@ -214,7 +216,8 @@
                         </label>
                         <ul class="Collapse-content SiteFooter-content">
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://www.pond5.com/api" target="_self">{{ config('app.name') }}API</a></li>
+                                    href="{{ config('app.url') }}/api" target="_self">{{ config('app.name') }}API</a>
+                            </li>
                         </ul>
                     </section>
                     <section class="FooterNavGrid-community Collapse-item SiteFooter-item">
@@ -224,7 +227,7 @@
                         </label>
                         <ul class="Collapse-content SiteFooter-content">
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://www.pond5.com/referral" target="_self">Refer & Earn</a></li>
+                                    href="{{ config('app.url') }}/referral" target="_self">Refer & Earn</a></li>
                             {{-- <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft" rel='noopener noreferrer'
                                     href="https://blog.pond5.com" target="_blank">Blog</a>
                             </li>
@@ -244,6 +247,7 @@
                                     rel='noopener noreferrer' href="https://www.linkedin.com/company/pond5/"
                                     target="_blank">Linkedin</a></li> --}}
                         </ul>
+                        {{ config('app.url') }}
                     </section>
                 </nav>
             </div>
@@ -252,7 +256,7 @@
                 <div class="SiteFooter-legal">
                     © 2024 {{ config('app.name') }}Inc. |
                     <a class="SiteFooter-legalPrivacyLink Link--dark" target="_blank"
-                        href="https://www.pond5.com/legal/privacy"> Your Privacy Rights</a>
+                        href="{{ config('app.url') }}/legal/privacy"> Your Privacy Rights</a>
                     <div class="SiteFooter-legalBrand">
                         <a class="SiteFooter-legalShutterstockLink Link--dark" aria-label="Shutterstock"
                             href="https://www.shutterstock.com/" target="_blank"><i

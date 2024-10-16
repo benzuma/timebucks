@@ -10,14 +10,15 @@ use Illuminate\Support\Facades\Http;
 
 class PaymentController extends Controller
 {
-    public function planPurchaseInvoice($id)
+    public function planPurchaseInvoice($amount)
     {
 
 
-        $data['plan'] = Plan::findOrFail($id);
+        // $data['plan'] = Plan::findOrFail($id);
 
         $this->updateWallets();
         // dd($usdtResponse )
+        $data['amount'] = $amount;
         $data['user'] = auth()->user();
         $data['account'] = Account::where('user_id', auth()->id())->first();
         return view('plan-purchase-invoice', compact('data'));

@@ -22,16 +22,19 @@
 
 
                             <div class="  inline-flex">
-                                <input type="text" class="   text-gray-900 rounded-l-md border-0"
-                                    placeholder="Try 4k or timelapse">
-                                <button class=" bg-slate-900 px-3 rounded-r-md">
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                        stroke-width="1.5" stroke="currentColor" class="size-6">
-                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                            d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-                                    </svg>
+                                <form action="{{ route('search-results') }}" class=" inline-flex">
 
-                                </button>
+                                    <input type="text" class="   text-gray-900 rounded-l-md border-0" name="search"
+                                        placeholder="Try 4k or timelapse">
+                                    <button class=" bg-slate-900 px-3 rounded-r-md" type="submit">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                            stroke-width="1.5" stroke="currentColor" class="size-6">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                                        </svg>
+
+                                    </button>
+                                </form>
                             </div>
                             {{-- <div class="Hero-search dsm">
                                 <form class="SiteSearch  js-siteSearch js-autocomplete " method="post">

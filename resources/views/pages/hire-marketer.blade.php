@@ -13,77 +13,45 @@
 
 
 
+        @foreach ($data['plans'] as $plan)
+            <div class=" grid gap-2">
+                <!-- Card 1 -->
+                <div class="bg-yellow-200 rounded-lg p-6 text-center relative">
+                    <div
+                        class="w-20 h-20 rounded-full border-4 overflow-hidden border-dashed border-yellow-500 mx-auto mb-4">
+                        <img src="{{ asset('/storage/' . $plan->image) }}" class=" h-full w-full" alt="">
+                    </div>
+                    <h2 class="text-xl font-semibold mb-4">{{ $plan->name }}</h2>
+                    <a href="{{ route('plan-purchase-invoice-view', ['amount' => $plan->amount]) }}">
+                        <button class="bg-blue-200 rounded-lg px-6 py-2 shadow-lg">Hire at {{ $plan->amount }} USD</button>
+                    </a>
+                    <div class="absolute bottom-[-20px] left-1/2 transform -translate-x-1/2 text-2xl text-black">
+                        ↓
+                    </div>
+                    <!-- List under Card 1 -->
+                    <div class="w-full flex">
 
-        <div class=" grid gap-2">
-            <!-- Card 1 -->
-            <div class="bg-yellow-200 rounded-lg p-6 text-center relative">
-                <div class="w-20 h-20 rounded-full border-4 border-dashed border-yellow-500 mx-auto mb-4"></div>
-                <h2 class="text-xl font-semibold mb-4">theo</h2>
-                <button class="bg-blue-200 rounded-lg px-6 py-2 shadow-lg">Hire at 100USD</button>
-                <div class="absolute bottom-[-20px] left-1/2 transform -translate-x-1/2 text-2xl text-black">
-                    ↓
+                        <ul class="text-left text-gray-700 mt-8 space-y-2 mx-auto">
+                            @foreach (explode(',', $plan->specs) as $item)
+                                <li>• {{ $item }} </li>
+                            @endforeach
+                            {{-- <li>• Food</li> --}}
+                            {{-- <li>• Utilities</li> --}}
+                            {{-- <li>• Transportation</li> --}}
+                        </ul>
+                    </div>
                 </div>
-                <!-- List under Card 1 -->
-                <div class="w-full flex">
+        @endforeach
 
-                    <ul class="text-left text-gray-700 mt-8 space-y-2 mx-auto">
-                        <li>• Rent/Mortgage</li>
-                        <li>• Food</li>
-                        <li>• Utilities</li>
-                        <li>• Transportation</li>
-                    </ul>
 
-                </div>
-            </div>
+    </div>
 
-            <!-- Card 2 -->
-            <div class="bg-yellow-200 rounded-lg p-6 text-center relative">
-                <div class="w-20 h-20 rounded-full border-4 border-dashed border-yellow-500 mx-auto mb-4"></div>
-                <h2 class="text-xl font-semibold mb-4">manase</h2>
-                <button class="bg-blue-200 rounded-lg px-6 py-2 shadow-lg">Hire at 100USD</button>
-                <div class="absolute bottom-[-20px] left-1/2 transform -translate-x-1/2 text-2xl text-black">
-                    ↓
-                </div>
-                <!-- List under Card 2 -->
-
-                <div class="w-full flex">
-
-                    <ul class="text-left text-gray-700 mt-8 space-y-2 mx-auto" <li>• Maintenance and repairs</li>
-                        <li>• Vacation fund</li>
-                        <li>• Property taxes</li>
-                        <li>• Gifts and celebrations</li>
-                    </ul>
-
-                </div>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="bg-yellow-200 rounded-lg p-6 text-center relative">
-                <div class="w-20 h-20 rounded-full border-4 border-dashed border-yellow-500 mx-auto mb-4"></div>
-                <h2 class="text-xl font-semibold mb-4">Ndisya</h2>
-                <button class="bg-blue-200 rounded-lg px-6 py-2 shadow-lg">Hire at 100USD</button>
-                <div class="absolute bottom-[-20px] left-1/2 transform -translate-x-1/2 text-2xl text-black">
-                    ↓
-                </div>
-                <!-- List under Card 3 -->
-
-                <div class="w-full flex">
-
-                    <ul class="text-left text-gray-700 mt-8 space-y-2 mx-auto">
-                        <li>• Investment funds</li>
-                        <li>• Property savings</li>
-                    </ul>
-                </div>
-
-            </div>
-        </div>
-
-        <div class=" mt-10">
-            when selecting your marketer helper, it is advisable to select a
-            marketer within your continent so that you may promote views among
-            your continent and reach your targeted friends easily. Although, this
-            is optional.
-        </div>
+    <div class=" mt-10">
+        when selecting your marketer helper, it is advisable to select a
+        marketer within your continent so that you may promote views among
+        your continent and reach your targeted friends easily. Although, this
+        is optional.
+    </div>
 
 
     </div>
