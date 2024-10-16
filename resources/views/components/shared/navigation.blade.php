@@ -47,6 +47,12 @@
                                     Watch Videos</a>
                             </li>
 
+                            <li class="MediaNav-item MediaNav-item--small">
+                                <a href="{{ route('hire-a-marketer') }}" class="MediaNav-link"
+                                    data-qa="nav-link-news-archival" data-track-nav-click="News & Archival Link">
+                                    Hire a marketer</a>
+                            </li>
+
                         </ul>
                     </li>
                     {{-- <li class="MediaNav-item">
