@@ -48,7 +48,7 @@
                             </li>
 
                             <li class="MediaNav-item MediaNav-item--small">
-                                <a href="{{ route('hire-a-marketer') }}" class="MediaNav-link"
+                                <a href="{{ route('sponsored-referrals') }}" class="MediaNav-link"
                                     data-qa="nav-link-news-archival" data-track-nav-click="News & Archival Link">
                                     Hire a marketer</a>
                             </li>
