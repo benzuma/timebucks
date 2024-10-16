@@ -12,36 +12,39 @@
         </div>
 
 
+        <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
 
-        @foreach ($data['plans'] as $plan)
-            <div class=" grid gap-2">
-                <!-- Card 1 -->
-                <div class="bg-yellow-200 rounded-lg p-6 text-center relative">
-                    <div
-                        class="w-20 h-20 rounded-full border-4 overflow-hidden border-dashed border-yellow-500 mx-auto mb-4">
-                        <img src="{{ asset('/storage/' . $plan->image) }}" class=" h-full w-full" alt="">
-                    </div>
-                    <h2 class="text-xl font-semibold mb-4">{{ $plan->name }}</h2>
-                    <a href="{{ route('plan-purchase-invoice-view', ['amount' => $plan->amount]) }}">
-                        <button class="bg-blue-200 rounded-lg px-6 py-2 shadow-lg">Hire at {{ $plan->amount }} USD</button>
-                    </a>
-                    <div class="absolute bottom-[-20px] left-1/2 transform -translate-x-1/2 text-2xl text-black">
-                        ↓
-                    </div>
-                    <!-- List under Card 1 -->
-                    <div class="w-full flex">
+            @foreach ($data['plans'] as $plan)
+                <div class=" grid gap-2">
+                    <!-- Card 1 -->
+                    <div class="bg-yellow-200 rounded-lg p-6 text-center relative">
+                        <div
+                            class="w-20 h-20 rounded-full border-4 overflow-hidden border-dashed border-yellow-500 mx-auto mb-4">
+                            <img src="{{ asset('/storage/' . $plan->image) }}" class=" h-full w-full" alt="">
+                        </div>
+                        <h2 class="text-xl font-semibold mb-4">{{ $plan->name }}</h2>
+                        <a href="{{ route('plan-purchase-invoice-view', ['amount' => $plan->amount]) }}">
+                            <button class="bg-blue-200 rounded-lg px-6 py-2 shadow-lg">Hire at {{ $plan->amount }}
+                                USD</button>
+                        </a>
+                        <div class="absolute bottom-[-20px] left-1/2 transform -translate-x-1/2 text-2xl text-black">
+                            ↓
+                        </div>
+                        <!-- List under Card 1 -->
+                        <div class="w-full flex">
 
-                        <ul class="text-left text-gray-700 mt-8 space-y-2 mx-auto">
-                            @foreach (explode(',', $plan->specs) as $item)
-                                <li>• {{ $item }} </li>
-                            @endforeach
-                            {{-- <li>• Food</li> --}}
-                            {{-- <li>• Utilities</li> --}}
-                            {{-- <li>• Transportation</li> --}}
-                        </ul>
+                            <ul class="text-left text-gray-700 mt-8 space-y-2 mx-auto">
+                                @foreach (explode(',', $plan->specs) as $item)
+                                    <li>• {{ $item }} </li>
+                                @endforeach
+                                {{-- <li>• Food</li> --}}
+                                {{-- <li>• Utilities</li> --}}
+                                {{-- <li>• Transportation</li> --}}
+                            </ul>
+                        </div>
                     </div>
-                </div>
-        @endforeach
+            @endforeach
+        </div>
 
 
     </div>
