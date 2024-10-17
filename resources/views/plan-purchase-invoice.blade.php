@@ -53,7 +53,11 @@
         <div class="inline-flex  px-4 w-full flex-col gap-y-8 py-7">
             <div class="inline-flex w-full items-center justify-between">
                 <div>
-                    <div>USDT TRC20</div>
+                    <span>USDT TRC20</span>
+                    <span class=" text-xs">(Pay
+                        {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'USDT')->amount, 2) }}
+                        USDT)</span>
+
                     <div class=" text-xs text-gray-700">{{ $data['account']['payment_wallets']['USDTTRC20'] }}</div>
                 </div>
                 <div onclick="copy('{{ $data['account']['payment_wallets']['USDTTRC20'] }}')"> COPY </div>
@@ -62,7 +66,9 @@
             <div class="inline-flex w-full items-center justify-between">
                 <div>
 
-                    <div>BTC</div>
+                    <span>BTC</span>
+                    <span class=" text-xs">(Pay
+                        {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'USDT')->amount, 2) }}BTC)</span>
 
                     <div class=" text-xs text-gray-700">{{ $data['account']['payment_wallets']['BTC'] }}</div>
                 </div>
@@ -71,7 +77,9 @@
 
             <div class="inline-flex w-full items-center justify-between">
                 <div>
-                    <div>ETHERIUM</div>
+                    <span>ETHERIUM</span>
+                    <span class=" text-xs">(Pay
+                        {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'USDT')->amount, 2) }}ETH)</span>
 
                     <div class=" text-xs text-gray-700">{{ $data['account']['payment_wallets']['ETH'] }}</div>
                 </div>
@@ -122,7 +130,7 @@
     </div>
 
     <div class=" px-5">
-        <div> {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'USDT')->amount, 2) }} USDT </div>
+        <span> {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'USDT')->amount, 2) }} USDT </span>
         <div> {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'BTC')->amount, 8) }} BTC </div>
         <div> {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'ETH')->amount, 8) }} ETH</div>
         <div>
