@@ -38,7 +38,11 @@
                     <div>Status</div>
                     <div>{{ $transaction->status_text }}</div>
                 </div>
-                <hr>
+
+                <div class="pb-4">
+
+                    <hr>
+                </div>
             </div>
         @endforeach
 
