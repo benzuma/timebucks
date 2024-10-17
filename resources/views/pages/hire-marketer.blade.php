@@ -50,7 +50,7 @@
 
 
         <div class=" mt-10">
-            when selecting your marketer helper, it is advisable to select a
+            When selecting your marketer helper, it is advisable to select a
             marketer within your continent so that you may promote views among
             your continent and reach your targeted friends easily. Although, this
             is optional.
