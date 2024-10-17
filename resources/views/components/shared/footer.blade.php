@@ -252,7 +252,8 @@
                         <a class="SiteFooter-legalShutterstockLink Link--dark" aria-label="Shutterstock"
                             href="https://www.shutterstock.com/" target="_blank"><i
                                 class="SiteFooter-legalShutterstockLogo icon-shutterstock"></i></a>
-                        <span class="SiteFooter-legalBrandText">{{ config('app.name') }}is a Shutterstock brand</span>
+                        <span class="SiteFooter-legalBrandText">{{ config('app.name') }} is a Shutterstock
+                            brand</span>
                     </div>
                 </div>
                 <div class="SiteFooter-trustpilot js-trustpilotFooterWrapper">
