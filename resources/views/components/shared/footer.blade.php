@@ -85,7 +85,7 @@
                         </label>
                         <ul class="Collapse-content SiteFooter-content">
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="{{ config('app.url') }}/contact-us" target="_self">Contact us</a></li>
+                                    target="_self">Livechat</a></li>
                             {{-- <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="https://help.pond5.com/hc/en-us/" target="_self">Help Center</a></li>
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
@@ -121,15 +121,14 @@
                     <section class="FooterNavGrid-featuredCollections Collapse-item SiteFooter-item">
                         <input type="checkbox" id="collapse_featuredCollections" class="Collapse-input">
                         <label for="collapse_featuredCollections" class="Collapse-label SiteFooter-label">
-                            Featured collections <i class="Collapse-arrow SiteFooter-arrow icon-down"></i>
+                            Finance <i class="Collapse-arrow SiteFooter-arrow icon-down"></i>
                         </label>
                         <ul class="Collapse-content SiteFooter-content">
                             <li>
                                 <a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="{{ config('app.url') }}/search?kw=&media=footage&exclusive=1" target="_self">
-                                    <span class="u-isHiddenVisually">Visit the following collection page -
-                                        Exclusive</span>
-                                    <span aria-hidden="true">Exclusive</span>
+                                    href="{{ route('withdraw') }}" target="_self">
+
+                                    <span aria-hidden="true">Withdraw</span>
                                 </a>
                             </li>
                             {{-- <li>
@@ -165,7 +164,7 @@
                         </label>
                         <ul class="Collapse-content SiteFooter-content">
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="{{ config('app.url') }}/pricing" target="_self">Pricing</a></li>
+                                    href="{{ route('sponsored-referrals') }}" target="_self">Hire a marketer</a></li>
                             {{-- <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="https://help.pond5.com/hc/en-us/articles/360029928151" target="_self">Best
                                     price
@@ -193,19 +192,11 @@
                             Contributor <i class="Collapse-arrow SiteFooter-arrow icon-down"></i>
                         </label>
                         <ul class="Collapse-content SiteFooter-content">
-                            <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="{{ config('app.url') }}/sell-stock-footage" target="_self">Sell Your
-                                    Media</a>
+                            <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft" href="{{ route('home') }}"
+                                    target="_self">Watch videos to
+                                    earn</a>
                             </li>
-                            {{-- <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="{{config('app.name')}}/community" target="_self">{{config('app.name')}}Forums</a></li>
-                            <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://contributor.pond5.com/" target="_blank">Contributor Portal</a>
-                            </li>
-                            <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="https://contributor.pond5.com/data-trends/footage/" target="_blank">Data
-                                    &
-                                    Trends</a></li> --}}
+
                         </ul>
                     </section>
                     <section
