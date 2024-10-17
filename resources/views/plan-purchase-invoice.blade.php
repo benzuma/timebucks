@@ -134,8 +134,8 @@
         <div class="inline-flex w-full justify-between pt-6">
             <div class=" signature text-3xl underline underline-offset-[20px]
             ">Richard Malooh</div>
-            <div class=" px-4 bg-yellow-500">
-                THE CIRCLE
+            <div class=" px-4 ">
+                <img src="{{ asset('logo.png') }}" class=" h-12" alt="">
             </div>
         </div>
     </div>
