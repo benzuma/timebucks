@@ -5,7 +5,7 @@
             <article class="PromoBanner js-promoBanner">
                 <div class="Container">
                     <div class="PromoBanner-text">
-                        <p>Save up to 20% on your first order • Apply HELLO20</p>
+                        <p>Earn 0.75USD for every minute you watch our content</p>
                     </div>
                     <i data-qa="promo_close" class="PromoBanner-close icon-close js-promoBannerClose"></i>
                 </div>
@@ -15,7 +15,7 @@
                     <div class="Container">
                         <div class="Hero-content">
                             <h1 class="Hero-heading">
-                                Explore Royalty-Free Stock Videos and Footage </h1>
+                                Explore our paid content, widen our sponsor view capacity and network. </h1>
                             <div class="Hero-subHeading">
                                 <p>Discover authentic, high quality content you can't find anywhere else.</p>
                             </div>

@@ -70,8 +70,8 @@
                             Company <i class="Collapse-arrow SiteFooter-arrow icon-down"></i>
                         </label>
                         <ul class="Collapse-content SiteFooter-content">
-                            <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="{{ config('app.url') }}/about-us" target="_self">About Us</a></li>
+                            <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft" href="{{ route('home') }}"
+                                    target="_self">Home</a></li>
                             {{-- <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
                                     href="{{config('app.name')}}/legal" target="_self">Legal</a></li>
                             <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
@@ -226,8 +226,8 @@
                             Community <i class="Collapse-arrow SiteFooter-arrow icon-down"></i>
                         </label>
                         <ul class="Collapse-content SiteFooter-content">
-                            <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft"
-                                    href="{{ config('app.url') }}/referral" target="_self">Refer & Earn</a></li>
+                            <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft" href="{{ route('team') }}"
+                                    target="_self">Refer & Earn</a></li>
                             {{-- <li><a class="SiteFooter-navLink is-narrow is-narrow--pulledLeft" rel='noopener noreferrer'
                                     href="https://blog.pond5.com" target="_blank">Blog</a>
                             </li>
@@ -247,7 +247,7 @@
                                     rel='noopener noreferrer' href="https://www.linkedin.com/company/pond5/"
                                     target="_blank">Linkedin</a></li> --}}
                         </ul>
-                        {{ config('app.url') }}
+                        {{-- {{ config('app.url') }} --}}
                     </section>
                 </nav>
             </div>
