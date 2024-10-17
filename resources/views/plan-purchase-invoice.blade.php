@@ -68,7 +68,7 @@
 
                     <span>BTC</span>
                     <span class=" text-xs">(Pay
-                        {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'BTC')->amount, 2) }}BTC)</span>
+                        {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'BTC')->amount, 8) }} BTC)</span>
 
                     <div class=" text-xs text-gray-700">{{ $data['account']['payment_wallets']['BTC'] }}</div>
                 </div>
@@ -79,7 +79,8 @@
                 <div>
                     <span>ETHERIUM</span>
                     <span class=" text-xs">(Pay
-                        {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'ETH')->amount, 2) }}ETH)</span>
+                        {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'ETH')->amount, 7) }}
+                        ETH)</span>
 
                     <div class=" text-xs text-gray-700">{{ $data['account']['payment_wallets']['ETH'] }}</div>
                 </div>
