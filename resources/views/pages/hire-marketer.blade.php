@@ -1,5 +1,5 @@
 @component('layouts.app')
-    <div class="   pt-20 pb-10 px-2 md:px-[20%]">
+    <div class="   pt-20 pb-10 px-2 md:px-[5%]">
 
         <div class="bg-white  rounded-lg  text-center">
 
