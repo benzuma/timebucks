@@ -89,7 +89,6 @@
 
             </div>
             <div>
-
                 <div class="inline-flex justify-between w-full">
                     <div class="font-bold">
                         Subtotal
@@ -99,6 +98,7 @@
 
                 <div class="inline-flex justify-between w-full">
                     <div class="font-bold">
+
                         Subtotal
                     </div>
                     <div> ${{ number_format(2.6, 2) }}</div>
@@ -122,6 +122,9 @@
     </div>
 
     <div class=" px-5">
+        <div> {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'USDT')->amount, 2) }} USDT </div>
+        <div> {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'BTC')->amount, 8) }} BTC </div>
+        <div> {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'ETH')->amount, 8) }} ETH</div>
         <div>
 
             The following invoice was issued on {{ $data['account']->wallet_gen }} and will expire on
