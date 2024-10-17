@@ -36,6 +36,19 @@ function handleCorrections()
     }
 }
 
+function getCurrencyRates($currency = 'KES')
+{
+    $data = [];
+    $rates = getRates();
+    $currencyRate = $rates[$currency];
+
+    foreach ($rates as $key => $rate) {
+        $data[$key] = $rate / $currencyRate;
+    }
+
+    return $data;
+}
+
 
 function userCurrency()
 {
@@ -46,6 +59,19 @@ function userConversionRate()
 {
     return (float) getRates()[userCurrency()];
 }
+
+function convertCurrency($amount, $from, $to)
+{
+
+    $rates = getCurrencyRates(strtoupper($from));
+
+    return (object) [
+        'constant' => (float) $rates[strtoupper($to)] ?? 1,
+        'currency' => $to,
+        'amount' => $amount * (float) $rates[strtoupper($to)]
+    ];
+}
+
 
 
 function getRates()

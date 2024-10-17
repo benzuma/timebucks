@@ -51,25 +51,46 @@
         </div>
 
         <div class="inline-flex  px-4 w-full flex-col gap-y-8 py-7">
-            <div class="inline-flex w-full justify-between">
-                <div>USDT TRC20</div>
+            <div class="inline-flex w-full items-center justify-between">
+                <div>
+                    <span>USDT TRC20</span>
+                    <span class=" text-xs">(Pay
+                        {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'USDT')->amount, 2) }}
+                        USDT)</span>
+
+                    <div class=" text-xs text-gray-700">{{ $data['account']['payment_wallets']['USDTTRC20'] }}</div>
+                </div>
                 <div onclick="copy('{{ $data['account']['payment_wallets']['USDTTRC20'] }}')"> COPY </div>
             </div>
 
-            <div class="inline-flex w-full justify-between">
-                <div>BTC</div>
+            <div class="inline-flex w-full items-center justify-between">
+                <div>
+
+                    <span>BTC</span>
+                    <span class=" text-xs">(Pay
+                        {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'BTC')->amount, 8) }} BTC)</span>
+
+                    <div class=" text-xs text-gray-700">{{ $data['account']['payment_wallets']['BTC'] }}</div>
+                </div>
                 <div onclick="copy('{{ $data['account']['payment_wallets']['BTC'] }}')">COPY</div>
             </div>
 
-            <div class="inline-flex w-full justify-between">
-                <div>ETHERIUM</div>
+            <div class="inline-flex w-full items-center justify-between">
+                <div>
+                    <span>ETHERIUM</span>
+                    <span class=" text-xs">(Pay
+                        {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'ETH')->amount, 7) }}
+                        ETH)</span>
+
+                    <div class=" text-xs text-gray-700">{{ $data['account']['payment_wallets']['ETH'] }}</div>
+                </div>
                 <div onclick="copy('{{ $data['account']['payment_wallets']['ETH'] }}')">COPY</div>
             </div>
         </div>
 
         <hr class="   border-gray-800">
 
-        <div class=" grid grid-cols-2 w-full justify-between pt-8">
+        <div class=" grid grid-cols-2 w-full gap-x-4 justify-between pt-8">
             <div>
                 <div class="font-bold">Amount to pay:</div>
                 <div>Network deduction and
@@ -77,7 +98,6 @@
 
             </div>
             <div>
-
                 <div class="inline-flex justify-between w-full">
                     <div class="font-bold">
                         Subtotal
@@ -87,6 +107,7 @@
 
                 <div class="inline-flex justify-between w-full">
                     <div class="font-bold">
+
                         Subtotal
                     </div>
                     <div> ${{ number_format(2.6, 2) }}</div>
@@ -110,6 +131,9 @@
     </div>
 
     <div class=" px-5">
+        <span> {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'USDT')->amount, 2) }} USDT </span>
+        <div> {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'BTC')->amount, 8) }} BTC </div>
+        <div> {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'ETH')->amount, 8) }} ETH</div>
         <div>
 
             The following invoice was issued on {{ $data['account']->wallet_gen }} and will expire on
@@ -122,8 +146,8 @@
         <div class="inline-flex w-full justify-between pt-6">
             <div class=" signature text-3xl underline underline-offset-[20px]
             ">Richard Malooh</div>
-            <div class=" px-4 bg-yellow-500">
-                THE CIRCLE
+            <div class=" px-4 ">
+                <img src="{{ asset('logo.png') }}" class=" h-12" alt="">
             </div>
         </div>
     </div>

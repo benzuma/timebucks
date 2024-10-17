@@ -1,5 +1,5 @@
 @component('layouts.app')
-    <div class="   pt-20 pb-10 px-2">
+    <div class="   pt-20 pb-10 px-2 md:px-[5%]">
 
         <div class="bg-white  rounded-lg  text-center">
 
@@ -43,19 +43,20 @@
                             </ul>
                         </div>
                     </div>
+                </div>
             @endforeach
         </div>
 
 
-    </div>
 
-    <div class=" mt-10">
-        when selecting your marketer helper, it is advisable to select a
-        marketer within your continent so that you may promote views among
-        your continent and reach your targeted friends easily. Although, this
-        is optional.
-    </div>
-
+        <div class=" mt-10">
+            When selecting your marketer helper, it is advisable to select a
+            marketer within your continent so that you may promote views among
+            your continent and reach your targeted friends easily. Although, this
+            is optional.
+        </div>
 
     </div>
+
+    {{-- </div> --}}
 @endcomponent
