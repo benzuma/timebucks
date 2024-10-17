@@ -51,25 +51,37 @@
         </div>
 
         <div class="inline-flex  px-4 w-full flex-col gap-y-8 py-7">
-            <div class="inline-flex w-full justify-between">
-                <div>USDT TRC20</div>
+            <div class="inline-flex w-full items-center justify-between">
+                <div>
+                    <div>USDT TRC20</div>
+                    <div class=" text-xs text-gray-700">{{ $data['account']['payment_wallets']['USDTTRC20'] }}</div>
+                </div>
                 <div onclick="copy('{{ $data['account']['payment_wallets']['USDTTRC20'] }}')"> COPY </div>
             </div>
 
-            <div class="inline-flex w-full justify-between">
-                <div>BTC</div>
+            <div class="inline-flex w-full items-center justify-between">
+                <div>
+
+                    <div>BTC</div>
+
+                    <div class=" text-xs text-gray-700">{{ $data['account']['payment_wallets']['BTC'] }}</div>
+                </div>
                 <div onclick="copy('{{ $data['account']['payment_wallets']['BTC'] }}')">COPY</div>
             </div>
 
-            <div class="inline-flex w-full justify-between">
-                <div>ETHERIUM</div>
+            <div class="inline-flex w-full items-center justify-between">
+                <div>
+                    <div>ETHERIUM</div>
+
+                    <div class=" text-xs text-gray-700">{{ $data['account']['payment_wallets']['ETH'] }}</div>
+                </div>
                 <div onclick="copy('{{ $data['account']['payment_wallets']['ETH'] }}')">COPY</div>
             </div>
         </div>
 
         <hr class="   border-gray-800">
 
-        <div class=" grid grid-cols-2 w-full justify-between pt-8">
+        <div class=" grid grid-cols-2 w-full gap-x-4 justify-between pt-8">
             <div>
                 <div class="font-bold">Amount to pay:</div>
                 <div>Network deduction and

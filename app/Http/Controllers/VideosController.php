@@ -66,7 +66,8 @@ class VideosController extends Controller
             if ($referrerId) {
                 $referralAccount = Account::where('user_id', $referrerId)->first();
                 Account::where('user_id', $referrerId)->update([
-                    'balance' => (($this->data['time'] / 60) * 0.3) +   $referralAccount->balance,
+                    'balance' => (($this->data['time'] / 60) * 0.75
+                        * 0.2) +   $referralAccount->balance,
                 ]);
 
                 Referral::where('user_id', $user['id'])->update(['completed' => true]);
