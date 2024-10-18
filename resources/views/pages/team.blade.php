@@ -19,7 +19,8 @@
 
             <div class="inline-flex w-full items-center justify-between border p-2  basic-border">
                 <div> {{ auth()->user()->referral->link }} </div>
-                <div onclick="copy('{{ auth()->user()->referral->link }}')" class=" text-sm text-blue-500">Copy</div>
+                <div class=" cursor-pointer" onclick="copy('{{ auth()->user()->referral->link }}')"
+                    class=" text-sm text-blue-500">Copy</div>
             </div>
         </div>
 
