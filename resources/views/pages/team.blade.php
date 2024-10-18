@@ -61,7 +61,7 @@
                     <div>{{ $transaction->status_text }}</div>
                 </div> --}}
 
-                <div class="pb-4">
+                <div class="">
 
                     <hr>
                 </div>
