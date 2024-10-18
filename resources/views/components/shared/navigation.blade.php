@@ -32,7 +32,7 @@
                             <li class="MediaNav-item MediaNav-item--small">
                                 <a href="{{ route('team') }}" class="MediaNav-link" data-qa="nav-link-news-archival"
                                     data-track-nav-click="News & Archival Link">
-                                    Team</a>
+                                    Friends</a>
                             </li>
 
                             <li class="MediaNav-item MediaNav-item--small">

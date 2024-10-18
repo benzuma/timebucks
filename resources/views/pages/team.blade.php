@@ -22,11 +22,56 @@
                 <div onclick="copy('{{ auth()->user()->referral->link }}')" class=" text-sm text-blue-500">Copy</div>
             </div>
         </div>
+
+
+
+
+        @foreach ($data['referrees'] as $item)
+            <div class=" space-y-3 text-gray-800">
+                <div class=" inline-flex  flex-col w-full">
+                    <div class="inline-flex w-full  justify-between font-semibold">
+                        <div>Type</div>
+                        <div class=" capitalize "> {{ $item->user->name }} </div>
+                    </div>
+                    <div class="inline-flex w-full  justify-between  text-gray-600 text-xs">
+                        <div>Joined</div>
+                        <div>{{ $item->date }} </div>
+                    </div>
+                </div>
+                {{-- <div class="inline-flex w-full  justify-between ">
+                    <div>account</div>
+                    <div>00775555</div>
+                </div> --}}
+                <div class="inline-flex w-full  justify-between ">
+                    <div>Watch time</div>
+                    <div>{{ number_format($item->user->account->watch_time / 60) }} Minutes</div>
+                </div>
+                {{-- <div class=" inline-flex  flex-col w-full">
+                    <div class="inline-flex w-full  justify-between font-semibold">
+                        <div>Dates</div>
+                        <div> {{ $transaction->date }} </div>
+                    </div>
+                    <div class="inline-flex w-full  justify-between  text-gray-600 text-xs">
+                        <div>Method</div>
+                        <div> {{ $transaction->method }} </div>
+                    </div>
+                </div>
+                <div class="inline-flex w-full  justify-between ">
+                    <div>Status</div>
+                    <div>{{ $transaction->status_text }}</div>
+                </div> --}}
+
+                <div class="pb-4">
+
+                    <hr>
+                </div>
+            </div>
+        @endforeach
+
+
         <script>
             function copy($text) {
                 navigator.clipboard.writeText($text);
-
-
             }
         </script>
 

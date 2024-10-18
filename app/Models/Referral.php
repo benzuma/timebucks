@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -15,7 +16,13 @@ class Referral extends Model
     protected $appends = [
         'link',
         // 'completed'
+        'date'
     ];
+
+    public function getDateAttribute()
+    {
+        return Carbon::parse($this->created_at)->format('F jS, Y');
+    }
 
     public function getLinkAttribute()
     {
