@@ -119,7 +119,7 @@
                                             <div class="SearchResultDSM-metadataBottomWrapper">
                                                 <div
                                                     class="SearchResultDSM-subscriptionText js-mosaicItemMembershipText">
-                                                    Available in Subscription </div>
+                                                    Paid video item </div>
                                                 <div class="SearchResultDSM-actionIconsWrapper">
                                                     {{-- <div role="button"
                                                         data-qa="footage_vlp_popular_items_preview_download_icon-"

@@ -51,7 +51,8 @@
 
             <!-- Author & Commercial Usage -->
             <div class="flex items-center justify-between mb-4">
-                <p class="text-sm text-gray-400">By: <span class="text-blue-400"> {{ $data['video']->author }} </span></p>
+                <p class="text-sm text-gray-400">Sponsored By: <span class="text-blue-400"> {{ $data['video']->author }}
+                    </span></p>
                 {{-- <span class="text-gray-400 text-sm">Commercial Usage</span> --}}
             </div>
 
