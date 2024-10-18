@@ -52,11 +52,31 @@
                                     data-qa="nav-link-news-archival" data-track-nav-click="News & Archival Link">
                                     Hire a marketer</a>
                             </li>
-                            <li class="MediaNav-item MediaNav-item--small">
-                                <a href="{{ route('logout') }}" class="MediaNav-link  hidden md:block"
-                                    data-qa="nav-link-news-archival" data-track-nav-click="News & Archival Link">
-                                    Logout</a>
-                            </li>
+                            @auth
+
+                                <li class="MediaNav-item MediaNav-item--small hidden md:block">
+                                    <a href="{{ route('logout') }}" class="MediaNav-link  hidden md:block"
+                                        data-qa="nav-link-news-archival" data-track-nav-click="News & Archival Link">
+                                        Logout</a>
+                                </li>
+                            @endauth
+
+
+                            @guest
+
+                                <li class="MediaNav-item MediaNav-item--small hidden md:block">
+                                    <a href="{{ route('login') }}" class="MediaNav-link  hidden md:block"
+                                        data-qa="nav-link-news-archival" data-track-nav-click="News & Archival Link">
+                                        Login</a>
+                                </li>
+
+
+                                <li class="MediaNav-item MediaNav-item--small hidden md:block">
+                                    <a href="{{ route('register') }}" class="MediaNav-link  hidden md:block"
+                                        data-qa="nav-link-news-archival" data-track-nav-click="News & Archival Link">
+                                        Regiter</a>
+                                </li>
+                            @endguest
 
                         </ul>
                     </li>
