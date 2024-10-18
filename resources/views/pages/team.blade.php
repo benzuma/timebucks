@@ -115,7 +115,18 @@
                 <div class=" font-semibold text-gray-500">TOTAL REFERRAL EARNINGS
 
                 </div>
-                <div class="font-bold">$0</div>
+                <div class="font-bold">
+                    ${{ number_format(($data['referrees']->sum('user.account.watch_time') / 60) * 0.75 * 0.3, 2) }}
+                </div>
+            </div>
+
+            <div class="space-y-2 basic-border text-center py-2 bg-white  border-gray-200">
+                <div class=" font-semibold text-gray-500">TOTAL REFERRAL WATCH TIME
+
+                </div>
+                <div class="font-bold">
+                    {{ number_format($data['referrees']->sum('user.account.watch_time') / 60, 2) }} Minutes
+                </div>
             </div>
         </div>
     </div>
