@@ -247,7 +247,7 @@
                 <div class="SiteFooter-legal">
                     © 2024 {{ config('app.name') }}Inc. |
                     <a class="SiteFooter-legalPrivacyLink Link--dark" target="_blank"
-                        href="{{ config('app.url') }}/legal/privacy"> Your Privacy Rights</a>
+                        href="{{ config('app.url') }}"> Your Privacy Rights</a>
                     <div class="SiteFooter-legalBrand">
                         <a class="SiteFooter-legalShutterstockLink Link--dark" aria-label="Shutterstock"
                             href="{{ route('home') }}" target="_blank"><i
