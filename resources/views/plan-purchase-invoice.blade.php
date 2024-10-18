@@ -118,7 +118,19 @@
                     <div class="font-bold">
                         Total
                     </div>
-                    <div> ${{ number_format($data['amount'] + 2.6, 2) }}</div>
+                    <div>
+
+                        <div> ${{ number_format($data['amount'] + 2.6, 2) }}</div>
+                        <div>or</div>
+                        <span> {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'USDT')->amount, 2) }}
+                            USDT </span>
+                        <div>or</div>
+                        <div> {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'BTC')->amount, 8) }} BTC
+                        </div>
+                        <div>or</div>
+                        <div> {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'ETH')->amount, 8) }} ETH
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
