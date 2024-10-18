@@ -19,16 +19,14 @@
 
             <div class="inline-flex w-full items-center justify-between border p-2  basic-border">
                 <div> {{ auth()->user()->referral->link }} </div>
-                <div class=" text-sm text-blue-500">Copy</div>
+                <div onclick="copy('{{ auth()->user()->referral->link }}')" class=" text-sm text-blue-500">Copy</div>
             </div>
         </div>
         <script>
-            function myFunction() {
-                var copyText = document.getElementById("myInput");
-                copyText.select();
-                document.execCommand("copy");
+            function copy($text) {
+                navigator.clipboard.writeText($text);
 
-                alert('Copied ' + copyText.value)
+
             }
         </script>
 
