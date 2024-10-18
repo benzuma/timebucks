@@ -99,7 +99,7 @@
         </div> --}}
 
         <hr>
-        <div class=" space-y-4">
+        <div class=" space-y-4  pb-10">
             <div class="space-y-2 basic-border text-center py-2 bg-white  border-gray-200">
                 <div class=" font-semibold text-gray-500">TOTAL REFERRALS JOINED</div>
                 <div class="font-bold"> {{ $data['referrees']->count() }} </div>
