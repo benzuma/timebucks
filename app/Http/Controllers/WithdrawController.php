@@ -173,11 +173,7 @@ class WithdrawController extends Controller
             return $this->handleWithxdrawalError();
         }
 
-        $user->account()->decrement(
-
-            'balance',
-            $request->amount
-        );
+        $user->account()->decrement('balance', $request->amount);
 
         Transaction::create([
             'data' => $request->all(),

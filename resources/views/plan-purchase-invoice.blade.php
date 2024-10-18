@@ -118,7 +118,7 @@
                     <div class="font-bold">
                         Total
                     </div>
-                    <div>
+                    <div class=" text-end">
 
                         <div> ${{ number_format($data['amount'] + 2.6, 2) }}</div>
                         <div>or</div>
