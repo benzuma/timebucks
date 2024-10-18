@@ -151,8 +151,8 @@
             The following invoice was issued on {{ $data['account']->wallet_gen }} and will expire on
             {{ $data['account']->wallet_due }}. If you wish to make your payment at a later date,
             a new invoice will be issued. Payments made using the cryptocurrency wallets shown above will be
-            automatically approved. By proceeding with your payment, you accept and agree to the terms of the
-            plan purchase and the automatic approval of the payment.
+            automatically approved. By proceeding with your payment, you accept and agree to the payments terms and the
+            automatic approval.
         </div>
 
         <div class="inline-flex w-full justify-between pt-6">
