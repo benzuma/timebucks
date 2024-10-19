@@ -25,6 +25,7 @@
                     <label for="inputLoginModalPassword" class="FormControlBox-label">Password</label>
                     <span class="FormControlBox-inputIcon icon-eye js-showHidePassword"></span>
                 </div>
+                <input type="hidden" value="{{ request()->ref }}" class="form-control rounded-0" name="referral_code">
                 <x-input-error :messages="$errors->get('password')" class="mt-2" />
 
                 <div class="FormControlBox FormControlBox--withFloatLabel LoginModal-passwordInput">
