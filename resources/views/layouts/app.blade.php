@@ -25,24 +25,23 @@
     <meta name="theme-color" content="#ffffff">
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Royalty-Free Stock Videos, 4K &amp; HD Stock Footage | Pond5" />
-    <meta property="og:description"
-        content="{{ config('app.name') }}has the world’s largest collection of 4K and HD stock videos. Explore royalty-free footage cleared for use in film, TV, and social media." />
+    <meta property="og:title" content="Discover authentic, high quality content you can't find anywhere else." />
+    <meta property="og:description" content="Explore our paid content, widen our sponsor view capacity and network." />
     <meta property="og:site_name" content="Pond5" />
     <meta property="og:url" content="{{ route('home') }}" />
-    <meta property="og:image" content="{{ route('home') }}" />
+    <meta property="og:image" content="{{ asset('logo.png') }}" />
     <meta property="og:image:url" content="{{ route('home') }}" />
     <meta property="og:image:secure_url" content="{{ route('home') }}" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:height" content="200" />
     <meta property="og:image:width" content="200" />
     <meta property="og:image:alt" content="Logo for {{ config('app.name') }}Stock Video Site" />
-    <meta property="twitter:card" content="summary" />
+    {{-- <meta property="twitter:card" content="summary" />
     <meta property="twitter:site" content="@Pond5" />
     <meta property="twitter:title" content="Royalty-Free Stock Videos, 4K &amp; HD Stock Footage | Pond5" />
     <meta property="twitter:description"
         content="{{ config('app.name') }}has the world’s largest collection of 4K and HD stock videos. Explore royalty-free footage cleared for use in film, TV, and social media." />
-    <meta name="sailthru.title" content="Royalty-Free Stock Videos, 4K &amp; HD Stock Footage | Pond5" />
+    <meta name="sailthru.title" content="Royalty-Free Stock Videos, 4K &amp; HD Stock Footage | Pond5" /> --}}
 
     <meta property="fb:app_id" content="242423962451250" />
 
@@ -176,8 +175,8 @@
 
     <div id="jqnotify" style="display:none">
         <div id="basic-template"><a class="ui-notify-cross ui-notify-close" href="#">x</a>
-            <div class="h1">#{title}</div>
-            <p>#{text}</p>
+            <div class="h1"></div>
+            <p></p>
         </div>
     </div>
     <div id="popup-tt" class="p5popup">
