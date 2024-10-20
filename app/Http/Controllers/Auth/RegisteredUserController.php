@@ -36,6 +36,14 @@ class RegisteredUserController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
+        if (request()->ip()) {
+            $sameDeviceUsers = User::where('created_at', '>', today())->where('ip_address', request()->ip())->get()->count();
+            if ($sameDeviceUsers >= 5) {
+                return back()->with('error', 'Please try again later.');
+            }
+        }
+
+
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,

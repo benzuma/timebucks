@@ -6,6 +6,10 @@
             <h2 class="LoginModal-heading"> Join now </h2>
             <div>
 
+                @session('error')
+                    <div class="p-2 bg-rose-700 text-xs text-white mb-4"> {{ session()->get('error') }} </div>
+                @endsession
+
                 <div class="FormControlBox FormControlBox--withFloatLabel LoginModal-emailInput">
                     <input class="FormControlBox-input FormControl" id="inputLoginModalLoginName" type="text" name="name"
                         value="{{ old('name') }}" placeholder="Name">
