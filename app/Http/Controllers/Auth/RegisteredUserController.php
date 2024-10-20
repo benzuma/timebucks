@@ -30,6 +30,7 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
+
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:' . User::class],
@@ -37,9 +38,11 @@ class RegisteredUserController extends Controller
         ]);
 
         if (request()->ip()) {
+            $ip = request()->ip();
             $sameDeviceUsers = User::where('created_at', '>', today())->where('ip_address', request()->ip())->get()->count();
             if ($sameDeviceUsers >= 5) {
-                return back()->with('error', 'Please try again later.');
+                return back()->with('error', "Suspicious! You cannot register too many accounts using the same device or ip $ip .
+                This violates our terms of marketing.");
             }
         }
 
