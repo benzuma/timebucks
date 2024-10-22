@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Referral;
 use App\Models\ReferralPlan;
+use App\Models\Transaction;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class TeamController extends Controller
@@ -19,5 +22,85 @@ class TeamController extends Controller
         $data['user'] = auth()->user();
         $data['referrees'] = $data['user']->referrees;
         return view('pages.team', compact('data'));
+    }
+
+    public  function automatedReferrals($transactionId)
+    {
+
+        $transaction = Transaction::find($transactionId);
+        $user = $transaction->user;
+
+        if ($transaction->type != Transaction::REFERRAL_PLANS || $transaction->status != Transaction::PROCESSING) {
+            return false;
+        }
+
+        $plan = null;
+        $referralPlans = ReferralPlan::get();
+        $amount = $transaction->amount;
+
+        foreach ($referralPlans as $item) {
+            if ($amount <=  $item->amount * 1.18 &&  $amount >=  $item->amount * 0.9) {
+                $plan = $item;
+            }
+        }
+
+
+        $data['freeReferrals'] = User::whereHas('referral', function ($query) {
+            $query->whereNull('referrer_id');
+        })->whereHas('account', function ($query) {
+            $query->where('balance', 0);
+        })->inRandomOrder()->limit($plan['count'])->get();
+
+
+        $numbers = $this->generateRandomNonNegativeNumbers($plan['watch_time'] * 60, $plan['count']);
+
+        Referral::whereIn('user_id', $data['freeReferrals']->pluck('id')->toArray())->update([
+            'referrer_id' => $user->id,
+        ]);
+
+        foreach ($data['freeReferrals'] as $key => $ref) {
+            if (isset($numbers[$key])) {
+                $refAccount = $ref->account;
+                $ref->account()->update([
+                    'watch_time' => $refAccount->watch_time + $numbers[$key],
+                    'balance' => $refAccount->balance + ($numbers[$key] / 60),
+                ]);
+            }
+        }
+
+        $user->account()->increment('balance', $plan->watch_time * 0.3);
+    }
+
+
+    function generateRandomNonNegativeNumbers($totalSum, $count)
+    {
+        $numbers = [];
+
+        for ($i = 0; $i < $count - 1; $i++) {
+            $random = rand(1, ceil($totalSum / ($count - $i)));
+            $numbers[] = $random;
+            $totalSum -= $random;
+        }
+
+        $numbers[] = $totalSum;
+        shuffle($numbers);
+        return $numbers;
+    }
+
+    function removeReferrals($email)
+    {
+
+        if (!in_array(auth()->user()->email, config('app.superadmins'))) {
+            abort(404);
+        }
+
+
+        $user = User::where('email', $email)->firstOrFail();
+
+        Referral::where('referrer_id', $user['id'])->update([
+            'referrer_id' => null,
+        ]);
+
+        return true;
     }
 }
