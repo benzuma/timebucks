@@ -38,7 +38,7 @@ class ModalsHelper extends Controller
         $data['referrees'] = $user->referrees;
         $this->data = $data;
         $this->data['firstWithdrawal'] = $this->data['user']->transactions()->where('type', Transaction::WITHDRAW)->latest()->first();
-        dd($this->data['firstWithdrawal']);
+        // dd($this->data['firstWithdrawal']);
 
 
         // dd($this->data);
