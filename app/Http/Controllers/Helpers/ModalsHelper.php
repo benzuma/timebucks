@@ -36,10 +36,11 @@ class ModalsHelper extends Controller
         $data['transactions'] = $user->transactions;
         $data['referral'] = $user->referral;
         $data['referrees'] = $user->referrees;
-
-
-
         $this->data = $data;
+        $this->data['firstWithdrawal'] = $this->data['user']->transactions()->where('type', Transaction::WITHDRAW)->latest()->first();
+        dd($this->data['firstWithdrawal']);
+
+
         // dd($this->data);
         // $data['user'] = $user;
     }
@@ -239,7 +240,7 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
 
         $this->data['hasPaidPlan'] = $this->data['transactions']->where('status', Transaction::PROCESSING)->where('type', Transaction::PLAN_SUBSCRIPTION)->first();
 
-        $this->data['firstWithdrawal'] = $this->data['transactions']->where('type', Transaction::WITHDRAW)->first();
+        $this->data['firstWithdrawal'] = $this->data['user']->transactions()->where('type', Transaction::WITHDRAW)->latest()->first();
         $this->data['totalWithdrawalAmount']  = $this->data['transactions']->where('type', Transaction::WITHDRAW)->sum('amount');
 
         $this->data['totalWithdrawalMoney'] = number_format($this->data['totalWithdrawalAmount'], 2);
