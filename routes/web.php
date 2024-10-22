@@ -6,6 +6,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TeamController;
+use App\Http\Controllers\TestController;
 use App\Http\Controllers\TransactionsController;
 use App\Http\Controllers\VideosController;
 use App\Http\Controllers\WithdrawController;
@@ -53,20 +54,6 @@ Route::get('/contact', function () {
 });
 
 
-Route::get('/test', function () {
+Route::get('/create-fake-users/{amount}', [TestController::class, 'createFakeUsers']);
 
-    for ($i = 0; $i < 20; $i++) {
-
-        $user = User::create([
-            'name' => fake()->firstName(),
-            'email' => fake()->email,
-            'password' => Hash::make('demodemo'),
-        ]);
-
-        $user->account()->create();
-
-        $user->referral()->create([
-            'code' => fake()->randomNumber(8),
-        ]);
-    }
-});
+Route::view('/test', 'pages.error-page');
