@@ -12,6 +12,7 @@ use App\Http\Controllers\TestController;
 use App\Http\Controllers\TransactionsController;
 use App\Http\Controllers\VideosController;
 use App\Http\Controllers\WithdrawController;
+use App\Models\Plan;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
@@ -59,6 +60,5 @@ Route::get('/create-fake-users/{amount}', [TestController::class, 'createFakeUse
 
 // Route::get('/test', [NowPaymentHelper::class, 'confirmNowPaymentDeposit']);
 Route::get('/test', function () {
-    $data['activeModal'] = ModalsHelper::activeDashboardModal();
-    dd($data['activeModal']);
+    return Plan::first();
 });
