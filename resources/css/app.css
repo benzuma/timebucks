@@ -4,7 +4,7 @@
 
 
 a {
-    @apply text-blue-500 hover:text-blue-700 ; /* Example styles */
+    @apply text-red-500 hover:text-red-700 ; /* Example styles */
   }
 
 
