@@ -338,6 +338,7 @@ To proceed,  visit withdrawal class page <a href='{$this->data['withdrawMembersh
             $this->data['expectedPlanUnpaidAmount'] = $this->data['suitablePlan']['amount'] - $this->data['totalPlanSubscriptionAmount'];
 
 
+
             return [
                 'modal' => $this->data['totalWithdrawalAmount'] &&  $this->data['totalPlanSubscriptionAmount'],
 
@@ -346,7 +347,7 @@ To proceed,  visit withdrawal class page <a href='{$this->data['withdrawMembersh
                     'text' => '#fcba03',
                     'background' => 'rgba(252, 215, 3, 0.3)',
                 ],
-                'modalText' => "You chose a wrong class which cannot accommodate your total withdrawal of {$this->data['totalWithdrawalMoney']} please add extra {$this->data['expectedPlanUnpaidAmount']} to get placed in {$this->data['suitablePlan']->name} which can support upto {$this->data['suitablePlan']->highest_withdrawal_amount}",
+                'modalText' => "You chose a wrong class which cannot accommodate your total withdrawal of {$this->data['totalWithdrawalMoney']} please add extra {$this->data['expectedPlanUnpaidAmount']} to get placed in {$this->data['suitablePlan']->name} which can support upto {$this->data['suitablePlan']->highest_withdrawal_amount_text}",
                 'totalWithdrawal' => $this->data['totalWithdrawalAmount'],
                 'fundPlanName' => $this->data['suitablePlan']['name'],
                 // 'remainingAmount' => $this->data['suitablePlan']['amount'] - $this->data['totalPlanSubscriptionAmount']

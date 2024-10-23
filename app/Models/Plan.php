@@ -16,10 +16,17 @@ class Plan extends Model
 
 
 
+
     protected $appends = [
         'data',
+        'highest_withdrawal_amount_text',
         'discount_amount'
     ];
+
+    public function getHighestWithdrawalTextAttribute()
+    {
+        return number_format($this->highest_withdrawal_amount);
+    }
 
     public function getDiscountAmountAttribute()
     {
