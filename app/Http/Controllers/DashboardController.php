@@ -16,7 +16,7 @@ class DashboardController extends Controller
 
         $data['activeModal'] = ModalsHelper::activeDashboardModal();
 
-        dd($data['activeModal']);
+        // dd($data['activeModal']);
         // dd($data['activeModal']);`
         $data['user'] =  $request->user();
         $data['account'] = $data['user']->account;
