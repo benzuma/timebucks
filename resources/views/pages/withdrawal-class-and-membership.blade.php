@@ -101,7 +101,7 @@
                 <div class="py-8   inline-flex flex-col gap-y-3">
 
                     @foreach ($data['plans'] as $item)
-                        <a href="{{ route('plan-purchase-invoice-view', ['amount' => $item->amount]) }}"
+                        <a href="{{ route('plan-purchase-invoice-view', ['amount' => $item->discount_amount]) }}"
                             class=" text-black">
                             <div
                                 class=" prose  prose-p:m-0 prose-p:text-gray-700   prose-strong:bg-green-400 prose-strong:rounded-md prose-strong:px-2 prose-strong:mr-2 prose-strong:py-1 prose-p:text-sm prose-strong:text-white ">
