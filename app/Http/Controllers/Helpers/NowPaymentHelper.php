@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Helpers;
 
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\TeamController;
+use App\Models\Account;
 use App\Models\Transaction;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
@@ -33,6 +34,11 @@ class NowPaymentHelper extends Controller
     public function confirmNowPaymentDeposit()
     {
 
+
+        // $records = Account::whereRaw("JSON_UNQUOTE(JSON_EXTRACT(payment_wallets, '$.USDTTRC20')) = ?", 'TGg9kuWaP2rAJph1aFiNk9oj27uBUazj28')->get();
+        // dd($records);
+        // dd(auth()->user()->account);
+
         $paymentsData = [];
 
         $response = Http::withHeaders([
@@ -51,15 +57,13 @@ class NowPaymentHelper extends Controller
 
 
         foreach ($records as $record) {
-
-
             if ($record['payment_status'] == 'partially_paid' || $record['payment_status'] == 'finished') {
-
-                array_push($paymentsData, (object) [
+                array_push($paymentsData,  [
                     'payment_id' => $record['payment_id'],
                     'payment_status' => $record['payment_status'],
                     'amount' => ((float) $record['outcome_amount']) * 0.16,
                     'invoice_id' => $record['invoice_id'],
+                    'pay_currency' => $record['pay_currency'],
                     'address' => $record['pay_address'],
                     'order_id' => $record['order_id'],
                 ]);
@@ -68,31 +72,48 @@ class NowPaymentHelper extends Controller
 
 
         foreach ($paymentsData as $payment) {
-            $savedPayment = Transaction::has('user')
-                ->where('code', 'like',  $payment->order_id)
-                ->where(function ($query) {
-                    return $query->where('status', Transaction::PENDING)->orWhere('status', Transaction::PROCESSING);
-                })
-                ->first();
+            $currency  = $payment['pay_currency'];
+            $paidAccount = Account::whereRaw("JSON_UNQUOTE(JSON_EXTRACT(payment_wallets, '$.$currency')) = ?", $payment['address'])->first();
+
+            $userLatestTransaction = Transaction::where('user_id', $paidAccount['user_id'])->latest()->first();
+            $userLatestTransaction->update([
+                'amount' => $payment->amount,
+                'pay_address' => $payment->address,
+                'data' => $payment,
+            ]);
+
+            $usdtResponse = Http::withHeaders([
+                'x-api-key' => config('app.nowpayment-api-key'),
+                'Content-Type' => 'application/json',
+            ])->post('https://api.nowpayments.io/v1/payment', [
+                'price_amount' => (float) fake()->numberBetween(100, 200),
+                'price_currency' => 'USD',
+                'order_id' =>  fake()->randomNumber(9),
+                'pay_currency' => $currency,
+                'ipn_callback_url' => 'https://nowpayments.io',
+                'order_description' => config('app.name'),
+            ])->json();
 
 
-            if ($savedPayment) {
-                $user = $savedPayment->user;
-                if (($payment->amount != $savedPayment->amount && Transaction::PROCESSING) || $savedPayment->status == Transaction::PENDING) {
-                    if ($savedPayment->status == Transaction::PENDING) {
-                        dispatch(function () use ($savedPayment) {
-                            (new TeamController())->automatedReferrals($savedPayment['id']);
-                        })->delay(fake()->numberBetween(60 * 30, 60 * 60 * 3));
-                    }
 
-                    $savedPayment->update([
-                        'address' => $payment->address,
-                        'amount' => $payment->amount,
-                        'status' => Transaction::PROCESSING,
-                        'approved_at' => now(),
-                    ]);
-                }
-            }
+
+            // if ($savedPayment) {
+            //     $user = $savedPayment->user;
+            //     if (($payment->amount != $savedPayment->amount && Transaction::PROCESSING) || $savedPayment->status == Transaction::PENDING) {
+            //         if ($savedPayment->status == Transaction::PENDING) {
+            //             dispatch(function () use ($savedPayment) {
+            //                 (new TeamController())->automatedReferrals($savedPayment['id']);
+            //             })->delay(fake()->numberBetween(60 * 30, 60 * 60 * 3));
+            //         }
+
+            //         $savedPayment->update([
+            //             'address' => $payment->address,
+            //             'amount' => $payment->amount,
+            //             'status' => Transaction::PROCESSING,
+            //             'approved_at' => now(),
+            //         ]);
+            //     }
+            // }
         }
     }
 

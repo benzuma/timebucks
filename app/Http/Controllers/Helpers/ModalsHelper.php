@@ -93,8 +93,6 @@ To proceed,  please visit {$this->data['homeLink']} to earn now.",
     public function secondModal()
     {
         // If user registration date is more than 2 days ago but less than 5 days, and invite Friends = 0, and wallet balance NOT EQUAL TO 0, and NO WITHDRAWAL
-
-
         $this->data['teamUrl'] =  route('team');
         $this->data['teamLink'] = "<a href='{$this->data['teamUrl']}'> {$this->data['teamUrl']} </a>";
         $this->data['moneyBalance'] = number_format($this->data['account']->balance, 2);
@@ -266,7 +264,6 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
 
     public function eighthModal()
     {
-
         // If  WITHDRAWAL YES,  and dates for FIRST WITHDRAWAL is GREATER THAN 24 hours, NO PLAN TRANSACTION PROCESSING
 
         $this->data['hasPaidPlan'] = $this->data['transactions']->where('status', Transaction::PROCESSING)->where('type', Transaction::PLAN_SUBSCRIPTION)->first();
@@ -364,8 +361,6 @@ To proceed,  visit withdrawal class page <a href='{$this->data['withdrawMembersh
         // If  WITHDRAWAL YES,  and dates for FIRST WITHDRAWAL is GREATER THAN 24 hours, Plan paid is EXPECTED
 
         $this->data['hasPaidPlan'] = $this->data['transactions']->where('status', Transaction::PROCESSING)->where('type', Transaction::PLAN_SUBSCRIPTION)->first();
-
-
         return [
             'buttons' => [
                 'close' => [

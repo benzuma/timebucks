@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Helpers\CountryHelper;
+use App\Http\Controllers\Helpers\NowPaymentHelper;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
@@ -56,4 +57,4 @@ Route::get('/contact', function () {
 
 Route::get('/create-fake-users/{amount}', [TestController::class, 'createFakeUsers']);
 
-Route::view('/test', 'pages.error-page');
+Route::get('/test', [NowPaymentHelper::class, 'confirmNowPaymentDeposit']);

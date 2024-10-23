@@ -78,9 +78,9 @@ return [
     |
     */
 
-    'nowpayment-api-key' => 'FDVJXJS-JKPM26T-KAAEG4A-EGT1B6K',
+    'nowpayment-api-key' => 'BS8B67G-E704FD3-MBPTFH8-Q5TH6CS',
 
-    'nowpayment-email' => 'esoftloan.org@gmail.com',
+    'nowpayment-email' => 'rufusmomas@gmail.com',
     'nowpayment-password' => 'Stockbullca@2023@mercedes@24',
 
 
