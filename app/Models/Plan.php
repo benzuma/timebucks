@@ -23,7 +23,7 @@ class Plan extends Model
         'discount_amount'
     ];
 
-    public function getHighestWithdrawalTextAttribute()
+    public function getHighestWithdrawalAmountTextAttribute()
     {
         return number_format($this->highest_withdrawal_amount);
     }
