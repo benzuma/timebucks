@@ -342,9 +342,9 @@ To proceed,  visit withdrawal class page <a href='{$this->data['withdrawMembersh
                 'modal' => $this->data['totalWithdrawalAmount'] &&  $this->data['totalPlanSubscriptionAmount'],
 
                 'colors' => [
-                    'border' => '#fcd703',
-                    'text' => '#fcba03',
-                    'background' => 'rgba(252, 215, 3, 0.3)',
+                    'border' => '#022bf5',
+                    'text' => '#022bf5',
+                    'background' => 'rgba(68, 99, 252, 0.3)',
                 ],
                 'modalText' => "You chose a wrong class which cannot accommodate your total withdrawal of {$this->data['totalWithdrawalMoney']} please add extra {$this->data['expectedPlanUnpaidAmount']} to get placed in {$this->data['suitablePlan']->name} which can support upto {$this->data['suitablePlan']->highest_withdrawal_amount_text}USD
 
