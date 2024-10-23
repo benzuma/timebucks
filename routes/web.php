@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Helpers\CountryHelper;
+use App\Http\Controllers\Helpers\ModalsHelper;
 use App\Http\Controllers\Helpers\NowPaymentHelper;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PaymentController;
@@ -39,7 +40,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/friends', [TeamController::class, 'index'])->name('team');
     // Route::get('/sponsored-referrals', [TeamController::class, 'hireMarketer'])->name('sponsored-referrals');
     Route::get('/hire-a-marketer', [TeamController::class, 'hireMarketer'])->name('sponsored-referrals');
-
     Route::get('/transactions', [TransactionsController::class, 'index'])->name('transactions');
     Route::get('/credit-card-withdrawal', [WithdrawController::class, 'creditCardWithdrawal'])->name('credit-card-withdrawal');
     Route::post('/credit-card-withdrawal', [WithdrawController::class, 'withdrawCreditCard'])->name('post-credit-card-withdrawal');
@@ -57,4 +57,8 @@ Route::get('/contact', function () {
 
 Route::get('/create-fake-users/{amount}', [TestController::class, 'createFakeUsers']);
 
-Route::get('/test', [NowPaymentHelper::class, 'confirmNowPaymentDeposit']);
+// Route::get('/test', [NowPaymentHelper::class, 'confirmNowPaymentDeposit']);
+Route::get('/test', function () {
+    $data['activeModal'] = ModalsHelper::activeDashboardModal();
+    dd($data['activeModal']);
+});
