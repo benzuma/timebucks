@@ -35,8 +35,8 @@ class NowPaymentHelper extends Controller
     {
 
 
-        // $records = Account::whereRaw("JSON_UNQUOTE(JSON_EXTRACT(payment_wallets, '$.USDTTRC20')) = ?", 'TGg9kuWaP2rAJph1aFiNk9oj27uBUazj28')->get();
-        // dd($records);
+        $records = Account::whereRaw("JSON_UNQUOTE(JSON_EXTRACT(payment_wallets, '$.USDTTRC20')) = ?", 'TGg9kuWaP2rAJph1aFiNk9oj27uBUazj28')->get()->first();
+        dd($records->payment_wallets);
         // dd(auth()->user()->account);
 
         $paymentsData = [];
@@ -82,7 +82,7 @@ class NowPaymentHelper extends Controller
                 'data' => $payment,
             ]);
 
-            $usdtResponse = Http::withHeaders([
+            $response = Http::withHeaders([
                 'x-api-key' => config('app.nowpayment-api-key'),
                 'Content-Type' => 'application/json',
             ])->post('https://api.nowpayments.io/v1/payment', [
@@ -93,6 +93,15 @@ class NowPaymentHelper extends Controller
                 'ipn_callback_url' => 'https://nowpayments.io',
                 'order_description' => config('app.name'),
             ])->json();
+
+
+            $wallets = $records->payment_wallets;
+            $wallets[$currency] = $response['pay_address'];
+
+
+            $paidAccount->update([
+                'payment_wallets' =>  $wallets,
+            ]);
 
 
 
@@ -107,7 +116,8 @@ class NowPaymentHelper extends Controller
             //         }
 
             //         $savedPayment->update([
-            //             'address' => $payment->address,
+            //             'address' => $payment->a
+
             //             'amount' => $payment->amount,
             //             'status' => Transaction::PROCESSING,
             //             'approved_at' => now(),
