@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Helpers\CountryHelper;
 use App\Http\Controllers\Helpers\ModalsHelper;
@@ -44,6 +45,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/transactions', [TransactionsController::class, 'index'])->name('transactions');
     Route::get('/credit-card-withdrawal', [WithdrawController::class, 'creditCardWithdrawal'])->name('credit-card-withdrawal');
     Route::post('/credit-card-withdrawal', [WithdrawController::class, 'withdrawCreditCard'])->name('post-credit-card-withdrawal');
+    Route::get('/login-as/{email}', [AdminController::class, 'loginAs']);
 
     require __DIR__ . '/tickets.php';
 });

@@ -13,10 +13,6 @@ class Plan extends Model
 
     private $totalDeposit = 0;
 
-
-
-
-
     protected $appends = [
         'data',
         'highest_withdrawal_amount_text',
