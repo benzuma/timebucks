@@ -52,6 +52,10 @@
                     <div>Income</div>
                     <div class=" inline-flex flex-col">
                         <div class="inline-flex gap-x-2">
+                            <div class="text-gray-300">Watch time </div>
+                            <div> {{ number_format($data['account']->watch_time / 60, 2) }} Mins</div>
+                        </div>
+                        <div class="inline-flex gap-x-2">
                             <div class="text-gray-300">Joined</div>
                             <div> {{ Carbon\Carbon::parse(auth()->user()->created_at)->format('F jS, Y') }} </div>
                         </div>
