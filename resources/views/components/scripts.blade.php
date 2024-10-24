@@ -49,47 +49,18 @@
 
 
 
-<!-- Start of LiveAgent integration script: Invitations -->
+<!--Start of Tawk.to Script-->
 <script type="text/javascript">
-    (function(d, src, c) {
-        var t = d.scripts[d.scripts.length - 1],
-            s = d.createElement('script');
-        s.id = 'la_x2s6df8d';
-        s.defer = true;
-        s.src = src;
-        s.onload = s.onreadystatechange = function() {
-            var rs = this.readyState;
-            if (rs && (rs != 'complete') && (rs != 'loaded')) {
-                return;
-            }
-            c(this);
-        };
-        t.parentElement.insertBefore(s, t.nextSibling);
-    })(document,
-        'https://thecircleviews.ladesk.com/scripts/track.js',
-        function(e) {});
+    var Tawk_API = Tawk_API || {},
+        Tawk_LoadStart = new Date();
+    (function() {
+        var s1 = document.createElement("script"),
+            s0 = document.getElementsByTagName("script")[0];
+        s1.async = true;
+        s1.src = 'https://embed.tawk.to/671a698c4304e3196ad7a4f7/default';
+        s1.charset = 'UTF-8';
+        s1.setAttribute('crossorigin', '*');
+        s0.parentNode.insertBefore(s1, s0);
+    })();
 </script>
-<!-- End of LiveAgent integration script -->
-
-<script type="text/javascript">
-    (function(d, src, c) {
-        var t = d.scripts[d.scripts.length - 1],
-            s = d.createElement('script');
-        s.id = 'la_x2s6df8d';
-        s.defer = true;
-        s.src = src;
-        s.onload = s.onreadystatechange = function() {
-            var rs = this.readyState;
-            if (rs && (rs != 'complete') && (rs != 'loaded')) {
-                return;
-            }
-            c(this);
-        };
-        t.parentElement.insertBefore(s, t.nextSibling);
-    })(document,
-        'https://thecircleviews.ladesk.com/scripts/track.js',
-        function(e) {
-            LiveAgent.createButton('6rj29uq2', e);
-        });
-</script>
-<!-- End of LiveAgent integration script -->
+<!--End of Tawk.to Script-->

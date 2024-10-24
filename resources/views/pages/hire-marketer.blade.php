@@ -23,7 +23,8 @@
                             <img src="{{ asset('/storage/' . $plan->image) }}" class=" h-full w-full" alt="">
                         </div>
                         <h2 class="text-xl font-semibold mb-4">{{ $plan->name }}</h2>
-                        <a href="{{ route('plan-purchase-invoice-view', ['amount' => $plan->amount]) }}">
+                        <a
+                            href="{{ route('plan-purchase-invoice-view', ['amount' => $plan->amount, 'type' => \App\Models\Transaction::REFERRAL_PLANS]) }}">
                             <button class="bg-blue-200 rounded-lg px-6 py-2 shadow-lg">Hire at {{ $plan->amount }}
                                 USD</button>
                         </a>

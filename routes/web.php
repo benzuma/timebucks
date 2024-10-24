@@ -36,7 +36,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/search-results', [HomeController::class, 'searchResults'])->name('search-results');
 
-    Route::get('/purchase-invoice/{amount}', [PaymentController::class, 'planPurchaseInvoice'])->name('plan-purchase-invoice-view');
+    Route::get('/purchase-invoice/{amount}/{type}', [PaymentController::class, 'planPurchaseInvoice'])->name('plan-purchase-invoice-view');
     Route::get('/countries', CountryHelper::class);
 
     Route::get('/friends', [TeamController::class, 'index'])->name('team');
