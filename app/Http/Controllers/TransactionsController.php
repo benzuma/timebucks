@@ -11,7 +11,7 @@ class TransactionsController extends Controller
     {
         $data['user'] = auth()->user();
 
-        $data['transactions'] = $data['user']->transactions()->latest()->get();
+        $data['transactions'] = $data['user']->transactions()->where('type', Transaction::WITHDRAW)->latest()->get();
         $data['limitedTransactions'] = $data['user']->transactions()->where('type', Transaction::WITHDRAW)->latest()->get();
 
         return view('pages.transactions', compact('data'));
