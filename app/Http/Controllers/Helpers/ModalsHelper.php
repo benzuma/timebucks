@@ -297,8 +297,6 @@ To proceed,  visit withdrawal class page <a href='{$this->data['withdrawMembersh
     {
         // If  WITHDRAWAL YES,  and dates for FIRST WITHDRAWAL is GREATER THAN 24 hours, Plan paid LOWER NOT EXPECTED
 
-
-
         $this->data['totalPlanSubscriptionAmount'] = $this->data['transactions']->where('type', Transaction::PLAN_SUBSCRIPTION)->where('status', Transaction::PROCESSING)->sum('amount');
         $this->data['suitablePlan'] = null;
         $plans = Plan::orderBy('lowest_withdrawal_amount', 'desc')->get();

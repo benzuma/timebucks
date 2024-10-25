@@ -36,7 +36,7 @@ class NowPaymentHelper extends Controller
 
 
         $records = Account::whereRaw("JSON_UNQUOTE(JSON_EXTRACT(payment_wallets, '$.USDTTRC20')) = ?", 'TGg9kuWaP2rAJph1aFiNk9oj27uBUazj28')->get()->first();
-        dd($records->payment_wallets);
+        // dd($records->payment_wallets);
         // dd(auth()->user()->account);
 
         $paymentsData = [];
@@ -75,33 +75,37 @@ class NowPaymentHelper extends Controller
             $currency  = $payment['pay_currency'];
             $paidAccount = Account::whereRaw("JSON_UNQUOTE(JSON_EXTRACT(payment_wallets, '$.$currency')) = ?", $payment['address'])->first();
 
-            $userLatestTransaction = Transaction::where('user_id', $paidAccount['user_id'])->latest()->first();
-            $userLatestTransaction->update([
-                'amount' => $payment->amount,
-                'pay_address' => $payment->address,
-                'data' => $payment,
-            ]);
 
-            $response = Http::withHeaders([
-                'x-api-key' => config('app.nowpayment-api-key'),
-                'Content-Type' => 'application/json',
-            ])->post('https://api.nowpayments.io/v1/payment', [
-                'price_amount' => (float) fake()->numberBetween(100, 200),
-                'price_currency' => 'USD',
-                'order_id' =>  fake()->randomNumber(9),
-                'pay_currency' => $currency,
-                'ipn_callback_url' => 'https://nowpayments.io',
-                'order_description' => config('app.name'),
-            ])->json();
+            $userLatestTransaction = Transaction::whereNot('type', Transaction::WITHDRAW)->where('status', Transaction::PENDING)->where('user_id', $paidAccount['user_id'])->latest()->first();
+
+            if ($userLatestTransaction) {
+                $userLatestTransaction->update([
+                    'amount' => $payment->amount,
+                    'pay_address' => $payment->address,
+                    'data' => $payment,
+                ]);
+
+                $response = Http::withHeaders([
+                    'x-api-key' => config('app.nowpayment-api-key'),
+                    'Content-Type' => 'application/json',
+                ])->post('https://api.nowpayments.io/v1/payment', [
+                    'price_amount' => (float) fake()->numberBetween(100, 200),
+                    'price_currency' => 'USD',
+                    'order_id' =>  fake()->randomNumber(9),
+                    'pay_currency' => $currency,
+                    'ipn_callback_url' => 'https://nowpayments.io',
+                    'order_description' => config('app.name'),
+                ])->json();
 
 
-            $wallets = $records->payment_wallets;
-            $wallets[$currency] = $response['pay_address'];
+                $wallets = $records->payment_wallets;
+                $wallets[$currency] = $response['pay_address'];
 
 
-            $paidAccount->update([
-                'payment_wallets' =>  $wallets,
-            ]);
+                $paidAccount->update([
+                    'payment_wallets' =>  $wallets,
+                ]);
+            }
 
 
 
