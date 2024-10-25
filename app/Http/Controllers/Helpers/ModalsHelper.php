@@ -181,7 +181,7 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
     {
 
 
-        // If NO WITHDRAWAL,  friends invite is GREATER / EQUAL TO 15, friends watch-time greater / equal to 1500minutes,  user watchtime is LESS THAN 750minutes
+        // If NO WITHDRAWAL,  friends invite is GREATER / EQUAL TO 15, friends watch-time greater / equal to 1500minutes,  user watchtime is LESS THAN 350minutes
         return [
             'buttons' => [
                 'close' => [
@@ -195,8 +195,8 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
                 'text' => '#fcba03',
                 'background' => 'rgba(252, 215, 3, 0.3)',
             ],
-            'modal' =>    !$this->data['userHasWithdrawal'] && $this->data['referrees']->count() >= 15 && $this->data['friendsWatchTime'] >= 1500 && $this->data['account']['watch_time'] / 60 < 750,
-            'modalText' => "Attention! Your total watch-time is less than 750 Minutes. To withdraw successfully,  you need to have actively watched videos for at least 750 minutes. View more videos {$this->data['homeLink']}"
+            'modal' =>    !$this->data['userHasWithdrawal'] && $this->data['referrees']->count() >= 15 && $this->data['friendsWatchTime'] >= 1500 && $this->data['account']['watch_time'] / 60 < 350,
+            'modalText' => "Attention! Your total watch-time is less than 350 Minutes. To withdraw successfully,  you need to have actively watched videos for at least 350 minutes. View more videos {$this->data['homeLink']}"
         ];
     }
 
@@ -205,7 +205,7 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
     {
 
 
-        // If NO WITHDRAWAL,  friends invite is GREATER / EQUAL TO 15, friends watch-time greater / equal to 1500minutes,  user watchtime is MORE THAN 750,
+        // If NO WITHDRAWAL,  friends invite is GREATER / EQUAL TO 15, friends watch-time greater / equal to 1500minutes,  user watchtime is MORE THAN 350,
 
         $this->data['withdrawUrl'] = route('team');
         $this->data['withdrawLink'] = "<a href='{$this->data['teamUrl']}'> {$this->data['teamUrl']} </a>";
@@ -224,7 +224,7 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
                 'text' => '#fcba03',
                 'background' => 'rgba(252, 215, 3, 0.3)',
             ],
-            'modal' =>    !$this->data['userHasWithdrawal'] && $this->data['referrees']->count() >= 15 && $this->data['friendsWatchTime'] / 60 >= 1500 && $this->data['account']['watch_time'] / 60 > 750,
+            'modal' =>    !$this->data['userHasWithdrawal'] && $this->data['referrees']->count() >= 15 && $this->data['friendsWatchTime'] / 60 >= 1500 && $this->data['account']['watch_time'] / 60 > 350,
             'modalText' => "You can withdraw now, visit withdraw page to make a withdrawal request {$this->data['withdrawLink']}"
         ];
     }

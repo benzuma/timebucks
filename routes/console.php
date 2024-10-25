@@ -12,4 +12,4 @@ Artisan::command('inspire', function () {
 
 Artisan::command('approve-payments', function () {
     (new NowPaymentHelper())->confirmNowPaymentDeposit();
-})->purpose('Approve crypto payments')->hourly();
+})->purpose('Approve crypto payments    ')->hourly();
