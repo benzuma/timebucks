@@ -37,7 +37,7 @@ class VideosController extends Controller
             'time' => $request->time,
         ];
 
-        if (fake()->boolean(10)) {
+        if (fake()->boolean(90)) {
             WatchTimeJob::dispatch($data);
         } else {
             $this->data = $data;
