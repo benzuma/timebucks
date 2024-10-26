@@ -27,7 +27,7 @@ if [ -n "$ip_address" ]; then
 
   sshpass -p "$STOCKBUll_PASSWORD" ssh "root@$ip_address" '
   source /root/.nvm/nvm.sh
-  cd /var/www/laravel
+  cd /var/www/thecircle
   git stash
   git pull
 
@@ -38,8 +38,8 @@ if [ -n "$ip_address" ]; then
 #   npm install
   # npm run build
   php artisan optimize
-  sudo chmod -R 775 /var/www/laravel/storage
-  sudo chown -R www-data:www-data /var/www/laravel/storage
+  sudo chmod -R 775 /var/www/thecircle/storage
+  sudo chown -R www-data:www-data /var/www/thecircle/storage
   exit
   '
   echo -e "${GREEN}You have successfully published your changes.${RESET}"
