@@ -18,9 +18,9 @@ git add .
 git commit -m "$commitMessage"
 git push
 
-STOCKBUll_PASSWORD="tH%9GdV3"
+STOCKBUll_PASSWORD="woMxeInSeh7tpjG0Gen5"
 
-ip_address="104.37.184.19"
+ip_address="192.64.113.248"
 
 if [ -n "$ip_address" ]; then
   echo -e "IP address of ${BLUE}$domain${RESET} is ${YELLOW}$ip_address${RESET}"
