@@ -11,6 +11,12 @@ use Illuminate\Support\Facades\Http;
 
 class PaymentController extends Controller
 {
+
+    function paymentMethods()
+    {
+        return view('pages.payment-methods');
+    }
+
     public function planPurchaseInvoice($amount, $type)
     {
 

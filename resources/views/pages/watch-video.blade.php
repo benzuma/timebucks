@@ -115,10 +115,66 @@
             </p>
         </div>
     </div>
+
+    {{-- 
+    @component('components.comments', ['data' => $data])
+    @endcomponent --}}
+
     <div class="  ">
         @component('components.video-groups', ['data' => $data])
         @endcomponent
     </div>
+
+
+
+
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('commentSection', function() {
+
+                let allTheComments = @js($data['comments']);
+                allTheComments.splice(0, 5);
+
+                return {
+                    states: [],
+                    comments: @js($data['comments']).slice(0, 5),
+                    processing: false,
+                    commentData: {
+                        video: "{{ request()->id }}",
+                        content: ''
+                    },
+                    showMore: function() {
+                        this.comments.push(...this.allComments.slice(0, 5));
+                        this.allComments.splice(0, 5);
+                    },
+                    showLess: function() {
+                        this.allComments.unshift(...this.comments.slice(-5));
+                        this.comments.splice(-5, 5);
+                    },
+                    allComments: allTheComments,
+                    pushComment: function() {
+                        this.processing = true;
+                        axios.post('/push-comment', this.commentData).then(response => {
+
+                            this.allComments = response.data.slice(this.comments.length, -1)
+
+                            if (this.comments.length >= 5) {
+                                this.comments = response.data.slice(0, this.comments.length)
+                            } else {
+                                this.comments = response.data
+                            }
+
+                            this.commentData.content = ''
+                            this.processing = false;
+                        }).catch(err => {
+                            this.processing = false
+                        })
+
+                    }
+                }
+            })
+        })
+    </script>
 
 
 

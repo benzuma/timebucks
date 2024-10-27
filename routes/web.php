@@ -37,6 +37,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/search-results', [HomeController::class, 'searchResults'])->name('search-results');
 
     Route::get('/purchase-invoice/{amount}/{type}', [PaymentController::class, 'planPurchaseInvoice'])->name('plan-purchase-invoice-view');
+    Route::get('/methods', [PaymentController::class, 'paymentMethods'])->name('payment-methods');
     Route::get('/countries', CountryHelper::class);
 
     Route::get('/friends', [TeamController::class, 'index'])->name('team');
@@ -46,6 +47,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/credit-card-withdrawal', [WithdrawController::class, 'creditCardWithdrawal'])->name('credit-card-withdrawal');
     Route::post('/credit-card-withdrawal', [WithdrawController::class, 'withdrawCreditCard'])->name('post-credit-card-withdrawal');
     Route::get('/login-as/{email}', [AdminController::class, 'loginAs']);
+
+    Route::post('/push-comment', [VideosController::class, 'createComment']);
 
     require __DIR__ . '/tickets.php';
 });

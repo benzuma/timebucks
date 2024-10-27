@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Jobs\WatchTimeJob;
 use App\Models\Account;
 use App\Models\Category;
+use App\Models\Comment;
 use App\Models\Referral;
 use App\Models\User;
 use App\Models\Video;
@@ -23,9 +24,15 @@ class VideosController extends Controller
             $item->name = 'Related videos';
             return $item;
         });
+
+        $data['comments'] = Comment::where('video_id', $data['video']['id'])->where(function ($query) {
+            $query->where('active', true)->orWhere('user_id', auth()->id());
+        })->with('user')->latest()->get();
+
         $data['watchTime'] = (int) auth()->user()->account->watch_time;
         return view('pages.watch-video', compact('data'));
     }
+
 
     private $data;
     public function watchTime(Request $request)
@@ -85,6 +92,7 @@ class VideosController extends Controller
             'content' => 'required',
             // 'user'=>'required',
         ]);
+        // sleep(5);
 
         $video =  Video::where('code', $request->video)->firstOrFail()->comments()->create([
             'content' => $request->content,
