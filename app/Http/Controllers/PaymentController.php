@@ -17,6 +17,11 @@ class PaymentController extends Controller
         return view('pages.payment-methods');
     }
 
+    public function fiatPaymentMethods()
+    {
+        return view('pages.fiat-payment-methods');
+    }
+
     public function planPurchaseInvoice($amount, $type)
     {
 
