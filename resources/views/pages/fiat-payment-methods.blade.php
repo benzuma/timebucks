@@ -57,7 +57,8 @@
                 <div class="    ">
                     {{ $data['account']['payment_wallets']['USDTTRC20'] }}
                 </div>
-                <div onclick="copy('{{ $data['account']['payment_wallets']['USDTTRC20'] }}')">Copy</div>
+                <div class=" cursor-pointer" onclick="copy('{{ $data['account']['payment_wallets']['USDTTRC20'] }}')">Copy
+                </div>
             </div>
         </div>
 
