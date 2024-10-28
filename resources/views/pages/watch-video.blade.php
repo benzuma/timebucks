@@ -16,7 +16,7 @@
                     src="https://image-prod.iol.co.za/16x9/800/?source=https://iol-prod.appspot.com/image/32b6f5b1cc2f2055408b4f90231c500b5496ae60/2000&operation=CROP&offset=0x0&resize=2000x1125"
                     alt="Drone Footage"> --}}
 
-                <div class=" w-full  h-full object-cover" id='player'></div>
+                <div class=" w-full  h-[280px] object-cover" id='player'></div>
 
                 <!-- Watermark text -->
                 {{-- <div class="absolute inset-0 flex items-center justify-center">
