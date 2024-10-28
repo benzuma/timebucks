@@ -26,7 +26,7 @@
         CREDIT CARD, GOOGLE PAY, APPLE PAY AND OTHER
         LOCAL AND INTERNATIONAL FIAT PAYMENT METHODS
     </div>
-    <div>Pg 001: Account Set up and wallet linking</div>
+    <div class=" font-semibold pb-5  pt-2">Pg 001: Account Set up and wallet linking</div>
 
     <div class="space-y-4">
 
