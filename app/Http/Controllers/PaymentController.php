@@ -12,14 +12,98 @@ use Illuminate\Support\Facades\Http;
 class PaymentController extends Controller
 {
 
-    function paymentMethods()
+    function paymentMethods($amount, $type)
     {
-        return view('pages.payment-methods');
+        if (!isset(Transaction::TYPE_TEXT[$type])  || $type == Transaction::WITHDRAW) {
+            abort(404);
+        }
+
+        if ($amount <= 0) {
+            abort(404);
+        }
+
+        $data['amount'] = $amount;
+        $data['type'] = $type;
+
+        return view('pages.payment-methods', compact('data'));
     }
 
-    public function fiatPaymentMethods()
+    public function fiatPaymentMethods($amount, $type)
     {
+
+        // $data['plan'] = Plan::findOrFail($id);
+        if (!isset(Transaction::TYPE_TEXT[$type])  || $type == Transaction::WITHDRAW) {
+            abort(404);
+        }
+
+        $this->updateWallets();
+        $data['amount'] = $amount;
+        $data['user'] = auth()->user();
+
+        $transaction = $data['user']->transactions()->whereNot('type', Transaction::WITHDRAW)->where('status', Transaction::PENDING)->first();
+
+        if ($transaction) {
+
+            $transaction->update([
+                'type' => $type,
+            ]);
+        } else {
+
+            Transaction::create([
+                // 'data' => $request->all(),
+                'amount' => $amount,
+                'type' => $type,
+                // 'payment_method_id' => $request->method,
+                'status' => Transaction::PENDING,
+                'user_id' => auth()->id(),
+                // 'code' => $request->orderNumber,
+                // 'address' => $request->address,
+                // 'method' => $method->name,
+            ]);
+        }
+
+        $data['account'] = Account::where('user_id', auth()->id())->first();
+        // dd($data['account']);
         return view('pages.fiat-payment-methods');
+    }
+
+    public function cryptoPayment($amount, $type)
+    {
+
+        // $data['plan'] = Plan::findOrFail($id);
+        if (!isset(Transaction::TYPE_TEXT[$type])  || $type == Transaction::WITHDRAW) {
+            abort(404);
+        }
+
+        $this->updateWallets();
+        $data['amount'] = $amount;
+        $data['user'] = auth()->user();
+
+        $transaction = $data['user']->transactions()->whereNot('type', Transaction::WITHDRAW)->where('status', Transaction::PENDING)->first();
+
+        if ($transaction) {
+
+            $transaction->update([
+                'type' => $type,
+            ]);
+        } else {
+
+            Transaction::create([
+                // 'data' => $request->all(),
+                'amount' => $amount,
+                'type' => $type,
+                // 'payment_method_id' => $request->method,
+                'status' => Transaction::PENDING,
+                'user_id' => auth()->id(),
+                // 'code' => $request->orderNumber,
+                // 'address' => $request->address,
+                // 'method' => $method->name,
+            ]);
+        }
+
+        $data['account'] = Account::where('user_id', auth()->id())->first();
+        // dd($data['account']);
+        return view('pages.crypto-payments', compact('data'));
     }
 
     public function planPurchaseInvoice($amount, $type)

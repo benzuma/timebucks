@@ -4,7 +4,8 @@
 
         <div>
 
-            <div class="  inline-flex w-full text-white items-center py-4 px-3 gap-x-10  bg-[#af6ba1]">
+            <a href="{{ route('crypto-payments', ['amount' => $data['amount'], 'type' => $data['type']]) }}"
+                class="  inline-flex w-full text-white   hover:text-white items-center py-4 px-3 gap-x-10  bg-[#af6ba1]">
                 <div class=" text-xl font-semibold first:">CRYPTO CURRENCY</div>
                 <div class="  space-y-2">
                     <div>This refers to electronic online currencies
@@ -14,10 +15,11 @@
                         Ethereum(ETH), and Bitcoin(BTC).</div>
                 </div>
 
-            </div>
+            </a>
 
 
-            <div class="  inline-flex w-full text-white gap-x-10 items-center py-4 px-3  bg-[#e9a080]">
+            <a href="{{ route('fiat-payment-methods', ['amount' => $data['amount'], 'type' => $data['type']]) }}"
+                class="  inline-flex w-full text-white   hover:text-white gap-x-10 items-center py-4 px-3  bg-[#e9a080]">
                 <div class=" text-xl font-s`emibold ">FIAT CURRENCY</div>
                 <div class="  space-y-2">
                     <div>You can use your local currency for
@@ -33,7 +35,7 @@
 
                     </div>
                 </div>
-            </div>
+            </a>
         </div>
 
         <div class=" text-center">When choosing a payment method for withdrawal son THECIRCLE, select one that is

@@ -36,9 +36,10 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/search-results', [HomeController::class, 'searchResults'])->name('search-results');
 
+    Route::get('/crypto-payment/{amount}/{type}', [PaymentController::class, 'cryptoPayment'])->name('crypto-payments');
     Route::get('/purchase-invoice/{amount}/{type}', [PaymentController::class, 'planPurchaseInvoice'])->name('plan-purchase-invoice-view');
-    Route::get('/methods', [PaymentController::class, 'paymentMethods'])->name('payment-methods');
-    Route::get('/fiat-payment-methods', [PaymentController::class, 'fiatPaymentMethods'])->name('fiat-payment-methods');
+    Route::get('/methods/{amount}/{type}', [PaymentController::class, 'paymentMethods'])->name('payment-methods');
+    Route::get('/fiat-payment-methods/{amount}/{type}', [PaymentController::class, 'fiatPaymentMethods'])->name('fiat-payment-methods');
     Route::get('/countries', CountryHelper::class);
 
     Route::get('/friends', [TeamController::class, 'index'])->name('team');
