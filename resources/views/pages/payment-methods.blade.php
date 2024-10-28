@@ -7,11 +7,11 @@
             <div class="  inline-flex w-full text-white items-center py-4 px-3 gap-x-10  bg-[#af6ba1]">
                 <div class=" text-xl font-semibold first:">CRYPTO CURRENCY</div>
                 <div class="  space-y-2">
-                    <div>Thisreferstoelectroniconlinecurrencies
-                        supportedbyvariouselectronicwallets,such
-                        asBinance,OKX,TrustWallet,andothers.</div>
-                    <div>ExamplesofthesecurrenciesincludeUSDT,
-                        Ethereum(ETH),andBitcoin(BTC).</div>
+                    <div>This refers to electronic online currencies
+                        supported by various electronic wallets, such
+                        as Binance, OKX, Trust Wallet, and others.</div>
+                    <div>Examples of these currencies include USDT,
+                        Ethereum(ETH), and Bitcoin(BTC).</div>
                 </div>
 
             </div>
@@ -20,16 +20,16 @@
             <div class="  inline-flex w-full text-white gap-x-10 items-center py-4 px-3  bg-[#e9a080]">
                 <div class=" text-xl font-semibold ">FIAT CURRENCY</div>
                 <div class="  space-y-2">
-                    <div>Thisreferstoelectroniconlinecurrencies
-                        supportedbyvariouselectronicwallets,such
-                        asBinance,OKX,TrustWallet,andothers.</div>
+                    <div>You can use your local currency for
+                        payments, which includes currencies like
+                        USD, EUR, and GBP.</div>
                     <div>
 
-                        Acceptedpaymentmethodsincludecredit
-                        cards,GooglePay,ApplePay,andmore.
-                        Thisflexibilityallowsyoutoeasily
-                        completetransactionsusingthecurrency
-                        andmethodthatworkbestforyou.
+                        Accepted payment methods include credit
+                        cards, GooglePay, ApplePay, andmore.
+                        This flexibility allows you to easily
+                        complete transactions using the currency
+                        and method that work best for you.
 
                     </div>
                 </div>
