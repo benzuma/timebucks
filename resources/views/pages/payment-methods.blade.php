@@ -317,7 +317,7 @@
         <div class=" text-center">Pg 004: Select your preferred merchant</div>
     </div>
 
-    <div class=" inline-flex w-full  p">
+    <div class=" w-full  flex-col grid grid-cols-1 sm:grid-cols-2  md:grid-cols-4 lg:grid-cols-6 gap-6  ">
         <div class="  w-fit inline-flex  flex-col items-center max-w-60">
             <div class="font-semibold">Alchemy Pay</div>
 
