@@ -64,7 +64,7 @@ class PaymentController extends Controller
 
         $data['account'] = Account::where('user_id', auth()->id())->first();
         // dd($data['account']);
-        return view('pages.fiat-payment-methods');
+        return view('pages.fiat-payment-methods', compact('data'));
     }
 
     public function cryptoPayment($amount, $type)

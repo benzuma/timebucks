@@ -51,6 +51,21 @@
                 uniquely linked to your account for seamless transaction
                 automation</div>
         </div>
+        <div class="px-3">
+
+            <div class=" inline-flex p-2 w-full justify-between basic-border items-center">
+                <div class="    ">
+                    {{ $data['account']['payment_wallets']['USDTTRC20'] }}
+                </div>
+                <div onclick="copy('{{ $data['account']['payment_wallets']['USDTTRC20'] }}')">Copy</div>
+            </div>
+        </div>
+
+        <script>
+            const copy = (text) => {
+                navigator.clipboard.writeText(text);
+            }
+        </script>
 
         <div class=" inline-flex w-full items-center text-sm gap-x-3 ">
 
