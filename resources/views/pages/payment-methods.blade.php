@@ -34,9 +34,9 @@
             </div>
         </div>
 
-        <div class=" text-center">WhenchoosingapaymentmethodforwithdrawalsonTHECIRCLE,selectonethatis
-            accessibleandeasyforyoutouse.Allapprovedmethodshavebeentestedforsuccessful
-            transactions,andbychoosingamethod,youagreetoitsterms.Ifyoufaceanyissues,our
-            supportteamisavailablevialivechattoassistyou.</div>
+        <div class=" text-center">When choosing a payment method for withdrawal son THECIRCLE, select one that is
+            accessible and easy for you to use. All approved methods have been tested for successful
+            transactions, and by choosing a method, you agree to its terms. If you face any issues, our
+            support team is available via live chat to assist you.</div>
     </div>
 @endcomponent
