@@ -363,7 +363,8 @@
 
         </a>
 
-        <a href="https://www.moonpay.com/" class="text-black    w-fit inline-flex  flex-col items-center max-w-60">
+        <a href="https://www.moonpay.com/buy/usdt"
+            class="text-black    w-fit inline-flex  flex-col items-center max-w-60">
             <div class="font-semibold">Moonpay</div>
             <img src="{{ asset('moonpay.png') }}" class=" h-20" alt="">
 
