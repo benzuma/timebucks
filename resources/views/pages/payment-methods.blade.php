@@ -22,7 +22,7 @@
                 class="  inline-flex w-full text-white   hover:text-white gap-x-10 items-center py-4 px-3  bg-[#e9a080]">
                 <div class=" text-xl font-s`emibold ">FIAT CURRENCY</div>
                 <div class="  space-y-2">
-                    <div>You can use your local currency for
+                    <div>You can use your fiat currency for
                         payments, which includes currencies like
                         USD, EUR, and {{ auth()->user()->country->currency ?? 'GBP' }}.</div>
                     <div>

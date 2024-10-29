@@ -42,7 +42,7 @@
                 </div>
             </div>
 
-            <div>To send USDT, click the copy button below to copy your wallet
+            <div>To make payments, click the copy button below to copy your wallet
                 address. This wallet functions like your personal bank account,
                 uniquely linked to your account for seamless transaction
                 automation</div>
