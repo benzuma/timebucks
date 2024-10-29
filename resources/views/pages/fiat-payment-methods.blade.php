@@ -335,7 +335,8 @@
 
     <div
         class=" w-full   items-center  grid grid-cols-1 sm:grid-cols-2  md:grid-cols-4      justify-items-center lg:grid-cols-6 gap-10  ">
-        <a href="https://alchemypay.org/" class="     flex-col items-center max-w-60     rounded-md w-full inline-flex ">
+        <a href="https://alchemypay.org/"
+            class=" text-black     flex-col items-center max-w-60     rounded-md w-full inline-flex ">
             <div class="font-semibold">Alchemy Pay</div>
 
             <img class=" h-20" src="{{ asset('alchemy.png') }}" alt="">
@@ -348,7 +349,7 @@
 
         </a>
 
-        <a href="https://global.transak.com/" class="  w-fit inline-flex  flex-col items-center max-w-60">
+        <a href="https://global.transak.com/" class="text-black    w-fit inline-flex  flex-col items-center max-w-60">
             <div class="font-semibold">Transak</div>
             <img class=" h-20" src="{{ asset('transak.png') }}" alt="">
 
@@ -360,7 +361,7 @@
 
         </a>
 
-        <a href="https://www.moonpay.com/" class="  w-fit inline-flex  flex-col items-center max-w-60">
+        <a href="https://www.moonpay.com/" class="text-black    w-fit inline-flex  flex-col items-center max-w-60">
             <div class="font-semibold">Moonpay</div>
             <img src="{{ asset('moonpay.png') }}" class=" h-20" alt="">
 
@@ -371,7 +372,7 @@
 
         </a>
 
-        <a href="https://ramp.network/buy" class="  w-fit inline-flex  flex-col items-center max-w-60">
+        <a href="https://ramp.network/buy" class="text-black    w-fit inline-flex  flex-col items-center max-w-60">
             <div class="font-semibold">Ramp</div>
             <img src="{{ asset('ramp.png') }}" class=" h-20" alt="">
 
@@ -383,7 +384,7 @@
         </a>
 
 
-        <a class="  w-fit inline-flex  flex-col items-center max-w-60">
+        <a class="  w-fit inline-flex text-black    flex-col items-center max-w-60">
             <div class="font-semibold">mercuryo</div>
             <img src="{{ asset('mercuryo-logo.png') }}" class=" h-20" alt="">
 
@@ -396,7 +397,7 @@
         </a>
 
 
-        <a href="https://banxa.com/" class="  w-fit inline-flex  flex-col items-center max-w-60">
+        <a href="https://banxa.com/" class=" text-black    w-fit inline-flex  flex-col items-center max-w-60">
             <div class="font-semibold">banxa</div>
             <img src="{{ asset('banxa.webp') }}" class=" h-20" alt="">
 
