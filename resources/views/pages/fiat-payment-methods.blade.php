@@ -30,20 +30,16 @@
 
     <div class="space-y-4">
 
-
-        <div class=" inline-flex w-full items-center text-sm gap-x-3 ">
-
-            <div class="custom-shape p-2 w-fit">
-                <div class="icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                        stroke="currentColor" class="size-6">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                    </svg>
+        <div class=" w-full  text-sm gap-x-3 ">
+            <div class="  inline-flex items-center gap-x-1">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="size-6 stroke-[#8DE6E8]">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
+                </svg>
+                <div class="font-semibold">
+                    Where to pay
                 </div>
-            </div>
-            <div class="font-semibold">
-                1 - Where to pay
             </div>
 
             <div>To send USDT, click the copy button below to copy your wallet
