@@ -400,7 +400,8 @@
         </a>
 
 
-        <a href="https://banxa.com/" class=" text-black    w-fit inline-flex  flex-col items-center max-w-60">
+        <a href="https://mercuryo.io/explore/coin/usdt"
+            class=" text-black    w-fit inline-flex  flex-col items-center max-w-60">
             <div class="font-semibold">banxa</div>
             <img src="{{ asset('banxa.webp') }}" class=" h-20" alt="">
 
