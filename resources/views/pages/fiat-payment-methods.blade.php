@@ -53,7 +53,7 @@
         </div>
         <div class="px-3">
 
-            <div class=" inline-flex p-2 w-full justify-between basic-border items-center">
+            <div class=" inline-flex text-xs p-2 w-full justify-between basic-border items-center">
                 <div class="    ">
                     {{ $data['account']['payment_wallets']['USDTTRC20'] }}
                 </div>
