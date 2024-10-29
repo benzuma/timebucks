@@ -70,78 +70,71 @@
             }
         </script>
 
-        <div class=" inline-flex w-full items-center text-sm gap-x-3 ">
+        <div class="   w-full  text-sm gap-x-3 ">
+            {{-- <div class=" inline-flex gap-x-2  col-span-2 "> --}}
+            {{-- <div class="custom-shape p-2 w-fit"> --}}
+            {{-- <div class="icon"> --}}
+            <div class="  inline-flex items-center gap-x-1">
 
-            <div class="custom-shape p-2 w-fit">
-                <div class="icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                        stroke="currentColor" class="size-6">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                    </svg>
-                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5"
+                    class="size-6  fill-transparent stroke-[#8DE6E8]">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
+                </svg>
+                {{-- </div> --}}
+                {{-- </div> --}}
+                <span class="font-semibold">
+                    Select bank merchant </span>
+                {{-- </div> --}}
             </div>
-            <div class="font-semibold">
-                Select bank merchant </div>
 
-            <div>Please select the bank merchant you wish to pay. Note that some
+            <div class=" col-span-10">Please select the bank merchant you wish to pay. Note that some
                 merchants may not support your country. If your chosen
                 merchant is unavailable, please select another from the list
                 below.</div>
         </div>
 
-        <div class=" inline-flex w-full items-center text-sm gap-x-3 ">
-
-            <div class="custom-shape p-2 w-fit">
-                <div class="icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                        stroke="currentColor" class="size-6">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                    </svg>
-                </div>
+        <div class=" w-full  text-sm gap-x-3 ">
+            <div class="  inline-flex items-center gap-x-1">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="size-6 stroke-[#8DE6E8]">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
+                </svg>
+                <div class="font-semibold">
+                    Change currency </div>
             </div>
-            <div class="font-semibold">
-                Change currency </div>
-
-            <div>For countries outside the USA, please click the local
+            <div class=" col-span-10">For countries outside the USA, please click the local
                 currency button to convert your payment from your local
                 currency to USD.</div>
         </div>
 
-        <div class=" inline-flex w-full items-center text-sm gap-x-3 ">
-
-            <div class="custom-shape p-2 w-fit">
-                <div class="icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                        stroke="currentColor" class="size-6">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                    </svg>
-                </div>
+        <div class="  w-full text-sm gap-x-3 ">
+            <div class="  inline-flex items-center gap-x-1">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="size-6 stroke-[#8DE6E8]">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
+                </svg>
+                <div class="font-semibold">
+                    Define Crypto to USDT </div>
             </div>
-            <div class="font-semibold">
-                Define Crypto to USDT </div>
-
             <div>You can now change the default cryptocurrency to USDT (Tron).
                 Most merchants will show a default option for you to purchase.
                 Simply click on it and switch to USDT (Tron), as your wallet
                 address linked to your account is in USDT (Tron).</div>
         </div>
 
-        <div class=" inline-flex w-full items-center text-sm gap-x-3 ">
-
-            <div class="custom-shape p-2 w-fit">
-                <div class="icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                        stroke="currentColor" class="size-6">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                    </svg>
-                </div>
+        <div class=" w-full items-center text-sm gap-x-3 ">
+            <div class="  inline-flex items-center gap-x-1">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="size-6 stroke-[#8DE6E8]">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
+                </svg>
+                <div class="font-semibold">
+                    Enter amount to pay </div>
             </div>
-            <div class="font-semibold">
-                Enter amount to pay </div>
 
             <div>Most merchants will display a default amount of 300 USD.
                 Please edit this amount to reflect the payment you wish to
@@ -149,171 +142,145 @@
         </div>
 
 
-        <div class=" inline-flex w-full items-center text-sm gap-x-3 ">
-
-            <div class="custom-shape p-2 w-fit">
-                <div class="icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                        stroke="currentColor" class="size-6">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                    </svg>
-                </div>
+        <div class="  w-full items-center text-sm gap-x-3 ">
+            <div class="  inline-flex items-center gap-x-1">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="size-6 stroke-[#8DE6E8]">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
+                </svg>
+                <div class="font-semibold">
+                    Paste the usdt address</div>
             </div>
-            <div class="font-semibold">
-                Paste the usdt address</div>
-
             <div>In the payment wallet section, please paste the USDT wallet
                 address you copied from our system. If you haven’t copied it
                 yet, please return and do so.</div>
         </div>
 
-        <div class=" inline-flex w-full items-center text-sm gap-x-3 ">
-
-            <div class="custom-shape p-2 w-fit">
-                <div class="icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                        stroke="currentColor" class="size-6">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                    </svg>
-                </div>
+        <div class=" w-full items-center text-sm gap-x-3 ">
+            <div class="  inline-flex items-center gap-x-1">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="size-6 stroke-[#8DE6E8]">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
+                </svg>
+                <div class="font-semibold">
+                    Enter your email</div>
             </div>
-            <div class="font-semibold">
-                Enter your email</div>
-
             <div>In the email section, please enter your email address. You
                 will need to validate it using a code, so ensure you enter a
                 valid email address</div>
         </div>
 
-        <div class=" inline-flex w-full items-center text-sm gap-x-3 ">
+        <div class=" w-full  text-sm gap-x-3 ">
 
-            <div class="custom-shape p-2 w-fit">
-                <div class="icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                        stroke="currentColor" class="size-6">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                    </svg>
-                </div>
+            <div class="  inline-flex items-center gap-x-1">
+
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="size-6 stroke-[#8DE6E8]">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
+                </svg>
+                <div class="font-semibold">
+                    Select verification
+                    document</div>
             </div>
-            <div class="font-semibold">
-                Select verification
-                document</div>
 
             <div>If you have a list of verification documents, please select one
                 that you can use to verify your account, such as an ID, driver’s
                 license, passport, etc.</div>
         </div>
 
-        <div class=" inline-flex w-full items-center text-sm gap-x-3 ">
-
-            <div class="custom-shape p-2 w-fit">
-                <div class="icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                        stroke="currentColor" class="size-6">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                    </svg>
-                </div>
+        <div class="  w-full items-center text-sm gap-x-3 ">
+            <div class="  inline-flex items-center gap-x-1">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="size-6 stroke-[#8DE6E8]">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
+                </svg>
+                <div class="font-semibold">
+                    Human verification </div>
             </div>
-            <div class="font-semibold">
-                Human verification </div>
 
             <div>You will need to take a live selfie using your
                 camera to verify your identity. Please ensure you
                 are in a well-lit location</div>
         </div>
 
-        <div class=" inline-flex w-full items-center text-sm gap-x-3 ">
-
-            <div class="custom-shape p-2 w-fit">
-                <div class="icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                        stroke="currentColor" class="size-6">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                    </svg>
-                </div>
+        <div class=" w-full items-center text-sm gap-x-3 ">
+            <div class="  inline-flex items-center gap-x-1">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="size-6 stroke-[#8DE6E8]">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
+                </svg>
+                <div class="font-semibold">
+                    Verification Time </div>
             </div>
-            <div class="font-semibold">
-                Verification Time </div>
 
             <div>Please wait approximately 3 minutes for the
                 merchant to complete your verification process.</div>
         </div>
 
-        <div class=" inline-flex w-full items-center text-sm gap-x-3 ">
-
-            <div class="custom-shape p-2 w-fit">
-                <div class="icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                        stroke="currentColor" class="size-6">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                    </svg>
-                </div>
+        <div class="  w-full items-center text-sm gap-x-3 ">
+            <div class="  inline-flex items-center gap-x-1">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="size-6 stroke-[#8DE6E8]">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
+                </svg>
+                <div class="font-semibold">
+                    Amount </div>
             </div>
-            <div class="font-semibold">
-                Amount </div>
 
             <div>If you entered a specific amount to pay, you can confirm it
                 now. If not, please enter the desired amount in the designated
                 section.</div>
         </div>
 
-        <div class=" inline-flex w-full items-center text-sm gap-x-3 ">
-
-            <div class="custom-shape p-2 w-fit">
-                <div class="icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                        stroke="currentColor" class="size-6">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                    </svg>
-                </div>
+        <div class=" w-full items-center text-sm gap-x-3 ">
+            <div class="  inline-flex items-center gap-x-1">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="size-6 stroke-[#8DE6E8]">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
+                </svg>
+                <div class="font-semibold">
+                    Payment details </div>
             </div>
-            <div class="font-semibold">
-                Payment details </div>
 
             <div>If you are using a credit card or any other payment method,
                 please enter the required details in this section, including your full
                 name, CVV, card number, and expiration date.</div>
         </div>
 
-        <div class=" inline-flex w-full items-center text-sm gap-x-3 ">
-
-            <div class="custom-shape p-2 w-fit">
-                <div class="icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                        stroke="currentColor" class="size-6">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                    </svg>
-                </div>
+        <div class="  w-full items-center text-sm gap-x-3 ">
+            <div class="  inline-flex items-center gap-x-1">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="size-6 stroke-[#8DE6E8]">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
+                </svg>
+                <div class="font-semibold">
+                    Confirmation </div>
             </div>
-            <div class="font-semibold">
-                Confirmation </div>
 
             <div>An OTP will be sent to the bank account, phone number, or
                 email you registered with. Please use it to confirm ownership
                 of the bank account.</div>
         </div>
 
-        <div class=" inline-flex w-full items-center text-sm gap-x-3 ">
 
-            <div class="custom-shape p-2 w-fit">
-                <div class="icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                        stroke="currentColor" class="size-6">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                    </svg>
-                </div>
+        <div class="  w-full items-center text-sm gap-x-3 ">
+            <div class="  inline-flex items-center gap-x-1">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="size-6 stroke-[#8DE6E8]">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
+                </svg>
+                <div class="font-semibold">
+                    System confirmation </div>
             </div>
-            <div class="font-semibold">
-                System confirmation </div>
 
             <div>You will receive an email from the merchant you transacted with.
                 Once this confirmation is complete, you will see the service
