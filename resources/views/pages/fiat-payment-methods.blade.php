@@ -101,8 +101,7 @@
                     Change currency </div>
             </div>
             <div class=" col-span-10">For countries outside the USA, please click the local
-                currency button to convert your payment from your local
-                currency to USD.</div>
+                currency button to convert your payment from your fiat currency to USD.</div>
         </div>
 
         <div class="  w-full text-sm gap-x-3 ">
