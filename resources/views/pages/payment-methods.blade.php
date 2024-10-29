@@ -24,7 +24,7 @@
                 <div class="  space-y-2">
                     <div>You can use your local currency for
                         payments, which includes currencies like
-                        USD, EUR, and GBP.</div>
+                        USD, EUR, and {{ auth()->user()->country->currency ?? 'GBP' }}.</div>
                     <div>
 
                         Accepted payment methods include credit
