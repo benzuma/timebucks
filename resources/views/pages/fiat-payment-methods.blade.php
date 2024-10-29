@@ -64,7 +64,9 @@
 
         <script>
             const copy = (text) => {
-                navigator.clipboard.writeText(text);
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('copied successfully')
+                });
             }
         </script>
 
