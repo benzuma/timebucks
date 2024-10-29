@@ -333,8 +333,9 @@
         <div class=" text-center">Pg 004: Select your preferred merchant</div>
     </div>
 
-    <div class=" w-full  flex-col grid grid-cols-1 sm:grid-cols-2  md:grid-cols-4 lg:grid-cols-6 gap-6  ">
-        <div class="  w-fit inline-flex  flex-col items-center max-w-60">
+    <div
+        class=" w-full   items-center  grid grid-cols-1 sm:grid-cols-2  md:grid-cols-4  justify-items-center    lg:grid-cols-6 gap-10  ">
+        <div class="  w-fit inline-flex  flex-col items-center max-w-60  ">
             <div class="font-semibold">Alchemy Pay</div>
 
             <img class=" h-20" src="{{ asset('alchemy.png') }}" alt="">
