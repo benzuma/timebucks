@@ -12,4 +12,4 @@ use Illuminate\Support\Facades\Artisan;
 
 Artisan::command('approve-payments', function () {
     (new NowPaymentHelper())->confirmNowPaymentDeposit();
-})->purpose('Approve crypto payments    ')->everyMinute();
+})->purpose('Approve crypto payments')->everyMinute();
