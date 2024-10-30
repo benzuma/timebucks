@@ -18,7 +18,7 @@
             <div>Refund agreement entered on</div>
             <div> {{ now() }} </div>
         </div>
-        <div>
+        <div class=" grid gap-x-3  sm:grid-cols-2">
             <div class="  space-y-3">
                 <div class="font-semibold">User full email address</div>
                 <div>
