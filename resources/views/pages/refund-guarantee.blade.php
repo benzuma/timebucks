@@ -169,9 +169,12 @@
             <div class="text-end font-bold">
                 Total Due :
             </div>
-            <div class="text-end font-bold">
-                $
+            <div class="text-end text-3xl font-bold">
+                $1000
             </div>
+        </div>
+
+        <div class="inline-flex justify-between">
 
         </div>
 
