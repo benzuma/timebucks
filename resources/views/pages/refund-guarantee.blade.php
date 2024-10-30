@@ -9,7 +9,7 @@
     @vite(['resources/css/app.css'])
 </head>
 
-<body class=" px-3">
+<body class=" px-3 py-20">
 
     <img src="{{ asset('logo.png') }}" class=" h-10" alt="">
     <div class=" pt-10 space-y-5">
@@ -174,9 +174,31 @@
             </div>
         </div>
 
-        <div class="inline-flex justify-between">
+        {{-- <div class="inline-flex justify-between"> --}}
+
+        <div>
+
+            <div class="grid   grid-cols-12 w-full text-sm  ">
+                <div class=" col-span-1 py-2 px-2 border-gray-500 basic-border ">SL</div>
+                <div class=" col-span-6 py-2 px-2 basic-border  border-gray-500">TRANSACTION TYPE</div>
+                <div class=" col-span-5 py-2 basic-border  border-gray-500">
+                </div>
+            </div>
+            @foreach ($data['transactions'] as $key => $transaction)
+                <div class="grid   grid-cols-12 w-full text-sm ">
+                    <div class=" col-span-1 py-2 px-2 border-gray-500 basic-border"> {{ $key + 1 }} </div>
+                    <div class=" col-span-6 py-2 px-2 basic-border  border-gray-500">Withdrawal 1</div>
+                    <div class=" col-span-5 py-2 basic-border  border-gray-500">
+                    </div>
+                </div>
+            @endforeach
 
         </div>
+
+
+
+
+        {{-- </div> --}}
 
     </div>
 
