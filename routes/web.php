@@ -8,6 +8,7 @@ use App\Http\Controllers\Helpers\NowPaymentHelper;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RefundsController;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\TransactionsController;
@@ -32,6 +33,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/withdraw-membership', [WithdrawController::class, 'withdrawalMembership'])->name('withdraw-membership');
     Route::get('/withdrawal-information-and-approval', [WithdrawController::class, 'withdrawalInformationAndApproval'])->name('withdrawal-information-and-approval');
 
+
+    Route::get('/refund-agreement', [RefundsController::class, 'refundAgreement'])->name('refund-agreement');
     Route::post('/watch-time', [VideosController::class, 'watchTime']);
 
     Route::get('/search-results', [HomeController::class, 'searchResults'])->name('search-results');
