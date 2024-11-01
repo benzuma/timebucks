@@ -55,7 +55,7 @@
             ajaxListenerPath: true
         }
     </script>
-    <script src="/tags.js" async></script>
+    {{-- <script src="/tags.js" async></script> --}}
 
 
     <script>

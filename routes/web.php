@@ -70,5 +70,5 @@ Route::get('/create-fake-users/{amount}', [TestController::class, 'createFakeUse
 
 // Route::get('/test', [NowPaymentHelper::class, 'confirmNowPaymentDeposit']);
 Route::get('/test', function () {
-    return Plan::first();
+    return view('test');
 });
