@@ -89,10 +89,11 @@
             <!-- Add to Cart Button -->
             <template x-if="formattedTime">
 
-                <button class="w-full bg-blue-600 hover:bg-blue-500 font-semibold text-white py-3 rounded-lg mb-4">
+                <a href="{{ route('withdraw') }}"
+                    class="w-full bg-blue-600 inline-flex text-white items-center px-2 justify-between hover:bg-blue-500 font-semibold text-white py-3 rounded-lg mb-4">
 
 
-                    <div class="pt-2 text-sm">
+                    <div class="pt-2 text-sm text-white">
 
                         <span x-text="`$${parseFloat(watchTime *0.75/60).toFixed(2)}`"></span>
 
@@ -104,15 +105,18 @@
                         </template>
                     </div>
 
-                </button>
+                    <div class=" uppercase text-white text-sm">Cash out
+                    </div>
+
+                </a>
             </template>
 
             <!-- License Info -->
-            <p class="text-sm text-gray-400">
+            <a class="text-sm text-gray-400 uppercase">
                 Earning rate: $0.75/minute
                 {{-- | <a href="#" class="text-blue-400">Upgrade</a> --}}
 
-            </p>
+            </a>
         </div>
     </div>
 
