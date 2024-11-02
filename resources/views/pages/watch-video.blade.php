@@ -90,7 +90,7 @@
             <template x-if="formattedTime">
 
                 <a href="{{ route('withdraw') }}"
-                    class="w-full bg-blue-600 inline-flex text-white items-center px-2 justify-between hover:bg-blue-500 font-semibold text-white py-3 rounded-lg mb-4">
+                    class="w-full bg-blue-600 inline-flex  items-center px-2 justify-between hover:bg-blue-500 font-semibold text-white py-3 rounded-lg mb-4">
 
 
                     <div class="pt-2 text-sm text-white">

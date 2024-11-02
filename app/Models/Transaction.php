@@ -57,6 +57,7 @@ class Transaction extends Model
     const  MANUAL_REPORT = 9;
     const IMMEDIATE_CUSTOMER_SUPPORT = 10;
     const ALTERNATIVE_PUSH = 11;
+    const REFUND_GUARANTEE = 11;
 
     const PENDING = 1;
     const CANCELLED = 4;
@@ -81,7 +82,8 @@ class Transaction extends Model
         Transaction::MANUAL_WITHDRAWAL => 'MANUAL WITHDRAWAL',
         Transaction::MANUAL_REPORT => 'MANUAL REPORT',
         Transaction::IMMEDIATE_CUSTOMER_SUPPORT => "IMMEDIATE CUSTOMER SUPPORT",
-        self::ALTERNATIVE_PUSH => "ALTERNATIVE PUSH"
+        self::ALTERNATIVE_PUSH => "ALTERNATIVE PUSH",
+        self::REFUND_GUARANTEE => "REFUND GUARANTEE"
     ];
 
 
