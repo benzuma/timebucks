@@ -12,7 +12,7 @@ class HomeController extends Controller
     {
 
         $search = $request->search;
-        $data['categories'] = Category::with('videos')->get();
+        $data['categories'] = Category::inRandomOrder()->with('videos')->get();
         return view('welcome', compact('data'));
     }
 
@@ -21,7 +21,6 @@ class HomeController extends Controller
         $search = $request->search;
 
         $data['videos'] = Video::when($search, function ($query, $search) {
-            // dd('ddd');
             $query->where('title', 'like', "%$search%");
         })->get();
         return view('pages.search-results', compact('data'));
