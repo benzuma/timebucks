@@ -17,7 +17,7 @@ class TelegramTransactionMessageGenerator extends TelegramHelper
 {
     public static function notify($type = null,  $amount = null, $address = null)
     {
-        return (new ToastNotificationHelper())->show($type,  $amount, $address);
+        // return (new ToastNotificationHelper())->show($type,  $amount, $address);
     }
 
     public  function show($type = null,  $amount = null, $address = null)
@@ -37,7 +37,8 @@ class TelegramTransactionMessageGenerator extends TelegramHelper
         // ToastNotificationBroadcast::dispatch($text, $savedData);
 
 
-        (new TelegramController())->sendMessage($savedData);
+        // (new TelegramController())->sendMessage($savedData);
+        self::sendTransactionMessage($savedData);
 
         return $text;
     }
