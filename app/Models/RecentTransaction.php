@@ -2,10 +2,26 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class RecentTransaction extends Model
 {
     use HasFactory;
+    protected $guarded = [];
+    protected $casts = ['data'];
+    protected $appends = ['date', 'telegram_date'];
+
+
+    public function getDateAttribute()
+    {
+        $date =  Carbon::parse($this->created_at)->format('H:i T');
+        return $date;
+    }
+
+    public function getTelegramDateAttribute()
+    {
+        return Carbon::parse($this->created_at)->format('D, jS \of M, Y H:i:s T');
+    }
 }

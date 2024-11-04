@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('recent_transactions', function (Blueprint $table) {
             $table->id();
+            $table->json('data')->nullable();
             $table->timestamps();
         });
     }
