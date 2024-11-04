@@ -1,0 +1,277 @@
+<?php
+
+namespace App\Http\Controllers\Helpers;
+
+use App\Http\Controllers\Controller;
+use App\Models\Country;
+use App\Models\PaymentMethod;
+use App\Models\RecentTransaction;
+use App\Models\Transaction;
+use App\Models\User;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+
+class TelegramTransactionMessageGenerator extends TelegramHelper
+{
+    public static function notify($type = null,  $amount = null, $address = null)
+    {
+        return (new ToastNotificationHelper())->show($type,  $amount, $address);
+    }
+
+    public  function show($type = null,  $amount = null, $address = null)
+    {
+        $typeText = $this->getTypeText($type);
+        $addressText = $this->getEmailAddress($address);
+        $amountText = $this->getAmountText($amount, $typeText['type']);
+        $country = $this->randomCountry();
+        $method  =  $this->randomPaymentMethod($country['id'])['name'];
+        $technology = fake()->boolean(60) ? 'Automatic' : 'Manual';
+
+        $flag = $country['flag'];
+        $text = 'Approved ' . $typeText['text'] . ' ' . $amountText . ' ' . $addressText . ' (' . $method . ')';
+        $savedData = $this->save($typeText, $addressText, $amountText, $method, $text, $flag, $country['name'], $country, $technology);
+
+
+        // ToastNotificationBroadcast::dispatch($text, $savedData);
+
+
+        (new TelegramController())->sendMessage($savedData);
+
+        return $text;
+    }
+
+    private function randomPaymentMethod($countryId)
+    {
+        $methods = PaymentMethod::get()->filter(function ($item, $key) use ($countryId) {
+            return count($item['countries']) < 1 || in_array($countryId, $item['countries']);
+        });
+
+        return $methods->random();
+    }
+
+    public function test($type = null,  $amount = null, $address = null)
+    {
+        $typeText = $this->getTypeText($type);
+        $addressText = $this->getEmailAddress($address);
+        $amountText = $this->getAmountText($amount, $typeText['type']);
+        $method  =   PaymentMethod::inRandomOrder()->first()['name'];
+        $country = $this->randomCountry();
+
+        error_log($country);
+        $flag = $country['flag'];
+        $text = 'Approved ' . $typeText['text'] . ' ' . $amountText . ' ' . $addressText . ' (' . $method . ')';
+        $savedData =    $this->save($typeText, $addressText, $amountText, $method, $text, $flag, $country['name']);
+        // ToastNotificationBroadcast::dispatch($text, $savedData);
+
+        // var_dump($savedData);
+        // (new TelegramController())->sendMessage($savedData);
+
+
+        RecentTransaction::find($savedData['id'])->delete();
+
+        return $text;
+    }
+
+    private function getAmountText($amount = null, $type)
+    {
+        switch ($type) {
+            case Transaction::PLAN_SUBSCRIPTION:
+                $limit['min'] = 10000;
+                $limit['max'] = 20000000;
+                break;
+            case Transaction::WITHDRAW:
+                $limit['min'] = 500;
+                $limit['max'] =  fake()->boolean(90) ? 2000 : 4000;
+                break;
+        }
+
+
+        if (!$amount) {
+            $amount = fake()->numberBetween($limit['min'], $limit['max']);
+            if (Cache::has('recentWithdrawals')) {
+                Cache::add('recentWithdrawals', $amount);
+            } else {
+                Cache::put('recentWithdrawals', $amount);
+            }
+
+            return '$' . number_format($amount);
+        } else {
+            if (Cache::has('recentWithdrawals')) {
+                Cache::add('recentWithdrawals', $amount);
+            } else {
+                Cache::put('recentWithdrawals', $amount);
+            }
+
+            return number_format(((int) $amount)) . config('app.currency');
+        }
+    }
+
+    private function getTypeText($type)
+    {
+
+        $typeText = '';
+
+        if (!$type) {
+            $allowedTypes = [
+                // Transaction::DEPOSIT,
+                Transaction::WITHDRAW,
+                // Transaction::WON_PROMO_CODE,
+            ];
+
+            $randomIndex = array_rand($allowedTypes);
+            $type = $allowedTypes[$randomIndex];
+        }
+
+
+        switch ($type) {
+            case Transaction::PLAN_SUBSCRIPTION:
+                $typeText = 'deposit';
+                break;
+            case Transaction::WITHDRAW:
+                $typeText = 'withdrawal';
+                break;
+                // case Transaction::WON_PROMO_CODE:
+                //     $typeText = 'promo code winning';
+                //     break;
+        }
+
+        return ['text' => $typeText, 'type' => $type];
+    }
+
+    private function getPhoneAddress($address = null)
+    {
+        if (!$address) {
+            $countryCode = '+255';
+            $phoneCode = (string) fake()->boolean(70) ? '7' : '1';
+            $starterNumber = (string) fake()->numberBetween(10, 99);
+            $blur = '×××';
+            $numberEnding =  (string) fake()->numberBetween(100, 999);
+            $addressText = $countryCode . $phoneCode . $starterNumber . $blur . $numberEnding;
+        } else {
+            if (substr($address, 0, 1) === "0") {
+                $countryCode = '+255';
+                $address = substr($address, 1);
+                $starterNumber = substr($address, 0, 3);
+                $blur = '×××';
+                $numberEnding = substr($address, -3);
+                $addressText = $countryCode . $starterNumber . $blur . $numberEnding;
+            } else {
+                $addressText = $address;
+
+                if (substr($address, 0, 1) === "+") {
+                    $address = substr($address, 1);
+                    $starterNumber = '+' . substr($address, 0, 6);
+                    $blur = '×××';
+                    $numberEnding = substr($address, -3);
+                    $addressText = $starterNumber . $blur . $numberEnding;
+                } else {
+                    $starterNumber = '+' . substr($address, 0, 6);
+
+                    $blur = '×××';
+                    $numberEnding = substr($address, -3);
+                    $addressText = $starterNumber . $blur . $numberEnding;
+                }
+            }
+        }
+
+        return $addressText;
+    }
+
+    public function getEmailAddress($address = null)
+    {
+        if (!$address) {
+            $fakeMail =  fake()->email();
+
+
+            $emailDomains = [
+                'gmail.com',
+                'outlook.com',
+                'yahoo.com',
+                'icloud.com',
+                'zoho.com',
+            ];
+
+            // Pick a random domain from the array
+            $randomDomain = $emailDomains[array_rand($emailDomains)];
+
+
+            [$name, $domain] =  explode('@', $fakeMail);
+            $length = strlen($name);
+            $midpoint = (int)($length / 2);
+
+            $newName = substr($name, 0, $midpoint);
+            $newName .= str_repeat('*', $length - $midpoint);
+
+            $newEmail = $newName . '@' . $randomDomain;
+
+            return $newEmail;
+        } else {
+            $fakeMail =  $address;
+
+            [$name, $domain] =  explode('@', $fakeMail);
+            $length = strlen($name);
+            $midpoint = (int)($length / 2);
+
+            $newName = substr($name, 0, $midpoint);
+            $newName .= str_repeat('*', $length - $midpoint);
+
+            $newEmail = $newName . '@' . $domain;
+
+            return $newEmail;
+        }
+    }
+
+    public static function night()
+    {
+        $now = Carbon::now();
+        $nightStart = Carbon::createFromTime(0, 0, 0);
+        $nightEnd = Carbon::createFromTime(4, 0, 0)->addDay();
+        return $now->between($nightStart, $nightEnd);
+    }
+
+    private function transactionId()
+    {
+        return 'TN' . fake()->randomNumber(8);
+    }
+
+
+    private function  save(...$args)
+    {
+        $data = [];
+        [$data['type'], $data['email'], $data['amount'], $data['method'], $data['text'], $data['flag'], $data['country'], $data['countryData'], $data['technology']] = $args;
+        $data['type'] = $args[0]['text'];
+        $data['transactionId'] = $this->transactionId();
+        $transaction =   RecentTransaction::create([
+            'data' => $data,
+        ]);
+
+        return $transaction;
+    }
+
+    private function randomCountry()
+    {
+        if (fake()->boolean(80)) {
+            $country = User::select('countries.*', DB::raw('COUNT(users.id) as user_count'))
+                ->join('countries', 'users.country_id', '=', 'countries.id')
+                ->groupBy('countries.id') // Group by country ID instead of name
+                ->orderByDesc('user_count')
+                ->take(12)->inRandomOrder() // Assuming you want top 12 countries
+                ->get();
+
+            // if(!$country)
+
+            if (count($country) < 1) {
+                $country = Country::inRandomOrder()->firstOrFail();
+            } else {
+                $country = $country->random();
+            }
+        } else {
+            $country =  Country::inRandomOrder()->firstOrFail();
+        }
+
+
+        return $country;
+    }
+}

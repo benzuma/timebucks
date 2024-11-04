@@ -120,8 +120,8 @@
         </div>
     </div>
 
-    {{-- 
-    @component('components.comments', ['data' => $data])
+
+    {{-- @component('components.comments', ['data' => $data])
     @endcomponent --}}
 
     <div class="  ">

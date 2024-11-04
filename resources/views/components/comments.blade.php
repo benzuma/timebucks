@@ -41,34 +41,38 @@
                 {{-- <div x-text="allComments.length"></div> --}}
 
 
-                <div class="inline-flex w-full flex-col gap-y-3">
-                    <template x-for="comment,index in comments">
-                        <div x-transition.duration.500ms>
-                            <div class=" inline-flex w-full gap-x-2">
-                                {{-- <div class="  ">
+                <div class="relative overflow-y-scroll max-h-96">
+
+                    <div class="inline-flex w-full flex-col gap-y-3">
+                        <template x-for="comment,index in comments">
+                            <div x-transition.duration.500ms>
+                                <div class=" inline-flex w-full gap-x-2">
+                                    {{-- <div class="  ">
                                     <img :src="`https://ui-avatars.com/api/?color=ff0000&bold=true&name=${comment.user.name.replace(/ /g, '+')}&uppercase=true&background=363636&color=f3f4f6`"
                                         class="  w-12 rounded-full " alt="">
                                 </div> --}}
-                                <div class=" text-[#f3f4f6] bg-[#7d71f7] w-full rounded-md p-2">
-                                    <div class=" inline-flex items-center gap-x-2">
-                                        <div class=" font-semibold first-letter:uppercase" x-text="comment.user.name">
+                                    <div class="    w-full rounded-md p-2">
+                                        <div class=" inline-flex items-center gap-x-2">
+                                            <div class=" font-semibold text-gray-900 first-letter:uppercase"
+                                                x-text="comment.user.name">
+                                            </div>
+                                            <div class=" text-sm" x-text=" comment.date">
+                                            </div>
                                         </div>
-                                        <div class=" text-xs" x-text=" comment.date">
+                                        <div class="text-xs text-gray-800" x-text="comment.content">
+                                            {{-- {{ $comment['content'] }} --}}
                                         </div>
-                                    </div>
-                                    <div class="text-sm" x-text="comment.content">
-                                        {{-- {{ $comment['content'] }} --}}
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    </template>
-                    {{-- @endforeach --}}
+                        </template>
+                        {{-- @endforeach --}}
+                    </div>
                 </div>
-                <div class="inline-flex py-2  gap-x-2 justify-end w-full">
-                    <button x-transition.duration.500ms @click="showMore()" x-show="allComments.length>0"
+                <div class="inline-flex py-2  gap-x-2 justify-end w-full text-white">
+                    <button @click="showMore()" x-show="allComments.length>0"
                         class=" text-xs font-semibold bg-[#7d71f7] px-2 py-1 rounded-full text-white">EXPAND</button>
-                    <button x-transition.duration.500ms x-show="comments.length>5" @click="showLess()"
+                    <button x-show="comments.length>5" @click="showLess()"
                         class=" text-xs font-semibold bg-[#7d71f7] px-2 py-1 rounded-full">SHOW
                         LESS</button>
                 </div>
