@@ -33,6 +33,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/withdraw-membership', [WithdrawController::class, 'withdrawalMembership'])->name('withdraw-membership');
     Route::get('/withdrawal-information-and-approval', [WithdrawController::class, 'withdrawalInformationAndApproval'])->name('withdrawal-information-and-approval');
 
+    Route::get('/create/referrals', [TeamController::class, 'createReferralsView'])->name('create.referrals');
+    Route::post('/create/referrals', [TeamController::class, 'createReferrals'])->name('submit.create.referrals');
+
 
     Route::get('/refund-agreement', [RefundsController::class, 'refundAgreement'])->name('refund-agreement');
     Route::post('/watch-time', [VideosController::class, 'watchTime']);

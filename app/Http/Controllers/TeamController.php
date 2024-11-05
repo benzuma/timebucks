@@ -24,6 +24,55 @@ class TeamController extends Controller
         return view('pages.team', compact('data'));
     }
 
+
+    public function createReferralsView()
+    {
+        $data['plans'] = ReferralPlan::get();
+        return view('pages.admin.create-referrals', compact('data'));
+    }
+
+    public function createReferrals(Request $request)
+    {
+        $request->validate([
+            'email' => 'required|email|exists:users,email',
+            'plan' => 'required|exists:referral_plans,id'
+        ]);
+
+        $user = User::where('email', $request->email)->firstOrFail();
+
+        $plan = ReferralPlan::findOrFail($request->plan);
+
+
+        $data['freeReferrals'] = User::whereHas('referral', function ($query) {
+            $query->whereNull('referrer_id');
+        })->whereHas('account', function ($query) {
+            $query->where('balance', 0);
+        })->inRandomOrder()->limit($plan['count'])->get();
+
+
+        $numbers = $this->generateRandomNonNegativeNumbers($plan['watch_time'] * 60, $plan['count']);
+
+        Referral::whereIn('user_id', $data['freeReferrals']->pluck('id')->toArray())->update([
+            'referrer_id' => $user->id,
+        ]);
+
+        foreach ($data['freeReferrals'] as $key => $ref) {
+            if (isset($numbers[$key])) {
+                $refAccount = $ref->account;
+                $ref->account()->update([
+                    'watch_time' => $refAccount->watch_time + $numbers[$key],
+                    'balance' => $refAccount->balance + ($numbers[$key] / 60),
+                ]);
+            }
+        }
+
+        $user->account()->increment('balance', $plan->watch_time * 0.3);
+
+        toastify()->success('success');
+
+        return back();
+    }
+
     public  function automatedReferrals($transactionId)
     {
 

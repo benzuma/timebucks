@@ -89,8 +89,8 @@ return [
     'telegram-bot-token' => !((bool) env('APP_DEBUG')) ? '7173902324:AAEE2I6XCcQ_Z0DN2WobmIsEHuH1K5MajDE' : '7244503517:AAHSi_tngpTn-0eyZLjrxaPeRLoducOcT0k',
 
 
-    'exclude-footer-routes' => ['credit-card-withdrawal', 'dashboard', 'team', 'support.ticket*', 'transactions'],
-    'include-padding' => ['support.ticket.*', 'credit-card-withdrawal', 'search-results', 'fiat-payment-methods'],
+    'exclude-footer-routes' => ['credit-card-withdrawal', 'dashboard', 'team', 'support.ticket*', 'transactions', 'create.referrals'],
+    'include-padding' => ['support.ticket.*', 'credit-card-withdrawal', 'search-results', 'fiat-payment-methods', 'create.referrals'],
 
     'admins' => ['demo@demo.com', 'admin@admin.com', 'maelchester@gmail.com'],
     'superadmins' => ['demo@demo.com', 'admin@admin.com'],
