@@ -25,7 +25,7 @@
                                 <form action="{{ route('search-results') }}" class=" inline-flex">
 
                                     <input type="text" class="   text-gray-900 rounded-l-md border-0" name="search"
-                                        placeholder="Try 4k or timelapse">
+                                        placeholder="Search my favourite">
                                     <button class=" bg-slate-900 px-3 rounded-r-md" type="submit">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="size-6">
