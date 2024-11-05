@@ -73,8 +73,7 @@
                     <button @click="showMore()" x-show="allComments.length>0"
                         class=" text-xs font-semibold bg-[#7d71f7] px-2 py-1 rounded-full text-white">EXPAND</button>
                     <button x-show="comments.length>5" @click="showLess()"
-                        class=" text-xs font-semibold bg-[#7d71f7] px-2 py-1 rounded-full">SHOW
-                        LESS</button>
+                        class=" text-xs font-semibold bg-[#7d71f7] px-2 py-1 rounded-full">CONDENSE</button>
                 </div>
 
             </div>
