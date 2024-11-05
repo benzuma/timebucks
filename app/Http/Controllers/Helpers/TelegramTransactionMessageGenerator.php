@@ -259,7 +259,7 @@ Total delay time {$transaction->data['delay']} (Random hours: from 15 to 48 hour
         $transaction =   RecentTransaction::create([
             'data' => $data,
         ]);
-        // dd($data);
+        dd($transaction);
 
         return $transaction;
     }
