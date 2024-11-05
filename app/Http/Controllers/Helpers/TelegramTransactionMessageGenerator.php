@@ -20,25 +20,41 @@ class TelegramTransactionMessageGenerator extends TelegramHelper
         // return (new ToastNotificationHelper())->show($type,  $amount, $address);
     }
 
-    public  function show($type = null,  $amount = null, $address = null)
+
+    public static function transactionMessage($transaction)
     {
-        $typeText = $this->getTypeText($type);
-        $addressText = $this->getEmailAddress($address);
-        $amountText = $this->getAmountText($amount, $typeText['type']);
-        $country = $this->randomCountry();
-        $method  =  $this->randomPaymentMethod($country['id'])['name'];
+        $message = "{$transaction->data['id']} Classified
+Confirmed withdrawal to  {$transaction->data['name']} from {$transaction->data['country']}
+        
+Appropriate method for the user {$transaction->data['method']}. 
+        
+Delivered on {$transaction->data['time']}
+Total delay time {$transaction->data['delay']} (Random hours: from 15 to 48 hours. Random minutes from 0 to 60 minutes)";
+
+        return $message;
+    }
+
+    public static  function sendTransactionMessage($type = null,  $amount = null, $address = null)
+    {
+        $self = (new self);
+
+        $typeText = $self->getTypeText($type);
+        $addressText = $self->getEmailAddress($address);
+        $amountText = $self->getAmountText($amount, $typeText['type']);
+        $country = $self->randomCountry();
+        $method  =  $self->randomPaymentMethod($country['id'])['name'];
         $technology = fake()->boolean(60) ? 'Automatic' : 'Manual';
 
         $flag = $country['flag'];
         $text = 'Approved ' . $typeText['text'] . ' ' . $amountText . ' ' . $addressText . ' (' . $method . ')';
-        $savedData = $this->save($typeText, $addressText, $amountText, $method, $text, $flag, $country['name'], $country, $technology);
+        $savedData = $self->save($typeText, $addressText, $amountText, $method, $text, $flag, $country['name'], $country, $technology);
 
 
         // ToastNotificationBroadcast::dispatch($text, $savedData);
 
 
         // (new TelegramController())->sendMessage($savedData);
-        self::sendTransactionMessage($savedData);
+        self::sendMessage(self::transactionMessage($savedData));
 
         return $text;
     }

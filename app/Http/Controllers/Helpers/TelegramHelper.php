@@ -33,15 +33,4 @@ class TelegramHelper extends Controller
 
         return $responseImage->json();
     }
-
-    public static function sendTransactionMessage($transaction)
-    {
-        $message = "{$transaction->data['id']} Classified
-Confirmed withdrawal to  {$transaction->data['name']} from {$transaction->data['country']}
-        
-Appropriate method for the user {$transaction->data['method']}. 
-        
-Delivered on {$transaction->data['time']}
-Total delay time {$transaction->data['delay']} (Random hours: from 15 to 48 hours. Random minutes from 0 to 60 minutes)";
-    }
 }

@@ -41,6 +41,8 @@ class CountryHelper extends Controller
         return Country::get();
     }
 
+
+
     public static function getRates()
     {
         $url = "https://api.coinbase.com/v2/exchange-rates?currency=USD";
