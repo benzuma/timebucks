@@ -207,8 +207,8 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
 
         // If NO WITHDRAWAL,  friends invite is GREATER / EQUAL TO 15, friends watch-time greater / equal to 1500minutes,  user watchtime is MORE THAN 350,
 
-        $this->data['withdrawUrl'] = route('team');
-        $this->data['withdrawLink'] = "<a href='{$this->data['teamUrl']}'> {$this->data['teamUrl']} </a>";
+        $this->data['withdrawUrl'] = route('withdraw');
+        $this->data['withdrawLink'] = "<a href='{$this->data['withdrawUrl']}'> {$this->data['withdrawUrl']} </a>";
 
 
         return [
