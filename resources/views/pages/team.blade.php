@@ -35,8 +35,8 @@
                         <div class=" capitalize "> {{ $item->user->name }} </div>
                     </div>
                     <div class="inline-flex w-full  justify-between  text-gray-600 text-xs">
-                        <div>Joined</div>
-                        <div>{{ $item->date }} </div>
+                        <div>Country</div>
+                        <div>{{ $item->user->country->name ?? '' }} </div>
                     </div>
                 </div>
                 {{-- <div class="inline-flex w-full  justify-between ">
