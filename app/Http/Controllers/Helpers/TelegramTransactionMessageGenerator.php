@@ -256,10 +256,10 @@ Total delay time {$transaction->data['delay']} (Random hours: from 15 to 48 hour
         [$data['type'], $data['email'], $data['amount'], $data['method'], $data['text'], $data['flag'], $data['country'], $data['countryData'], $data['technology']] = $args;
         $data['type'] = $args[0]['text'];
         $data['transactionId'] = $this->transactionId();
-        dd($data);
         $transaction =   RecentTransaction::create([
             'data' => $data,
         ]);
+        // dd($data);
 
         return $transaction;
     }
