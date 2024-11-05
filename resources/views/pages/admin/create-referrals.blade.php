@@ -1,10 +1,14 @@
 @component('layouts.app')
     <form action="{{ route('submit.create.referrals') }}" method="POST">
 
+        @session('success')
+            <div class="text-green-500">
+                {{ session()->get('success') }}
+            </div>
+        @endsession
         @csrf
 
         <div class="space-y-3 px-2">
-            {{-- <div> {{ $data['freeReferrals'] }} FREE REFERRALS </div> --}}
             <div>
                 <label for="first_name" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Email</label>
                 <input type="text" id="first_name" name="email"
@@ -15,8 +19,6 @@
 
             </div>
 
-
-            {{-- <input type="hidden" value="{{ $data['freeReferrals'] }}" name="count"> --}}
 
             <div>
                 <label for="">Plan</label>

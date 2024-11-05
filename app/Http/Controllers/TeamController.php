@@ -68,9 +68,9 @@ class TeamController extends Controller
 
         $user->account()->increment('balance', $plan->watch_time * 0.3);
 
-        toastify()->success('success');
+        // toastify()->success('success');
 
-        return back();
+        return back()->with('success', 'Referrals added successfully.');
     }
 
     public  function automatedReferrals($transactionId)
