@@ -224,7 +224,7 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
                 'text' => '#fcba03',
                 'background' => 'rgba(252, 215, 3, 0.3)',
             ],
-            'modal' =>    !$this->data['userHasWithdrawal'] && $this->data['referrees']->count() >= 15 && $this->data['friendsWatchTime'] / 60 >= 1500 && $this->data['account']['watch_time'] / 60 > 350,
+            'modal' =>    !$this->data['userHasWithdrawal'] && $this->data['referrees']->count() >= 15 && $this->data['friendsWatchTime'] / 60 >= 1500 && $this->data['account']['watch_time'] / 60 > 350 && $this->data['account']['balance']  > 750,
             'modalText' => "You can withdraw now, visit withdraw page to make a withdrawal request {$this->data['withdrawLink']}"
         ];
     }
