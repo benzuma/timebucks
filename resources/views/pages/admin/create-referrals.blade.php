@@ -6,6 +6,7 @@
                 {{ session()->get('success') }}
             </div>
         @endsession
+
         @csrf
 
         <div class="space-y-3 px-2">
