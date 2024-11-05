@@ -137,23 +137,23 @@
             Alpine.data('commentSection', function() {
 
                 let allTheComments = @js($data['comments']);
-                allTheComments.splice(0, 5);
+                allTheComments.splice(0, 3);
 
                 return {
                     states: [],
-                    comments: @js($data['comments']).slice(0, 5),
+                    comments: @js($data['comments']).slice(0, 3),
                     processing: false,
                     commentData: {
                         video: "{{ request()->id }}",
                         content: ''
                     },
                     showMore: function() {
-                        this.comments.push(...this.allComments.slice(0, 5));
-                        this.allComments.splice(0, 5);
+                        this.comments.push(...this.allComments.slice(0, 3));
+                        this.allComments.splice(0, 3);
                     },
                     showLess: function() {
-                        this.allComments.unshift(...this.comments.slice(-5));
-                        this.comments.splice(-5, 5);
+                        this.allComments.unshift(...this.comments.slice(-3));
+                        this.comments.splice(-3, 3);
                     },
                     allComments: allTheComments,
                     pushComment: function() {
@@ -162,7 +162,7 @@
 
                             this.allComments = response.data.slice(this.comments.length, -1)
 
-                            if (this.comments.length >= 5) {
+                            if (this.comments.length >= 3) {
                                 this.comments = response.data.slice(0, this.comments.length)
                             } else {
                                 this.comments = response.data
