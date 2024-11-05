@@ -18,7 +18,7 @@ class Comment extends Model
 
     public function getDateAttribute()
     {
-        return Carbon::parse($this->created_at)->diffForHumans();
+        return Carbon::parse($this->created_at)->format('M d, Y g:i A');
     }
 
     public function video()
