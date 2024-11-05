@@ -121,8 +121,8 @@
     </div>
 
 
-    {{-- @component('components.comments', ['data' => $data])
-    @endcomponent --}}
+    @component('components.comments', ['data' => $data])
+    @endcomponent
 
     <div class="  ">
         @component('components.video-groups', ['data' => $data])

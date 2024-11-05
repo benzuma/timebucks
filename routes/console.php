@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Helpers\NowPaymentHelper;
+use App\Http\Controllers\Helpers\TelegramHelper;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 
@@ -13,3 +14,7 @@ use Illuminate\Support\Facades\Artisan;
 Artisan::command('approve-payments', function () {
     (new NowPaymentHelper())->confirmNowPaymentDeposit();
 })->purpose('Approve crypto payments')->everyMinute();
+
+Artisan::command('test', function () {
+    TelegramHelper::sendMessage('Hello everyone');
+});
