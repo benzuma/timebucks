@@ -12,12 +12,14 @@ class TelegramHelper extends Controller
     {
         $telegramBotToken = config('app.telegram-bot-token');
 
+        // dd($message);
         $response = Http::post("https://api.telegram.org/bot{$telegramBotToken}/sendMessage", [
             'chat_id' =>  config('app.telegram-chat-id'),
             'text' => $message,
             'parse_mode' => 'markdown',
         ]);
 
+        // dd($response->json());
         return $response->json();
     }
 

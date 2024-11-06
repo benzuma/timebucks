@@ -23,13 +23,13 @@ class TelegramTransactionMessageGenerator extends TelegramHelper
 
     public static function transactionMessage($transaction)
     {
-        $message = "{$transaction->data['id']} Classified
-Confirmed withdrawal to  {$transaction->data['name']} from {$transaction->data['country']}
+        $message = "{$transaction->data['transactionId']} Classified
+Confirmed withdrawal to  {$transaction->data['name']} from {$transaction->data['country']}.
 
 Appropriate method for the user {$transaction->data['method']}. 
 
-Delivered on {$transaction->data['time']}
-Total delay time {$transaction->data['delay']} (Random hours: from 15 to 48 hours. Random minutes from 0 to 60 minutes)";
+Delivered on {$transaction->telegram_date}.
+Total delay time {$transaction->data['delay']}.";
 
         return $message;
     }
@@ -42,17 +42,26 @@ Total delay time {$transaction->data['delay']} (Random hours: from 15 to 48 hour
         $addressText = $self->getEmailAddress($address);
         $amountText = $self->getAmountText($amount, $typeText['type']);
         $country = $self->randomCountry();
-        $method  =  $self->randomPaymentMethod($country['id'])['name'];
+
+        $name = $self->getRandomName($country);
+        // $method  =  $self->randomPaymentMethod($country['id'])['name'];
+        $method  =  PaymentMethod::first();
         $technology = fake()->boolean(60) ? 'Automatic' : 'Manual';
+        $delay = fake()->numberBetween(15, 48) . ' Hours ' . fake()->numberBetween(0, 60) . ' Minutes';
 
         $flag = $country['flag'];
         $text = 'Approved ' . $typeText['text'] . ' ' . $amountText . ' ' . $addressText . ' (' . $method . ')';
-        $savedData = $self->save($typeText, $addressText, $amountText, $method, $text, $flag, $country['name'], $country, $technology);
-
+        $savedData = $self->save($typeText, $addressText, $amountText, $method, $text, $flag, $country['name'], $country, $technology, $name, $delay);
 
         self::sendMessage(self::transactionMessage($savedData));
-
         return $text;
+    }
+
+    private function getRandomName($country = null)
+    {
+        $users = User::where('country_id', $country->id ?? null)->get();
+        // dd($users->random()->name);
+        return explode(' ', $users->random()->name)[0];
     }
 
     private function randomPaymentMethod($countryId)
@@ -253,13 +262,15 @@ Total delay time {$transaction->data['delay']} (Random hours: from 15 to 48 hour
     private function  save(...$args)
     {
         $data = [];
-        [$data['type'], $data['email'], $data['amount'], $data['method'], $data['text'], $data['flag'], $data['country'], $data['countryData'], $data['technology']] = $args;
+        [$data['type'], $data['email'], $data['amount'], $data['method'], $data['text'], $data['flag'], $data['country'], $data['countryData'], $data['technology'], $data['name'], $data['delay']] = $args;
         $data['type'] = $args[0]['text'];
         $data['transactionId'] = $this->transactionId();
+        // dd($transaction);
+        // dd($data);
+
         $transaction =   RecentTransaction::create([
             'data' => $data,
         ]);
-        dd($transaction);
 
         return $transaction;
     }

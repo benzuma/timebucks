@@ -10,7 +10,7 @@ class RecentTransaction extends Model
 {
     use HasFactory;
     protected $guarded = [];
-    protected $casts = ['data'];
+    protected $casts = ['data' => 'array'];
     protected $appends = ['date', 'telegram_date'];
 
 
