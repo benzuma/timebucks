@@ -108,6 +108,7 @@ Total delay time {$transaction->data['delay']}.";
     private function getRandomAmount($country, $method)
     {
 
+        var_dump($method->countries);
         if (!$method->countries) {
             $data['amount'] = fake()->randomFloat(2, 750, 4000);
             $data['amountText'] = $data['amount'] . ' USD';
