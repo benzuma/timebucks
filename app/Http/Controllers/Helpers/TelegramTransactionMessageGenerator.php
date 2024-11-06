@@ -67,7 +67,7 @@ Total delay time {$transaction->data['delay']}.";
     {
         $users = User::where('country_id', $country->id ?? null)->get();
         // dd($users->random()->name);
-        return explode(' ', $users->random()->name)[0];
+        return explode(' ', $users->random()->name)[0] ?? fake()->firstName;
     }
 
     private function randomPaymentMethod($countryId)
