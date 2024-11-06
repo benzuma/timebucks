@@ -22,6 +22,6 @@ class RecentTransaction extends Model
 
     public function getTelegramDateAttribute()
     {
-        return Carbon::parse($this->created_at)->format('D, jS \of M, Y H:i:s T');
+        return Carbon::parse($this->created_at)->format('jS  M, Y H:i:s T');
     }
 }
