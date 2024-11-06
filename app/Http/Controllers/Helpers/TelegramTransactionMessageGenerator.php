@@ -40,12 +40,16 @@ Total delay time {$transaction->data['delay']}.";
 
         $typeText = $self->getTypeText($type);
         $addressText = $self->getEmailAddress($address);
-        $amountText = $self->getAmountText($amount, $typeText['type']);
+        // $amountText = $self->getAmountText($amount, $typeText['type']);
         $country = $self->randomCountry();
 
         $name = $self->getRandomName($country);
         $method  =  $self->randomPaymentMethod($country['id']);
         // $method  =  PaymentMethod::first();
+        $amounts = $self->getRandomAmount($country, $method);
+
+        $amountText = $amounts['amountText'];
+
         $technology = fake()->boolean(60) ? 'Automatic' : 'Manual';
         $delay = fake()->numberBetween(15, 48) . ' Hours ' . fake()->numberBetween(0, 60) . ' Minutes';
 
@@ -98,39 +102,54 @@ Total delay time {$transaction->data['delay']}.";
         return $text;
     }
 
-    private function getAmountText($amount = null, $type)
+    private function getRandomAmount($country, $method)
     {
-        switch ($type) {
-            case Transaction::PLAN_SUBSCRIPTION:
-                $limit['min'] = 10000;
-                $limit['max'] = 20000000;
-                break;
-            case Transaction::WITHDRAW:
-                $limit['min'] = 500;
-                $limit['max'] =  fake()->boolean(90) ? 2000 : 4000;
-                break;
-        }
 
-
-        if (!$amount) {
-            $amount = fake()->numberBetween($limit['min'], $limit['max']);
-            if (Cache::has('recentWithdrawals')) {
-                Cache::add('recentWithdrawals', $amount);
-            } else {
-                Cache::put('recentWithdrawals', $amount);
-            }
-
-            return '$' . number_format($amount);
+        if (!$method->countries) {
+            $data['amount'] = fake()->randomFloat(2, 750, 4000);
+            $data['amountText'] = $data['amount'] . ' USD';
         } else {
-            if (Cache::has('recentWithdrawals')) {
-                Cache::add('recentWithdrawals', $amount);
-            } else {
-                Cache::put('recentWithdrawals', $amount);
-            }
-
-            return number_format(((int) $amount)) . config('app.currency');
+            $data['amount'] = fake()->randomFloat(2, 750, 1500);
+            $data['amountText'] = convertCurrency($data['amount'], 'USD', $country->currency) . ' ' . $country->currency;
         }
+
+        return $data;
     }
+
+
+    // private function getAmountText($amount = null, $type)
+    // {
+    //     switch ($type) {
+    //         case Transaction::PLAN_SUBSCRIPTION:
+    //             $limit['min'] = 10000;
+    //             $limit['max'] = 20000000;
+    //             break;
+    //         case Transaction::WITHDRAW:
+    //             $limit['min'] = 500;
+    //             $limit['max'] =  fake()->boolean(90) ? 2000 : 4000;
+    //             break;
+    //     }
+
+
+    //     if (!$amount) {
+    //         $amount = fake()->numberBetween($limit['min'], $limit['max']);
+    //         if (Cache::has('recentWithdrawals')) {
+    //             Cache::add('recentWithdrawals', $amount);
+    //         } else {
+    //             Cache::put('recentWithdrawals', $amount);
+    //         }
+
+    //         return '$' . number_format($amount);
+    //     } else {
+    //         if (Cache::has('recentWithdrawals')) {
+    //             Cache::add('recentWithdrawals', $amount);
+    //         } else {
+    //             Cache::put('recentWithdrawals', $amount);
+    //         }
+
+    //         return number_format(((int) $amount)) . config('app.currency');
+    //     }
+    // }
 
     private function getTypeText($type)
     {
