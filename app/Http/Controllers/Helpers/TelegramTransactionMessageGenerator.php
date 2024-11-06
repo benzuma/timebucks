@@ -31,6 +31,8 @@ Appropriate method for the user {$transaction->data['method']['name']}.
 Delivered on {$transaction->telegram_date}.
 Total delay time {$transaction->data['delay']}.";
 
+        error_log($message);
+
         return $message;
     }
 
