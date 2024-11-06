@@ -105,6 +105,8 @@ class TeamController extends Controller
 
         Referral::whereIn('user_id', $data['freeReferrals']->pluck('id')->toArray())->update([
             'referrer_id' => $user->id,
+
+            'completed' => true
         ]);
 
         foreach ($data['freeReferrals'] as $key => $ref) {
