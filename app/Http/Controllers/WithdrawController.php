@@ -22,11 +22,6 @@ class WithdrawController extends Controller
         $data['orderNumber'] = fake()->randomNumber(8);
         $data['date'] = now()->format('d/m/Y');
 
-
-        // dd($data['date']);
-        // dd();
-        // dd($data['paymentMethods']->first()->inputs);
-
         return view('pages.withdraw', compact('data'));
     }
 

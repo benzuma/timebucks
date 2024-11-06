@@ -14,6 +14,7 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
@@ -76,7 +77,7 @@ class ReferralResource extends Resource
                 TextColumn::make('user.name')->label('Nom')->searchable()->copyable()->sortable(),
                 TextColumn::make('referredBy.email')->searchable()->copyable()->sortable(),
                 // TextColumn::make('clicks')->searchable()->copyable()->sortable(),
-                TextColumn::make('completed')->searchable()->copyable()->sortable(),
+                ToggleColumn::make('completed')->searchable()->copyable()->sortable(),
                 TextColumn::make('code')->searchable()->copyable()->sortable(),
                 TextColumn::make('created_at')->searchable()->copyable()->sortable()->since(),
             ])->defaultSort('created_at', 'desc')
