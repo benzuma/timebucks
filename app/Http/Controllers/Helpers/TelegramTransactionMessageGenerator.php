@@ -70,7 +70,9 @@ Total delay time {$transaction->data['delay']}.";
             return count($item['countries']) < 1 || in_array($countryId, $item['countries']);
         });
 
-        return $methods->random();
+        $randomMethod = $methods->random();
+        $randomMethod->name = strtolower($randomMethod['name']);
+        return $randomMethod;
     }
 
     public function test($type = null,  $amount = null, $address = null)
