@@ -114,7 +114,7 @@ Total delay time {$transaction->data['delay']}.";
             $data['amountText'] = $data['amount'] . ' USD';
         } else {
             $data['amount'] = fake()->randomFloat(2, 750, 1500);
-            $data['amountText'] = convertCurrency($data['amount'], 'USD', $country->currency) . ' ' . $country->currency;
+            $data['amountText'] = number_format(convertCurrency($data['amount'], 'USD', $country->currency)['amount']) . ' ' . $country->currency;
         }
 
         return $data;
