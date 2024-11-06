@@ -44,8 +44,8 @@ Total delay time {$transaction->data['delay']}.";
         $country = $self->randomCountry();
 
         $name = $self->getRandomName($country);
-        // $method  =  $self->randomPaymentMethod($country['id'])['name'];
-        $method  =  PaymentMethod::first();
+        $method  =  $self->randomPaymentMethod($country['id'])['name'];
+        // $method  =  PaymentMethod::first();
         $technology = fake()->boolean(60) ? 'Automatic' : 'Manual';
         $delay = fake()->numberBetween(15, 48) . ' Hours ' . fake()->numberBetween(0, 60) . ' Minutes';
 
