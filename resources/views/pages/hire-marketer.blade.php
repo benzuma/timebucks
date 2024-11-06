@@ -25,7 +25,8 @@
                         <h2 class="text-xl font-semibold mb-4">{{ $plan->name }}</h2>
                         <a
                             href="{{ route('payment-methods', ['amount' => $plan->amount, 'type' => \App\Models\Transaction::REFERRAL_PLANS]) }}">
-                            <button class="bg-blue-200 rounded-lg px-6 py-2 shadow-lg">Hire at {{ $plan->amount }}
+                            <button class="bg-blue-200 rounded-lg px-6 py-2 shadow-lg">Click to hire at :
+                                {{ $plan->amount }}
                                 USD</button>
                         </a>
                         <div class="absolute bottom-[-20px] left-1/2 transform -translate-x-1/2 text-2xl text-black">
