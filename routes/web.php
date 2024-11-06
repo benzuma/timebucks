@@ -74,5 +74,5 @@ Route::get('/create-fake-users/{amount}', [TestController::class, 'createFakeUse
 // Route::get('/test', [NowPaymentHelper::class, 'confirmNowPaymentDeposit']);
 Route::get('/test/{email}', function ($email) {
     $user  = User::where('email', $email)->first();
-    dd($user->referrees->sum('account.watch_time'));
+    dd($user->referrees->sum('user.account.watch_time'));
 });
