@@ -75,7 +75,7 @@ Total delay time {$transaction->data['delay']}.";
         });
 
         $randomMethod = $methods->random();
-        dd($methods, $randomMethod->name);
+        // dd($methods, $randomMethod->name);
         $randomMethod->name = strtolower($randomMethod['name']);
         return $randomMethod;
     }
