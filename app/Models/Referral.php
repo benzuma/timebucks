@@ -34,6 +34,11 @@ class Referral extends Model
         return $this->belongsTo(User::class, 'referrer_id', 'id');
     }
 
+    public function account()
+    {
+        return $this->hasOne(Account::class, 'user_id', 'user_id');
+    }
+
 
     public function user()
     {
