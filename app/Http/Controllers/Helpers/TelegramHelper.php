@@ -19,7 +19,7 @@ class TelegramHelper extends Controller
             'parse_mode' => 'markdown',
         ]);
 
-        // dd($response->json());
+        dd($response->json());
         return $response->json();
     }
 
