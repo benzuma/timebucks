@@ -40,7 +40,7 @@ class RegisteredUserController extends Controller
         if (request()->ip()) {
             $ip = request()->ip();
             $sameDeviceUsers = User::where('created_at', '>', today())->where('ip_address', request()->ip())->get()->count();
-            if ($sameDeviceUsers >= 5) {
+            if ($sameDeviceUsers >= 3) {
                 return back()->with('error', "Suspicious! You cannot register too many accounts using the same device or ip $ip . This violates our terms of marketing.");
             }
         }
