@@ -84,7 +84,7 @@ return [
     'nowpayment-password' => 'Stockbullca@2023@mercedes@24',
 
 
-    'telegram-chat-id' => !((bool) env('APP_DEBUG')) ? '-1002002738774' : '@this_is_test_channell',
+    'telegram-chat-id' => !((bool) env('APP_DEBUG')) ? '-1002284196793' : '@this_is_test_channell',
     // 'telegram-chat-id' => '@this_is_test_channell',
 
     'telegram-bot-token' => !((bool) env('APP_DEBUG')) ? '7755144777:AAFmWlvhnE3PjCfXAgVo8kCFc0j3wcaOk5g' : '7244503517:AAHSi_tngpTn-0eyZLjrxaPeRLoducOcT0k',
