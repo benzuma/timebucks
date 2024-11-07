@@ -85,9 +85,9 @@ return [
 
 
     'telegram-chat-id' => !((bool) env('APP_DEBUG')) ? '-1005907572237' : '@this_is_test_channell',
-    'telegram-chat-id' => '@this_is_test_channell',
+    // 'telegram-chat-id' => '@this_is_test_channell',
 
-    'telegram-bot-token' => !((bool) env('APP_DEBUG')) ? '7173902324:AAEE2I6XCcQ_Z0DN2WobmIsEHuH1K5MajDE' : '7244503517:AAHSi_tngpTn-0eyZLjrxaPeRLoducOcT0k',
+    // 'telegram-bot-token' => !((bool) env('APP_DEBUG')) ? '7173902324:AAEE2I6XCcQ_Z0DN2WobmIsEHuH1K5MajDE' : '7244503517:AAHSi_tngpTn-0eyZLjrxaPeRLoducOcT0k',
     'telegram-bot-token' =>  '7244503517:AAHSi_tngpTn-0eyZLjrxaPeRLoducOcT0k',
 
 
