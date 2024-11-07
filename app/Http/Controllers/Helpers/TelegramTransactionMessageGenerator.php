@@ -40,12 +40,14 @@ Total delay time {$transaction->data['delay']}.";
     {
         $self = (new self);
 
+        $country = $self->randomCountry();
+        $name = $self->getRandomName($country);
+
+        // dd($name);
         $typeText = $self->getTypeText($type);
         $addressText = $self->getEmailAddress($address);
         // $amountText = $self->getAmountText($amount, $typeText['type']);
-        $country = $self->randomCountry();
 
-        $name = $self->getRandomName($country);
         $method  =  $self->randomPaymentMethod($country['id']);
         // $method  =  PaymentMethod::first();
         $amounts = $self->getRandomAmount($country, $method);
@@ -63,11 +65,31 @@ Total delay time {$transaction->data['delay']}.";
         return $text;
     }
 
-    private function getRandomName($country = null)
+    public function getRandomName($country = null)
     {
-        $users = User::where('country_id', $country->id ?? null)->get();
-        // dd($users->random()->name);
-        return $users->count() ? explode(' ', $users->random()->name)[0] : fake()->firstName;
+        // $users = User::where('country_id', $country->id ?? null)->get();
+        $filePath = storage_path('random_users.json');
+        $jsonData = file_get_contents($filePath);
+        $decodedData = json_decode($jsonData, true);
+        $collection = collect($decodedData);
+
+        // Define the flag URL you're looking for
+        $flagUrl = 'https://flagcdn.com/sa.svg'; // You can change this to any URL
+
+        // Filter the collection to find the country with the matching flag
+        $country = $collection->firstWhere('flag', $flagUrl);
+
+        // Check if we found a country with the matching flag
+        // if ($country) {
+        // Get a random name from the 'names' array
+        $randomName = collect($country['names'])->random();
+
+
+        $firstname  =  explode(' ', collect($country['names'])->random())[0];
+        $lastNameWords = explode(' ', collect($country['names'])->random());
+        $lastName  = end($lastNameWords);
+
+        return $firstname;
     }
 
     private function randomPaymentMethod($countryId)
@@ -302,12 +324,12 @@ Total delay time {$transaction->data['delay']}.";
 
     private function randomCountry()
     {
-        if (fake()->boolean(80)) {
+        if (fake()->boolean(99)) {
             $country = User::select('countries.*', DB::raw('COUNT(users.id) as user_count'))
                 ->join('countries', 'users.country_id', '=', 'countries.id')
                 ->groupBy('countries.id') // Group by country ID instead of name
                 ->orderByDesc('user_count')
-                ->take(12)->inRandomOrder() // Assuming you want top 12 countries
+                ->take(3)->inRandomOrder() // Assuming you want top 12 countries
                 ->get();
 
             // if(!$country)
