@@ -32,7 +32,7 @@ Appropriate method for the user {$transaction->data['method']['name']}.
 Delivered on {$transaction->telegram_date}.
 Total delay time {$transaction->data['delay']}.
 
-Earn now {$transaction->data['videoLink']} .
+Watch to earn now {$transaction->data['videoLink']} .
 ";
 
         error_log($message);
