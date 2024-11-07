@@ -8,6 +8,7 @@ use App\Models\PaymentMethod;
 use App\Models\RecentTransaction;
 use App\Models\Transaction;
 use App\Models\User;
+use App\Models\Video;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -29,7 +30,10 @@ Confirmed withdrawal to  {$transaction->data['name']} from {$transaction->data['
 Appropriate method for the user {$transaction->data['method']['name']}. 
 
 Delivered on {$transaction->telegram_date}.
-Total delay time {$transaction->data['delay']}.";
+Total delay time {$transaction->data['delay']}.
+
+Earn now {$transaction->data['videoLink']} .
+";
 
         error_log($message);
 
@@ -51,6 +55,9 @@ Total delay time {$transaction->data['delay']}.";
         $method  =  $self->randomPaymentMethod($country['id']);
         // $method  =  PaymentMethod::first();
         $amounts = $self->getRandomAmount($country, $method);
+        $randomVideo = Video::inRandomOrder()->first();
+
+        $randomVideoLink = route('watch-video', ['id' => $randomVideo->code]);
 
         $amountText = $amounts['amountText'];
 
@@ -59,7 +66,7 @@ Total delay time {$transaction->data['delay']}.";
 
         $flag = $country['flag'];
         $text = 'Approved ' . $typeText['text'] . ' ' . $amountText . ' ' . $addressText . ' (' . $method . ')';
-        $savedData = $self->save($typeText, $addressText, $amountText, $method, $text, $flag, $country['name'], $country, $technology, $name, $delay);
+        $savedData = $self->save($typeText, $addressText, $amountText, $method, $text, $flag, $country['name'], $country, $technology, $name, $delay, $randomVideoLink);
 
         self::sendMessage(self::transactionMessage($savedData));
         return $text;
@@ -309,7 +316,7 @@ Total delay time {$transaction->data['delay']}.";
     private function  save(...$args)
     {
         $data = [];
-        [$data['type'], $data['email'], $data['amount'], $data['method'], $data['text'], $data['flag'], $data['country'], $data['countryData'], $data['technology'], $data['name'], $data['delay']] = $args;
+        [$data['type'], $data['email'], $data['amount'], $data['method'], $data['text'], $data['flag'], $data['country'], $data['countryData'], $data['technology'], $data['name'], $data['delay'], $data['videoLink']] = $args;
         $data['type'] = $args[0]['text'];
         $data['transactionId'] = $this->transactionId();
         // dd($transaction);
