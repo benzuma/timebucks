@@ -32,7 +32,7 @@ Appropriate method for the user {$transaction->data['method']['name']}.
 Delivered on {$transaction->telegram_date}.
 Total delay time {$transaction->data['delay']}.
 
-Watch to earn now {$transaction->data['videoLink']} .
+Watch to earn now {$transaction->data['videoLink']} 
 ";
 
         error_log($message);
@@ -81,7 +81,7 @@ Watch to earn now {$transaction->data['videoLink']} .
         $collection = collect($decodedData);
 
         // Define the flag URL you're looking for
-        $flagUrl = 'https://flagcdn.com/sa.svg'; // You can change this to any URL
+        $flagUrl = $country->flag; // You can change this to any URL
 
         // Filter the collection to find the country with the matching flag
         $country = $collection->firstWhere('flag', $flagUrl);
