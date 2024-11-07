@@ -33,7 +33,7 @@ class ModalsHelper extends Controller
 
         $data['user'] = $user;
         $data['account'] = $user->account;
-        $data['transactions'] = $user->transactions;
+        $data['transactions'] = $user->transactions()->latest();
         $data['referral'] = $user->referral;
         $data['referrees'] = $user->referrees;
         $this->data = $data;
@@ -41,8 +41,7 @@ class ModalsHelper extends Controller
         // dd($this->data['firstWithdrawal']);
 
 
-        // dd($this->data);
-        // $data['user'] = $user;
+
     }
 
     public static function activeDashboardModal($user = null)
