@@ -21,4 +21,4 @@ Artisan::command('app:telegram-withdrawal', function () {
     dispatch(function () {
         TelegramTransactionMessageGenerator::sendTransactionMessage();
     })->delay(fake()->numberBetween(60 * 10, 60 * 20));
-})->cron('*/30 * * * *');
+})->everyThirtyMinutes();
