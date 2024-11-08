@@ -71,7 +71,7 @@ class NowPaymentHelper extends Controller
             }
         }
 
-        dd($paymentsData);
+        // dd($paymentsData);
 
 
         foreach ($paymentsData as $payment) {
