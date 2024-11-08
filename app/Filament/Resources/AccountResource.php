@@ -80,7 +80,7 @@ class AccountResource extends Resource
                     ->afterStateUpdated(function ($record, $state) {
                         // Runs after the state is saved to the database.
                     }),
-                TextColumn::make('payment_wallets'),
+                TextColumn::make('payment_wallets')->searchable(),
                 TextColumn::make('activated_at'),
                 TextColumn::make('created_at')->since()->searchable(),
             ])->defaultSort('created_at', 'desc')
