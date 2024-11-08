@@ -27,7 +27,7 @@ class TelegramTransactionMessageGenerator extends TelegramHelper
         $message = "{$transaction->data['transactionId']} {$transaction->data['amount']} Classified
 Confirmed withdrawal to  {$transaction->data['name']} from {$transaction->data['country']}.
 
-Appropriate method for the user {$transaction->data['method']['name']}. 
+Appropriate method for the user is {$transaction->data['method']['name']}. 
 
 Delivered on {$transaction->telegram_date}.
 Total delay time {$transaction->data['delay']}.
