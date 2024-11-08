@@ -111,7 +111,7 @@ class NowPaymentHelper extends Controller
                 ]);
             }
 
-            dd($payment, $paidAccount, $userLatestTransaction, $updateTransaction);
+            // dd($payment, $paidAccount, $userLatestTransaction, $updateTransaction);
 
 
 
