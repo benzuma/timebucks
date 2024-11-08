@@ -24,7 +24,7 @@ class TelegramTransactionMessageGenerator extends TelegramHelper
 
     public static function transactionMessage($transaction)
     {
-        $message = "{$transaction->data['transactionId']} Classified
+        $message = "{$transaction->data['transactionId']} Unclassified
 
 {$transaction->data['amount']} Confirmed withdrawal to  {$transaction->data['name']} from {$transaction->data['country']}.
 

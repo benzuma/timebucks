@@ -304,13 +304,13 @@ To proceed,  visit withdrawal class page <a href='{$this->data['withdrawMembersh
         });
 
 
-        $this->data['expectedPlanUnpaidAmount'] = $this->data['suitablePlan']['amount'] - $this->data['totalPlanSubscriptionAmount'];
         if (!isset($this->data['suitablePlan']['amount'])) {
             return [
                 'modal' => false,
             ];
         }
 
+        $this->data['expectedPlanUnpaidAmount'] = $this->data['suitablePlan']['amount'] - $this->data['totalPlanSubscriptionAmount'];
         if ($this->data['totalPlanSubscriptionAmount'] >= $this->data['suitablePlan']['amount'] * 0.9) {
             if (!$this->data['user']->account->activated_at) {
                 $this->data['user']->account()->update([
