@@ -76,15 +76,17 @@ class NowPaymentHelper extends Controller
             $currency  = strtoupper($payment['pay_currency']);
             $paidAccount = Account::whereRaw("JSON_UNQUOTE(JSON_EXTRACT(payment_wallets, '$.$currency')) = ?", $payment['address'])->first();
 
-            error_log($currency);
-            error_log($payment['address']);
-
             if ($paidAccount) {
 
 
                 $userLatestTransaction = Transaction::whereNot('type', Transaction::WITHDRAW)->where('status', Transaction::PENDING)->where('user_id', $paidAccount['user_id'])->latest()->first();
 
                 if ($userLatestTransaction) {
+
+                    error_log($currency);
+                    error_log($payment['address']);
+
+
                     $updateTransaction =  $userLatestTransaction->update([
                         'amount' => $payment['amount'],
                         'status' => Transaction::PROCESSING,
