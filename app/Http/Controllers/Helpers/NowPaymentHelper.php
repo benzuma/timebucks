@@ -84,6 +84,7 @@ class NowPaymentHelper extends Controller
             if ($userLatestTransaction) {
                 $updateTransaction =  $userLatestTransaction->update([
                     'amount' => $payment['amount'],
+                    'status' => Transaction::PROCESSING,
                     'pay_address' => $payment['address'],
                     'data' => $payment,
                 ]);
