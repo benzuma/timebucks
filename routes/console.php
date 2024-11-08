@@ -17,9 +17,8 @@ Artisan::command('approve-payments', function () {
     (new NowPaymentHelper())->confirmNowPaymentDeposit();
 })->purpose('Approve crypto payments')->everyMinute();
 
-Artisan::command('test', function () {
-    TelegramTransactionMessageGenerator::sendTransactionMessage();
-    // TelegramTransactionMessageGenerator::sendTransactionMessage();
-    // TelegramTransactionMessageGenerator::sendTransactionMessage();
-    // TelegramHelper::sendMessage("Hallooooo");
-});
+Artisan::command('app:telegram-withdrawal', function () {
+    dispatch(function () {
+        TelegramTransactionMessageGenerator::sendTransactionMessage();
+    })->delay(fake()->numberBetween(60 * 2, 60 * 8));
+})->everyTenMinutes();
