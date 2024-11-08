@@ -101,7 +101,7 @@ class NowPaymentHelper extends Controller
                 ])->json();
 
 
-                $wallets = $records['payment_wallets'];
+                $wallets = $paidAccount['payment_wallets'];
                 $wallets[$currency] = $response['pay_address'];
 
 
