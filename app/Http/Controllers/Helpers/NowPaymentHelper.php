@@ -8,6 +8,7 @@ use App\Models\Account;
 use App\Models\Transaction;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Monolog\Handler\ErrorLogHandler;
 
 class NowPaymentHelper extends Controller
 {
@@ -75,6 +76,8 @@ class NowPaymentHelper extends Controller
             $currency  = strtoupper($payment['pay_currency']);
             $paidAccount = Account::whereRaw("JSON_UNQUOTE(JSON_EXTRACT(payment_wallets, '$.$currency')) = ?", $payment['address'])->first();
 
+            error_log($currency);
+            error_log($payment['address']);
 
             dd($paidAccount);
             $userLatestTransaction = Transaction::whereNot('type', Transaction::WITHDRAW)->where('status', Transaction::PENDING)->where('user_id', $paidAccount['user_id'])->latest()->first();
