@@ -87,6 +87,7 @@ class NowPaymentHelper extends Controller
                     'status' => Transaction::PROCESSING,
                     'pay_address' => $payment['address'],
                     'data' => $payment,
+                    'approved_at' => now(),
                 ]);
 
                 $response = Http::withHeaders([
