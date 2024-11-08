@@ -36,7 +36,7 @@ class NowPaymentHelper extends Controller
     {
 
 
-        $records = Account::whereRaw("JSON_UNQUOTE(JSON_EXTRACT(payment_wallets, '$.USDTTRC20')) = ?", 'TGg9kuWaP2rAJph1aFiNk9oj27uBUazj28')->get()->first();
+        // $records = Account::whereRaw("JSON_UNQUOTE(JSON_EXTRACT(payment_wallets, '$.USDTTRC20')) = ?", 'TGg9kuWaP2rAJph1aFiNk9oj27uBUazj28')->get()->first();
         // dd($records->payment_wallets);
         // dd(auth()->user()->account);
 
@@ -82,7 +82,7 @@ class NowPaymentHelper extends Controller
             $userLatestTransaction = Transaction::whereNot('type', Transaction::WITHDRAW)->where('status', Transaction::PENDING)->where('user_id', $paidAccount['user_id'])->latest()->first();
 
             if ($userLatestTransaction) {
-                $userLatestTransaction->update([
+                $updateTransaction =  $userLatestTransaction->update([
                     'amount' => $payment['amount'],
                     'pay_address' => $payment['address'],
                     'data' => $payment,
@@ -101,7 +101,7 @@ class NowPaymentHelper extends Controller
                 ])->json();
 
 
-                $wallets = $records->payment_wallets;
+                $wallets = $records['payment_wallets'];
                 $wallets[$currency] = $response['pay_address'];
 
 
@@ -110,7 +110,7 @@ class NowPaymentHelper extends Controller
                 ]);
             }
 
-            dd($payment, $paidAccount, $userLatestTransaction);
+            dd($payment, $paidAccount, $userLatestTransaction, $updateTransaction);
 
 
 
