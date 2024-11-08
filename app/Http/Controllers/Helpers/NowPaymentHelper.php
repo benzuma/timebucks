@@ -72,10 +72,11 @@ class NowPaymentHelper extends Controller
 
 
         foreach ($paymentsData as $payment) {
-            $currency  = $payment['pay_currency'];
+            $currency  = strtoupper($payment['pay_currency']);
             $paidAccount = Account::whereRaw("JSON_UNQUOTE(JSON_EXTRACT(payment_wallets, '$.$currency')) = ?", $payment['address'])->first();
 
 
+            dd($paidAccount);
             $userLatestTransaction = Transaction::whereNot('type', Transaction::WITHDRAW)->where('status', Transaction::PENDING)->where('user_id', $paidAccount['user_id'])->latest()->first();
 
             if ($userLatestTransaction) {
