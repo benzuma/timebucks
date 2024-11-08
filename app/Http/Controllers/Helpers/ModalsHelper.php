@@ -304,6 +304,7 @@ To proceed,  visit withdrawal class page <a href='{$this->data['withdrawMembersh
         });
 
 
+        $this->data['expectedPlanUnpaidAmount'] = $this->data['suitablePlan']['amount'] - $this->data['totalPlanSubscriptionAmount'];
         if (!isset($this->data['suitablePlan']['amount'])) {
             return [
                 'modal' => false,
@@ -331,7 +332,6 @@ To proceed,  visit withdrawal class page <a href='{$this->data['withdrawMembersh
                 ]);
             }
 
-            $this->data['expectedPlanUnpaidAmount'] = $this->data['suitablePlan']['amount'] - $this->data['totalPlanSubscriptionAmount'];
             $this->data['plansUrl'] =  route('withdraw-membership');
             $this->data['plansLink'] = "<a href='{$this->data['plansUrl']}'> {$this->data['plansUrl']} </a>";
 
