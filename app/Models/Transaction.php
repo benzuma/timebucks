@@ -27,7 +27,7 @@ class Transaction extends Model
         return $this->id + 37833435;
     }
     protected $casts = [
-        'data' => 'json',
+        'data' => 'array',
     ];
 
     public function getOlderThanThreeDaysAttribute()
