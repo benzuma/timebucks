@@ -80,7 +80,6 @@ class NowPaymentHelper extends Controller
             error_log($payment['address']);
 
             $userLatestTransaction = Transaction::whereNot('type', Transaction::WITHDRAW)->where('status', Transaction::PENDING)->where('user_id', $paidAccount['user_id'])->latest()->first();
-            dd($payment, $paidAccount, $userLatestTransaction);
 
             if ($userLatestTransaction) {
                 $userLatestTransaction->update([
@@ -106,6 +105,7 @@ class NowPaymentHelper extends Controller
                 $wallets[$currency] = $response['pay_address'];
 
 
+                dd($payment, $paidAccount, $userLatestTransaction);
                 $paidAccount->update([
                     'payment_wallets' =>  $wallets,
                 ]);
