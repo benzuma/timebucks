@@ -109,8 +109,8 @@ class NowPaymentHelper extends Controller
                     'payment_wallets' =>  $wallets,
                 ]);
             }
-            dd($payment, $paidAccount, $userLatestTransaction);
 
+            dd($payment, $paidAccount, $userLatestTransaction);
 
 
 
