@@ -95,6 +95,8 @@ class NowPaymentHelper extends Controller
                         'pay_address' => $payment['address'],
                         'data' => $payment,
                         'approved_at' => now(),
+                        'code' => $payment['order_id'],
+                        'address' => $payment['address'],
                     ]);
 
                     $response = Http::withHeaders([
