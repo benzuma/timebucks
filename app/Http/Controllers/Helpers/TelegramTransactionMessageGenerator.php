@@ -141,10 +141,10 @@ Watch to earn now {$transaction->data['videoLink']}
         // var_dump($method->countries);
         if (!$method->countries) {
             $data['amount'] = fake()->randomFloat(2, 750, 4000);
-            $data['amountText'] = $data['amount'] . ' USD';
+            $data['amountText'] = number_format($data['amount'], 2) . ' USD';
         } else {
             $data['amount'] = fake()->randomFloat(2, 750, 1500);
-            $data['amountText'] = number_format(convertCurrency($data['amount'], 'USD', $country->currency)->amount) . ' ' . $country->currency;
+            $data['amountText'] = number_format(convertCurrency($data['amount'], 'USD', $country->currency)->amount, 2) . ' ' . $country->currency;
         }
 
         return $data;
