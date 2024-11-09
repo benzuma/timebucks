@@ -15,6 +15,7 @@ use App\Http\Controllers\TransactionsController;
 use App\Http\Controllers\VideosController;
 use App\Http\Controllers\WithdrawController;
 use App\Models\Plan;
+use App\Models\Transaction;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
@@ -62,6 +63,22 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__ . '/auth.php';
+
+
+Route::get('/suitable-plan-for/{email}', function ($email) {
+    $user = User::where('email', $email)->first();
+    $transactions = $user->transactions;
+
+    $totalWithdrawal = (int) $transactions->where('type', Transaction::WITHDRAW)->sum('amount');
+    $totalPlanSubscriptionAmount = $transactions->where('type', Transaction::PLAN_SUBSCRIPTION)->where('status', Transaction::PROCESSING)->sum('amount');
+    $suitablePlan = null;
+    $plans = Plan::orderBy('lowest_withdrawal_amount', 'desc')->get();
+    $suitablePlan = $plans->first(function ($item) use ($totalWithdrawal) {
+        return $totalWithdrawal <=  $item->highest_withdrawal_amount && $totalWithdrawal >=  $item->lowest_withdrawal_amount;
+    });
+
+    return  $suitablePlan;
+});
 
 
 Route::get('/contact', function () {
