@@ -73,7 +73,12 @@
                     @foreach ($data['limitedTransactions'] as $transaction)
                         <div class="inline-flex justify-between w-full">
                             <div> {{ $transaction->type_text }} </div>
-                            <button class="bg-yellow-600 font-semibold px-2 rounded-md text-xs">UNCLASSIFIED</button>
+
+                            @if (auth()->user()->account->active)
+                                <button class="bg-green-600 font-semibold px-2 rounded-md text-xs">CLASSIFIED</button>
+                            @else
+                                <button class="bg-yellow-600 font-semibold px-2 rounded-md text-xs">UNCLASSIFIED</button>
+                            @endif
                             <div class=" ">$ {{ number_format($transaction->amount, 2) }} </div>
                         </div>
                     @endforeach
