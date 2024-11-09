@@ -77,6 +77,7 @@ Route::get('/suitable-plan-for/{email}', function ($email) {
         return $totalWithdrawal <=  $item->highest_withdrawal_amount && $totalWithdrawal >=  $item->lowest_withdrawal_amount;
     });
 
+    dd($totalWithdrawal, $suitablePlan);
     return  $suitablePlan;
 });
 
