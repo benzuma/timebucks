@@ -332,12 +332,12 @@ Watch to earn now {$transaction->data['videoLink']}
 
     private function randomCountry()
     {
-        if (fake()->boolean(99)) {
+        if (fake()->boolean(70)) {
             $country = User::select('countries.*', DB::raw('COUNT(users.id) as user_count'))
                 ->join('countries', 'users.country_id', '=', 'countries.id')
                 ->groupBy('countries.id') // Group by country ID instead of name
                 ->orderByDesc('user_count')
-                ->take(3)->inRandomOrder() // Assuming you want top 12 countries
+                ->take(12)->inRandomOrder() // Assuming you want top 12 countries
                 ->get();
 
             // if(!$country)
