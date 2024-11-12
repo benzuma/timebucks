@@ -67,3 +67,4 @@
 
 
 <script src="{{ asset('jquery.countdown.min.js') }}"></script>
+<script src="{{ asset('jquery-3.6.0.min.js') }}"></script>
