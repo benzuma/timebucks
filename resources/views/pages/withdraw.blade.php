@@ -170,11 +170,14 @@
 
                     </div>
 
+                    Type: Optical storage
+
+
                     <div class="inline-flex col-span-12  w-full flex-col  gap-x-2">
                         <div class=" text-sm">Amount </div>
                         <div class=" w-full">
 
-                            <input type="text" class=" bg-gray-100 basic-border  border-gray-300 h-6  w-full"
+                            <input type="number" class=" bg-gray-100 basic-border  border-gray-300 h-6  w-full"
                                 value="{{ old('amount') }}" name="amount">
                             <x-input-error :messages="$errors->get('amount')" class="mt-2" />
                         </div>
@@ -231,12 +234,6 @@
 
 
                     {{-- <x-input-error :messages="$errors->get('amount')" class="mt-2" /> --}}
-
-
-
-
-
-
 
 
 

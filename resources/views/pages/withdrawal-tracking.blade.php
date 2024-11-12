@@ -22,7 +22,7 @@
                 and server speed options.</div>
         </div>
     </div>
-    {{-- 
+
     <div class="  space-y-3">
         <div class="font-semibold">Client information section</div>
 
@@ -73,7 +73,7 @@
         <div class="bg-red-600 text-white px-4 py-2 rounded-md">
             <div>Display the error code, description, and last attempted action.</div>
         </div>
-    </div> --}}
+    </div>
 
     <div>
         <div class="font-semibold text-lg">Error Clearance Form</div>
@@ -240,17 +240,20 @@
             </ul>
         </div>
 
+
         <div class="basic-border rounded-xl p-3 bg-[#ffc8e7]">
             <div>Error Identification
                 Stage 1</div>
-            <ul>
-                <li>Status: Identifying the type of error and its
+            <ol class="    disk-list " style="            list-style-type: disc;
+            ">
+                <li class=" list-item">Status: Identifying the type of error and its
                     source.</li>
 
                 <li>Info Displayed: Displays a summary of the
                     issue, including the date of occurrence
                     and initial error details</li>
-            </ul>
+            </ol>
+
         </div>
     </div>
 
@@ -276,13 +279,13 @@
                 for the next step if required.</div>
 
         </div>
-        <div class="py-4">
-            <hr>
+        <div class="py-8">
+            <hr class=" basic-border border-[1px]">
         </div>
 
-        <div class="gap-x-5 inline-flex text-xs">
+        <div class="gap-x-5 inline-flex text-xs pb-8">
 
-            <div class="inline-flex">
+            <div class="inline-flex items-center gap-x-2">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                     stroke="currentColor" class="size-6">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
@@ -294,14 +297,14 @@
             </div>
 
 
-            <div class="inline-flex">
+            <div class="inline-flex items-center gap-x-2">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                     stroke="currentColor" class="size-6">
                     <path stroke-linecap="round" stroke-linejoin="round"
                         d="m20.893 13.393-1.135-1.135a2.252 2.252 0 0 1-.421-.585l-1.08-2.16a.414.414 0 0 0-.663-.107.827.827 0 0 1-.812.21l-1.273-.363a.89.89 0 0 0-.738 1.595l.587.39c.59.395.674 1.23.172 1.732l-.2.2c-.212.212-.33.498-.33.796v.41c0 .409-.11.809-.32 1.158l-1.315 2.191a2.11 2.11 0 0 1-1.81 1.025 1.055 1.055 0 0 1-1.055-1.055v-1.172c0-.92-.56-1.747-1.414-2.089l-.655-.261a2.25 2.25 0 0 1-1.383-2.46l.007-.042a2.25 2.25 0 0 1 .29-.787l.09-.15a2.25 2.25 0 0 1 2.37-1.048l1.178.236a1.125 1.125 0 0 0 1.302-.795l.208-.73a1.125 1.125 0 0 0-.578-1.315l-.665-.332-.091.091a2.25 2.25 0 0 1-1.591.659h-.18c-.249 0-.487.1-.662.274a.931.931 0 0 1-1.458-1.137l1.411-2.353a2.25 2.25 0 0 0 .286-.76m11.928 9.869A9 9 0 0 0 8.965 3.525m11.928 9.868A9 9 0 1 1 8.965 3.525" />
                 </svg>
 
-                <div>thecircleviews.com</div>
+                <div>www.thecircleviews.com</div>
             </div>
         </div>
 
@@ -309,7 +312,7 @@
 
 
 
-    {{-- <script>
+    <script>
         document.addEventListener('DOMContentLoaded', function() {
             var options = {
                 series: [14, 23],
@@ -345,7 +348,7 @@
 
 
 
-    <script src="{{ asset('js/apexcharts.js') }}"></script> --}}
+    <script src="{{ asset('js/apexcharts.js') }}"></script>
 </body>
 
 </html>
