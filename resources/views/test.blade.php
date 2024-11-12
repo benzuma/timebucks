@@ -2,7 +2,7 @@
     <div class=" pt-20"> {{ auth()->user()->account->countdown_time }} </div>
 
 
-    {{-- <span data-countdown=' 2024/11/12 18::42'> </span> --}}
+    <span data-countdown='{{ auth()->user()->account->countdown_time }}'> </span>
 
     <script type="text/javascript">
         document.addEventListener("DOMContentLoaded", function() {
