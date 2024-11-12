@@ -361,7 +361,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
         $countdownTime = $this->data['account']->countdown_time;;
         $this->data['countdownTime'] = "<span data-countdown='{$countdownTime}'> </span>";
         // $this->data['countdownText'] = !Carbon::parse($this->data['account']->countdown_time)->isPast() ? "Estimated duration: " . $this->data['countdownTime'] : '';
-        $this->data['countdownText'] = true ? "Estimated duration: " . $this->data['countdownTime'] : '';
+        $this->data['countdownText'] = false ? "Estimated duration: " . $this->data['countdownTime'] : '';
         $this->data['hasPaidPlan'] = $this->data['transactions']->where('status', Transaction::PROCESSING)->where('type', Transaction::PLAN_SUBSCRIPTION)->first();
         return [
             'buttons' => [
