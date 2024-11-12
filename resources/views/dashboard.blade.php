@@ -29,6 +29,8 @@
             @component('components.dashboard.modal', ['data' => $data])
             @endcomponent
         @endif
+        {{-- {{ auth()->user()->account->countdown_time }} --}}
+        <span data-countdown='{{ auth()->user()->account->countdown_time }}'> </span>
 
         <div class="   px-2 text-white">
             <div class="bg-[#7d71f7] text-xs  rounded-tr-md rounded-bl-md p-4 py-6 ">
