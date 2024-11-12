@@ -9,21 +9,21 @@
     @vite(['resources/css/app.css'])
 </head>
 
-<body class=" space-y-6">
+<body class=" space-y-6 pt-10">
 
-    <div class=" font-semibold">THE CIRCLE PROFITS AND DISBURSEMENT PROGRAMS</div>
-    <div class="text-red-600 font-bold">WITHDRAWAL TRACKING (WITHDRAW AMOUNT IN USD)</div>
+    <div class=" font-semibold px-3">THE CIRCLE PROFITS AND DISBURSEMENT PROGRAMS</div>
+    <div class="text-red-600 font-bold px-3">WITHDRAWAL TRACKING (WITHDRAW AMOUNT IN USD)</div>
 
-    <div>
-        <div>Complete the form below sign up for membership</div>
+    <div class=" ">
         <div class="bg-gray-200 py-2 px-3">
+            <div class=" pb-3">Complete the form below sign up for membership</div>
             <div class="font-semibold">Description</div>
             <div>Clear up any processing issues with transparency on progress, estimated time,
                 and server speed options.</div>
         </div>
     </div>
 
-    <div class="  space-y-3">
+    <div class="  space-y-3 px-3">
         <div class="font-semibold">Client information section</div>
 
 
@@ -65,7 +65,7 @@
         </div>
     </div>
 
-    <div class="px-3 space-y-3">
+    <div class=" space-y-3 px-8">
         <div class="bg-slate-700 px-4 py-2 text-white rounded-md">
             <div class="font-semibold">Error Notification</div>
             <div>Display the error code, description, and last attempted action.</div>
@@ -75,7 +75,7 @@
         </div>
     </div>
 
-    <div>
+    <div class=" px-3">
         <div class="font-semibold text-lg">Error Clearance Form</div>
         <div>
 
@@ -87,7 +87,7 @@
         </div>
     </div>
 
-    <div class="">
+    <div class=" px-3">
         <div class="inline-flex  w-full  flex-col  gap-x-2">
             <div class=" text-sm">Error Occurrence Date </div>
             <div class=" w-full">
@@ -135,7 +135,7 @@
     </div>
 
 
-    <div>
+    <div class="  px-3">
         <div class="font-semibold">Error Resolution Attempts</div>
         <div>This Shows number of prior attempts and status.</div>
 
@@ -169,7 +169,7 @@
     </div>
 
 
-    <div>
+    <div class=" px-3">
         <div class="font-semibold">Disk space usage</div>
         <div class="text-center">Shows the remaining disk that its left to clear the whole error in the account. If the
             disk shows 0 space
@@ -177,15 +177,15 @@
     </div>
 
 
-    <div id="chart"></div>
-    <div class=" inline-flex w-full">
+    <div id="chart" class=" px-3"></div>
+    <div class=" inline-flex w-full px-3">
         <button class="bg-red-600 py-2 rounded-md text-center  mx-auto px-5 text-white">
             Your disk is over. Click to purchase a new disk!
         </button>
     </div>
 
 
-    <div>
+    <div class=" px-3   ">
         <div>Revolutionising Machine
             Factory Production</div>
         <div class="basic-border rounded-xl p-3">
@@ -199,11 +199,11 @@
 
 
 
-    <div class=" space-y-3">
+    <div class=" space-y-3 px-3">
         <div class="basic-border  rounded-xl p-3 bg-[#caf1df]">
-            <div>Error Identification
+            <div class=" font-semibold">Error Identification
                 Stage 1</div>
-            <ul>
+            <ul class="list-inside list-disc">
                 <li>Status: Identifying the type of error and its
                     source.</li>
 
@@ -215,43 +215,43 @@
 
 
         <div class="basic-border rounded-xl p-3 bg-[#d9d9ff]">
-            <div>Error Identification
-                Stage 1</div>
-            <ul>
-                <li>Status: Identifying the type of error and its
-                    source.</li>
+            <div class=" font-semibold">Preliminary Clearance
+                Stage 2</div>
+            <ul class="list-inside list-disc">
+                <li>Status: First clearance attempt using
+                    standard resources.</li>
 
-                <li>Info Displayed: Displays a summary of the
-                    issue, including the date of occurrence
-                    and initial error details</li>
+                <li>Info Displayed: Progress bar and
+                    percentage indicator of initial clearance</li>
             </ul>
         </div>
 
         <div class="basic-border rounded-xl p-3 bg-[#ffcfa1]">
-            <div>Error Identification
-                Stage 1</div>
-            <ul>
-                <li>Status: Identifying the type of error and its
-                    source.</li>
+            <div class=" font-semibold">Server Speed
+                Enhancement
+                Stage 3</div>
+            <ul class="list-inside list-disc">
+                <li>Status: Utilizing additional server space to
+                    expedite clearance (extra cost may apply).</li>
 
-                <li>Info Displayed: Displays a summary of the
-                    issue, including the date of occurrence
-                    and initial error details</li>
+                <li>nfo Displayed: Shows remaining percentage
+                    of the error yet to be cleared and estimated
+                    completion time.</li>
             </ul>
         </div>
 
 
         <div class="basic-border rounded-xl p-3 bg-[#ffc8e7]">
-            <div>Error Identification
-                Stage 1</div>
-            <ol class="    disk-list " style="            list-style-type: disc;
-            ">
-                <li class=" list-item">Status: Identifying the type of error and its
-                    source.</li>
+            <div class=" font-semibold">Final Clearance
+                Verification
+                Stage 4</div>
+            <ol class="     list-inside list-disc ">
+                <li>Status: Verifying all clearance procedures
+                    are completed.</li>
 
-                <li>Info Displayed: Displays a summary of the
-                    issue, including the date of occurrence
-                    and initial error details</li>
+                <li>Info Displayed: Status bar showing
+                    “Clearing” until 100% is achieved, then
+                    marked “Cleared.”</li>
             </ol>
 
         </div>
