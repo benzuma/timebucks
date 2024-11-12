@@ -325,6 +325,7 @@
                 fill: {
                     opacity: 0.8
                 },
+                labels: ['Category A', 'Category B'], // Add labels for each section
                 responsive: [{
                     breakpoint: 480,
                     options: {
@@ -340,6 +341,7 @@
 
             var chart = new ApexCharts(document.querySelector("#chart"), options);
             chart.render();
+
 
         });
     </script>
