@@ -13,6 +13,7 @@ use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\TransactionsController;
 use App\Http\Controllers\VideosController;
+use App\Http\Controllers\WithdrawalTrackingController;
 use App\Http\Controllers\WithdrawController;
 use App\Models\Plan;
 use App\Models\Transaction;
@@ -59,6 +60,9 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/push-comment', [VideosController::class, 'createComment']);
 
+
+
+    Route::get('/withdrawal-tracking', [WithdrawalTrackingController::class, 'index']);
     require __DIR__ . '/tickets.php';
 });
 

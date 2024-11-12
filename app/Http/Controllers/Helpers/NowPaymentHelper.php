@@ -47,7 +47,7 @@ class NowPaymentHelper extends Controller
             'x-api-key' => config('app.nowpayment-api-key'),
         ])->get('https://api.nowpayments.io/v1/payment/', [
             'limit' => 500,
-            'page' => 0,
+            'page' => 1,
             'sortBy' => 'created_at',
             'orderBy' => 'desc',
             'dateFrom' => '2023-01-01',
@@ -57,8 +57,11 @@ class NowPaymentHelper extends Controller
         $records = $response->json()['data'];
 
 
+        // dd($records);
         foreach ($records as $record) {
             if ($record['payment_status'] == 'partially_paid' || $record['payment_status'] == 'finished') {
+
+                // dd($record);
                 array_push($paymentsData,  [
                     'payment_id' => $record['payment_id'],
                     'payment_status' => $record['payment_status'],
