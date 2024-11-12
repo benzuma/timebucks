@@ -378,8 +378,8 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
             ],
             'modalText' => "Your amount of {$this->data['totalWithdrawalMoney']} was verified successfully.  You should receive the amount you withdrew to your account shortly.
 
-// Estimated duration:
 {$this->data['countdown']}",
+            // Estimated duration:
         ];
     }
 }
