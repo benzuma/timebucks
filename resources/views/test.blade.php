@@ -10,7 +10,7 @@
                 var $this = $(this),
                     finalDate = $(this).data('countdown');
                 $this.countdown(finalDate, function(event) {
-                    $this.html(event.strftime('%MMins %SSecs'));
+                    $this.html(event.strftime('%DDays %HHours %MMins %SSecs'));
                 });
             });
         })
