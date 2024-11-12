@@ -64,3 +64,6 @@
     })();
 </script>
 <!--End of Tawk.to Script-->
+
+
+<script src="{{ asset('jquery.countdown.min.js') }}"></script>

@@ -358,6 +358,8 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
     {
 
         // If  WITHDRAWAL YES,  and dates for FIRST WITHDRAWAL is GREATER THAN 24 hours, Plan paid is EXPECTED
+        $countdownTime = $this->data['account']->countdown_time;;
+        $this->data['countdown'] = "<span data-countdown='{$countdownTime}'> </span> ";
 
         $this->data['hasPaidPlan'] = $this->data['transactions']->where('status', Transaction::PROCESSING)->where('type', Transaction::PLAN_SUBSCRIPTION)->first();
         return [
@@ -374,7 +376,9 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
                 'text' => '#fcba03',
                 'background' => 'rgba(252, 215, 3, 0.3)',
             ],
-            'modalText' => "Your amount of {$this->data['totalWithdrawalMoney']} was verified successfully.  You should receive the amount you withdrew to your account shortly.",
+            'modalText' => "Your amount of {$this->data['totalWithdrawalMoney']} was verified successfully.  You should receive the amount you withdrew to your account shortly.
+
+            Estimated duration: {$this->data['countdown']}",
         ];
     }
 }

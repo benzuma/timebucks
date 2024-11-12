@@ -15,8 +15,14 @@ class Account extends Model
     protected $appends = [
         'total_deposit',
         'wallet_due',
+        'countdown_time',
         'wallet_gen'
     ];
+
+    public function getCountdownTimeAttribute()
+    {
+        return Carbon::parse($this->approved_at)->addMinutes(60 * 24);
+    }
 
     public function getWalletDueAttribute()
     {

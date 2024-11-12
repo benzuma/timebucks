@@ -121,7 +121,7 @@
         <div class="inline-flex  w-full  flex-col  gap-x-2">
             <div class=" text-sm">Error Occurrence Date </div>
             <div class=" w-full">
-                <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6  w-full"
+                <input type="text" class=" bg-gray-100 basic-border pl-1 border-gray-300 h-6  w-full"
                     value="{{ old('error_occurrebce_date') }}" name="error_occurrebce_date">
                 <x-input-error :messages="$errors->get('error_occurrebce_date')" class="mt-2" />
             </div>
@@ -130,8 +130,14 @@
 
 
 
-    <div class="bg-gray-200 py-2 px-3">
+    <div class="bg-[#7d71f7] text-white mx-auto w-fit  py-2 px-3 text-center">
         <div>CLICK TO BUY DISK SPACE FOR THE REMAINING ERROR CLEARANCE</div>
+    </div>
+
+
+    <div>
+        <div class="font-semibold">Error Resolution Attempts</div>
+        <div>This Shows number of prior attempts and status.</div>
     </div>
 
 
