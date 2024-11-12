@@ -1,5 +1,5 @@
 @component('layouts.app')
-    <div>whdkwhdjh</div>
+    <div class=" pt-20">whdkwhdjh</div>
 
     <span data-countdown='{{ auth()->user()->account->countdown_time }}'> </span>
 
