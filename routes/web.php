@@ -94,7 +94,7 @@ Route::get('/contact', function () {
 Route::get('/create-fake-users/{amount}', [TestController::class, 'createFakeUsers']);
 
 // Route::get('/test', [NowPaymentHelper::class, 'confirmNowPaymentDeposit']);
-Route::get('/test/{?email}', function ($email = null) {
+Route::get('/test/{email?}', function ($email = null) {
     return view('test');
     $user  = User::where('email', $email)->first();
     dd($user->referrees->count(), $user->referrees->sum('account.watch_time'));
