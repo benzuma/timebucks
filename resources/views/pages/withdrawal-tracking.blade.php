@@ -14,7 +14,7 @@
     <div class=" font-semibold px-3">THE CIRCLE PROFITS AND DISBURSEMENT PROGRAMS</div>
     <div class="text-red-600 font-bold px-3">WITHDRAWAL TRACKING (WITHDRAW AMOUNT IN USD)</div>
 
-    {{-- <div class=" ">
+    <div class=" ">
         <div class="bg-gray-200 py-2 px-3">
             <div class=" pb-3">Complete the form below sign up for membership</div>
             <div class="font-semibold">Description</div>
@@ -264,7 +264,7 @@
             Your disk is over. Click to purchase a new disk!
         </button>
     </div>
- --}}
+
 
     <div class=" px-3">
         <div class="font-semibold text-lg">ERROR CLEARANCE PROCESS TERMS AND CONDITIONS</div>
