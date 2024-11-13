@@ -48,16 +48,11 @@ class TicketController extends Controller
                     ->where('ticket_messages.viewed', false);
             })->count();
 
-
-
             $data['tickets'] = $this->adminTickets();
-
 
             if ($request->header('api') == 'true') {
                 return $data;
             }
-
-
 
             return view('admin.support.tickets', compact('data'));
         }
@@ -172,7 +167,6 @@ class TicketController extends Controller
         }
 
 
-
         if ($request->file('attachments')) {
             $savedFilePaths = [];
             foreach ($request->file('attachments') as $attachment) {
@@ -214,11 +208,21 @@ class TicketController extends Controller
 
     public function create(Request $request)
     {
+
+        $user = User::find(auth()->id());
+
+        if ($user->tickets->where('viewed', false)->first()) {
+            return back()->with('fail', 'Please wait for a response to your previous question before submitting a new one.');
+        }
+
+
         $request->validate([
             'subject' => 'required|string',
             'content' => 'required|string',
             'attachments[]' => 'nullable|array',
         ]);
+
+
 
 
 
@@ -232,7 +236,6 @@ class TicketController extends Controller
         }
 
 
-        $user = User::find(auth()->id());
 
         $user->tickets()->create(['subject' => $request->subject])->messages()->create([
             'content' => $request->content,

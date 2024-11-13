@@ -5,6 +5,19 @@
             @csrf
             <div class=" w-full  bg-transparent text-gray-800 p-4  space-y-3">
                 <div class="font-semibold  uppercase">contact support now</div>
+                <div class=" text-sm">
+
+                    You can communicate with our support about any issue that you have. Note* For better understanding,
+                    please upload a proof in the upload proof section. Also, for faster service, only write one message at a
+                    time. Do not write multiple messages
+                </div>
+
+                @session('fail')
+                    <div class="text-red-600 text-xs">
+                        {{ session()->get('fail') }}
+                    </div>
+                @endsession
+
                 <div>
                     <label for="">Title</label>
                     <input type="text" name="subject" placeholder="Enter title" class="bg-transparent rounded-md  w-full"
