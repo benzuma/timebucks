@@ -94,7 +94,8 @@
             </div>
 
             <a href="{{ route('support.ticket.user.create.view') }}">
-                <button class="bg-rose-600 text-sm font-semibold px-2 rounded-sm text-white py-1">NEW TICKET</button>
+                <button class="bg-[#7d71f7] rounded-full text-sm font-semibold px-2   text-white py-1">NEW
+                    TICKET</button>
             </a>
         </div>
 
