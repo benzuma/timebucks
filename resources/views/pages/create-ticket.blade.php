@@ -4,17 +4,17 @@
         <form action="{{ route('support.ticket.user.create') }}" method="post" enctype="multipart/form-data">
             @csrf
             <div class=" w-full  bg-transparent text-gray-800 p-4  space-y-3">
-                <div class="font-semibold ">CREATE NEW TICKET</div>
+                <div class="font-semibold  uppercase">contact support now</div>
                 <div>
-                    <label for="">Subject</label>
-                    <input type="text" name="subject" placeholder="Enter subject" class="bg-transparent rounded-md  w-full"
+                    <label for="">Title</label>
+                    <input type="text" name="subject" placeholder="Enter title" class="bg-transparent rounded-md  w-full"
                         value="{{ old('subject') }}">
                     <x-input-error :messages="$errors->get('subject')" class="mt-2" />
                 </div>
 
                 <div>
-                    <label for="">Content</label>
-                    <textarea name="content" placeholder="Type here" id="" class=" bg-transparent  rounded-md w-full"
+                    <label for="">Message body</label>
+                    <textarea name="content" placeholder="Enter message body here" id="" class=" bg-transparent  rounded-md w-full"
                         rows="5">{{ old('content') }}</textarea>
 
                     <x-input-error :messages="$errors->get('content')" class="mt-2" />

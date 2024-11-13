@@ -6,10 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Document</title>
-    @vite(['resources/css/app.css'])
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class=" space-y-6 pt-10">
+<body class=" space-y-6 pt-10" x-model="{
+    data:@js($data['plans']),
+}">
 
     <div class=" font-semibold px-3">THE CIRCLE PROFITS AND DISBURSEMENT PROGRAMS</div>
     <div class="text-red-600 font-bold px-3">WITHDRAWAL TRACKING (WITHDRAW AMOUNT IN USD)</div>
@@ -30,8 +32,8 @@
         <div class="inline-flex  w-full  flex-col  gap-x-2">
             <div class=" text-sm">Client ID </div>
             <div class=" w-full">
-                <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6  w-full"
-                    value="{{ old('client_id') }}" name="client_id">
+                <input type="text" class="bg-gray-100 basic-border border-gray-300 py-1 px-1 rounded-md w-full"
+                    value="{{ $data['user']->uuid }}" name="client_id" readonly>
                 <x-input-error :messages="$errors->get('client_id')" class="mt-2" />
             </div>
         </div>
@@ -40,8 +42,8 @@
         <div class="inline-flex  w-full  flex-col  gap-x-2">
             <div class=" text-sm">Full name </div>
             <div class=" w-full">
-                <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6  w-full"
-                    value="{{ old('full_name') }}" name="full_name">
+                <input type="text" class=" bg-gray-100 basic-border border-gray-300 py-1 px-1 rounded-md   w-full"
+                    value="{{ $data['user']->name }}" name="full_name" readonly>
                 <x-input-error :messages="$errors->get('full_name')" class="mt-2" />
             </div>
         </div>
@@ -49,8 +51,9 @@
         <div class="inline-flex w-full  flex-col  gap-x-2">
             <div class=" text-sm">Latest Transaction Amount </div>
             <div class=" w-full">
-                <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6  w-full"
-                    value="{{ old('latest_transaction_amount') }}" name="latest_transaction_amount">
+                <input type="text" class=" bg-gray-100 basic-border border-gray-300 py-1 px-1 rounded-md w-full"
+                    value="{{ number_format($data['transactions']->first()->amount, 2) }}" readonly
+                    name="latest_transaction_amount">
                 <x-input-error :messages="$errors->get('latest_transaction_amount')" class="mt-2" />
             </div>
         </div>
@@ -58,8 +61,9 @@
         <div class="inline-flex  w-full  flex-col  gap-x-2">
             <div class=" text-sm">Error Occurrence Date </div>
             <div class=" w-full">
-                <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6  w-full"
-                    value="{{ old('error_occurrebce_date') }}" name="error_occurrebce_date">
+                <input type="text" class=" bg-gray-100 basic-border border-gray-300 py-1 px-1 rounded-md  w-full"
+                    value="{{ $data['user']->account->countdown_time->format('jS  M Y H:i:s T') }}"
+                    name="error_occurrebce_date" readonly>
                 <x-input-error :messages="$errors->get('error_occurrebce_date')" class="mt-2" />
             </div>
         </div>
@@ -78,7 +82,6 @@
     <div class=" px-3">
         <div class="font-semibold text-lg">Error Clearance Form</div>
         <div>
-
             <input type="checkbox" name="" id="" class=" mr-2">
             <span>I acknowledge that the error clearance process may require substantial server resources. I accept
                 that additional costs for server usage may apply during each attempt to resolve the error
@@ -87,13 +90,13 @@
         </div>
     </div>
 
-    <div class=" px-3">
+    <div class=" px-3 space-y-4">
         <div class="inline-flex  w-full  flex-col  gap-x-2">
-            <div class=" text-sm">Error Occurrence Date </div>
+            <div class=" text-sm">Payment Amount </div>
             <div class=" w-full">
-                <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6  w-full"
-                    value="{{ old('error_occurrebce_date') }}" name="error_occurrebce_date">
-                <x-input-error :messages="$errors->get('error_occurrebce_date')" class="mt-2" />
+                <input type="text" class=" bg-gray-100 basic-border border-gray-300 py-1 px-1 rounded-md  w-full"
+                    value="{{ old('payment_amount') }}" name="payment_amount">
+                <x-input-error :messages="$errors->get('payment_amount')" class="mt-2" />
             </div>
         </div>
 
@@ -105,7 +108,6 @@
                     <input type="radio" name="clearance_speed" id="">
                     <label for="">Standard</label>
                 </div>
-
                 <div>
                     <input type="radio" name="clearance_speed" id="">
                     <label for="">High speed</label>
@@ -119,9 +121,10 @@
         </div>
 
         <div class="inline-flex  w-full  flex-col  gap-x-2">
-            <div class=" text-sm">Error Occurrence Date </div>
+            <div class=" text-sm">Amount Due </div>
             <div class=" w-full">
-                <input type="text" class=" bg-gray-100 basic-border pl-1 border-gray-300 h-6  w-full"
+                <input type="text"
+                    class=" bg-gray-100 basic-border pl-1 border-gray-300 py-1 px-1 rounded-md  w-full"
                     value="{{ old('error_occurrebce_date') }}" name="error_occurrebce_date">
                 <x-input-error :messages="$errors->get('error_occurrebce_date')" class="mt-2" />
             </div>
@@ -267,7 +270,7 @@
 
 
     <div class=" px-3">
-        <div class="font-semibold text-lg">ERROR CLEARANCE PROCESS TERMS AND CONDITIONS</div>
+        <div class="font-semibold text-lg underline">ERROR CLEARANCE PROCESS TERMS AND CONDITIONS</div>
         <div class="space-y-3">
 
 
@@ -368,7 +371,6 @@
                 <div>www.thecircleviews.com</div>
             </div>
         </div>
-
     </div>
 
 
