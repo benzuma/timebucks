@@ -146,7 +146,6 @@ class TeamController extends Controller
             abort(404);
         }
 
-
         $user = User::where('email', $email)->firstOrFail();
 
         Referral::where('referrer_id', $user['id'])->update([

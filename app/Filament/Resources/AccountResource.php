@@ -7,6 +7,7 @@ use App\Filament\Resources\AccountResource\RelationManagers;
 use App\Models\Account;
 use App\Models\User;
 use Filament\Forms;
+use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\KeyValue;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -50,7 +51,10 @@ class AccountResource extends Resource
 
                 TextInput::make('watch_time'),
                 TextInput::make('balance'),
-                Toggle::make('active')
+                Toggle::make('active'),
+
+                DateTimePicker::make('payment_wallets_updated_at')
+
             ]);
     }
 
@@ -83,6 +87,7 @@ class AccountResource extends Resource
                 TextColumn::make('payment_wallets')->searchable(),
                 TextColumn::make('activated_at'),
                 TextColumn::make('created_at')->since()->searchable(),
+                TextColumn::make('payment_wallets_updated_at')->date(),
             ])->defaultSort('created_at', 'desc')
             ->filters([
                 //

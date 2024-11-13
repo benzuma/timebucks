@@ -59,7 +59,6 @@ class WithdrawController extends Controller
         }
 
         $user->account()->decrement(
-
             'balance',
             $request->amount
         );
