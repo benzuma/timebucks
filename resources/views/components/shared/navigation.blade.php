@@ -2,12 +2,9 @@
     <div class="Header-gridWrapper js-navAnimateElement">
         <div class="Header-logoSection">
             <a class="Header-logo" href="{{ route('home') }}" data-track-nav-click="{{ config('app.name') }}Home Link">
-                {{-- <span class="u-isHiddenVisually">Pond5</span> --}}
                 <svg width='100' height='1px'>
                 </svg>
                 <img src="{{ asset('logo.png') }}" width='100px' height='19' alt="">
-
-
             </a>
         </div>
         <div class="Header-mediaTypesSection js-navAnimateElement">
@@ -22,6 +19,12 @@
                                 <a href=" {{ route('dashboard') }}" class="MediaNav-link" data-qa="nav-link-creative"
                                     data-track-nav-click="Commercial Footage Link">
                                     Dashboard </a>
+                            </li>
+
+                            <li class="MediaNav-item MediaNav-item--small">
+                                <a href=" {{ route('support.ticket.user.view') }}" class="MediaNav-link"
+                                    data-qa="nav-link-creative" data-track-nav-click="Commercial Footage Link">Support
+                                </a>
                             </li>
                             <li class="MediaNav-item MediaNav-item--small">
                                 <a href="{{ route('transactions') }}" class="MediaNav-link"

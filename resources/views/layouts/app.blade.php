@@ -167,11 +167,16 @@
     @endif
 
     @if (!request()->routeIs(config('app.exclude-footer-routes')))
-
         @component('components.shared.footer')
         @endcomponent
     @endif
 
+
+
+    <a href="{{ route('support.ticket.user.view') }}"
+        class="fixed shadow-2xl rounded-full overflow-hidden top-[50%] right-5 h-16 w-16">
+        <img src="{{ asset('customer-service.avif') }}" alt="">
+    </a>
 
     <div id="jqnotify" style="display:none">
         <div id="basic-template"><a class="ui-notify-cross ui-notify-close" href="#">x</a>
