@@ -99,17 +99,17 @@
         </div>
 
         <div class=" inline-flex gap-2 text-sm flex-wrap">
-            <button x-on:click="changeFilter('all')" class="  bg-gray-600 px-3 py-2  rounded-sm"
+            <button x-on:click="changeFilter('all')" class="  bg-[#7d71f7] rounded-xl px-3 py-2   text-white "
                 :class="Object.values(form).every(value => value === false) &&
                     ' border-rose-600 border-1 '">ALL</button>
             <template x-for="item,index in filters">
-                <button x-on:click="changeFilter(item.name)" class="  bg-gray-600 px-3 py-2  rounded-sm"
+                <button x-on:click="changeFilter(item.name)" class="  bg-[#7d71f7]  rounded-full px-3 text-white py-2  "
                     :class="form[item.name] && ' border-rose-600 border-1 '" x-text="item.label"> </button>
             </template>
 
 
             {{-- <button x-on:click="changeFilter('referrals')" :class="form.referrals && ' border-rose-600 border-1 '"
-                class="  bg-gray-600 px-3 py-2  rounded-sm">REFERRALS</button> --}}
+                class="  bg-[#7d71f7] px-3 py-2  rounded-sm">REFERRALS</button> --}}
 
         </div>
 
@@ -118,7 +118,7 @@
             <template x-for="ticket,index in tickets.data" :key="index">
 
                 <div
-                    :class="`w-full ${ ticket.messages[0] && ticket.messages[0]['sent_by'] == ticket['user_id'] && !ticket.messages[0]['viewed'] ? 'text-white' : 'text-gray-500' }  bg-slate-900 p-4  inline-flex  justify-between items-center`">
+                    :class="`w-full ${ ticket.messages[0] && ticket.messages[0]['sent_by'] == ticket['user_id'] && !ticket.messages[0]['viewed'] ? 'text-white' : ' text-gray-300' }  rounded-xl bg-[#7d71f7] p-4  inline-flex  justify-between items-center`">
                     <div>
                         <div class="  font-semibold">
                             <span x-text="ticket['subject']">
