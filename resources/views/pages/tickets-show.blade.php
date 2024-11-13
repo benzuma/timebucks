@@ -3,7 +3,7 @@
 
         @if (in_array(auth()->user()->email, config('app.superadmins')) ||
                 in_array(auth()->user()->email, config('app.customer-cares')))
-            <div class=" w-full text-white bg-[#7d71f7] p-4  space-y-3">
+            <div class=" w-full text-white bg-[#7d71f7] rounded-xl p-4  space-y-3">
                 <div class="  space-y-2 ">
                     <div class="font-semibold">DETAILS</div>
                     <div class=" inline-flex gap-x-2 items-center">
@@ -73,7 +73,7 @@
 
                     <div class="iq-button  ">
                         <button href="#" type="submit"
-                            class="btn text-uppercase bg-[#7d71f7] text-white  font-semibold px-3 py-1 rounded-md position-relative">
+                            class="btn text-uppercase bg-[#7d71f7] text-white  font-semibold px-3 py-1 rounded-full position-relative">
                             <span class="button-text">SUBMIT NEW MESSAGE</span>
                             </a>
                         </button>
@@ -111,7 +111,7 @@
 
 
         @foreach ($data['ticket']->messages as $message)
-            <div class=" w-full text-white bg-[#7d71f7] rounded-md p-4  space-y-3">
+            <div class=" w-full text-white bg-[#7d71f7] rounded-xl p-4  space-y-3">
                 <div class=" ">
 
                     <div class="inline-flex w-full justify-between">
