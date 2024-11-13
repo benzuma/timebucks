@@ -181,7 +181,7 @@
 
     <div id="chart" class=" px-3"></div>
     <div class=" inline-flex w-full px-3">
-        <button class="bg-red-600 py-2 rounded-full text-center  mx-auto px-5 text-white">
+        <button class="bg-red-600 py-2 text-xs font-semibold text-center rounded-full  mx-auto px-5 text-white">
             Your disk is over. Click to purchase a new disk!
         </button>
     </div>
@@ -260,7 +260,7 @@
     </div>
 
     <div class=" inline-flex w-full px-3">
-        <button class="bg-red-600 py-2 rounded-full text-center  mx-auto px-5 text-white">
+        <button class="bg-red-600 py-2 text-xs font-semibold rounded-full text-center  mx-auto px-5 text-white">
             Your disk is over. Click to purchase a new disk!
         </button>
     </div>
