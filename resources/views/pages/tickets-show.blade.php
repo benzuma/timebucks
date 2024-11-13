@@ -63,10 +63,9 @@
                 </div>
 
                 <div>
-                    <label for="">Appendices (optional) </label>
+                    <label for="">Inclusions (optional) </label>
                     <input type="file" value="{{ old('attachments[]') }}" name="attachments[]" multiple
-                        placeholder="Enter amount" class="bg-transparent  rounded-md w-full border p-2 border-gray-400"
-                        value="">
+                        class="bg-transparent  rounded-md w-full border p-2 border-gray-400" value="">
                     <x-input-error :messages="$errors->get('attachments[]')" class="mt-2" />
                 </div>
                 <div class="inline-flex w-full justify-end">
