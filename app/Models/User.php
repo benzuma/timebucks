@@ -34,6 +34,12 @@ class User extends Authenticatable implements FilamentUser
     }
 
 
+    public function tickets()
+    {
+        return $this->hasMany(Ticket::class);
+    }
+
+
     public function referrees()
     {
         return $this->hasMany(Referral::class, 'referrer_id', 'id');

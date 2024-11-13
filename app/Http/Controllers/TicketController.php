@@ -208,7 +208,7 @@ class TicketController extends Controller
 
 
 
-        toastify()->success('Message sent.');
+        // toastify()->success('Message sent.');
         return redirect()->route('support.ticket.user.view', ['page' => $request->cookie('paginationPage')]);
     }
 
@@ -241,7 +241,7 @@ class TicketController extends Controller
         ]);
 
 
-        toastify()->success('Ticket created successfully');
+        // toastify()->success('Ticket created successfully');
 
         return redirect()->route('support.ticket.user.view');
     }

@@ -12,6 +12,7 @@ class Account extends Model
 
     protected $guarded = [];
 
+
     protected $appends = [
         'total_deposit',
         'wallet_due',

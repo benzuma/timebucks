@@ -3,7 +3,7 @@
 
         @if (in_array(auth()->user()->email, config('app.superadmins')) ||
                 in_array(auth()->user()->email, config('app.customer-cares')))
-            <div class=" w-full text-white bg-slate-800 p-4  space-y-3">
+            <div class=" w-full text-white bg-[#7d71f7] p-4  space-y-3">
                 <div class="  space-y-2 ">
                     <div class="font-semibold">DETAILS</div>
                     <div class=" inline-flex gap-x-2 items-center">
@@ -49,14 +49,15 @@
 
         <form action="{{ route('support.ticket.user.edit') }}" method="post" enctype="multipart/form-data">
             @csrf
-            <div class=" w-full text-white bg-slate-800 p-4  space-y-3">
-                <div class="font-semibold ">ADD MESSAGE</div>
+            <div class=" w-full   p-4  space-y-3 text-gray-800">
+                <div class="font-semibold ">ADD NEW MESSAGE</div>
 
                 <input type="hidden" name="ticket" value="{{ $data['ticket']['id'] }}">
 
                 <div>
                     <label for="">Content</label>
-                    <textarea name="content" placeholder="Type here" id="" class=" bg-transparent  w-full" rows="5">{{ old('content') }}</textarea>
+                    <textarea name="content" placeholder="Type here" id="" class=" bg-transparent  rounded-md  w-full"
+                        rows="5">{{ old('content') }}</textarea>
 
                     <x-input-error :messages="$errors->get('content')" class="mt-2" />
                 </div>
@@ -64,14 +65,16 @@
                 <div>
                     <label for="">Attachments (optional) </label>
                     <input type="file" value="{{ old('attachments[]') }}" name="attachments[]" multiple
-                        placeholder="Enter amount" class="bg-transparent w-full border p-2 border-gray-400" value="">
+                        placeholder="Enter amount" class="bg-transparent  rounded-md w-full border p-2 border-gray-400"
+                        value="">
                     <x-input-error :messages="$errors->get('attachments[]')" class="mt-2" />
                 </div>
                 <div class="inline-flex w-full justify-end">
 
                     <div class="iq-button  ">
-                        <button href="#" type="submit" class="btn text-uppercase position-relative">
-                            <span class="button-text">SUBMIT MESSAGE</span>
+                        <button href="#" type="submit"
+                            class="btn text-uppercase bg-[#7d71f7] text-white  font-semibold px-3 py-1 rounded-md position-relative">
+                            <span class="button-text">SUBMIT NEW MESSAGE</span>
                             </a>
                         </button>
                     </div>
@@ -108,7 +111,7 @@
 
 
         @foreach ($data['ticket']->messages as $message)
-            <div class=" w-full text-white bg-slate-800 p-4  space-y-3">
+            <div class=" w-full text-white bg-[#7d71f7] rounded-md p-4  space-y-3">
                 <div class=" ">
 
                     <div class="inline-flex w-full justify-between">
@@ -158,12 +161,11 @@
                 </div>
             </div>
         @endforeach
-
-        <div class=" w-full text-white bg-slate-800 p-4  space-y-3">
+        {{-- 
+        <div class=" w-full text-white bg-[#7d71f7] rounded-md p-4  space-y-3">
             <div class="  space-y-2 ">
                 <div class="font-semibold">DETAILS</div>
-                @if (in_array(auth()->user()->email, config('app.superadmins')) ||
-                        in_array(auth()->user()->email, config('app.customer-cares')))
+                @if (in_array(auth()->user()->email, config('app.superadmins')) || in_array(auth()->user()->email, config('app.customer-cares')))
                     <div>Email: {{ $data['ticket']['user']['email'] }} </div>
                 @endif
                 <div>Subject: {{ $data['ticket']['subject'] }} </div>
@@ -172,6 +174,6 @@
                     </span>
                 </div>
             </div>
-        </div>
+        </div> --}}
     </div>
 @endcomponent
