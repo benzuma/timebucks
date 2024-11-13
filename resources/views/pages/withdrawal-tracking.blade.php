@@ -129,9 +129,11 @@
     </div>
 
 
+    <div class="inline-flex w-full justify-center">
 
-    <div class="bg-[#7d71f7] text-white mx-auto w-fit  py-2 px-3 text-center">
-        <div>CLICK TO BUY DISK SPACE FOR THE REMAINING ERROR CLEARANCE</div>
+        <button class="bg-[#7d71f7] text-white  w-fit   py-2 px-3 text-xs font-semibold text-center rounded-full">
+            CLICK TO BUY DISK SPACE FOR THE REMAINING ERROR CLEARANCE
+        </button>
     </div>
 
 
@@ -179,7 +181,7 @@
 
     <div id="chart" class=" px-3"></div>
     <div class=" inline-flex w-full px-3">
-        <button class="bg-red-600 py-2 rounded-md text-center  mx-auto px-5 text-white">
+        <button class="bg-red-600 py-2 rounded-full text-center  mx-auto px-5 text-white">
             Your disk is over. Click to purchase a new disk!
         </button>
     </div>
@@ -257,8 +259,8 @@
         </div>
     </div>
 
-    <div class=" inline-flex w-full">
-        <button class="bg-red-600 py-2 rounded-md text-center  mx-auto px-5 text-white">
+    <div class=" inline-flex w-full px-3">
+        <button class="bg-red-600 py-2 rounded-full text-center  mx-auto px-5 text-white">
             Your disk is over. Click to purchase a new disk!
         </button>
     </div>
