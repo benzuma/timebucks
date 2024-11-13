@@ -174,7 +174,7 @@
 
 
                     <div class="inline-flex col-span-12  w-full flex-col  gap-x-2">
-                        <div class=" text-sm">Amount </div>
+                        <div class=" text-sm">Amount(USD) </div>
                         <div class=" w-full">
 
                             <input type="number" class=" bg-gray-100 basic-border  border-gray-300 h-6  w-full"
