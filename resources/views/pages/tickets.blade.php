@@ -5,7 +5,7 @@
         </div>
         <a href="{{ route('support.ticket.user.create.view') }}">
 
-            <button class="bg-[#7d71f7] rounded-md text-sm font-semibold px-2  text-white py-1">NEW
+            <button class="bg-[#7d71f7] rounded-full text-sm font-semibold px-3  text-white py-1">NEW
                 MESSAGE</button>
         </a>
     </div>
