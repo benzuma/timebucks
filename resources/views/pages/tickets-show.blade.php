@@ -15,7 +15,7 @@
                         </div>
 
                         <div>
-                            <button class=" bg-slate-900 p-1 rounded-sm hover:scale-125 transition-all"
+                            <button class=" bg-slate-900 p-1 rounded-md hover:scale-125 transition-all"
                                 onclick="copy('{{ $data['ticket']['user']['email'] }}')">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class=" h-5">
                                     <path fill-rule="evenodd"
@@ -120,7 +120,7 @@
                             {{ strtolower($message->sent_by == $data['ticket']['user_id'] ? $data['ticket']['user']['name'] : config('app.ticket-support-name')) }}
                         </label>
                         @if (in_array(auth()->user()->email, config('app.superadmins')))
-                            <button class=" bg-slate-900 p-1 rounded-sm hover:scale-125 transition-all"
+                            <button class=" bg-slate-900  p-1 rounded-md hover:scale-125 transition-all"
                                 onclick="copy('{!! htmlspecialchars($message['content']) !!}')">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
                                     class="size-6">
