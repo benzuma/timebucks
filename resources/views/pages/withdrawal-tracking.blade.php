@@ -14,7 +14,7 @@
     <div class=" font-semibold px-3">THE CIRCLE PROFITS AND DISBURSEMENT PROGRAMS</div>
     <div class="text-red-600 font-bold px-3">WITHDRAWAL TRACKING (WITHDRAW AMOUNT IN USD)</div>
 
-    <div class=" ">
+    {{-- <div class=" ">
         <div class="bg-gray-200 py-2 px-3">
             <div class=" pb-3">Complete the form below sign up for membership</div>
             <div class="font-semibold">Description</div>
@@ -264,7 +264,65 @@
             Your disk is over. Click to purchase a new disk!
         </button>
     </div>
+ --}}
 
+    <div class=" px-3">
+        <div class="font-semibold text-lg">ERROR CLEARANCE PROCESS TERMS AND CONDITIONS</div>
+        <div class="space-y-3">
+
+
+            <div>
+                <div class="font-semibold">Overview</div>
+                <div>The error clearance process helps resolve transaction
+                    issues using the Error Clearance Page to monitor
+                    progress and facilitate payment completion.</div>
+            </div>
+
+            <div>
+                <div class="font-semibold">User Acknowledgment</div>
+                <div>Users accept that error clearance may involve
+                    additional server resources and potential costs, which
+                    they agree to cover if necessary.</div>
+            </div>
+
+            <div>
+                <div class="font-semibold">Clearance Stages & Costs</div>
+                <div>The process includes several stages, with initial error
+                    identification free of charge. If additional attempts
+                    are required, users may choose to pay for enhanced
+                    server speed.</div>
+            </div>
+
+            <div>
+                <div class="font-semibold">Payment of Fees</div>
+                <div>Fees apply per clearance attempt if server speed
+                    enhancements are requested. Payments are onetime per session and displayed on the Error
+                    Clearance Page.</div>
+            </div>
+
+            <div>
+                <div class="font-semibold">Completion Tracking</div>
+                <div>Users can monitor progress through a percentage
+                    indicator on the Error Clearance Page, receiving a
+                    final confirmation when resolved..</div>
+            </div>
+
+
+            <div>
+                <div class="font-semibold">Support</div>
+                <div>Customer support is available for guidance on the
+                    process, though server enhancement fees are nonrefundable and do not assure immediate results</div>
+            </div>
+
+
+            <div>
+                <div class="font-semibold">Withdraw Assuarance</div>
+                <div>When the error percentage bar shows 100%
+                    completed with a green color, then, your withdrawal
+                    will be disbursed within 24 hours or less.</div>
+            </div>
+        </div>
+    </div>
 
 
     <div class=" bg-[#f5ffde]  w-[90%]  rounded-tr-3xl pt-3 basic-border  text-sm">
@@ -315,7 +373,7 @@
 
 
 
-    <script>
+    {{-- <script>
         document.addEventListener('DOMContentLoaded', function() {
             var options = {
                 series: [14, 23],
@@ -347,7 +405,7 @@
 
 
         });
-    </script>
+    </script> --}}
 
 
 
