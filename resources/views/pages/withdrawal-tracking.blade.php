@@ -285,7 +285,7 @@
             <hr class=" basic-border border-[1px]">
         </div>
 
-        <div class="gap-x-5 inline-flex text-xs pb-8">
+        <div class="gap-x-5 inline-flex text-xs pb-8 px-3">
 
             <div class="inline-flex items-center gap-x-2">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
