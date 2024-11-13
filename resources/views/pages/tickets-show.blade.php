@@ -55,15 +55,15 @@
                 <input type="hidden" name="ticket" value="{{ $data['ticket']['id'] }}">
 
                 <div>
-                    <label for="">Content</label>
-                    <textarea name="content" placeholder="Type here" id="" class=" bg-transparent  rounded-md  w-full"
+                    <label for="">Message body</label>
+                    <textarea name="content" placeholder="Enter message body" id="" class=" bg-transparent  rounded-md  w-full"
                         rows="5">{{ old('content') }}</textarea>
 
                     <x-input-error :messages="$errors->get('content')" class="mt-2" />
                 </div>
 
                 <div>
-                    <label for="">Attachments (optional) </label>
+                    <label for="">Appendices (optional) </label>
                     <input type="file" value="{{ old('attachments[]') }}" name="attachments[]" multiple
                         placeholder="Enter amount" class="bg-transparent  rounded-md w-full border p-2 border-gray-400"
                         value="">
