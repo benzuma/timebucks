@@ -20,7 +20,7 @@ class DashboardController extends Controller
         // dd($data['activeModal']);`
         $data['user'] =  $request->user();
         $data['account'] = $data['user']->account;
-        $data['transactions'] =  $data['user']->transactions()->latest()->limit(5)->get();
+        $data['transactions'] =  $data['user']->transactions()->where('type', Transaction::WITHDRAW)->latest()->limit(5)->get();
         // dd($data['activeModal']);
         $data['userConversionRate'] = userConversionRate();
         $data['userCurrency'] = userCurrency();

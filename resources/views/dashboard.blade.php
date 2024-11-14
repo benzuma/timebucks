@@ -168,10 +168,7 @@
                         <div class=" flex-col inline-flex text-xs ">
                             <div>$ {{ number_format($transaction->amount, 2) }}</div>
                             <div class=" text-xs">
-
-
                                 <span class="text-xs">
-
                                     ({{ number_format($transaction->amount * $data['userConversionRate'], 2) }}
                                     {{ $data['userCurrency'] }})
                                 </span>
