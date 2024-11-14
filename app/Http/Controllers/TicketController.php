@@ -153,14 +153,16 @@ class TicketController extends Controller
 
     public function editTicket(Request $request)
     {
+
+
         $user = $request->user();
-
-        $latestTicket = $user->tickets()->latest()->first();
-        if ($latestTicket) {
-
-            $latestMessage = $latestTicket->messages()->latest()->first();
-            if ($latestMessage->sent_by == $user->id) {
-                return back()->with('fail', 'Please wait for a response to your previous question before submitting a new one.');
+        if (!in_array($user->email, config('app.admins'))) {
+            $latestTicket = $user->tickets()->latest()->first();
+            if ($latestTicket) {
+                $latestMessage = $latestTicket->messages()->latest()->first();
+                if ($latestMessage->sent_by == $user->id) {
+                    return back()->with('fail', 'Please wait for a response to your previous question before submitting a new one.');
+                }
             }
         }
 
