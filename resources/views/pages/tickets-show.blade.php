@@ -139,14 +139,14 @@
 
                     @if ($message['attachments'] && count($message['attachments']) > 0)
                         <div class=" pt-3">
-                            <div class="text-xs">
-                                Attachments
+                            <div class="text-xs pb-2">
+                                Inclusions
                             </div>
 
                             <div class="flex w-full flex-wrap gap-2">
                                 @foreach ($message['attachments'] as $item)
                                     <a href="/storage/{{ $item }}" target="_blank" rel="noopener noreferrer">
-                                        <img src="/storage/{{ $item }}" class=" h-20" alt="">
+                                        <img src="/storage/{{ $item }}" class=" h-20 rounded-md" alt="">
                                     </a>
                                 @endforeach
                             </div>

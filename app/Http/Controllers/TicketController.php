@@ -177,6 +177,7 @@ class TicketController extends Controller
         }
 
 
+        // dd($path);
 
         if (in_array(auth()->user()->email, config('app.superadmins'))) {
             // NewTicketMessage::dispatch($ticket->user, 'You have received a new ticket message');
