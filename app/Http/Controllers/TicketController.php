@@ -153,7 +153,19 @@ class TicketController extends Controller
 
     public function editTicket(Request $request)
     {
-        // dd($request->cookie('paginationPage'));
+        $user = $request->user();
+
+        $latestTicket = $user->tickets()->latest()->first();
+        if ($latestTicket) {
+
+            $latestMessage = $latestTicket->messages()->latest()->first();
+            if ($latestMessage->sent_by == $user->id) {
+                return back()->with('fail', 'Please wait for a response to your previous question before submitting a new one.');
+            }
+        }
+
+
+
         $request->validate([
             'content' => 'required|string',
             'attachments[]' => 'nullable|array',
@@ -212,11 +224,16 @@ class TicketController extends Controller
 
         $user = User::find(auth()->id());
 
+        $latestTicket = $user->tickets()->latest()->first();
+        if ($latestTicket) {
+
+            $latestMessage = $latestTicket->messages()->latest()->first();
+            if ($latestMessage->sent_by == $user->id) {
+                return back()->with('fail', 'Please wait for a response to your previous question before submitting a new one.');
+            }
+        }
 
 
-        // if ($user->tickets->where('viewed', false)->first()) {
-        //     return back()->with('fail', 'Please wait for a response to your previous question before submitting a new one.');
-        // }
 
 
         $request->validate([

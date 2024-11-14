@@ -54,6 +54,12 @@
 
                 <input type="hidden" name="ticket" value="{{ $data['ticket']['id'] }}">
 
+                @session('fail')
+                    <div class="text-red-600 text-xs">
+                        {{ session()->get('fail') }}
+                    </div>
+                @endsession
+
                 <div>
                     <label for="">Message body</label>
                     <textarea name="content" placeholder="Enter message body" id="" class=" bg-transparent  rounded-md  w-full"
