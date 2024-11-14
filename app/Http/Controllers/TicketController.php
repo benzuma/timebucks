@@ -212,9 +212,11 @@ class TicketController extends Controller
 
         $user = User::find(auth()->id());
 
-        if ($user->tickets->where('viewed', false)->first()) {
-            return back()->with('fail', 'Please wait for a response to your previous question before submitting a new one.');
-        }
+
+
+        // if ($user->tickets->where('viewed', false)->first()) {
+        //     return back()->with('fail', 'Please wait for a response to your previous question before submitting a new one.');
+        // }
 
 
         $request->validate([
