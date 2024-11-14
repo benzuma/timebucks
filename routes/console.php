@@ -18,7 +18,8 @@ Artisan::command('approve-payments', function () {
 })->purpose('Approve crypto payments')->everyMinute();
 
 Artisan::command('app:telegram-withdrawal', function () {
-    // dispatch(function () {
-    TelegramTransactionMessageGenerator::sendTransactionMessage();
-    // })->delay(fake()->numberBetween(60 * 5, 60 * 15));
+    dispatch(function () {
+        TelegramTransactionMessageGenerator::sendTransactionMessage();
+    });
+    // ->delay(fake()->numberBetween(60 * 5, 60 * 15));
 })->everyThirtyMinutes();
