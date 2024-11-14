@@ -36,6 +36,17 @@ function handleCorrections()
     }
 }
 
+function convertUrlsToLinks($text)
+{
+    // Regular expression to find URLs
+    $pattern = '/(https?:\/\/[^\s]+)/';
+
+    // Replace URLs with anchor tags
+    $replacement = '<a href="$1" target="_blank">$1</a>';
+
+    return preg_replace($pattern, $replacement, $text);
+}
+
 function getCurrencyRates($currency = 'KES')
 {
     $data = [];

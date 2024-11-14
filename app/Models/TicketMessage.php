@@ -18,7 +18,13 @@ class TicketMessage extends Model
 
     protected $appends = [
         'date',
+        'content'
     ];
+
+    public function getContentAttribute($content)
+    {
+        return convertUrlsToLinks($content);
+    }
 
     public function sentBy()
     {

@@ -224,8 +224,6 @@ class TicketController extends Controller
 
 
 
-
-
         if ($request->file('attachments')) {
             $savedFilePaths = [];
             foreach ($request->file('attachments') as $attachment) {
