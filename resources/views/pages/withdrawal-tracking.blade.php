@@ -62,38 +62,38 @@
             },
             colors: ['#FF5733', '#33FF57'], // Custom colors for the pie chart segments
             labels: ['Cleared error', 'Pending error'], // Labels for each section
-            /            responsive: [{
-            options: {
-                legend: {
-                    position: 'bottom'
+            responsive: [{
+                options: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }],
+            tooltip: {
+                y: {
+                    formatter: function(val) {
+                        return parseFloat(val).toFixed(2); // Format tooltip values to 2 decimals
+                    }
                 }
             }
-        }],
-    tooltip: {
-        y: {
-            formatter: function(val) {
-                return parseFloat(val).toFixed(2); // Format tooltip values to 2 decimals
-            }
+        };
+
+        // Create the chart
+        this.chart = new ApexCharts(document.querySelector('#chart'), options);
+        this.chart.render();
+    },
+
+    updateChart() {
+        // Update the chart when the disk usage changes
+        if (this.chart) {
+            this.chart.updateOptions({
+                series: [
+                    this.data.totalExpectedTime ? parseFloat(this.diskUsage) : 100, // Cleared errors
+                    this.data.totalExpectedTime ? 100 - parseFloat(this.diskUsage) : 0 // Pending errors
+                ]
+            });
         }
     }
-};
-
-// Create the chart
-this.chart = new ApexCharts(document.querySelector('#chart'), options);
-this.chart.render();
-},
-
-updateChart() {
-    // Update the chart when the disk usage changes
-    if (this.chart) {
-        this.chart.updateOptions({
-            series: [
-                this.data.totalExpectedTime ? parseFloat(this.diskUsage) : 100, // Cleared errors
-                this.data.totalExpectedTime ? 100 - parseFloat(this.diskUsage) : 0 // Pending errors
-            ]
-        });
-    }
-}
 }">
 
     <form class=" space-y-6 pt-10" action="{{ route('withdraw-tracking') }}" method="post">
