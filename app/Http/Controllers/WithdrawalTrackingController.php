@@ -54,7 +54,7 @@ class WithdrawalTrackingController extends Controller
     {
 
         $request->validate([
-            'error_occurrebce_date' => 'required',
+            'clearance_speed' => 'required',
         ]);
 
         $user = $request->user();
