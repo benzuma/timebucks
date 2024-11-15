@@ -53,7 +53,6 @@ class WithdrawalTrackingController extends Controller
     public function submitWithdrawalTracking(Request $request)
     {
 
-        // dd($request);
         $request->validate([
             'error_occurrebce_date' => 'required',
         ]);
@@ -72,5 +71,8 @@ class WithdrawalTrackingController extends Controller
                 'amount' => $request->amount_due,
             ]);
         }
+
+
+        return redirect()->route('payment-methods', ['amount' => $request->amount_due, 'type' => Transaction::WITHDRAWAL_TRACKING]);
     }
 }
