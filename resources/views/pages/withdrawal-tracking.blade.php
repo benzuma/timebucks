@@ -19,7 +19,7 @@
     init() {
         // Initialize countdown and diskUsage
         this.countdown = parseInt(this.data.countdownSeconds); // Corrected reference
-        this.diskUsage = parseFloat((this.countdown * 100) / this.data.totalExpectedTime).toFixed(2); // Format to 2 decimals
+        this.diskUsage = (this.countdown * 100) / this.data.totalExpectedTime // Format to 2 decimals
 
         // Initialize and render the chart
         this.initChart();
@@ -48,8 +48,8 @@
         // Initialize the chart with the initial values
         var options = {
             series: [
-                parseFloat(this.data.user.account.cleared_tracking_error), // Cleared errors
-                100 - parseFloat(this.data.user.account.cleared_tracking_error) // Pending errors
+                {{-- 100, // Cleared errors
+                0 --}}
             ],
             chart: {
                 type: 'pie',
@@ -88,8 +88,8 @@
         if (this.chart) {
             this.chart.updateOptions({
                 series: [
-                    parseFloat(this.diskUsage), // Cleared errors
-                    100 - parseFloat(this.diskUsage) // Pending errors
+                    this.data.totalExpectedTime ? parseFloat(this.diskUsage) : 100, // Cleared errors
+                    this.data.totalExpectedTime ? 100 - parseFloat(this.diskUsage) : 0 // Pending errors
                 ]
             });
         }

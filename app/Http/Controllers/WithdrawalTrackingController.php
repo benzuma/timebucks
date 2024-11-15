@@ -21,7 +21,9 @@ class WithdrawalTrackingController extends Controller
 
         // dd($data['transactions']);
         // dd($data['latestWithdrawTrackingTransaction']);
-        $data['totalExpectedTime'] = ((float) $data['latestWithdrawTrackingTransaction']->data['time']) * 60 * 60;
+        $data['totalExpectedTime'] = 0;
+        // $data['totalExpectedTime'] = $data['latestWithdrawTrackingTransaction'] ? ((float) $data['latestWithdrawTrackingTransaction']->data['time']) * 60 * 60 : 0;
+
 
         if ($data['user']->account->cleared_tracking_error <= 0) {
             $data['user']->account()->update([
@@ -32,26 +34,22 @@ class WithdrawalTrackingController extends Controller
         $data['account'] = $data['user']->account->fresh();  // The account will reflect the change
         $data['countdownSeconds'] =  !$data['account']->withdraw_tracking_countdown_date->isPast() ? now()->diffInSeconds($data['account']->withdraw_tracking_countdown_date) : 0;
         $data['paymentAmount'] =  ($data['totalWithdrawalAmount'] * 0.03) + 9;
-
         $data['clearanceSpeed'] = [
             [
                 'name' => 'Standard',
                 'amountDue' =>  $data['paymentAmount'] + 3,
                 'hours' => 12,
             ],
-
             [
                 'name' => 'Standard',
                 'amountDue' => $data['paymentAmount'] + 7,
                 'hours' => 8,
             ],
-
             [
                 'name' => 'Express',
                 'amountDue' => $data['paymentAmount'] + 15,
                 'hours' => 3,
             ],
-
         ];
 
         return view('pages.withdrawal-tracking', compact('data'));
