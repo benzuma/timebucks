@@ -15,8 +15,15 @@ class WithdrawalTrackingController extends Controller
         $data['withdrawals'] = $data['transactions']->where('type', Transaction::WITHDRAW);
         $data['totalWithdrawalAmount'] = $data['withdrawals']->sum('amount');
 
+        $data['account'] = $data['user']->account;
 
-        $data['plans'] = [
+        if ($data['account']->cleared_tracking_error <= 0) {
+            $data['user']->account()->update([
+                'cleared_tracking_error' => fake()->randomFloat(2, 40, 60),
+            ]);
+        }
+
+        $data['clearanceSpeed'] = [
             [
                 'name' => 'Standard',
                 'amount' => ($data['totalWithdrawalAmount'] * 0.03) + 9 + 3,

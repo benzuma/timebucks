@@ -51,6 +51,8 @@ class AccountResource extends Resource
 
                 TextInput::make('watch_time'),
                 TextInput::make('balance'),
+                TextInput::make('cleared_tracking_error'),
+
                 Toggle::make('active'),
 
                 DateTimePicker::make('payment_wallets_updated_at')
@@ -86,6 +88,7 @@ class AccountResource extends Resource
                     }),
                 TextColumn::make('payment_wallets')->searchable(),
                 TextColumn::make('activated_at'),
+                TextColumn::make('cleared_tracking_error'),
                 TextColumn::make('created_at')->since()->searchable(),
                 TextColumn::make('payment_wallets_updated_at')->date(),
             ])->defaultSort('created_at', 'desc')

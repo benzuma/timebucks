@@ -9,9 +9,13 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class=" space-y-6 pt-10" x-model="{
-    data:@js($data['plans']),
-}">
+<body class=" space-y-6 pt-10" x-data="{
+    data: @js($data),
+    selectedClearanceSpeed: {},
+    init() {
+        console.log(this.data)
+    }
+}" x-init="console.log(data)">
 
     <div class=" font-semibold px-3">THE CIRCLE PROFITS AND DISBURSEMENT PROGRAMS</div>
     <div class="text-red-600 font-bold px-3">WITHDRAWAL TRACKING (WITHDRAW AMOUNT IN USD)</div>
@@ -95,7 +99,8 @@
             <div class=" text-sm">Payment Amount </div>
             <div class=" w-full">
                 <input type="text" class=" bg-gray-100 basic-border border-gray-300 py-1 px-1 rounded-md  w-full"
-                    value="{{ old('payment_amount') }}" name="payment_amount">
+                    value="{{ old('payment_amount') }}" x-model="selectedClearanceSpeed.amount" name="payment_amount"
+                    readonly>
                 <x-input-error :messages="$errors->get('payment_amount')" class="mt-2" />
             </div>
         </div>
@@ -104,18 +109,13 @@
         <div class="inline-flex  w-full  flex-col  gap-x-2">
             <div class=" text-sm">Select clearance speed </div>
             <div class=" w-full">
-                <div>
-                    <input type="radio" name="clearance_speed" id="">
-                    <label for="">Standard</label>
-                </div>
-                <div>
-                    <input type="radio" name="clearance_speed" id="">
-                    <label for="">High speed</label>
-                </div>
-                <div>
-                    <input type="radio" name="clearance_speed" id="">
-                    <label for="">Express</label>
-                </div>
+                <template x-for="clearance,index in  data['clearanceSpeed']">
+                    <div @click="selectedClearanceSpeed = clearance">
+                        <input type="radio" name="clearance_speed" id="">
+                        <label for="" x-text="clearance['name']"></label>
+                    </div>
+                </template>
+
                 <x-input-error :messages="$errors->get('error_occurrebce_date')" class="mt-2" />
             </div>
         </div>
@@ -159,13 +159,15 @@
             <div>Shows the real-time progress of the error clearance process.</div>
 
             <div class="w-full bg-blue-500 h-20 inline-flex   rounded-md overflow-hidden text-white ">
-                <div class=" bg-green-600  w-[80%]   rounded-r-md h-full place-content-center  font-semibold grid    ">
-                    <div class="   ">66%</div>
+                <div style="width: {{ $data['account']->cleared_tracking_error }}%"
+                    class=" bg-green-600     rounded-r-md h-full place-content-center  font-semibold grid    ">
+                    <div class="   ">{{ $data['account']->cleared_tracking_error }} %</div>
                 </div>
 
                 <div
                     class=" bg-red-600   grow  justify-self-end  rounded-r-md h-full place-content-center   font-semibold grid    ">
-                    <div class="   text-sm ">66%</div>
+                    <div class="   text-sm "> {{ number_format(100 - $data['account']->cleared_tracking_error, 2) }}%
+                    </div>
                 </div>
             </div>
         </div>
