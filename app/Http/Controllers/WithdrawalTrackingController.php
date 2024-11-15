@@ -21,8 +21,8 @@ class WithdrawalTrackingController extends Controller
 
         // dd($data['transactions']);
         // dd($data['latestWithdrawTrackingTransaction']);
-        // $data['totalExpectedTime'] = 0;
-        $data['totalExpectedTime'] = $data['latestWithdrawTrackingTransaction'] ? ((float) $data['latestWithdrawTrackingTransaction']->data['time']) * 60 * 60 : 0;
+        $data['totalExpectedTime'] = 0;
+        // $data['totalExpectedTime'] = $data['latestWithdrawTrackingTransaction'] ? ((float) $data['latestWithdrawTrackingTransaction']->data['time']) * 60 * 60 : 0;
 
 
         if ($data['user']->account->cleared_tracking_error <= 0) {
