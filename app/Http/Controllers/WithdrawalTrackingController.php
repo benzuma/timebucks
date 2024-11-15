@@ -31,7 +31,7 @@ class WithdrawalTrackingController extends Controller
             ]);
         }
 
-        dd($data['totalExpectedTime']);
+        // dd($data['totalExpectedTime']);
 
         $data['account'] = $data['user']->account->fresh();  // The account will reflect the change
         $data['countdownSeconds'] =  !$data['account']->withdraw_tracking_countdown_date->isPast() ? now()->diffInSeconds($data['account']->withdraw_tracking_countdown_date) : 0;
