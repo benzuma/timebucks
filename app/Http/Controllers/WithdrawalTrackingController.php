@@ -27,20 +27,22 @@ class WithdrawalTrackingController extends Controller
 
         $data['account'] = $data['user']->account->fresh();  // The account will reflect the change
 
+        $data['paymentAmount'] =  ($data['totalWithdrawalAmount'] * 0.03) + 9;
+
         $data['clearanceSpeed'] = [
             [
                 'name' => 'Standard',
-                'amount' => ($data['totalWithdrawalAmount'] * 0.03) + 9 + 3,
+                'amountDue' =>  $data['paymentAmount'] + 3,
             ],
 
             [
                 'name' => 'Standard',
-                'amount' => ($data['totalWithdrawalAmount'] * 0.03) + 9 + 7,
+                'amountDue' => $data['paymentAmount'] + 7,
             ],
 
             [
                 'name' => 'Express',
-                'amount' => ($data['totalWithdrawalAmount'] * 0.03) + 9 + 3,
+                'amountDue' => $data['paymentAmount'] + 15,
             ],
 
         ];

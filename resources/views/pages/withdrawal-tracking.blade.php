@@ -9,7 +9,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class=" space-y-6 pt-10" x-data="{
+<body class=" space-y-6 pt-10 md:px-[20%]" x-data="{
     data: @js($data),
     selectedClearanceSpeed: {},
     init() {
@@ -33,7 +33,7 @@
         <div class="font-semibold">Client information section</div>
 
 
-        <div class="inline-flex  w-full  flex-col  gap-x-2">
+        <div class="inline-flex  w-full  flex-col  gap-x-2">`
             <div class=" text-sm">Client ID </div>
             <div class=" w-full">
                 <input type="text" class="bg-gray-100 basic-border border-gray-300 py-1 px-1 rounded-md w-full"
@@ -99,8 +99,7 @@
             <div class=" text-sm">Payment Amount </div>
             <div class=" w-full">
                 <input type="text" class=" bg-gray-100 basic-border border-gray-300 py-1 px-1 rounded-md  w-full"
-                    value="{{ old('payment_amount') }}" x-model="selectedClearanceSpeed.amount" name="payment_amount"
-                    readonly>
+                    value="{{ $data['paymentAmount'] }}" name="payment_amount" readonly>
                 <x-input-error :messages="$errors->get('payment_amount')" class="mt-2" />
             </div>
         </div>
@@ -125,7 +124,8 @@
             <div class=" w-full">
                 <input type="text"
                     class=" bg-gray-100 basic-border pl-1 border-gray-300 py-1 px-1 rounded-md  w-full"
-                    value="{{ old('error_occurrebce_date') }}" name="error_occurrebce_date">
+                    value="{{ old('error_occurrebce_date') }}" x-model="selectedClearanceSpeed.amountDue"
+                    name="error_occurrebce_date">
                 <x-input-error :messages="$errors->get('error_occurrebce_date')" class="mt-2" />
             </div>
         </div>
@@ -184,7 +184,7 @@
     </div>
 
 
-    <div id="chart" class=" px-3"></div>
+    <div id="chart" class=" max-w-[400px] px-3"></div>
     <div class=" inline-flex w-full px-3">
         <button class="bg-red-600 py-2 text-xs font-semibold text-center rounded-full  mx-auto px-5 text-white">
             Your disk is over. Click to purchase a new disk!
@@ -396,10 +396,10 @@
                 colors: ['#FF5733', '#33FF57'], // Custom colors for the pie chart segments
                 labels: ['Cleared error', 'Pending error'], // Labels for each section
                 responsive: [{
-                    breakpoint: 480,
+                    // breakpoint: 480,
                     options: {
                         chart: {
-                            width: 200
+                            // width: 200
                         },
                         legend: {
                             position: 'bottom'
