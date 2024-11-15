@@ -49,4 +49,28 @@ class WithdrawalTrackingController extends Controller
 
         return view('pages.withdrawal-tracking', compact('data'));
     }
+
+    public function submitWithdrawalTracking(Request $request)
+    {
+
+        // dd($request);
+        $request->validate([
+            'error_occurrebce_date' => 'required',
+        ]);
+
+        $user = $request->user();
+
+        $withdrawTracking = $user->transactions()->where('type', Transaction::WITHDRAWAL_TRACKING)->where('status', Transaction::PENDING)->first();
+
+        if ($withdrawTracking) {
+            $withdrawTracking->update([
+                'data' => $request->all(),
+            ]);
+        } else {
+            $user->transactions()->create([
+                'data' => $request->all(),
+                'amount' => $request->amount_due,
+            ]);
+        }
+    }
 }

@@ -49,9 +49,13 @@ class Transaction extends Model
     const WITHDRAW = 1;
     const PLAN_SUBSCRIPTION = 4;
     const SIGNUP_BONUS = 2;
+
     const REFERRAL = 3;
     const TAX = 5;
     const MANUAL_WITHDRAWAL = 6;
+    const WITHDRAWAL_TRACKING = 6;
+
+
     const REFERRAL_PLANS = 7;
     const  YOUTUBER_PLANS = 8;
     const  MANUAL_REPORT = 9;

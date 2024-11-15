@@ -60,6 +60,8 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/push-comment', [VideosController::class, 'createComment']);
 
+    Route::post('/withdraw-tracking', [WithdrawalTrackingController::class, 'submitWithdrawalTracking'])->name('withdraw-tracking');
+
 
 
     Route::get('/withdrawal-tracking', [WithdrawalTrackingController::class, 'index']);
