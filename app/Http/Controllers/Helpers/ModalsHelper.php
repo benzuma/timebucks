@@ -362,7 +362,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
     {
 
         // If  WITHDRAWAL YES,  and dates for FIRST WITHDRAWAL is GREATER THAN 24 hours, Plan paid is EXPECTED
-        $countdownTime = $this->data['account']->countdown_time;;
+        $countdownTime = $this->data['account']->countdown_time;
         $this->data['countdownTime'] = "<span data-countdown='{$countdownTime}'> </span>";
         $this->data['countdownText'] = !Carbon::parse($this->data['account']->countdown_time)->isPast() ? "Estimated duration: " . $this->data['countdownTime'] : '';
         $this->data['hasPaidPlan'] = $this->data['transactions']->where('status', Transaction::PROCESSING)->where('type', Transaction::PLAN_SUBSCRIPTION)->first();
