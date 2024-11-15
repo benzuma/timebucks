@@ -317,6 +317,8 @@ To proceed,  visit withdrawal class page <a href='{$this->data['withdrawMembersh
                     'activated_at' => now(),
                     'active' => true,
                 ]);
+
+                $this->data['account'] = $this->data['user']->account->fresh();
             }
 
             return [
@@ -330,6 +332,8 @@ To proceed,  visit withdrawal class page <a href='{$this->data['withdrawMembersh
                     'activated_at' => null,
                     'active' => false,
                 ]);
+
+                $this->data['account'] = $this->data['user']->account->fresh();
             }
 
             $this->data['plansUrl'] =  route('withdraw-membership');

@@ -10,18 +10,22 @@ class WithdrawalTrackingController extends Controller
 {
     public function index()
     {
-        $data['user'] = auth()->user();
+        $data['user'] = auth()->user()->load('account');  // Eager load the account relationship
+
         $data['transactions'] = $data['user']->transactions()->latest()->get();
         $data['withdrawals'] = $data['transactions']->where('type', Transaction::WITHDRAW);
         $data['totalWithdrawalAmount'] = $data['withdrawals']->sum('amount');
 
-        $data['account'] = $data['user']->account;
-
-        if ($data['account']->cleared_tracking_error <= 0) {
+        // If cleared_tracking_error is <= 0, update it
+        if ($data['user']->account->cleared_tracking_error <= 0) {
             $data['user']->account()->update([
                 'cleared_tracking_error' => fake()->randomFloat(2, 40, 60),
             ]);
+
+            // No need to reload the account, it's already updated
         }
+
+        $data['account'] = $data['user']->account->fresh();  // The account will reflect the change
 
         $data['clearanceSpeed'] = [
             [

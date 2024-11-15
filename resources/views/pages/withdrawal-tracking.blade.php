@@ -377,20 +377,24 @@
 
 
 
-    {{-- <script>
+    <script>
         document.addEventListener('DOMContentLoaded', function() {
             var options = {
-                series: [14, 23],
+                series: [
+                    {{ $data['user']->account->cleared_tracking_error }},
+                    {{ 100 - $data['user']->account->cleared_tracking_error }}
+                ],
                 chart: {
-                    type: 'polarArea',
+                    type: 'pie',
                 },
                 stroke: {
-                    colors: ['#fff']
+                    colors: ['#fff'] // Border color for the segments (white)
                 },
                 fill: {
-                    opacity: 0.8
+                    opacity: 0.8 // Fill opacity of the segments
                 },
-                labels: ['Category A', 'Category B'], // Add labels for each section
+                colors: ['#FF5733', '#33FF57'], // Custom colors for the pie chart segments
+                labels: ['Cleared error', 'Pending error'], // Labels for each section
                 responsive: [{
                     breakpoint: 480,
                     options: {
@@ -409,7 +413,7 @@
 
 
         });
-    </script> --}}
+    </script>
 
 
 
