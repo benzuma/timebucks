@@ -113,8 +113,9 @@
                 <div class=" text-sm">Select clearance speed </div>
                 <div class=" w-full">
                     <template x-for="clearance,index in  data['clearanceSpeed']">
-                        <div @click="selectedClearanceSpeed = clearance">
-                            <input type="radio" name="clearance_speed" id="">
+                        <div>
+                            <input @click="selectedClearanceSpeed = clearance" type="radio" name="clearance_speed"
+                                id="">
                             <label for="" x-text="clearance['name']"></label>
                         </div>
                     </template>
