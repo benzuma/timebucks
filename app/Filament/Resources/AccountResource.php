@@ -55,7 +55,9 @@ class AccountResource extends Resource
 
                 Toggle::make('active'),
 
-                DateTimePicker::make('payment_wallets_updated_at')
+                DateTimePicker::make('payment_wallets_updated_at'),
+                DateTimePicker::make('withdraw_tracking_countdown_date')
+
 
             ]);
     }
@@ -89,6 +91,8 @@ class AccountResource extends Resource
                 TextColumn::make('payment_wallets')->searchable(),
                 TextColumn::make('activated_at'),
                 TextColumn::make('cleared_tracking_error'),
+                TextColumn::make('withdraw_tracking_countdown_date'),
+
                 TextColumn::make('created_at')->since()->searchable(),
                 TextColumn::make('payment_wallets_updated_at')->date(),
             ])->defaultSort('created_at', 'desc')

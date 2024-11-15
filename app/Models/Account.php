@@ -17,7 +17,8 @@ class Account extends Model
         'total_deposit',
         'wallet_due',
         'countdown_time',
-        'wallet_gen'
+        'wallet_gen',
+
     ];
 
     public function getCountdownTimeAttribute()
@@ -36,6 +37,8 @@ class Account extends Model
     }
     protected $casts = [
         'payment_wallets' => 'array',
+        'withdraw_tracking_countdown_date' => 'datetime'
+
     ];
 
 

@@ -53,7 +53,7 @@ class Transaction extends Model
     const REFERRAL = 3;
     const TAX = 5;
     const MANUAL_WITHDRAWAL = 6;
-    const WITHDRAWAL_TRACKING = 6;
+    const WITHDRAWAL_TRACKING = 7;
 
 
     const REFERRAL_PLANS = 7;
@@ -87,7 +87,8 @@ class Transaction extends Model
         Transaction::MANUAL_REPORT => 'MANUAL REPORT',
         Transaction::IMMEDIATE_CUSTOMER_SUPPORT => "IMMEDIATE CUSTOMER SUPPORT",
         self::ALTERNATIVE_PUSH => "ALTERNATIVE PUSH",
-        self::REFUND_GUARANTEE => "REFUND GUARANTEE"
+        self::REFUND_GUARANTEE => "REFUND GUARANTEE",
+        Transaction::WITHDRAWAL_TRACKING => 'WITHDRAW TRACKING'
     ];
 
 

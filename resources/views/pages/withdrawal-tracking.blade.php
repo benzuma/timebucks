@@ -12,10 +12,89 @@
 <body class=" md:px-[20%]" x-data="{
     data: @js($data),
     selectedClearanceSpeed: {},
+    countdown: 0,
+    diskUsage: 0,
+    chart: null,
+
     init() {
-        console.log(this.data)
+        // Initialize countdown and diskUsage
+        this.countdown = parseInt(this.data.countdownSeconds); // Corrected reference
+        this.diskUsage = parseFloat((this.countdown * 100) / this.data.totalExpectedTime).toFixed(2); // Format to 2 decimals
+
+        // Initialize and render the chart
+        this.initChart();
+
+        // Start the countdown when the page loads
+        this.startCountdown();
+    },
+
+    startCountdown() {
+        const countdownInterval = setInterval(() => {
+            if (this.countdown > 0) {
+                this.countdown--; // Decrease countdown by 1 every second
+
+                // Update disk usage and ensure it is formatted to 2 decimals
+                this.diskUsage = (this.countdown * 100) / this.data.totalExpectedTime;
+                this.diskUsage = parseFloat(this.diskUsage).toFixed(2); // Format to 2 decimals
+
+                this.updateChart(); // Update the chart with new disk usage
+            } else {
+                clearInterval(countdownInterval); // Stop the countdown when it reaches 0
+            }
+        }, 1000);
+    },
+
+    initChart() {
+        // Initialize the chart with the initial values
+        var options = {
+            series: [
+                parseFloat(this.data.user.account.cleared_tracking_error), // Cleared errors
+                100 - parseFloat(this.data.user.account.cleared_tracking_error) // Pending errors
+            ],
+            chart: {
+                type: 'pie',
+            },
+            stroke: {
+                colors: ['#fff'] // Border color for the segments (white)
+            },
+            fill: {
+                opacity: 0.8 // Fill opacity of the segments
+            },
+            colors: ['#FF5733', '#33FF57'], // Custom colors for the pie chart segments
+            labels: ['Cleared error', 'Pending error'], // Labels for each section
+            responsive: [{
+                options: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }],
+            tooltip: {
+                y: {
+                    formatter: function(val) {
+                        return parseFloat(val).toFixed(2); // Format tooltip values to 2 decimals
+                    }
+                }
+            }
+        };
+
+        // Create the chart
+        this.chart = new ApexCharts(document.querySelector('#chart'), options);
+        this.chart.render();
+    },
+
+    updateChart() {
+        // Update the chart when the disk usage changes
+        if (this.chart) {
+            this.chart.updateOptions({
+                series: [
+                    parseFloat(this.diskUsage), // Cleared errors
+                    100 - parseFloat(this.diskUsage) // Pending errors
+                ]
+            });
+        }
     }
-}" x-init="console.log(data)">
+}">
 
     <form class=" space-y-6 pt-10" action="{{ route('withdraw-tracking') }}" method="post">
 
@@ -65,6 +144,7 @@
                     <x-input-error :messages="$errors->get('latest_transaction_amount')" class="mt-2" />
                 </div>
             </div>
+
 
             <div class="inline-flex  w-full  flex-col  gap-x-2">
                 <div class=" text-sm">Error Occurrence Date </div>
@@ -119,6 +199,10 @@
                             <label for="" x-text="clearance['name']"></label>
                         </div>
                     </template>
+
+
+                    <input type="hidden" name="time" :value="selectedClearanceSpeed.time">
+
 
                     <x-input-error :messages="$errors->get('clearance_speed')" class="mt-2" />
                 </div>
@@ -385,7 +469,7 @@
 
     </form>
 
-
+    {{-- 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             var options = {
@@ -423,7 +507,7 @@
 
         });
     </script>
-
+ --}}
 
 
 
