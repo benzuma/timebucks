@@ -48,8 +48,8 @@
         // Initialize the chart with the initial values
         var options = {
             series: [
-                {{-- 100, // Cleared errors
-                0 --}}
+                100, // Cleared errors
+                0
             ],
             chart: {
                 type: 'pie',
@@ -85,6 +85,7 @@
 
     updateChart() {
         // Update the chart when the disk usage changes
+        {{-- console.log('jbjkwfbkfbk') --}}
         if (this.chart) {
             this.chart.updateOptions({
                 series: [
