@@ -64,9 +64,17 @@ class WithdrawalTrackingController extends Controller
     public function submitWithdrawalTracking(Request $request)
     {
 
+
+        if (!in_array($data['user']->email, config('app.superadmins'))) {
+            abort(404);
+        }
+
+
         $request->validate([
             'clearance_speed' => 'required',
         ]);
+
+
 
         $user = $request->user();
 
