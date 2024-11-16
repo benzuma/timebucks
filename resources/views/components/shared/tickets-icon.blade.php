@@ -2,7 +2,7 @@
     $ticketNotifications = ticketNotifications();
 @endphp
 
-<a href="{{ route('support.ticket.user.view') }}" class="fixed  shadow-2xl   bottom-32 left-5 h-16 w-16">
+<a href="{{ route('support.ticket.user.view') }}" class="fixed     bottom-32 left-5 h-16 w-16">
 
     <div class="relative">
         <img src="{{ asset('contact.png') }}" class=" rounded-full absolute   -z-10" alt="">

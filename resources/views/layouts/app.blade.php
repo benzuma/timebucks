@@ -172,11 +172,8 @@
     @endif
 
 
-
-    <a href="{{ route('support.ticket.user.view') }}"
-        class="fixed shadow-2xl rounded-full overflow-hidden  bottom-32 left-5 h-16 w-16">
-        <img src="{{ asset('contact.png') }}" alt="">
-    </a>
+    @component('components.shared.tickets-icon')
+    @endcomponent
 
     <div id="jqnotify" style="display:none">
         <div id="basic-template"><a class="ui-notify-cross ui-notify-close" href="#">x</a>
