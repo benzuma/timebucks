@@ -61,7 +61,7 @@
                 opacity: 0.8 // Fill opacity of the segments
             },
             colors: ['#FF5733', '#33FF57'], // Custom colors for the pie chart segments
-            labels: ['Cleared error', 'Pending error'], // Labels for each section
+            labels: ['Used disk space', 'Remaining disk'], // Labels for each section
             responsive: [{
                 options: {
                     legend: {
