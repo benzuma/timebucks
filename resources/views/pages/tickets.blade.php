@@ -1,4 +1,16 @@
 @component('layouts.app')
+    <div class="py-5 text-xs">
+        <div> Customer support: <span class="text-pink-500">
+                Margaret Anne Thompson
+
+            </span>
+        </div>
+        <div> Activity Status: <span class="text-green-600">
+                Online
+            </span>
+        </div>
+    </div>
+
     <div class=" inline-flex w-full justify-between">
         <div>
             Tickets

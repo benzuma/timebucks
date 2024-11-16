@@ -9,8 +9,9 @@
     @vite(['resources/css/app.css'])
 </head>
 
-<body>
-
+<body class=" min-h-screen bg-green-500">
+    @component('components.shared.tickets-icon')
+    @endcomponent
 
 </body>
 

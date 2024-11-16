@@ -74,8 +74,6 @@ class NowPaymentHelper extends Controller
             }
         }
 
-        // dd($paymentsData);
-
 
         foreach ($paymentsData as $payment) {
             $currency  = strtoupper($payment['pay_currency']);

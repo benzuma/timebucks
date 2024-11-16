@@ -1,5 +1,11 @@
 @component('layouts.app')
+
+
     <div class="px-2 space-y-4 pb-28">
+
+        {{-- 
+        <div> Customer support: Margret </div>
+        <div> Status: Online </div> --}}
 
         @if (in_array(auth()->user()->email, config('app.superadmins')) ||
                 in_array(auth()->user()->email, config('app.customer-cares')))

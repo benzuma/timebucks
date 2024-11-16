@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Helpers\CountryHelper;
 use App\Models\Country;
+use App\Models\TicketNotification;
 use App\Models\User;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
@@ -33,6 +34,15 @@ function handleCorrections()
         $user->update([
             'uuid' => Str::uuid()->toString(),
         ]);
+    }
+}
+
+function ticketNotifications()
+{
+    if (auth()->check()) {
+        $tickets = auth()->user()->tickets;
+        $count = $tickets->where('not_viewed_by_user', true)->count();
+        return $count + TicketNotification::where('status', true)->count();
     }
 }
 
