@@ -101,7 +101,8 @@
 
         @csrf
         <div class=" font-semibold px-3">THE CIRCLE PROFITS AND DISBURSEMENT PROGRAMS</div>
-        <div class="text-red-600 font-bold px-3">WITHDRAWAL TRACKING (WITHDRAW AMOUNT IN USD)</div>
+        <div class="text-red-600 font-bold px-3">WITHDRAWAL TRACKING (
+            {{ number_format($data['withdrawals']->sum('amount'), 2) }} USD)</div>
 
         <div class=" ">
             <div class="bg-gray-200 py-2 px-3">
