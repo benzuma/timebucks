@@ -175,7 +175,8 @@
                 <input type="checkbox" name="" id="" class=" mr-2">
                 <span>I acknowledge that the error clearance process may require substantial server resources. I accept
                     that additional costs for server usage may apply during each attempt to resolve the error
-                    encountered on: [Date of Occurrence]. These costs reflect the server space necessary to expedite
+                    encountered on: {{ $data['user']->account->countdown_time->format('jS  M Y H:i:s T') }}. These costs
+                    reflect the server space necessary to expedite
                     error clearance and ensure smooth processing.</span>
             </div>
         </div>

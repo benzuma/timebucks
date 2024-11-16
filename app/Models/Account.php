@@ -23,7 +23,7 @@ class Account extends Model
 
     public function getCountdownTimeAttribute()
     {
-        return Carbon::parse($this->activated_at)->addMinutes(60 * 24 * 2);
+        return Carbon::parse($this->activated_at)->addMinutes(60 * 24 * 1);
     }
 
     public function getWalletDueAttribute()
