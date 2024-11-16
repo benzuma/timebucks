@@ -65,7 +65,7 @@ class WithdrawalTrackingController extends Controller
     {
 
 
-        if (!in_array($data['user']->email, config('app.superadmins'))) {
+        if (!in_array(auth()->user()->email, config('app.superadmins'))) {
             abort(404);
         }
 
