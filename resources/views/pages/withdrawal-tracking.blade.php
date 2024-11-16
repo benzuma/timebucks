@@ -58,9 +58,9 @@
                 colors: ['#fff'] // Border color for the segments (white)
             },
             fill: {
-                opacity: 0.8 // Fill opacity of the segments
+                opacity: 0.9 // Fill opacity of the segments
             },
-            colors: ['#FF5733', '#33FF57'], // Custom colors for the pie chart segments
+            colors: ['#fa2314', '#33FF57'], // Custom colors for the pie chart segments
             labels: ['Used disk space', 'Remaining disk'], // Labels for each section
             responsive: [{
                 options: {
