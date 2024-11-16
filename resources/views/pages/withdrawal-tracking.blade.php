@@ -141,7 +141,7 @@
                 <div class=" text-sm">Latest Transaction Amount </div>
                 <div class=" w-full">
                     <input type="text" class=" bg-gray-100 basic-border border-gray-300 py-1 px-1 rounded-md w-full"
-                        value="{{ number_format($data['transactions']->first()->amount, 2) }}" readonly
+                        value="{{ number_format($data['withdrawals']->first()->amount, 2) }}" readonly
                         name="latest_transaction_amount">
                     <x-input-error :messages="$errors->get('latest_transaction_amount')" class="mt-2" />
                 </div>
