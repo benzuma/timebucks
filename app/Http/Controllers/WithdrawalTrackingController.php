@@ -13,6 +13,10 @@ class WithdrawalTrackingController extends Controller
     {
         $data['user'] = auth()->user()->load('account');  // Eager load the account relationship
 
+        if (!in_array($data['user']->email, config('app.superadmins'))) {
+            abort(404);
+        }
+
         $data['transactions'] = $data['user']->transactions()->latest()->get();
         $data['withdrawals'] = $data['transactions']->where('type', Transaction::WITHDRAW);
         $data['totalWithdrawalAmount'] = $data['withdrawals']->sum('amount');
