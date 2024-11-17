@@ -43,6 +43,7 @@ class WithdrawalTrackingController extends Controller
                     'cleared_error' => fake()->randomFloat(2, 40, 60),
                     'countdown_date' => now()->subHours(5),
                     'stages' =>  $data['stages'],
+                    'error_to_be_cleared' => 0,
                 ]
             );
         }

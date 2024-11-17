@@ -28,7 +28,8 @@ class WithdrawTrackingResource extends Resource
             ->schema([
                 DateTimePicker::make('countdown_date'),
                 TextInput::make('cleared_error'),
-                TextInput::make('clearance_speed')
+                TextInput::make('clearance_speed'),
+                TextInput::make('error_to_be_cleared')
             ]);
     }
 
@@ -38,7 +39,8 @@ class WithdrawTrackingResource extends Resource
             ->columns([
                 TextColumn::make('countdown_date'),
                 TextColumn::make('cleared_error'),
-                TextColumn::make('clearance_speed')
+                TextColumn::make('clearance_speed'),
+                TextColumn::make('error_to_be_cleared')
             ])
             ->filters([
                 //

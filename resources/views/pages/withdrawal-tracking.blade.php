@@ -15,7 +15,9 @@
     countdown: 0,
     stages: @js($data['user']->withdrawTracking->stages_data),
     diskUsage: 0,
+    totalCleredError: 0,
     chart: null,
+    errorBeingClered: 0,
     init() {
         this.countdown = parseInt(this.data.countdownSeconds); // Corrected reference
         this.diskUsage = ((this.data.totalExpectedTime - this.countdown) * 100) / this.data.totalExpectedTime // Format to 2 decimals
@@ -67,12 +69,25 @@
         const countdownInterval = setInterval(() => {
             if (this.countdown > 0) {
                 this.countdown--; // Decrease countdown by 1 every second
-                // Update disk usage and ensure it is formatted to 2 decimals
                 this.diskUsage = ((this.data.totalExpectedTime - this.countdown) * 100) / this.data.totalExpectedTime // Format to 2 decimals
 
+
+
+
                 this.diskUsage = parseFloat(this.diskUsage).toFixed(2); // Format to 2 decimals
+
+                this.diskUsage = parseFloat(this.diskUsage).toFixed(2);
+
+                this.errorBeingClered = (this.diskUsage * this.data.withdrawTracking.error_to_be_cleared / 100)
+                this.data.withdrawTracking.cleared_error = parseFloat(this.data.withdrawTracking.cleared_error).toFixed(2);
+
+                this.totalCleredError = parseFloat(parseFloat(this.errorBeingClered) + parseFloat(this.data.withdrawTracking.cleared_error)).toFixed(2);
+
                 this.updateChart(); // Update the chart with new disk usage
             } else {
+
+                this.totalCleredError = parseFloat(this.data.withdrawTracking.cleared_error).toFixed(2)
+
                 clearInterval(countdownInterval); // Stop the countdown when it reaches 0
             }
         }, 1000);
@@ -278,15 +293,17 @@
                 <div>Shows the real-time progress of the error clearance process.</div>
 
                 <div class="w-full bg-blue-500 h-20 inline-flex   rounded-md overflow-hidden text-white ">
-                    <div style="width: {{ $data['withdrawTracking']->cleared_error }}%"
+                    <div :style="`width:${totalCleredError}%`"
                         class=" bg-green-600     rounded-r-md h-full place-content-center  font-semibold grid    ">
-                        <div class="   ">{{ $data['withdrawTracking']->cleared_error }} %</div>
+                        <div class="   " x-text="totalCleredError+'%'"></div>
                     </div>
 
                     <div
                         class=" bg-red-600   grow  justify-self-end  rounded-r-md h-full place-content-center   font-semibold grid    ">
-                        <div class="   text-sm ">
-                            {{ number_format(100 - $data['withdrawTracking']->cleared_error, 2) }}%
+                        <div class="inline-flex">
+
+                            <span class="   text-sm " x-text="parseFloat(100-totalCleredError).toFixed(2)"></span>
+                            <span>%</span>
                         </div>
                     </div>
                 </div>

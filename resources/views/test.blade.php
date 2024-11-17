@@ -29,7 +29,6 @@
         startStagesCountdown() {
             let activeStageIndex = null;
     
-            // Find the first stage that is not completed
             for (let x = 0; x < this.stages.length; x++) {
                 if (this.stages[x].remainingSeconds > 0) {
                     activeStageIndex = x;
