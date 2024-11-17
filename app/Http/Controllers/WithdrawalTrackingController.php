@@ -26,7 +26,6 @@ class WithdrawalTrackingController extends Controller
 
         // dd($data['transactions']);
         // dd($data['latestWithdrawTrackingTransaction']);
-        $data['totalExpectedTime'] = 0;
         // $data['totalExpectedTime'] = $data['latestWithdrawTrackingTransaction'] ? ((float) $data['latestWithdrawTrackingTransaction']->data['time']) * 60 * 60 : 0;
 
 
@@ -45,6 +44,7 @@ class WithdrawalTrackingController extends Controller
 
         $data['withdrawTracking'] =  $data['withdrawTracking'] ??  $data['user']->withdrawTracking->fresh();
 
+        $data['totalExpectedTime'] = $data['withdrawTracking']->clearance_speed * 60 * 60;
 
         // dd($data['withdrawTracking']);
 

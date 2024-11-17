@@ -19,11 +19,13 @@
     init() {
         // Initialize countdown and diskUsage
         this.countdown = parseInt(this.data.countdownSeconds); // Corrected reference
+
         this.diskUsage = (this.countdown * 100) / this.data.totalExpectedTime // Format to 2 decimals
 
         // Initialize and render the chart
         this.initChart();
 
+        console.log(this.data.totalExpectedTime, this.countdown)
 
 
         // Start the countdown when the page loads
@@ -33,7 +35,6 @@
     test() {
 
         const currentTimeUsed = this.data.totalExpectedTime - this.countdown;
-
         console.log(currentTimeUsed);
     },
 
@@ -52,8 +53,9 @@
                 clearInterval(countdownInterval); // Stop the countdown when it reaches 0
             }
 
+            {{-- console.log(this.countdown) --}}
 
-            this.test();
+            {{-- this.test(); --}}
         }, 1000);
     },
 
@@ -73,8 +75,8 @@
             fill: {
                 opacity: 0.9 // Fill opacity of the segments
             },
-            colors: ['#fa2314', '#33FF57'], // Custom colors for the pie chart segments
-            labels: ['Used disk space', 'Remaining disk'], // Labels for each section
+            colors: ['#33FF57', '#fa2314'], // Custom colors for the pie chart segments
+            labels: ['Remaining disk', 'Used disk space'], // Labels for each section
             responsive: [{
                 options: {
                     legend: {
