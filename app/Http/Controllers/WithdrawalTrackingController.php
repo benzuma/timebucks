@@ -46,6 +46,10 @@ class WithdrawalTrackingController extends Controller
                     'error_to_be_cleared' => 0,
                 ]
             );
+        } else if ($data['user']->withdrawTracking->countdown_date->isPast()) {
+            $data['user']->withdrawTracking()->update([
+                'error_to_be_cleared' => 0,
+            ]);
         }
 
 
