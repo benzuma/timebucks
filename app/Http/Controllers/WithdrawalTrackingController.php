@@ -59,6 +59,8 @@ class WithdrawalTrackingController extends Controller
         // The account will reflect the change
         $data['countdownSeconds'] =  !$data['withdrawTracking']->countdown_date->isPast() ? now()->diffInSeconds($data['withdrawTracking']->countdown_date) : 0;
         $data['paymentAmount'] =  ($data['totalWithdrawalAmount'] * 0.03) + 9;
+
+        $data['user']->withdrawTracking->fresh();
         $data['clearanceSpeed'] = [
             [
                 'name' => 'Standard (service time: 12 hours)',
