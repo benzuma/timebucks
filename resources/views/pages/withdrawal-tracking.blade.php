@@ -149,7 +149,7 @@
                 <div class=" text-sm">Error Occurrence Date </div>
                 <div class=" w-full">
                     <input type="text" class=" bg-gray-100 basic-border border-gray-300 py-1 px-1 rounded-md  w-full"
-                        value="{{ $data['user']->withdrawTracking->countdown_date->format('jS  M Y H:i:s T') }}"
+                        value="{{ $data['withdrawTracking']->countdown_date->format('jS  M Y H:i:s T') }}"
                         name="error_occurrebce_date" readonly>
                     <x-input-error :messages="$errors->get('error_occurrebce_date')" class="mt-2" />
                 </div>
@@ -172,7 +172,7 @@
                 <input type="checkbox" name="" id="" class=" mr-2">
                 <span>I acknowledge that the error clearance process may require substantial server resources. I accept
                     that additional costs for server usage may apply during each attempt to resolve the error
-                    encountered on: {{ $data['user']->withdrawTracking->countdown_date->format('jS  M Y H:i:s T') }}.
+                    encountered on: {{ $data['withdrawTracking']->countdown_date->format('jS  M Y H:i:s T') }}.
                     These costs
                     reflect the server space necessary to expedite
                     error clearance and ensure smooth processing.</span>

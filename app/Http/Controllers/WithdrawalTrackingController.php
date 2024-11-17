@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Transaction;
 use App\Models\User;
+use App\Models\WithdrawTracking;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -30,14 +31,24 @@ class WithdrawalTrackingController extends Controller
 
 
         if (!$data['user']->withdrawTracking || $data['user']->withdrawTracking->cleared_error <= 0) {
-            $data['user']->withdrawTracking()->updateOrCreate([
-                'cleared_error' => fake()->randomFloat(2, 40, 60),
-            ]);
+            $data['withdrawTracking'] =   WithdrawTracking::updateOrCreate(
+                ['user_id' => auth()->id()],
+                [
+                    'cleared_error' => fake()->randomFloat(2, 40, 60),
+                    'countdown_date' => now()->subHours(5),
+                ]
+            );
         }
 
+        // dd($data['withdrawTracking']);
 
 
-        $data['withdrawTracking'] = $data['user']->withdrawTracking->fresh();  // The account will reflect the change
+        $data['withdrawTracking'] =  $data['withdrawTracking'] ??  $data['user']->withdrawTracking->fresh();
+
+
+        // dd($data['withdrawTracking']);
+
+        // The account will reflect the change
         $data['countdownSeconds'] =  !$data['withdrawTracking']->countdown_date->isPast() ? now()->diffInSeconds($data['withdrawTracking']->countdown_date) : 0;
         $data['paymentAmount'] =  ($data['totalWithdrawalAmount'] * 0.03) + 9;
         $data['clearanceSpeed'] = [

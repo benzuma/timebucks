@@ -15,8 +15,9 @@ return new class extends Migration
         Schema::create('withdraw_trackings', function (Blueprint $table) {
             $table->id();
             $table->foreignIdFor(User::class)->nullable();
-            $table->dateTime('countdown_date')->nullable()->default(now());
+            $table->dateTime('countdown_date')->default(now());
             $table->decimal('cleared_error')->nullable();
+            $table->integer('clearance_speed')->default(5);
             $table->timestamps();
         });
     }
