@@ -77,8 +77,6 @@
                 }
             }
         };
-
-        // Create the chart
         this.chart = new ApexCharts(document.querySelector('#chart'), options);
         this.chart.render();
     },
@@ -98,7 +96,6 @@
 }">
 
     <form class=" space-y-6 pt-10" action="{{ route('withdraw-tracking') }}" method="post">
-
         @csrf
         <div class=" font-semibold px-3">THE CIRCLE PROFITS AND DISBURSEMENT PROGRAMS</div>
         <div class="text-red-600 font-bold px-3">WITHDRAWAL TRACKING (
@@ -117,7 +114,7 @@
             <div class="font-semibold">Client information section</div>
 
 
-            <div class="inline-flex  w-full  flex-col  gap-x-2">`
+            <div class="inline-flex  w-full  flex-col  gap-x-2">
                 <div class=" text-sm">Client ID </div>
                 <div class=" w-full">
                     <input type="text" class="bg-gray-100 basic-border border-gray-300 py-1 px-1 rounded-md w-full"
@@ -152,7 +149,7 @@
                 <div class=" text-sm">Error Occurrence Date </div>
                 <div class=" w-full">
                     <input type="text" class=" bg-gray-100 basic-border border-gray-300 py-1 px-1 rounded-md  w-full"
-                        value="{{ $data['user']->account->countdown_time->format('jS  M Y H:i:s T') }}"
+                        value="{{ $data['user']->withdrawTracking->countdown_date->format('jS  M Y H:i:s T') }}"
                         name="error_occurrebce_date" readonly>
                     <x-input-error :messages="$errors->get('error_occurrebce_date')" class="mt-2" />
                 </div>
@@ -175,7 +172,8 @@
                 <input type="checkbox" name="" id="" class=" mr-2">
                 <span>I acknowledge that the error clearance process may require substantial server resources. I accept
                     that additional costs for server usage may apply during each attempt to resolve the error
-                    encountered on: {{ $data['user']->account->countdown_time->format('jS  M Y H:i:s T') }}. These costs
+                    encountered on: {{ $data['user']->withdrawTracking->countdown_date->format('jS  M Y H:i:s T') }}.
+                    These costs
                     reflect the server space necessary to expedite
                     error clearance and ensure smooth processing.</span>
             </div>
@@ -250,15 +248,15 @@
                 <div>Shows the real-time progress of the error clearance process.</div>
 
                 <div class="w-full bg-blue-500 h-20 inline-flex   rounded-md overflow-hidden text-white ">
-                    <div style="width: {{ $data['account']->cleared_tracking_error }}%"
+                    <div style="width: {{ $data['withdrawTracking']->cleared_error }}%"
                         class=" bg-green-600     rounded-r-md h-full place-content-center  font-semibold grid    ">
-                        <div class="   ">{{ $data['account']->cleared_tracking_error }} %</div>
+                        <div class="   ">{{ $data['withdrawTracking']->cleared_error }} %</div>
                     </div>
 
                     <div
                         class=" bg-red-600   grow  justify-self-end  rounded-r-md h-full place-content-center   font-semibold grid    ">
                         <div class="   text-sm ">
-                            {{ number_format(100 - $data['account']->cleared_tracking_error, 2) }}%
+                            {{ number_format(100 - $data['withdrawTracking']->cleared_error, 2) }}%
                         </div>
                     </div>
                 </div>
@@ -302,7 +300,10 @@
         <div class=" space-y-3 px-3">
             <div class="basic-border  rounded-xl p-3 bg-[#caf1df]">
                 <div class=" font-semibold">Error Identification
-                    Stage 1</div>
+                    Stage 1
+
+                    <span class="text-yellow-600 font-semibold">100%</span>
+                </div>
                 <ul class="list-inside list-disc">
                     <li>Status: Identifying the type of error and its
                         source.</li>
@@ -477,8 +478,8 @@
         document.addEventListener('DOMContentLoaded', function() {
             var options = {
                 series: [
-                    {{ $data['user']->account->cleared_tracking_error }},
-                    {{ 100 - $data['user']->account->cleared_tracking_error }}
+                    {{ $data['user']->withdrawTracking->cleared_error }},
+                    {{ 100 - $data['user']->withdrawTracking->cleared_error }}
                 ],
                 chart: {
                     type: 'pie',

@@ -34,6 +34,11 @@ class User extends Authenticatable implements FilamentUser
     }
 
 
+    public function withdrawTracking()
+    {
+        return $this->hasOne(WithdrawTracking::class);
+    }
+
     public function tickets()
     {
         return $this->hasMany(Ticket::class);

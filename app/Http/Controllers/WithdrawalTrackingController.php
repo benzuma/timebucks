@@ -11,7 +11,7 @@ class WithdrawalTrackingController extends Controller
 {
     public function index()
     {
-        $data['user'] = auth()->user()->load('account');  // Eager load the account relationship
+        $data['user'] = auth()->user();  // Eager load the account relationship
 
         if (!in_array($data['user']->email, config('app.superadmins'))) {
             abort(404);
@@ -29,16 +29,16 @@ class WithdrawalTrackingController extends Controller
         // $data['totalExpectedTime'] = $data['latestWithdrawTrackingTransaction'] ? ((float) $data['latestWithdrawTrackingTransaction']->data['time']) * 60 * 60 : 0;
 
 
-        if ($data['user']->account->cleared_tracking_error <= 0) {
-            $data['user']->account()->update([
-                'cleared_tracking_error' => fake()->randomFloat(2, 40, 60),
+        if (!$data['user']->withdrawTracking || $data['user']->withdrawTracking->cleared_error <= 0) {
+            $data['user']->withdrawTracking()->updateOrCreate([
+                'cleared_error' => fake()->randomFloat(2, 40, 60),
             ]);
         }
 
-        // dd($data['totalExpectedTime']);
 
-        $data['account'] = $data['user']->account->fresh();  // The account will reflect the change
-        $data['countdownSeconds'] =  !$data['account']->withdraw_tracking_countdown_date->isPast() ? now()->diffInSeconds($data['account']->withdraw_tracking_countdown_date) : 0;
+
+        $data['withdrawTracking'] = $data['user']->withdrawTracking->fresh();  // The account will reflect the change
+        $data['countdownSeconds'] =  !$data['withdrawTracking']->countdown_date->isPast() ? now()->diffInSeconds($data['withdrawTracking']->countdown_date) : 0;
         $data['paymentAmount'] =  ($data['totalWithdrawalAmount'] * 0.03) + 9;
         $data['clearanceSpeed'] = [
             [
