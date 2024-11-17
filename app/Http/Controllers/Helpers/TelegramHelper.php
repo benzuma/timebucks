@@ -19,11 +19,11 @@ class TelegramHelper extends Controller
             'parse_mode' => 'markdown',
         ]);
 
-        dd($response->json());
+        // dd($response->json());
         return $response->json();
     }
 
-    public static function sendImage($image, $caption)
+    public static function sendImage($image, $caption = null)
     {
         $telegramBotToken = config('app.telegram-bot-token');
 

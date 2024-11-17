@@ -18,6 +18,7 @@ return new class extends Migration
             $table->dateTime('countdown_date')->default(now());
             $table->decimal('cleared_error')->nullable();
             $table->decimal('clearance_speed',)->default(5);
+            $table->json('stages')->nullable();
             $table->timestamps();
         });
     }

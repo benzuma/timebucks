@@ -10,8 +10,20 @@ class WithdrawTracking extends Model
     use HasFactory;
 
     protected $guarded = [];
+    protected $appends = ['stages_data'];
 
-    protected $casts = ['countdown_date' => 'datetime'];
+    protected $casts = ['countdown_date' => 'datetime', 'stages' => 'array'];
+
+
+    public function getStagesDataAttribute()
+    {
+
+        $stages = collect($this->stages);
+
+        dd($stages->sortBy('stage'));
+        // dd('ekkjedw');
+        dd($this->stages);
+    }
 
     public function user()
     {

@@ -13,58 +13,46 @@
     data: @js($data),
     selectedClearanceSpeed: {},
     countdown: 0,
+    stages: [
+        { stage: 1, percentage: 100, speed: 1.5, completed: true },
+        { stage: 2, percentage: 20, speed: 1.5 },
+        { stage: 3, percentage: 20, speed: 1.5 },
+        { stage: 4, percentage: 20, speed: 1.5 }
+    ],
     diskUsage: 0,
     chart: null,
-
     init() {
-        // Initialize countdown and diskUsage
         this.countdown = parseInt(this.data.countdownSeconds); // Corrected reference
-
-        this.diskUsage = (this.countdown * 100) / this.data.totalExpectedTime // Format to 2 decimals
-
-        // Initialize and render the chart
+        this.diskUsage = ((this.data.totalExpectedTime - this.countdown) * 100) / this.data.totalExpectedTime // Format to 2 decimals
         this.initChart();
-
-        console.log(this.data.totalExpectedTime, this.countdown)
-
-
         // Start the countdown when the page loads
         this.startCountdown();
     },
+    stagesSelector() {
 
-    test() {
 
-        const currentTimeUsed = this.data.totalExpectedTime - this.countdown;
-        console.log(currentTimeUsed);
+
+
     },
-
     startCountdown() {
         const countdownInterval = setInterval(() => {
             if (this.countdown > 0) {
                 this.countdown--; // Decrease countdown by 1 every second
-
-
                 // Update disk usage and ensure it is formatted to 2 decimals
-                this.diskUsage = (this.countdown * 100) / this.data.totalExpectedTime;
-                this.diskUsage = parseFloat(this.diskUsage).toFixed(2); // Format to 2 decimals
+                this.diskUsage = ((this.data.totalExpectedTime - this.countdown) * 100) / this.data.totalExpectedTime // Format to 2 decimals
 
+                this.diskUsage = parseFloat(this.diskUsage).toFixed(2); // Format to 2 decimals
                 this.updateChart(); // Update the chart with new disk usage
             } else {
                 clearInterval(countdownInterval); // Stop the countdown when it reaches 0
             }
-
-            {{-- console.log(this.countdown) --}}
-
-            {{-- this.test(); --}}
         }, 1000);
     },
-
     initChart() {
-        // Initialize the chart with the initial values
         var options = {
             series: [
+                0,
                 100, // Cleared errors
-                0
             ],
             chart: {
                 type: 'pie',
@@ -97,13 +85,11 @@
     },
 
     updateChart() {
-        // Update the chart when the disk usage changes
-        {{-- console.log('jbjkwfbkfbk') --}}
         if (this.chart) {
             this.chart.updateOptions({
                 series: [
-                    this.data.totalExpectedTime ? parseFloat(this.diskUsage) : 100, // Cleared errors
-                    this.data.totalExpectedTime ? 100 - parseFloat(this.diskUsage) : 0 // Pending errors
+                    this.data.totalExpectedTime ? 100 - parseFloat(this.diskUsage) : 0,
+                    this.data.totalExpectedTime ? parseFloat(this.diskUsage) : 100,
                 ]
             });
         }

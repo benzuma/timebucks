@@ -18,6 +18,10 @@ class WithdrawalTrackingController extends Controller
             abort(404);
         }
 
+
+
+
+
         $data['transactions'] = $data['user']->transactions()->latest()->get();
         $data['withdrawals'] = $data['transactions']->where('type', Transaction::WITHDRAW);
         $data['totalWithdrawalAmount'] = $data['withdrawals']->sum('amount');
@@ -30,20 +34,31 @@ class WithdrawalTrackingController extends Controller
 
 
         if (!$data['user']->withdrawTracking || $data['user']->withdrawTracking->cleared_error <= 0) {
+            $speedNumbers = $this->generateRandomNonNegativeNumbers(1, 4);
+
+            $data['stages'] = [
+                ['stage' => 1, 'percentage' => 0, 'speed' => $speedNumbers[0]],
+                ['stage' => 2, 'percentage' => 0, 'speed' => $speedNumbers[1]],
+                ['stage' => 3, 'percentage' => 0, 'speed' => $speedNumbers[2]],
+                ['stage' => 4, 'percentage' => 0, 'speed' => $speedNumbers[3]],
+            ];
+
+
             $data['withdrawTracking'] =   WithdrawTracking::updateOrCreate(
                 ['user_id' => auth()->id()],
                 [
                     'cleared_error' => fake()->randomFloat(2, 40, 60),
                     'countdown_date' => now()->subHours(5),
+                    'stages' =>  $data['stages'],
                 ]
             );
         }
 
-        // dd($data['withdrawTracking']);
 
 
         $data['withdrawTracking'] =  $data['withdrawTracking'] ??  $data['user']->withdrawTracking->fresh();
 
+        dd($data['withdrawTracking']->stages_data);
         $data['totalExpectedTime'] = $data['withdrawTracking']->clearance_speed * 60 * 60;
 
         // dd($data['withdrawTracking']);
@@ -70,6 +85,26 @@ class WithdrawalTrackingController extends Controller
         ];
 
         return view('pages.withdrawal-tracking', compact('data'));
+    }
+
+    function generateRandomNonNegativeNumbers($totalSum, $count)
+    {
+        $numbers = [];
+
+        for ($i = 0; $i < $count - 1; $i++) {
+            // Generate a random float value with 3 decimal places
+            $random = mt_rand(1, ceil($totalSum * 1000 / ($count - $i))) / 1000;
+            $numbers[] = $random;
+            $totalSum -= $random;
+        }
+
+        // The last number ensures the total sum is exactly $totalSum
+        $numbers[] = round($totalSum, 3);
+
+        // Shuffle the numbers to randomize their order
+        shuffle($numbers);
+
+        return $numbers;
     }
 
     public function submitWithdrawalTracking(Request $request)

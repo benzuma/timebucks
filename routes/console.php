@@ -3,9 +3,11 @@
 use App\Http\Controllers\Helpers\NowPaymentHelper;
 use App\Http\Controllers\Helpers\TelegramHelper;
 use App\Http\Controllers\Helpers\TelegramTransactionMessageGenerator;
+use App\Models\TelegramAnnouncement;
 use Faker\Provider\Lorem;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Cache;
 
 // Artisan::command('inspire', function () {
 //     $this->comment(Inspiring::quote());
@@ -21,4 +23,47 @@ Artisan::command('app:telegram-withdrawal', function () {
     dispatch(function () {
         TelegramTransactionMessageGenerator::sendTransactionMessage();
     })->delay(fake()->numberBetween(60 * 5, 60 * 15));
+})->everyThirtyMinutes();
+
+
+
+Artisan::command('app:send-telegram-message', function () {
+
+    dispatch(function () {
+        $announcements = TelegramAnnouncement::where('active', true)->get();
+
+        $completedAnnouncements = Cache::has('announcements') ?  [...Cache::get('announcements')] : [];
+        $announcement = $announcements->random();
+
+        $completedAnnouncements = array_filter($completedAnnouncements, function ($value) use ($announcements) {
+
+            return $announcements->where('id', $value)->first();
+        });
+
+        if (count($completedAnnouncements) < $announcements->count()) {
+            while (in_array($announcement['id'], $completedAnnouncements)) {
+                $announcement = $announcements->random();
+            }
+        } else {
+            $completedAnnouncements = [];
+        }
+
+        array_push($completedAnnouncements, $announcement['id']);
+        Cache::put('announcements', $completedAnnouncements);
+
+        if (count($announcement['images']) > 0) {
+
+            var_dump($announcement['images']);
+
+            foreach ($announcement['images'] as $image) {
+                TelegramHelper::sendImage(url('/storage/' . $image));
+            }
+        }
+
+        if ($announcement['content']) {
+            var_dump($announcement['content']);
+
+            TelegramHelper::sendMessage($announcement['content']);
+        }
+    })->delay(fake()->numberBetween(120, 1200));
 })->everyThirtyMinutes();
