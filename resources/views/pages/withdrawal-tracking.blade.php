@@ -306,11 +306,15 @@
 
 
         <div id="chart" class=" max-w-[400px] px-3"></div>
-        <div class=" inline-flex w-full px-3">
-            <button class="bg-red-600 py-2 text-xs font-semibold text-center rounded-full  mx-auto px-5 text-white">
-                Your disk is over. Click to purchase a new disk!
-            </button>
-        </div>
+
+        <template x-if="!countdown">
+            <div class=" inline-flex w-full px-3">
+                <button
+                    class="bg-red-600 py-2 text-xs font-semibold text-center rounded-full  mx-auto px-5 text-white">
+                    Your disk is over. Click to purchase a new disk!
+                </button>
+            </div>
+        </template>
 
 
         <div class=" px-3   ">
@@ -395,12 +399,15 @@
             </div>
         </div>
 
-        <div class=" inline-flex w-full px-3">
-            <button class="bg-red-600 py-2 text-xs font-semibold rounded-full text-center  mx-auto px-5 text-white">
-                Your disk is over. Click to purchase a new disk!
-            </button>
-        </div>
 
+        <template x-if="!countdown">
+            <div class=" inline-flex w-full px-3">
+                <button
+                    class="bg-red-600 py-2 text-xs font-semibold rounded-full text-center  mx-auto px-5 text-white">
+                    Your disk is over. Click to purchase a new disk!
+                </button>
+            </div>
+        </template>
 
         <div class=" px-3">
             <div class="font-semibold text-lg underline">ERROR CLEARANCE PROCESS TERMS AND CONDITIONS</div>
