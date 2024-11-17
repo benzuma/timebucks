@@ -325,7 +325,17 @@
         <div id="chart" class=" max-w-[400px] px-3"></div>
 
         <template x-if="!countdown">
-            <div class=" inline-flex w-full px-3">
+            <div class=" inline-flex flex-col justify-center items-center w-full px-3">
+
+                <template x-if="selectedClearanceSpeed.amountDue">
+
+                    <div class="text-sm pb-2">
+                        <span>You will get</span>
+                        <span x-text="parseFloat(selectedClearanceSpeed.amountDue * 0.507).toFixed(2)"></span>
+                        <span>GB</span>
+                    </div>
+                </template>
+
                 <button
                     class="bg-red-600 py-2 text-xs font-semibold text-center rounded-full  mx-auto px-5 text-white">
                     Your disk is over. Click to purchase a new disk!
