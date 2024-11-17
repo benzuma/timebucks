@@ -19,18 +19,11 @@ class WithdrawalTrackingController extends Controller
         }
 
 
-
-
-
         $data['transactions'] = $data['user']->transactions()->latest()->get();
         $data['withdrawals'] = $data['transactions']->where('type', Transaction::WITHDRAW);
         $data['totalWithdrawalAmount'] = $data['withdrawals']->sum('amount');
 
         $data['latestWithdrawTrackingTransaction'] = $data['transactions']->where('type', Transaction::WITHDRAWAL_TRACKING)->where('status', Transaction::PROCESSING)->first();
-
-        // dd($data['transactions']);
-        // dd($data['latestWithdrawTrackingTransaction']);
-        // $data['totalExpectedTime'] = $data['latestWithdrawTrackingTransaction'] ? ((float) $data['latestWithdrawTrackingTransaction']->data['time']) * 60 * 60 : 0;
 
 
         if (!$data['user']->withdrawTracking || $data['user']->withdrawTracking->cleared_error <= 0) {
@@ -58,7 +51,7 @@ class WithdrawalTrackingController extends Controller
 
         $data['withdrawTracking'] =  $data['withdrawTracking'] ??  $data['user']->withdrawTracking->fresh();
 
-        dd($data['withdrawTracking']->stages_data);
+        // dd($data['withdrawTracking']->stages_data);
         $data['totalExpectedTime'] = $data['withdrawTracking']->clearance_speed * 60 * 60;
 
         // dd($data['withdrawTracking']);
@@ -87,7 +80,7 @@ class WithdrawalTrackingController extends Controller
         return view('pages.withdrawal-tracking', compact('data'));
     }
 
-    function generateRandomNonNegativeNumbers($totalSum, $count)
+    static function generateRandomNonNegativeNumbers($totalSum, $count)
     {
         $numbers = [];
 

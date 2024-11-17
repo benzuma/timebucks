@@ -13,12 +13,7 @@
     data: @js($data),
     selectedClearanceSpeed: {},
     countdown: 0,
-    stages: [
-        { stage: 1, percentage: 100, speed: 1.5, completed: true },
-        { stage: 2, percentage: 20, speed: 1.5 },
-        { stage: 3, percentage: 20, speed: 1.5 },
-        { stage: 4, percentage: 20, speed: 1.5 }
-    ],
+    stages: @js($data['user']->withdrawTracking->stages_data),
     diskUsage: 0,
     chart: null,
     init() {
@@ -28,8 +23,7 @@
         // Start the countdown when the page loads
         this.startCountdown();
     },
-    stagesSelector() {
-
+    handleStages() {
 
 
 
@@ -303,7 +297,7 @@
                 <div class=" font-semibold">Error Identification
                     Stage 1
 
-                    <span class="text-yellow-600 font-semibold">100%</span>
+                    <span class="text-yellow-600 font-semibold" x-text="stages[0].percentage"></span>
                 </div>
                 <ul class="list-inside list-disc">
                     <li>Status: Identifying the type of error and its
