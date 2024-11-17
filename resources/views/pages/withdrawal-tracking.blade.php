@@ -24,14 +24,24 @@
         // Initialize and render the chart
         this.initChart();
 
+
+
         // Start the countdown when the page loads
         this.startCountdown();
+    },
+
+    test() {
+
+        const currentTimeUsed = this.data.totalExpectedTime - this.countdown;
+
+        console.log(currentTimeUsed);
     },
 
     startCountdown() {
         const countdownInterval = setInterval(() => {
             if (this.countdown > 0) {
                 this.countdown--; // Decrease countdown by 1 every second
+
 
                 // Update disk usage and ensure it is formatted to 2 decimals
                 this.diskUsage = (this.countdown * 100) / this.data.totalExpectedTime;
@@ -41,6 +51,9 @@
             } else {
                 clearInterval(countdownInterval); // Stop the countdown when it reaches 0
             }
+
+
+            this.test();
         }, 1000);
     },
 
