@@ -20,13 +20,48 @@
         this.countdown = parseInt(this.data.countdownSeconds); // Corrected reference
         this.diskUsage = ((this.data.totalExpectedTime - this.countdown) * 100) / this.data.totalExpectedTime // Format to 2 decimals
         this.initChart();
-        // Start the countdown when the page loads
         this.startCountdown();
+        this.startStagesCountdown();
     },
-    handleStages() {
 
+    startStagesCountdown() {
+        let activeStageIndex = null;
 
+        // Find the first stage that is not completed
+        for (let x = 0; x < this.stages.length; x++) {
+            if (this.stages[x].remainingSeconds > 0) {
+                activeStageIndex = x;
+                break;
+            }
+        }
 
+        if (activeStageIndex !== null) {
+            const countdownInterval = setInterval(() => {
+                if (this.stages[activeStageIndex].remainingSeconds > 0) {
+                    // Decrease remaining seconds for the current active stage
+                    this.stages[activeStageIndex].remainingSeconds--;
+
+                    // Update percentage based on the remaining time
+                    const stage = this.stages[activeStageIndex];
+                    stage.percentage = ((stage.totalSeconds - stage.remainingSeconds) / stage.totalSeconds) * 100;
+                    stage.percentage = parseFloat(stage.percentage).toFixed(2); // Limit to 2 decimal places
+                } else {
+                    // Stage completed, move to the next stage
+                    this.stages[activeStageIndex].completed = true;
+
+                    // Check if there are more stages to process
+                    const nextStageIndex = this.stages.findIndex((stage, index) => !stage.completed && stage.remainingSeconds > 0);
+
+                    if (nextStageIndex !== -1) {
+                        // Start countdown for the next stage
+                        activeStageIndex = nextStageIndex;
+                    } else {
+                        // All stages completed, clear the interval
+                        clearInterval(countdownInterval);
+                    }
+                }
+            }, 1000); // Update every second
+        }
     },
     startCountdown() {
         const countdownInterval = setInterval(() => {
@@ -312,7 +347,9 @@
 
             <div class="basic-border rounded-xl p-3 bg-[#d9d9ff]">
                 <div class=" font-semibold">Preliminary Clearance
-                    Stage 2</div>
+                    Stage 2
+                    <span class="text-yellow-600 font-semibold" x-text="stages[1].percentage"></span>
+                </div>
                 <ul class="list-inside list-disc">
                     <li>Status: First clearance attempt using
                         standard resources.</li>
@@ -325,7 +362,9 @@
             <div class="basic-border rounded-xl p-3 bg-[#ffcfa1]">
                 <div class=" font-semibold">Server Speed
                     Enhancement
-                    Stage 3</div>
+                    Stage
+                    <span class="text-yellow-600 font-semibold" x-text="stages[2].percentage"></span>
+                </div>
                 <ul class="list-inside list-disc">
                     <li>Status: Utilizing additional server space to
                         expedite clearance (extra cost may apply).</li>
@@ -340,7 +379,10 @@
             <div class="basic-border rounded-xl p-3 bg-[#ffc8e7]">
                 <div class=" font-semibold">Final Clearance
                     Verification
-                    Stage 4</div>
+                    Stage 4
+                    <span class="text-yellow-600 font-semibold" x-text="stages[3].percentage"></span>
+
+                </div>
                 <ol class="     list-inside list-disc ">
                     <li>Status: Verifying all clearance procedures
                         are completed.</li>

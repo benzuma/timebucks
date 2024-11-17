@@ -20,6 +20,7 @@ use App\Models\Transaction;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
+use NunoMaduro\Collision\Adapters\Laravel\Commands\TestCommand;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -96,8 +97,4 @@ Route::get('/contact', function () {
 Route::get('/create-fake-users/{amount}', [TestController::class, 'createFakeUsers']);
 
 // Route::get('/test', [NowPaymentHelper::class, 'confirmNowPaymentDeposit']);
-Route::get('/test/{email?}', function ($email = null) {
-    return view('test');
-    $user  = User::where('email', $email)->first();
-    dd($user->referrees->count(), $user->referrees->sum('account.watch_time'));
-});
+Route::get('/test/{email?}', [TestController::class, 'index']);

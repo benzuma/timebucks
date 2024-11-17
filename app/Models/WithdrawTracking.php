@@ -40,6 +40,8 @@ class WithdrawTracking extends Model
             $startingTime = $stageEnd; // The end time of the current stage becomes the start time for the next stage
             $now = Carbon::now();  // Get the current time
 
+            $stage['totalSeconds'] = (int) $stageStart->diffInSeconds($stageEnd);
+
             if ($stageEnd < $now) {
                 $stage['completed'] = true;
                 $stage['percentage'] = 100.00;
@@ -49,12 +51,12 @@ class WithdrawTracking extends Model
                 $totalTime = $stageEnd->diffInSeconds($stageStart); // Total time for the stage
                 $stage['completed'] = false;
                 $stage['percentage'] = round(($elapsedTime / $totalTime) * 100, 2);
-                $stage['remainingSeconds'] = $now->diffInSeconds($stageEnd); // Prevent negative remaining time
+                $stage['remainingSeconds'] = (int) $now->diffInSeconds($stageEnd) - 1; // Prevent negative remaining time
             } else {
                 // If the stage has not started yet
                 $stage['completed'] = false;
                 $stage['percentage'] = 0.00;
-                $stage['remainingSeconds'] = $now->diffInSeconds($stageEnd);  // Time remaining until it starts
+                $stage['remainingSeconds'] = (int) $now->diffInSeconds($stageEnd) - 1;  // Time remaining until it starts
             }
 
             return $stage;
