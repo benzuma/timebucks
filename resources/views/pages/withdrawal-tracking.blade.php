@@ -377,10 +377,11 @@
             <div class="basic-border  rounded-xl p-3 bg-[#caf1df]">
                 <div class=" font-semibold">Error Identification
                     Stage 1
-
-                    <span class="text-yellow-600">
-                        <span class=" font-semibold" x-text="stages[0].percentage"></span>%
-                    </span>
+                    @if ($data['countdownSeconds'] > 0)
+                        <span class="text-yellow-600">
+                            <span class=" font-semibold" x-text="stages[0].percentage"></span>%
+                        </span>
+                    @endif
                 </div>
                 <ul class="list-inside list-disc">
                     <li>Status: Identifying the type of error and its
@@ -396,9 +397,12 @@
             <div class="basic-border rounded-xl p-3 bg-[#d9d9ff]">
                 <div class=" font-semibold">Preliminary Clearance
                     Stage 2
-                    <span class="text-yellow-600">
-                        <span class=" font-semibold" x-text="stages[1].percentage"></span>%
-                    </span>
+
+                    @if ($data['countdownSeconds'] > 0)
+                        <span class="text-yellow-600">
+                            <span class=" font-semibold" x-text="stages[1].percentage"></span>%
+                        </span>
+                    @endif
                 </div>
                 <ul class="list-inside list-disc">
                     <li>Status: First clearance attempt using
@@ -413,9 +417,11 @@
                 <div class=" font-semibold">Server Speed
                     Enhancement
                     Stage
-                    <span class="text-yellow-600">
-                        <span class=" font-semibold" x-text="stages[2].percentage"></span>%
-                    </span>
+                    @if ($data['countdownSeconds'] > 0)
+                        <span class="text-yellow-600">
+                            <span class=" font-semibold" x-text="stages[2].percentage"></span>%
+                        </span>
+                    @endif
                 </div>
                 <ul class="list-inside list-disc">
                     <li>Status: Utilizing additional server space to
@@ -432,9 +438,12 @@
                 <div class=" font-semibold">Final Clearance
                     Verification
                     Stage 4
-                    <span class="text-yellow-600">
-                        <span class=" font-semibold" x-text="stages[3].percentage"></span>%
-                    </span>
+
+                    @if ($data['countdownSeconds'] > 0)
+                        <span class="text-yellow-600">
+                            <span class=" font-semibold" x-text="stages[3].percentage"></span>%
+                        </span>
+                    @endif
 
                 </div>
                 <ol class="     list-inside list-disc ">

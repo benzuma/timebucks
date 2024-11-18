@@ -47,6 +47,7 @@ class WithdrawalTrackingController extends Controller
                     'countdown_date' => now()->subHours(5),
                     'stages' =>  $data['stages'],
                     'error_to_be_cleared' => 0,
+                    'clearance_speed' => 0,
                 ]
             );
 
