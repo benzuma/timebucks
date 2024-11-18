@@ -20,14 +20,11 @@
                             label: 'DONT HAVE  PROCESSING TRANSACTIONS',
                             name: 'havenoprocessingtransactions'
                         },
-
-
                         {
                             label: 'HAVE TRANSACTIONS',
                             name: 'havetransactions'
                         },
                     ],
-
                     fetchTickets(url) {
                         axios.get(url ?? '{{ route('support.ticket.user.view') }}', {
                             params: this.form,
@@ -36,10 +33,6 @@
                             },
                         }).then(response => {
                             history.pushState(null, 'TICKETS', response.request.responseURL);
-
-                            console.log(response.request.responseURL);
-
-                            // console.log(response.request.responseURL)
                             this.tickets = response.data.tickets
                             this.unreadTicketsCount = response.data.unreadTicketsCount
                         })
@@ -55,17 +48,12 @@
                                 filter] = true;
                         }
 
-
                         this.fetchTickets();
                     },
 
                     init() {
-
-
                         const params = new URLSearchParams(window.location.href.split('?')[1]);
                         for (const [key, value] of params) {
-
-
                             let validKey = key.replace(/amp;/g, '');
                             if ((value === 'false' || value === 'true') && validKey !== 'page') {
                                 this.form[validKey] = value === 'false' ? false : true;
@@ -73,9 +61,6 @@
                                 // this.form[validKey] = value;
                             }
                         }
-
-
-
                         console.log(this.tickets)
                         // this.fetchTickets()
                     }
@@ -84,6 +69,11 @@
             })
         })
     </script>
+
+    <div class="inline-flex w-full  gap-x-2 px-2">
+        <input type="text" class=" rounded-md w-full" value="" placeholder="Search here...">
+        <button class=" px-2 py-1 bg-yellow-600 rounded-md text-white font-semibold">SEARCH</button>
+    </div>
 
     <div class="px-2" x-data="ticketsPage">
         <div x-text="unreadTicketsCount +' UNREAD TICKETS'"> </div>

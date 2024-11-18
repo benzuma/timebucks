@@ -89,6 +89,11 @@ class TicketController extends Controller
             ->when($request->havetransactions == 'true', function ($query) {
                 $query->has('user.transactions');
             })
+
+            ->when($request->search, function ($query, $search) {
+                $query->where('subject', 'like',  "%$search%");
+            })
+
             ->leftJoin('ticket_messages', function ($join) {
                 $join->on('tickets.id', '=', 'ticket_messages.ticket_id')
                     ->whereColumn('ticket_messages.sent_by', '=', 'tickets.user_id')

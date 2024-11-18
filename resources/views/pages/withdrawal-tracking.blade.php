@@ -148,7 +148,7 @@
 
         <div class=" ">
             <div class="bg-gray-200 py-2 px-3">
-                <div class=" pb-3">Complete the form below sign up for membership</div>
+                {{-- <div class=" pb-3">Complete the form below sign up for membership</div> --}}
                 <div class="font-semibold">Description</div>
                 <div>Clear up any processing issues with transparency on progress, estimated time,
                     and server speed options.</div>
