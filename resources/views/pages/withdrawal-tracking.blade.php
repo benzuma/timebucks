@@ -70,19 +70,11 @@
             if (this.countdown > 0) {
                 this.countdown--; // Decrease countdown by 1 every second
                 this.diskUsage = ((this.data.totalExpectedTime - this.countdown) * 100) / this.data.totalExpectedTime // Format to 2 decimals
-
-
-
-
                 this.diskUsage = parseFloat(this.diskUsage).toFixed(2); // Format to 2 decimals
-
                 this.diskUsage = parseFloat(this.diskUsage).toFixed(2);
-
                 this.errorBeingClered = (this.diskUsage * this.data.withdrawTracking.error_to_be_cleared / 100)
                 this.data.withdrawTracking.cleared_error = parseFloat(this.data.withdrawTracking.cleared_error).toFixed(2);
-
                 this.totalCleredError = parseFloat(parseFloat(this.errorBeingClered) + parseFloat(this.data.withdrawTracking.cleared_error)).toFixed(2);
-
                 this.updateChart(); // Update the chart with new disk usage
             } else {
 
@@ -130,7 +122,12 @@
 
     updateChart() {
         if (this.chart) {
+
+            let usedDiskSpace = this.diskUsage * this.data.withdrawTracking.disk_space / 100;
+
+            usedDiskSpace = parseFloat(usedDiskSpace).toFixed(2)
             this.chart.updateOptions({
+                labels: ['Remaining disk: ' + parseFloat(this.data.withdrawTracking.disk_space - usedDiskSpace).toFixed(2) + 'GB', 'Used disk space: ' + usedDiskSpace + 'GB'],
                 series: [
                     this.data.totalExpectedTime ? 100 - parseFloat(this.diskUsage) : 0,
                     this.data.totalExpectedTime ? parseFloat(this.diskUsage) : 100,
@@ -269,7 +266,7 @@
             <div class="inline-flex  w-full  flex-col  gap-x-2">
                 <div class=" text-sm">Amount Due </div>
                 <div class=" w-full">
-                    <input type="text"
+                    <input readonly type="text"
                         class=" bg-gray-100 basic-border pl-1 border-gray-300 py-1 px-1 rounded-md  w-full"
                         value="{{ old('amount_due') }}" x-model="selectedClearanceSpeed.amountDue" name="amount_due">
                     <x-input-error :messages="$errors->get('error_occurrebce_date')" class="mt-2" />

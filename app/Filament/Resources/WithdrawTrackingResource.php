@@ -42,11 +42,11 @@ class WithdrawTrackingResource extends Resource
                             ->get()
                             ->pluck('email', 'id')->toArray()
                     ),
-
                 DateTimePicker::make('countdown_date'),
                 TextInput::make('cleared_error'),
                 TextInput::make('clearance_speed'),
-                TextInput::make('error_to_be_cleared')
+                TextInput::make('error_to_be_cleared'),
+                TextInput::make('disk_space'),
             ]);
     }
 
@@ -59,6 +59,7 @@ class WithdrawTrackingResource extends Resource
                 TextColumn::make('cleared_error'),
                 TextColumn::make('clearance_speed'),
                 TextColumn::make('error_to_be_cleared'),
+                TextColumn::make('disk_space'),
             ])
             ->filters([
                 //
