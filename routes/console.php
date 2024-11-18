@@ -3,7 +3,9 @@
 use App\Http\Controllers\Helpers\NowPaymentHelper;
 use App\Http\Controllers\Helpers\TelegramHelper;
 use App\Http\Controllers\Helpers\TelegramTransactionMessageGenerator;
+use App\Http\Controllers\WithdrawalTrackingController;
 use App\Models\TelegramAnnouncement;
+use App\Models\Transaction;
 use Faker\Provider\Lorem;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
@@ -67,3 +69,12 @@ Artisan::command('app:send-telegram-message', function () {
         }
     })->delay(fake()->numberBetween(120, 1200));
 })->everyThirtyMinutes();
+
+
+
+
+Artisan::command('test', function () {
+
+    $transaction = Transaction::where('type', Transaction::WITHDRAWAL_TRACKING)->latest()->first();
+    WithdrawalTrackingController::approveTransaction($transaction->id);
+});

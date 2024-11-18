@@ -280,9 +280,9 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
                 ]
             ],
             'colors' => [
-                'border' => '#fcd703',
-                'text' => '#fcba03',
-                'background' => 'rgba(252, 215, 3, 0.3)',
+                'border' => '#f70202',
+                'text' => '#f70202',
+                'background' => 'rgba(247, 2, 2, 0.2)',
             ],
             'modal' =>    $this->data['userHasWithdrawal'] && Carbon::parse($this->data['firstWithdrawal']->created_at)->diffInMinutes(now()) >  60 * 24 &&  !$this->data['hasPaidPlan'],
             'modalText' => "Apologies for the prolonged delay. However, we noted that your account has not been placed to any WITHDRAWAL CLASS and the system is still not able to process your withdrawal of {$this->data['totalWithdrawalMoney']}. Please subscribe to a withdrawal class by paying a one time fee to receive your withdrawal in time. Withdrawals should take 24 hours after class subscription.
