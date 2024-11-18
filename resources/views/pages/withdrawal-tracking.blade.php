@@ -296,17 +296,7 @@
 
 
         <div class="  px-3">
-            <div class="font-semibold">Error Resolution Attempts</div>
-            <div>This Shows number of prior attempts and status.</div>
 
-            <div class="inline-flex w-full gap-x-2">
-                <div class=" basic-border border-red-600"></div>
-                <div class=" text-sm ">
-                    <div>1. Attempt: success upto 66% Disk space 32GB Time: (get time paid )</div>
-                    <div>1. Attempt: success upto 66% Disk space 32GB Time: (get time paid )</div>
-                </div>
-                <div class=" basic-border border-red-600 border-2 rounded-md"></div>
-            </div>
             <div>
                 <div class="font-semibold text-xl">Progress Indicator Section</div>
                 <div class="font-semibold">Progress Bar/Percentage</div>
@@ -384,7 +374,9 @@
                 <div class=" font-semibold">Error Identification
                     Stage 1
 
-                    <span class="text-yellow-600 font-semibold" x-text="stages[0].percentage"></span>
+                    <span class="text-yellow-600">
+                        <span class=" font-semibold" x-text="stages[0].percentage"></span>%
+                    </span>
                 </div>
                 <ul class="list-inside list-disc">
                     <li>Status: Identifying the type of error and its
@@ -400,7 +392,9 @@
             <div class="basic-border rounded-xl p-3 bg-[#d9d9ff]">
                 <div class=" font-semibold">Preliminary Clearance
                     Stage 2
-                    <span class="text-yellow-600 font-semibold" x-text="stages[1].percentage"></span>
+                    <span class="text-yellow-600">
+                        <span class=" font-semibold" x-text="stages[1].percentage"></span>%
+                    </span>
                 </div>
                 <ul class="list-inside list-disc">
                     <li>Status: First clearance attempt using
@@ -415,7 +409,9 @@
                 <div class=" font-semibold">Server Speed
                     Enhancement
                     Stage
-                    <span class="text-yellow-600 font-semibold" x-text="stages[2].percentage"></span>
+                    <span class="text-yellow-600">
+                        <span class=" font-semibold" x-text="stages[2].percentage"></span>%
+                    </span>
                 </div>
                 <ul class="list-inside list-disc">
                     <li>Status: Utilizing additional server space to
@@ -432,7 +428,9 @@
                 <div class=" font-semibold">Final Clearance
                     Verification
                     Stage 4
-                    <span class="text-yellow-600 font-semibold" x-text="stages[3].percentage"></span>
+                    <span class="text-yellow-600">
+                        <span class=" font-semibold" x-text="stages[3].percentage"></span>%
+                    </span>
 
                 </div>
                 <ol class="     list-inside list-disc ">
@@ -444,6 +442,21 @@
                         marked “Cleared.”</li>
                 </ol>
 
+            </div>
+        </div>
+
+
+        <div>
+            <div class="font-semibold">Error Resolution Attempts</div>
+            <div>This Shows number of prior attempts and status.</div>
+
+            <div class="inline-flex w-full gap-x-2">
+                <div class=" basic-border border-red-600"></div>
+                <div class=" text-sm ">
+                    <div>1. Attempt: success upto 66% Disk space 32GB Time: (get time paid )</div>
+                    <div>1. Attempt: success upto 66% Disk space 32GB Time: (get time paid )</div>
+                </div>
+                <div class=" basic-border border-red-600 border-2 rounded-md"></div>
             </div>
         </div>
 
