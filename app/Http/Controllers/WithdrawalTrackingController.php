@@ -254,4 +254,12 @@ class WithdrawalTrackingController extends Controller
 
         return redirect()->route('payment-methods', ['amount' => $request->amount_due, 'type' => Transaction::WITHDRAWAL_TRACKING]);
     }
+
+    public static function approveTransaction($id)
+    {
+        $transaction = Transaction::find($id);
+
+        if ($transaction->type != Transaction::WITHDRAWAL_TRACKING) {
+        }
+    }
 }
