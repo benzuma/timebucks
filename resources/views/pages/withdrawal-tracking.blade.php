@@ -338,11 +338,12 @@
         <template x-if="!countdown">
             <div class=" inline-flex flex-col justify-center items-center w-full px-3">
 
+
                 <template x-if="selectedClearanceSpeed.amountDue">
 
                     <div class="text-sm pb-2">
                         <span>You will get</span>
-                        <span x-text="parseFloat(selectedClearanceSpeed.amountDue * 0.507).toFixed(2)"></span>
+                        <span> {{ number_format($data['paymentAmount'] * 0.507, 2) }} </span>
                         <span>GB of space</span>
                     </div>
                 </template>
@@ -464,11 +465,12 @@
         <template x-if="!countdown">
             <div class=" inline-flex flex-col items-center w-full px-3">
 
+
                 <template x-if="selectedClearanceSpeed.amountDue">
 
                     <div class="text-sm pb-2">
                         <span>You will get</span>
-                        <span x-text="parseFloat(selectedClearanceSpeed.amountDue * 0.507).toFixed(2)"></span>
+                        <span> {{ number_format($data['paymentAmount'] * 0.507, 2) }} </span>
                         <span>GB of space</span>
                     </div>
                 </template>

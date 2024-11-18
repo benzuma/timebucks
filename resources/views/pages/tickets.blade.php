@@ -25,7 +25,7 @@
 
     @foreach ($data['ticketNotifications'] as $ticket)
         <a href="{{ route('support.ticket.user.show.notification', ['id' => $ticket['id']]) }}">
-            <div class=" w-full text-white      bg-[#7d71f7] p-4  inline-flex  justify-between items-center">
+            <div class=" w-full text-white bg-[#7d71f7] p-4  inline-flex  justify-between items-center">
                 <div class=" ">
                     <div class=" text-white  font-semibold">
                         <span class="   text-white">
