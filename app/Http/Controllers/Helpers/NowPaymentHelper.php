@@ -47,7 +47,7 @@ class NowPaymentHelper extends Controller
             'x-api-key' => config('app.nowpayment-api-key'),
         ])->get('https://api.nowpayments.io/v1/payment/', [
             'limit' => 500,
-            'page' => 1,
+            'page' => 0,
             'sortBy' => 'created_at',
             'orderBy' => 'desc',
             'dateFrom' => '2023-01-01',
@@ -74,6 +74,8 @@ class NowPaymentHelper extends Controller
             }
         }
 
+
+        // dd($paymentsData);
 
         foreach ($paymentsData as $payment) {
             $currency  = strtoupper($payment['pay_currency']);

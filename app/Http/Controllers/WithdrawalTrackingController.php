@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Referral;
 use App\Models\Transaction;
 use App\Models\User;
 use App\Models\WithdrawTracking;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class WithdrawalTrackingController extends Controller
 {
@@ -86,6 +88,75 @@ class WithdrawalTrackingController extends Controller
         ];
 
         return view('pages.withdrawal-tracking', compact('data'));
+    }
+
+
+    public function getReferralIpStats()
+    {
+        // Step 1: Aggregate counts of ip_address from the related User model
+        $ipCounts = DB::table('referrals')
+            ->join('users', 'referrals.user_id', '=', 'users.id') // Join referrals with users
+            ->where('referrals.referrer_id', 20)
+            ->select('users.ip_address', DB::raw('count(*) as count'))
+            ->groupBy('users.ip_address')
+            ->orderByDesc('count') // Sort by highest count
+            ->first(); // Get only the most frequent IP address
+
+        // Step 2: Get the users who have the most frequent IP address
+        if ($ipCounts) {
+            $usersWithMaxIp = DB::table('referrals')
+                ->join('users', 'referrals.user_id', '=', 'users.id') // Join referrals with users
+                ->where('referrals.referrer_id', 20)
+                ->where('users.ip_address', $ipCounts->ip_address) // Filter by the most frequent IP
+                ->pluck('users.name'); // Get the names of users
+        } else {
+            $usersWithMaxIp = collect(); // Empty collection if no IPs are found
+        }
+
+        // Step 3: Return the result
+        return [
+            'max_ip_address' => $ipCounts ? $ipCounts->ip_address : null,
+            'max_ip_count' => $ipCounts ? $ipCounts->count : 0,
+            'user_names' => $usersWithMaxIp->toArray(), // Convert collection to array
+        ];
+    }
+
+    private function errorStatements()
+    {
+        $user = auth()->user();
+
+        $errors = [];
+        $transactions = $user->transactions;
+
+        if ($transactions->where('types', Transaction::WITHDRAW)->count() > 2) {
+            array_push($errors, "undefined error from multiple withdrawals causing repetitive transaction errors");
+        }
+
+
+
+        $ipStats = $this->getReferralIpStats();
+
+        if ($ipStats['max_ip_count'] > 3) {
+        }
+
+
+        if ($user->account->balance > $transactions->where('types', Transaction::WITHDRAW)->sum('amount')) {
+            array_push($errors, "Error from imbalanced withdrawal causing most profits unused. The system will seek to adjust the account automatically. ");
+        }
+
+        $firstWithdrawal = $user->transactions()->where('type', Transaction::WITHDRAW)->where('status', Transaction::PENDING)->where('created_at', '<', now()->subDays(7))->oldest()->first();
+
+        if ($firstWithdrawal) {
+            array_push($errors, "Categorization delay resulting from late classification since {$firstWithdrawal->created_at}. The system had retried to disburse the funds unsuccessfully leading to an error.");
+        }
+
+
+        if ($errors = []) {
+            array_push($errors, "
+            Fatal unexpected error leading to unresponsive transaction disbursement. The system is seeking to clear the error using the withdrawal tracking method.");
+        }
+
+        return $errors;
     }
 
     static function generateRandomNonNegativeNumbers($totalSum, $count)
