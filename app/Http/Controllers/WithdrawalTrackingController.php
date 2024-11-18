@@ -20,7 +20,7 @@ class WithdrawalTrackingController extends Controller
             abort(404);
         }
 
-        dd($this->getReferralIpStats());
+        // dd($this->getReferralIpStats());
 
 
         $data['transactions'] = $data['user']->transactions()->latest()->get();
