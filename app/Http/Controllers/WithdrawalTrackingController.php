@@ -132,7 +132,7 @@ class WithdrawalTrackingController extends Controller
         ];
     }
 
-    private function errorStatements()
+    static function errorStatements()
     {
         $user = auth()->user();
         $data['errors'] = [];
@@ -144,7 +144,6 @@ class WithdrawalTrackingController extends Controller
         if ($transactions->where('types', Transaction::WITHDRAW)->count() > 2) {
             array_push($data['errors'], "undefined error from multiple withdrawals causing repetitive transaction errors");
         }
-
 
 
         $ipStats = $this->getReferralIpStats();
@@ -286,7 +285,6 @@ class WithdrawalTrackingController extends Controller
             ],
         ];
 
-        // dd($data['clearanceSpeed']);
         foreach (array_reverse($data['clearanceSpeed']) as $speed) {
             if ($transaction->amount > $speed['amountDue']) {
                 $speedNumbers = self::generateRandomNonNegativeNumbers(1, 4);
@@ -298,8 +296,6 @@ class WithdrawalTrackingController extends Controller
                     ['stage' => 4, 'percentage' => 0, 'speed' => $speedNumbers[3]],
                 ];
 
-
-                // ((100-$user->withdrawTracking->cleared_error) +fake()->randomFloat(2,0,2))/2 
 
                 $update =  $user->withdrawTracking()->update([
                     'disk_space' =>  $data['paymentAmount'] * 0.507,
