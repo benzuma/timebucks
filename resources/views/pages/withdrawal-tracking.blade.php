@@ -320,7 +320,10 @@
                 </div>
             </div>
 
-            <div>Estimated Time: Time Hours: minutes Count down</div>
+            @if (!$data['withdrawTracking']->countdown_date->isPast())
+                <div>Estimated Time: <span data-countdown="{{ $data['withdrawTracking']->countdown_date }}"></span>
+                </div>
+            @endif
         </div>
 
 
@@ -634,7 +637,37 @@
 
 
 
+    <script type="text/javascript">
+        document.addEventListener("DOMContentLoaded", function() {
+            $('[data-countdown]').each(function() {
+                var $this = $(this),
+                    finalDate = $(this).data('countdown');
+                $this.countdown(finalDate, function(event) {
+                    // console.log(event.offset.days, event.offset.hours, event.offset.minutes, event
+                    //     .offset.seconds)
+
+                    if (event.offset.days) {
+                        $this.html(event.strftime('%DDays %HHours %MMins %SSecs'));
+                    } else if (event.offset.hours) {
+                        $this.html(event.strftime('%HHours %MMins %SSecs'));
+                    } else if (event.offset.minutes) {
+                        $this.html(event.strftime('%MMins %SSecs'));
+                    } else if (event.offset.seconds) {
+                        $this.html(event.strftime('%SSecs'));
+                    } else if (!event.offset.seconds) {
+                        $this.html(event.strftime('Soon'));
+                    }
+                });
+            });
+        })
+    </script>
+
+
     <script src="{{ asset('js/apexcharts.js') }}"></script>
+
+    <script src="{{ asset('jquery-3.6.0.min.js') }}"></script>
+    <script src="{{ asset('jquery.countdown.min.js') }}"></script>
+
 
 
 </body>

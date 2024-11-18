@@ -63,9 +63,6 @@ class WithdrawalTrackingController extends Controller
         // dd($data['withdrawTracking']->stages_data);
         $data['totalExpectedTime'] = $data['withdrawTracking']->clearance_speed * 60 * 60;
 
-        // dd($data['withdrawTracking']);
-
-        // The account will reflect the change
         $data['countdownSeconds'] =  !$data['withdrawTracking']->countdown_date->isPast() ? now()->diffInSeconds($data['withdrawTracking']->countdown_date) : 0;
         $data['paymentAmount'] =  ($data['totalWithdrawalAmount'] * 0.03) + 9;
 
