@@ -61,7 +61,7 @@ class Transaction extends Model
     const  MANUAL_REPORT = 9;
     const IMMEDIATE_CUSTOMER_SUPPORT = 10;
     const ALTERNATIVE_PUSH = 11;
-    const REFUND_GUARANTEE = 11;
+    const REFUND_GUARANTEE = 12;
 
     const PENDING = 1;
     const CANCELLED = 4;
