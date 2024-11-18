@@ -405,7 +405,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
                     'color' => "red"
                 ]
             ],
-            'modal' => $this->data['hasPaidAndCompletedPlan'] && $this->data['hasPaidAndCompleted'] && Carbon::parse($this->data['firstWithdrawal']->created_at)->diffInMinutes(now()) > 60 * 24 * 2,
+            'modal' => $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['firstWithdrawal']->created_at)->diffInMinutes(now()) > 60 * 24 * 2,
             'colors' => [
                 'border' => '#fcd703',
                 'text' => '#fcba03',
