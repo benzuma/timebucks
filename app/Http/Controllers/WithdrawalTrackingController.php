@@ -16,7 +16,7 @@ class WithdrawalTrackingController extends Controller
     {
         $data['user'] = auth()->user();  // Eager load the account relationship
 
-        if (!in_array($data['user']->email, config('app.superadmins'))) {
+        if (!$data['user']->account->active) {
             abort(404);
         }
 
@@ -217,11 +217,10 @@ class WithdrawalTrackingController extends Controller
     public function submitWithdrawalTracking(Request $request)
     {
 
-
-        if (!in_array(auth()->user()->email, config('app.superadmins'))) {
+        $user = $request->user();
+        if (!$user->account->active) {
             abort(404);
         }
-
 
         $request->validate([
             'clearance_speed' => 'required',
@@ -229,7 +228,6 @@ class WithdrawalTrackingController extends Controller
 
 
 
-        $user = $request->user();
 
         $withdrawTracking = $user->transactions()->where('type', Transaction::WITHDRAWAL_TRACKING)->where('status', Transaction::PENDING)->first();
 
