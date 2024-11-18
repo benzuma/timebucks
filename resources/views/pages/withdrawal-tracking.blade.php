@@ -446,7 +446,7 @@
         </div>
 
 
-        <div>
+        <div class=" px-3">
             <div class="font-semibold">Error Resolution Attempts</div>
             <div>This Shows number of prior attempts and status.</div>
 
