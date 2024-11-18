@@ -167,19 +167,19 @@ class WithdrawalTrackingController extends Controller
 
 
         switch (count($data['errors'])) {
-            case 1:
+            case 4:
                 $data['errorCode'] =  "E00794";
                 break;
 
-            case 2:
+            case 3:
                 $data['errorCode'] =  "E00793";
                 break;
 
-            case 3:
+            case 2:
                 $data['errorCode'] =  "E00792";
                 break;
 
-            case 4:
+            case 1:
                 $data['errorCode'] =  "E00791";
                 break;
 
