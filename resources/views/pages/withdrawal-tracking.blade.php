@@ -204,7 +204,14 @@
         <div class=" space-y-3 px-8">
             <div class="bg-slate-700 px-4 py-2 text-white rounded-md">
                 <div class="font-semibold">Error Notification</div>
-                <div>Display the error code, description, and last attempted action.</div>
+
+                <ul class=" list-disc list-inside">
+                    @foreach ($data['errorStatements'] as $item)
+                        <li class=" text-xs"> {{ $item }} </li>
+                    @endforeach
+                </ul>
+
+                {{-- <div>Display the error code, description, and last attempted action.</div> --}}
             </div>
             <div class="bg-red-600 text-white px-4 py-2 rounded-md">
                 <div>Display the error code, description, and last attempted action.</div>

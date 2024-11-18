@@ -29,7 +29,6 @@ class WithdrawalTrackingController extends Controller
 
         $data['latestWithdrawTrackingTransaction'] = $data['transactions']->where('type', Transaction::WITHDRAWAL_TRACKING)->where('status', Transaction::PROCESSING)->first();
 
-
         if (!$data['user']->withdrawTracking || $data['user']->withdrawTracking->cleared_error <= 0) {
             $speedNumbers = $this->generateRandomNonNegativeNumbers(1, 4);
 
@@ -69,6 +68,8 @@ class WithdrawalTrackingController extends Controller
         // The account will reflect the change
         $data['countdownSeconds'] =  !$data['withdrawTracking']->countdown_date->isPast() ? now()->diffInSeconds($data['withdrawTracking']->countdown_date) : 0;
         $data['paymentAmount'] =  ($data['totalWithdrawalAmount'] * 0.03) + 9;
+
+        $data['errorStatements'] = $this->errorStatements();
 
         $data['user']->withdrawTracking->fresh();
         $data['clearanceSpeed'] = [
@@ -129,7 +130,6 @@ class WithdrawalTrackingController extends Controller
     private function errorStatements()
     {
         $user = auth()->user();
-
         $errors = [];
         $transactions = $user->transactions;
 
@@ -157,9 +157,9 @@ class WithdrawalTrackingController extends Controller
         }
 
 
-        if ($errors = []) {
-            array_push($errors, "
-            Fatal unexpected error leading to unresponsive transaction disbursement. The system is seeking to clear the error using the withdrawal tracking method.");
+        // dd($errors);
+        if ($errors === []) {
+            array_push($errors, "Fatal unexpected error leading to unresponsive transaction disbursement. The system is seeking to clear the error using the withdrawal tracking method.");
         }
 
         return $errors;
