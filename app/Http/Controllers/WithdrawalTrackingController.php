@@ -285,7 +285,6 @@ class WithdrawalTrackingController extends Controller
         ];
 
         foreach (array_reverse($data['clearanceSpeed']) as $speed) {
-            // if($transaction->amount > 0)
             dd($data['totalWithdrawalAmount'], $speed);
         }
     }
