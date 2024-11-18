@@ -274,6 +274,15 @@
                         value="{{ old('amount_due') }}" x-model="selectedClearanceSpeed.amountDue" name="amount_due">
                     <x-input-error :messages="$errors->get('error_occurrebce_date')" class="mt-2" />
                 </div>
+
+                <template x-if="selectedClearanceSpeed.amountDue">
+
+                    <div class="text-sm pb-2">
+                        <span>You will get</span>
+                        <span> {{ number_format($data['paymentAmount'] * 0.507, 2) }} </span>
+                        <span>GB of space</span>
+                    </div>
+                </template>
             </div>
         </div>
 
