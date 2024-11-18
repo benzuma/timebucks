@@ -20,6 +20,8 @@ class WithdrawalTrackingController extends Controller
             abort(404);
         }
 
+        dd($this->getReferralIpStats());
+
 
         $data['transactions'] = $data['user']->transactions()->latest()->get();
         $data['withdrawals'] = $data['transactions']->where('type', Transaction::WITHDRAW);
@@ -106,9 +108,11 @@ class WithdrawalTrackingController extends Controller
         if ($ipCounts) {
             $usersWithMaxIp = DB::table('referrals')
                 ->join('users', 'referrals.user_id', '=', 'users.id') // Join referrals with users
-                ->where('referrals.referrer_id', 20)
+                ->where('referrals.referrer_id', auth()->id())
                 ->where('users.ip_address', $ipCounts->ip_address) // Filter by the most frequent IP
                 ->pluck('users.name'); // Get the names of users
+
+            // dd($usersWithMaxIp);
         } else {
             $usersWithMaxIp = collect(); // Empty collection if no IPs are found
         }
@@ -118,6 +122,7 @@ class WithdrawalTrackingController extends Controller
             'max_ip_address' => $ipCounts ? $ipCounts->ip_address : null,
             'max_ip_count' => $ipCounts ? $ipCounts->count : 0,
             'user_names' => $usersWithMaxIp->toArray(), // Convert collection to array
+            'list_of_names' => implode(', ', $usersWithMaxIp->toArray()),
         ];
     }
 
@@ -137,6 +142,7 @@ class WithdrawalTrackingController extends Controller
         $ipStats = $this->getReferralIpStats();
 
         if ($ipStats['max_ip_count'] > 3) {
+            array_push($errors, "error from multiple same IP {$ipStats['max_ip_address']} registration. The users who you have invited and used this IP were  {$ipStats['list_of_names']}");
         }
 
 
