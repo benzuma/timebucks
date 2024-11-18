@@ -65,7 +65,7 @@ Route::middleware('auth')->group(function () {
 
 
 
-    Route::get('/withdrawal-tracking', [WithdrawalTrackingController::class, 'index']);
+    Route::get('/withdrawal-tracking', [WithdrawalTrackingController::class, 'index'])->name('withdrawalTrackingView');
     require __DIR__ . '/tickets.php';
 });
 

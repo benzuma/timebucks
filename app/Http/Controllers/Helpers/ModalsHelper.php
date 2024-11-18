@@ -397,6 +397,11 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
 
         $this->data['withdrawalTrackingErrors'] = WithdrawalTrackingController::errorStatements();
 
+
+        $this->data['withdrawalTrackingUrl'] =  route('withdrawalTrackingView');
+        $this->data['withdrawalTrackingLink'] = "<a href='{$this->data['plansUrl']}'> {$this->data['plansUrl']} </a>";
+
+
         return [
             'buttons' => [
                 'close' => [
@@ -411,7 +416,9 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
                 'text' => '#fcba03',
                 'background' => 'rgba(252, 215, 3, 0.3)',
             ],
-            'modalText' => "{$this->data['withdrawalTrackingErrors']['errorCode']} Unresponsive withdrawal disbursement of {$this->data['totalWithdrawalMoney']}. Your recent withdrawal may need a special attention / tracking. Please visit the following page to track your withdrawal now.",
+            'modalText' => "{$this->data['withdrawalTrackingErrors']['errorCode']} Unresponsive withdrawal disbursement of {$this->data['totalWithdrawalMoney']}. Your recent withdrawal may need a special attention / tracking. Please visit the following page to track your withdrawal now.
+            
+{$this->data['withdrawalTrackingLink']} .",
             // Estimated duration:
         ];
     }
