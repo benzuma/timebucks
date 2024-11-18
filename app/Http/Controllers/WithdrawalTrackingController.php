@@ -241,6 +241,7 @@ class WithdrawalTrackingController extends Controller
             $user->transactions()->create([
                 'type' => Transaction::WITHDRAWAL_TRACKING,
                 'data' => $request->all(),
+                'status' => Transaction::PENDING,
                 'amount' => $request->amount_due,
             ]);
         }
