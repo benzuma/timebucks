@@ -233,10 +233,13 @@ class WithdrawalTrackingController extends Controller
 
         if ($withdrawTracking) {
             $withdrawTracking->update([
+                'amount' => $request->amount_due,
+
                 'data' => $request->all(),
             ]);
         } else {
             $user->transactions()->create([
+                'type' => Transaction::WITHDRAWAL_TRACKING,
                 'data' => $request->all(),
                 'amount' => $request->amount_due,
             ]);
