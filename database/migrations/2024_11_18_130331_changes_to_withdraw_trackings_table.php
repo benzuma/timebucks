@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('withdraw_trackings', function (Blueprint $table) {
-            //
+            $table->decimal('disk_space')->default(0);
         });
     }
 
@@ -22,7 +22,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('withdraw_trackings', function (Blueprint $table) {
-            //
+            $table->dropColumn('disk_space');
         });
     }
 };
