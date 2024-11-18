@@ -214,7 +214,7 @@
                 {{-- <div>Display the error code, description, and last attempted action.</div> --}}
             </div>
             <div class="bg-red-600 text-white px-4 py-2 rounded-md">
-                <div class=" test-xs">Error code: (generate a permanent code) which occurred on :( get
+                <div class=" text-xs">Error code: (generate a permanent code) which occurred on :( get
                     date of occurrence ) is blocking your withdrawal of (get total withdrawal) USD every 24 hours of any
                     disbursement attempt.
                     Get a disk space to track withdrawal.</div>
