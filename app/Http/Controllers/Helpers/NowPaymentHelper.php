@@ -71,7 +71,7 @@ class NowPaymentHelper extends Controller
 
 
 
-        array_push($records, $response->json()['data']);
+        array_push($records, ...$response->json()['data']);
 
         // dd($records);
         foreach ($records as $record) {
