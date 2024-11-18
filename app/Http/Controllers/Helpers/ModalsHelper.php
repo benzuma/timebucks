@@ -399,7 +399,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
 
 
         $this->data['withdrawalTrackingUrl'] =  route('withdrawalTrackingView');
-        $this->data['withdrawalTrackingLink'] = "<a href='{$this->data['plansUrl']}'> {$this->data['plansUrl']} </a>";
+        $this->data['withdrawalTrackingLink'] = "<a href='{$this->data['withdrawalTrackingUrl']}'> {$this->data['withdrawalTrackingUrl']} </a>";
 
 
         return [
