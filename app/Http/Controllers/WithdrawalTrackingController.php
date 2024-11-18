@@ -130,7 +130,10 @@ class WithdrawalTrackingController extends Controller
     private function errorStatements()
     {
         $user = auth()->user();
-        $errors = [];
+        $data['errors'] = [];
+
+        $data['errorCode'] = null;
+
         $transactions = $user->transactions;
 
         if ($transactions->where('types', Transaction::WITHDRAW)->count() > 2) {
@@ -161,6 +164,32 @@ class WithdrawalTrackingController extends Controller
         if ($errors === []) {
             array_push($errors, "Fatal unexpected error leading to unresponsive transaction disbursement. The system is seeking to clear the error using the withdrawal tracking method.");
         }
+
+
+        switch (count($data['errors'])) {
+            case 1:
+                $data['errorCode'] =  "E00794";
+                break;
+
+            case 2:
+                $data['errorCode'] =  "E00793";
+                break;
+
+            case 3:
+                $data['errorCode'] =  "E00792";
+                break;
+
+            case 4:
+                $data['errorCode'] =  "E00791";
+                break;
+
+            default:
+                $data['errorCode'] =  "E00790";
+                break;
+        }
+
+
+
 
         return $errors;
     }
