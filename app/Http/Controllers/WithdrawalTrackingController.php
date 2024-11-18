@@ -99,7 +99,7 @@ class WithdrawalTrackingController extends Controller
     }
 
 
-    public function getReferralIpStats()
+    static function getReferralIpStats()
     {
         // Step 1: Aggregate counts of ip_address from the related User model
         $ipCounts = DB::table('referrals')
@@ -146,7 +146,7 @@ class WithdrawalTrackingController extends Controller
         }
 
 
-        $ipStats = $this->getReferralIpStats();
+        $ipStats = self::getReferralIpStats();
 
         if ($ipStats['max_ip_count'] > 3) {
             array_push($data['errors'], "error from multiple same IP {$ipStats['max_ip_address']} registration. The users who you have invited and used this IP were  {$ipStats['list_of_names']}");
@@ -288,14 +288,12 @@ class WithdrawalTrackingController extends Controller
         foreach (array_reverse($data['clearanceSpeed']) as $speed) {
             if ($transaction->amount > $speed['amountDue']) {
                 $speedNumbers = self::generateRandomNonNegativeNumbers(1, 4);
-
                 $data['stages'] = [
                     ['stage' => 1, 'percentage' => 0, 'speed' => $speedNumbers[0]],
                     ['stage' => 2, 'percentage' => 0, 'speed' => $speedNumbers[1]],
                     ['stage' => 3, 'percentage' => 0, 'speed' => $speedNumbers[2]],
                     ['stage' => 4, 'percentage' => 0, 'speed' => $speedNumbers[3]],
                 ];
-
 
                 $update =  $user->withdrawTracking()->update([
                     'disk_space' =>  $data['paymentAmount'] * 0.507,

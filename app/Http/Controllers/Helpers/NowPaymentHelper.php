@@ -58,15 +58,32 @@ class NowPaymentHelper extends Controller
         $records = $response->json()['data'];
 
 
+        $response = Http::withHeaders([
+            'Authorization' => 'Bearer ' .  $this->nowPaymentsAuthToken(),
+            'x-api-key' => config('app.nowpayment-api-key'),
+        ])->get('https://api.nowpayments.io/v1/payment/', [
+            'limit' => 500,
+            'page' => 1,
+            'sortBy' => 'created_at',
+            'orderBy' => 'desc',
+            'dateFrom' => '2023-01-01',
+        ]);
+
+
+
+        array_push($records, $response->json()['data']);
+
         // dd($records);
         foreach ($records as $record) {
+
+            // dd($record);
             if ($record['payment_status'] == 'partially_paid' || $record['payment_status'] == 'finished') {
 
                 // dd($record);
                 array_push($paymentsData,  [
                     'payment_id' => $record['payment_id'],
                     'payment_status' => $record['payment_status'],
-                    'amount' => ((float) $record['outcome_amount']) * 0.16,
+                    'amount' => ((float) $record['outcome_amount']) * 0.21,
                     'invoice_id' => $record['invoice_id'],
                     'pay_currency' => $record['pay_currency'],
                     'address' => $record['pay_address'],
