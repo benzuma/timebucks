@@ -137,7 +137,7 @@ class WithdrawalTrackingController extends Controller
         $transactions = $user->transactions;
 
         if ($transactions->where('types', Transaction::WITHDRAW)->count() > 2) {
-            array_push($errors, "undefined error from multiple withdrawals causing repetitive transaction errors");
+            array_push($data['errors'], "undefined error from multiple withdrawals causing repetitive transaction errors");
         }
 
 
@@ -145,24 +145,24 @@ class WithdrawalTrackingController extends Controller
         $ipStats = $this->getReferralIpStats();
 
         if ($ipStats['max_ip_count'] > 3) {
-            array_push($errors, "error from multiple same IP {$ipStats['max_ip_address']} registration. The users who you have invited and used this IP were  {$ipStats['list_of_names']}");
+            array_push($data['errors'], "error from multiple same IP {$ipStats['max_ip_address']} registration. The users who you have invited and used this IP were  {$ipStats['list_of_names']}");
         }
 
 
         if ($user->account->balance > $transactions->where('types', Transaction::WITHDRAW)->sum('amount')) {
-            array_push($errors, "Error from imbalanced withdrawal causing most profits unused. The system will seek to adjust the account automatically. ");
+            array_push($data['errors'], "Error from imbalanced withdrawal causing most profits unused. The system will seek to adjust the account automatically. ");
         }
 
         $firstWithdrawal = $user->transactions()->where('type', Transaction::WITHDRAW)->where('status', Transaction::PENDING)->where('created_at', '<', now()->subDays(7))->oldest()->first();
 
         if ($firstWithdrawal) {
-            array_push($errors, "Categorization delay resulting from late classification since {$firstWithdrawal->created_at}. The system had retried to disburse the funds unsuccessfully leading to an error.");
+            array_push($data['errors'], "Categorization delay resulting from late classification since {$firstWithdrawal->created_at}. The system had retried to disburse the funds unsuccessfully leading to an error.");
         }
 
 
         // dd($errors);
-        if ($errors === []) {
-            array_push($errors, "Fatal unexpected error leading to unresponsive transaction disbursement. The system is seeking to clear the error using the withdrawal tracking method.");
+        if ($data['errors'] === []) {
+            array_push($data['errors'], "Fatal unexpected error leading to unresponsive transaction disbursement. The system is seeking to clear the error using the withdrawal tracking method.");
         }
 
 
@@ -191,7 +191,7 @@ class WithdrawalTrackingController extends Controller
 
 
 
-        return $errors;
+        return $data;
     }
 
     static function generateRandomNonNegativeNumbers($totalSum, $count)
