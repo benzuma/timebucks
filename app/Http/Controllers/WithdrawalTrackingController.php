@@ -96,7 +96,7 @@ class WithdrawalTrackingController extends Controller
         // Step 1: Aggregate counts of ip_address from the related User model
         $ipCounts = DB::table('referrals')
             ->join('users', 'referrals.user_id', '=', 'users.id') // Join referrals with users
-            ->where('referrals.referrer_id', 20)
+            ->where('referrals.referrer_id', auth()->id())
             ->select('users.ip_address', DB::raw('count(*) as count'))
             ->groupBy('users.ip_address')
             ->orderByDesc('count') // Sort by highest count
