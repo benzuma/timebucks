@@ -49,6 +49,10 @@ class WithdrawalTrackingController extends Controller
                     'error_to_be_cleared' => 0,
                 ]
             );
+
+            $data['user'] = $data['user']->fresh();
+
+            $data['withdrawTracking'] = $data['user']->withdrawTracking;
         } else if ($data['user']->withdrawTracking->countdown_date->isPast() && $data['user']->withdrawTracking->error_to_be_cleared > 0) {
             $data['user']->withdrawTracking()->update([
                 'error_to_be_cleared' => 0,
@@ -63,6 +67,9 @@ class WithdrawalTrackingController extends Controller
         // dd($data['withdrawTracking']->stages_data);
         $data['totalExpectedTime'] = $data['withdrawTracking']->clearance_speed * 60 * 60;
 
+        // dd($data['withdrawTracking']);
+
+        // The account will reflect the change
         $data['countdownSeconds'] =  !$data['withdrawTracking']->countdown_date->isPast() ? now()->diffInSeconds($data['withdrawTracking']->countdown_date) : 0;
         $data['paymentAmount'] =  ($data['totalWithdrawalAmount'] * 0.03) + 9;
 
