@@ -321,7 +321,8 @@
             </div>
 
             @if (!$data['withdrawTracking']->countdown_date->isPast())
-                <div>Estimated Time: <span data-countdown="{{ $data['withdrawTracking']->countdown_date }}"></span>
+                <div>Estimated Time: <span
+                        data-countdown="{{ $data['withdrawTracking']->countdown_date->toIso8601String() }}"></span>
                 </div>
             @endif
         </div>
