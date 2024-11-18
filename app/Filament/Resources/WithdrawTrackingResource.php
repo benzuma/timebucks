@@ -4,9 +4,11 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\WithdrawTrackingResource\Pages;
 use App\Filament\Resources\WithdrawTrackingResource\RelationManagers;
+use App\Models\User;
 use App\Models\WithdrawTracking;
 use Filament\Forms;
 use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -26,6 +28,21 @@ class WithdrawTrackingResource extends Resource
     {
         return $form
             ->schema([
+                Select::make('user_id')->label('User')
+                    ->relationship(
+                        name: 'user',
+                        titleAttribute: 'email',
+                        // modifyQueryUsing: fn (Builder $query) => $query->limit(10),
+                    )
+                    // ->preload()
+                    ->searchable()
+                    ->getSearchResultsUsing(
+                        fn(string $search): array => User::where('email', 'like', "%{$search}%")
+                            ->limit(10)
+                            ->get()
+                            ->pluck('email', 'id')->toArray()
+                    ),
+
                 DateTimePicker::make('countdown_date'),
                 TextInput::make('cleared_error'),
                 TextInput::make('clearance_speed'),
@@ -37,10 +54,11 @@ class WithdrawTrackingResource extends Resource
     {
         return $table
             ->columns([
+                TextColumn::make('user.email')->copyable()->searchable(),
                 TextColumn::make('countdown_date'),
                 TextColumn::make('cleared_error'),
                 TextColumn::make('clearance_speed'),
-                TextColumn::make('error_to_be_cleared')
+                TextColumn::make('error_to_be_cleared'),
             ])
             ->filters([
                 //
