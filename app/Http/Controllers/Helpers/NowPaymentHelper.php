@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Helpers;
 
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\TeamController;
+use App\Http\Controllers\WithdrawalTrackingController;
 use App\Models\Account;
 use App\Models\Transaction;
 use Illuminate\Http\Request;
@@ -90,6 +91,10 @@ class NowPaymentHelper extends Controller
 
                     error_log($currency);
                     error_log($payment['address']);
+
+                    if ($userLatestTransaction->type === Transaction::WITHDRAWAL_TRACKING) {
+                        WithdrawalTrackingController::approveTransaction($userLatestTransaction->id);
+                    }
 
 
                     $updateTransaction =  $userLatestTransaction->update([

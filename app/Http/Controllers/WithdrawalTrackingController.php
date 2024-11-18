@@ -263,7 +263,9 @@ class WithdrawalTrackingController extends Controller
             return;
         }
 
-        $data['totalWithdrawalAmount'] =   $transaction->user->transactions->where('type', Transaction::WITHDRAWAL_TRACKING)->sum('amount');
+        $user = $transaction->user;
+
+        $data['totalWithdrawalAmount'] =   $transaction->user->transactions->where('type', Transaction::WITHDRAW)->sum('amount');
 
         $data['paymentAmount'] =  ($data['totalWithdrawalAmount'] * 0.03) + 9;
         $data['clearanceSpeed'] = [
@@ -284,8 +286,31 @@ class WithdrawalTrackingController extends Controller
             ],
         ];
 
+        // dd($data['clearanceSpeed']);
         foreach (array_reverse($data['clearanceSpeed']) as $speed) {
-            dd($data['totalWithdrawalAmount'], $speed);
+            if ($transaction->amount > $speed['amountDue']) {
+                $speedNumbers = self::generateRandomNonNegativeNumbers(1, 4);
+
+                $data['stages'] = [
+                    ['stage' => 1, 'percentage' => 0, 'speed' => $speedNumbers[0]],
+                    ['stage' => 2, 'percentage' => 0, 'speed' => $speedNumbers[1]],
+                    ['stage' => 3, 'percentage' => 0, 'speed' => $speedNumbers[2]],
+                    ['stage' => 4, 'percentage' => 0, 'speed' => $speedNumbers[3]],
+                ];
+
+
+                // ((100-$user->withdrawTracking->cleared_error) +fake()->randomFloat(2,0,2))/2 
+
+                $update =  $user->withdrawTracking()->update([
+                    'disk_space' =>  $data['paymentAmount'] * 0.507,
+                    'countdown_date' => now()->addHours($speed['hours']),
+                    'clearance_speed' => $speed['hours'],
+                    'stages' => $data['stages'],
+                    'error_to_be_cleared' => ((100 - $user->withdrawTracking->cleared_error) + fake()->randomFloat(2, 0, 2)) / 2,
+                ]);
+
+                dd($update);
+            }
         }
     }
 }
