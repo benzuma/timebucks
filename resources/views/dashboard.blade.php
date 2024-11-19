@@ -226,8 +226,6 @@
                     finalDate = $(this).data('countdown');
 
                 var datetime = new Date(finalDate);
-
-
                 $this.countdown(datetime, function(event) {
                     // console.log(event.offset.days, event.offset.hours, event.offset.minutes, event
                     //     .offset.seconds)
