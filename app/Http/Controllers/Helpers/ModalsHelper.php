@@ -376,7 +376,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
                     'color' => "red"
                 ]
             ],
-            'modal' => $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now()) < 60 * 24 * 2,
+            'modal' => $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now()) < 60 * 24,
             'colors' => [
                 'border' => '#fcd703',
                 'text' => '#fcba03',
@@ -410,7 +410,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
                     'color' => "red"
                 ]
             ],
-            'modal' => $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now()) > 60 * 24 * 2,
+            'modal' => $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now()) > 60 * 24,
             'colors' => [
                 'border' => '#fcd703',
                 'text' => '#fcba03',
