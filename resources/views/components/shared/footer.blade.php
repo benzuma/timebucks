@@ -256,7 +256,7 @@
                             brand</span>
                     </div>
                 </div>
-                <div class="SiteFooter-trustpilot js-trustpilotFooterWrapper">
+                {{-- <div class="SiteFooter-trustpilot js-trustpilotFooterWrapper">
                     <!-- TrustBox widget - Micro Combo -->
                     <div class="trustpilot-widget" data-locale="en-US" data-template-id="5419b6ffb0d04a076446a9af"
                         data-businessunit-id="491dfc3a000064000503e94a" data-style-height="40px"
@@ -265,7 +265,7 @@
                             rel="noopener noreferrer">Visit {{ config('app.name') }} Trustpilot page</a>
                     </div>
                     <!-- End TrustBox widget -->
-                </div>
+                </div> --}}
             </div>
         </div>
     </footer>
