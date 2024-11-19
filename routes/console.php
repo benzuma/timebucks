@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Cache;
 
 Artisan::command('approve-payments', function () {
     (new NowPaymentHelper())->confirmNowPaymentDeposit();
-})->purpose('Approve crypto payments')->everyMinute();
+})->purpose('Approve crypto payments')->everyTenMinutes();
 
 Artisan::command('app:telegram-withdrawal', function () {
     dispatch(function () {
