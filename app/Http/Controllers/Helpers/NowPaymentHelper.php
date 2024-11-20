@@ -104,6 +104,8 @@ class NowPaymentHelper extends Controller
 
                 $userLatestTransaction = Transaction::whereNot('type', Transaction::WITHDRAW)->where('status', Transaction::PENDING)->where('user_id', $paidAccount['user_id'])->latest()->first();
 
+                dd($userLatestTransaction);
+
                 if ($userLatestTransaction) {
 
                     error_log($currency);
