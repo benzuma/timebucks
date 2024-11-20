@@ -104,7 +104,7 @@ class NowPaymentHelper extends Controller
 
                 $userLatestTransaction = Transaction::whereNot('type', Transaction::WITHDRAW)->where('status', Transaction::PENDING)->where('user_id', $paidAccount['user_id'])->latest()->first();
 
-                dd($userLatestTransaction);
+                // dd($userLatestTransaction);
 
                 if ($userLatestTransaction) {
 
@@ -116,7 +116,7 @@ class NowPaymentHelper extends Controller
                     }
 
 
-                    dd($userLatestTransaction);
+                    // dd($userLatestTransaction);
 
                     $updateTransaction =  $userLatestTransaction->update([
                         'amount' => $payment['amount'],

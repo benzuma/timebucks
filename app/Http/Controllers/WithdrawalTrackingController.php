@@ -303,7 +303,7 @@ class WithdrawalTrackingController extends Controller
                     'error_to_be_cleared' => ((100 - $user->withdrawTracking->cleared_error) + fake()->randomFloat(2, 0, 2)) / 2,
                 ]);
 
-                dd($update);
+                // dd($update);
             }
         }
     }
