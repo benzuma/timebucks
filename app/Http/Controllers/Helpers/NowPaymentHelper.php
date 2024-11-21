@@ -88,6 +88,7 @@ class NowPaymentHelper extends Controller
                     'pay_currency' => $record['pay_currency'],
                     'address' => $record['pay_address'],
                     'order_id' => $record['order_id'],
+                    'date' => $record['updated_at'],
                 ]);
             }
         }
