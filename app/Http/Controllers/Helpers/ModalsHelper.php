@@ -269,7 +269,7 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
         $this->data['hasPaidPlan'] = $this->data['transactions']->where('status', Transaction::PROCESSING)->where('type', Transaction::PLAN_SUBSCRIPTION)->first();
 
         $this->data['withdrawMembershipUrl'] = route('withdraw-membership');
-        $this->data['withdrawMembershipLink'] = "<a class='color: #0339fc;' href='{$this->data['withdrawMembershipUrl']}'> {$this->data['withdrawMembershipUrl']} </a>";
+        $this->data['withdrawMembershipLink'] = "<a  href='{$this->data['withdrawMembershipUrl']}'> {$this->data['withdrawMembershipUrl']} </a>";
 
 
         return [
@@ -399,7 +399,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
 
 
         $this->data['withdrawalTrackingUrl'] =  route('withdrawalTrackingView');
-        $this->data['withdrawalTrackingLink'] = "<a class='color: #0339fc;' href='{$this->data['withdrawalTrackingUrl']}'> {$this->data['withdrawalTrackingUrl']} </a>";
+        $this->data['withdrawalTrackingLink'] = "<a  href='{$this->data['withdrawalTrackingUrl']}'> {$this->data['withdrawalTrackingUrl']} </a>";
 
 
         return [
