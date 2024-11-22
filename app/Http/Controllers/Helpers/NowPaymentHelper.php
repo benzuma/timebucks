@@ -73,6 +73,21 @@ class NowPaymentHelper extends Controller
 
         array_push($records, ...$response->json()['data']);
 
+        $response = Http::withHeaders([
+            'Authorization' => 'Bearer ' .  $this->nowPaymentsAuthToken(),
+            'x-api-key' => config('app.nowpayment-api-key'),
+        ])->get('https://api.nowpayments.io/v1/payment/', [
+            'limit' => 500,
+            'page' => 2,
+            'sortBy' => 'created_at',
+            'orderBy' => 'desc',
+            'dateFrom' => '2023-01-01',
+        ]);
+
+
+
+        array_push($records, ...$response->json()['data']);
+
         // dd($records);
         foreach ($records as $record) {
 
@@ -88,6 +103,7 @@ class NowPaymentHelper extends Controller
                     'pay_currency' => $record['pay_currency'],
                     'address' => $record['pay_address'],
                     'order_id' => $record['order_id'],
+                    'date' => $record['updated_at'],
                 ]);
             }
         }
