@@ -68,7 +68,7 @@ Artisan::command('app:send-telegram-message', function () {
             TelegramHelper::sendMessage($announcement['content']);
         }
     })->delay(fake()->numberBetween(120, 1200));
-})->everyThirtyMinutes();
+})->hourly();
 
 
 
