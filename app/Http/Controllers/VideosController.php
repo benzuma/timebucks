@@ -36,6 +36,7 @@ class VideosController extends Controller
 
 
     private $data;
+
     public function watchTime(Request $request)
     {
 
@@ -144,7 +145,7 @@ class VideosController extends Controller
         ]);
 
 
-        dd($fakeComment);
+        // dd($fakeComment);
 
         // $country = $usersCollection->firstWhere('flag', $);
     }
