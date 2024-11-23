@@ -193,7 +193,8 @@ class VideosController extends Controller
 
         $fakeComment =  FakeComment::create([
             'name' => $firstname,
-            'content' => $selectedComment
+            'content' => $selectedComment,
+            'video_id' => Video::inRandomOrder()->first()->id,
         ]);
 
 
