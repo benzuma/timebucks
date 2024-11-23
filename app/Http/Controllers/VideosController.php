@@ -28,8 +28,14 @@ class VideosController extends Controller
 
         $data['comments'] = Comment::where('video_id', $data['video']['id'])->where(function ($query) {
             $query->where('active', true)->orWhere('user_id', auth()->id());
-        })->with('user')->latest()->get();
+        })->with('user')->latest()->get()->map(function ($item) {
+            $data['name'] =  explode(' ', $item->user->name)[0];
+            $data['content'] = $item->content;
+            return $data;
+        });
 
+
+        dd($data['comments']);
         $data['watchTime'] = (int) auth()->user()->account->watch_time;
         return view('pages.watch-video', compact('data'));
     }
