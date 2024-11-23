@@ -54,7 +54,7 @@
                                     <div class="    w-full rounded-md p-2">
                                         <div class=" inline-flex items-center gap-x-2">
                                             <div class=" font-semibold text-gray-900 first-letter:uppercase"
-                                                x-text="comment.user.name">
+                                                x-text="comment.name">
                                             </div>
                                             <div class=" text-sm" x-text="comment.date">
                                             </div>

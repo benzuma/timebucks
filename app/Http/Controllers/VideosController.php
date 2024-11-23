@@ -48,8 +48,8 @@ class VideosController extends Controller
         $data['comments'] = collect($data['comments'])
             ->push(...$data['fakeComments']) // Add the fake comment
             ->sortByDesc('created_at') // Sort by created_at (latest first)
-            ->values() // Reindex collection
-            ->toArray();
+            ->values(); // Reindex collection
+        // ->toArray();
 
 
 
@@ -120,13 +120,18 @@ class VideosController extends Controller
         ]);
         // sleep(5);
 
-        $video =  Video::where('code', $request->video)->firstOrFail()->comments()->create([
+        $video =  Video::where('code', $request->video)->firstOrFail();
+
+
+
+        $video->comments()->create([
             'content' => $request->content,
             'user_id' => auth()->id()
         ]);
 
+        // return $video->fakeComments;
 
-        $data['fakeComments'] = $data['video']->fakeComments->map(function ($item) {
+        $data['fakeComments'] = $video->fakeComments->map(function ($item) {
             return [
                 'name' => $item->name,
                 'content' => $item->content,

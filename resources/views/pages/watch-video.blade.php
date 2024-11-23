@@ -223,7 +223,7 @@
                             `${String(days).padStart(2, '0')}D ${String(hours).padStart(2, '0')}H ${String(minutes).padStart(2, '0')}M ${String(seconds).padStart(2, '0')}S`;
 
 
-                        console.log(this.watchTime)
+                        // console.log(this.watchTime)
                         this.interval = setTimeout(() => {
                             this.startTimer();
                         }, 1000);
