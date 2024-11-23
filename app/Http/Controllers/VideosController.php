@@ -26,16 +26,34 @@ class VideosController extends Controller
             return $item;
         });
 
+        $data['fakeComments'] = $data['video']->fakeComments->map(function ($item) {
+            return [
+                'name' => $item->name,
+                'content' => $item->content,
+                'created_at' => $item->created_at
+            ];
+        });
+
         $data['comments'] = Comment::where('video_id', $data['video']['id'])->where(function ($query) {
             $query->where('active', true)->orWhere('user_id', auth()->id());
         })->with('user')->latest()->get()->map(function ($item) {
             $data['name'] =  explode(' ', $item->user->name)[0];
             $data['content'] = $item->content;
+            $data['real'] = true;
+            $data['created_at'] = $item->created_at;
             return $data;
         });
 
 
-        dd($data['comments']);
+        $data['comments'] = collect($data['comments'])
+            ->push(...$data['fakeComments']) // Add the fake comment
+            ->sortByDesc('created_at') // Sort by created_at (latest first)
+            ->values() // Reindex collection
+            ->toArray();
+
+
+
+        // dd($data['comments']);
         $data['watchTime'] = (int) auth()->user()->account->watch_time;
         return view('pages.watch-video', compact('data'));
     }
@@ -108,12 +126,35 @@ class VideosController extends Controller
         ]);
 
 
-        $video = Video::where('code', $request->video)->firstOrFail();
-        return   $video->comments()->where(function ($query) {
-            return $query->where('active', true)->orWhere('user_id', auth()->id());
-        })->with('user')->latest()->get();
+        $data['fakeComments'] = $data['video']->fakeComments->map(function ($item) {
+            return [
+                'name' => $item->name,
+                'content' => $item->content,
+                'created_at' => $item->created_at
+            ];
+        });
 
-        return true;
+        $video = Video::where('code', $request->video)->firstOrFail();
+        $data['realComments'] =  $video->comments()->where(function ($query) {
+            return $query->where('active', true)->orWhere('user_id', auth()->id());
+        })->with('user')->latest()->get()->map(function ($item) {
+            $data['name'] =  explode(' ', $item->user->name)[0];
+            $data['content'] = $item->content;
+            $data['real'] = true;
+            $data['created_at'] = $item->created_at;
+            return $data;
+        });
+
+
+        return collect($data['realComments'])
+            ->push(...$data['fakeComments']) // Add the fake comment
+            ->sortByDesc('created_at') // Sort by created_at (latest first)
+            ->values() // Reindex collection
+            ->toArray();
+
+
+
+        // return true;
     }
 
 
