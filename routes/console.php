@@ -74,6 +74,6 @@ Artisan::command('app:send-telegram-message', function () {
 
 
 
-Artisan::command('test', function () {
+Artisan::command('app:fake-comment', function () {
     VideosController::addFakeComment();
-});
+})->everyThreeMinutes();
