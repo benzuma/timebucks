@@ -6,6 +6,7 @@ use App\Jobs\WatchTimeJob;
 use App\Models\Account;
 use App\Models\Category;
 use App\Models\Comment;
+use App\Models\FakeComment;
 use App\Models\Referral;
 use App\Models\User;
 use App\Models\Video;
@@ -99,6 +100,7 @@ class VideosController extends Controller
             'user_id' => auth()->id()
         ]);
 
+
         $video = Video::where('code', $request->video)->firstOrFail();
         return   $video->comments()->where(function ($query) {
             return $query->where('active', true)->orWhere('user_id', auth()->id());
@@ -109,5 +111,41 @@ class VideosController extends Controller
 
 
 
-    // public static function
+    public static function addFakeComment()
+    {
+
+        $commentsJsonFilePath = storage_path('fake_video_comments.json');
+        $commentsJsonData = file_get_contents($commentsJsonFilePath);
+        $decodedCommentsData = json_decode($commentsJsonData, true);
+        $commentsCollection = collect($decodedCommentsData);
+
+
+        $usersJsonFilePath = storage_path('random_users.json');
+        $usersJsonData = file_get_contents($usersJsonFilePath);
+        $decodedUserData = json_decode($usersJsonData, true);
+        $usersCollection = collect($decodedUserData);
+
+
+
+        $selectedCommentsGroup = $commentsCollection->random();
+
+        $randomFlag = fake()->randomElement($selectedCommentsGroup['flags']);
+
+
+        $selectedComment = fake()->randomElement($selectedCommentsGroup['comments']);
+        // dd($selectedCommentsGroup);
+
+
+        $firstname = explode(' ', fake()->randomElement($usersCollection->firstWhere('flag', $randomFlag)['names']))[0];
+
+        $fakeComment =  FakeComment::create([
+            'name' => $firstname,
+            'content' => $selectedComment
+        ]);
+
+
+        dd($fakeComment);
+
+        // $country = $usersCollection->firstWhere('flag', $);
+    }
 }

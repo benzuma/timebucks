@@ -94,8 +94,6 @@ Watch to earn now {$transaction->data['videoLink']}
 
 
         $firstname  =  explode(' ', collect($country['names'])->random())[0];
-        $lastNameWords = explode(' ', collect($country['names'])->random());
-        $lastName  = end($lastNameWords);
 
         return $firstname;
     }

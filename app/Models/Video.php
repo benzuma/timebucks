@@ -25,4 +25,9 @@ class Video extends Model
     {
         return $this->hasMany(Comment::class);
     }
+
+    public function fakeComments()
+    {
+        return $this->hasMany(FakeComment::class);
+    }
 }
