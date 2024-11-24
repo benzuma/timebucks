@@ -30,7 +30,9 @@ class VideosController extends Controller
             return [
                 'name' => $item->name,
                 'content' => $item->content,
-                'created_at' => $item->created_at
+                'created_at' => $item->created_at,
+                'date' => $item->date,
+
             ];
         });
 
@@ -40,6 +42,7 @@ class VideosController extends Controller
             $data['name'] =  explode(' ', $item->user->name)[0];
             $data['content'] = $item->content;
             $data['real'] = true;
+            $data['date'] = $item->date;
             $data['created_at'] = $item->created_at;
             return $data;
         });
