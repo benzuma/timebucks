@@ -1,5 +1,5 @@
 @component('layouts.app')
-    <div class="  py-8 mt-20 px-4  grid lg:px-40  md:grid-cols-12  bg-[#1d1927] gap-6 grid-cols-1 w-full"
+    <div class="  py-8 mt-20 px-4  grid lg:px-40  md:grid-cols-12 gap-6  bg-[#1d1927]  grid-cols-1 w-full"
         x-data="watchPage" x-init="startPlayer();
         submitWatchTime();
         
@@ -10,7 +10,7 @@
         })">
         <!-- Video Section -->
         <div class="md:col-span-8  rounded-lg overflow-hidden">
-            <div class="relative w-full h-96">
+            <div class="relative w-full h-fit md:h-96 ">
                 <!-- Placeholder for the video -->
                 {{-- <img class="w-full h-full object-cover"
                     src="https://image-prod.iol.co.za/16x9/800/?source=https://iol-prod.appspot.com/image/32b6f5b1cc2f2055408b4f90231c500b5496ae60/2000&operation=CROP&offset=0x0&resize=2000x1125"
@@ -24,18 +24,6 @@
                 </div> --}}
             </div>
 
-            <!-- Footer Buttons Section -->
-            {{-- <div class="bg-gray-700 flex justify-between items-center px-6 py-4">
-                    <button class="text-white bg-gray-800 hover:bg-gray-700 py-2 px-6 rounded-lg">VIEW VIDEO DETAILS
-                        <span class="ml-2">▼</span></button>
-                    <div class="flex space-x-4">
-                        <button class="text-white bg-gray-800 hover:bg-gray-700 py-2 px-6 rounded-lg">ADD TO
-                            COLLECTION</button>
-                        <button class="text-white bg-gray-800 hover:bg-gray-700 py-2 px-6 rounded-lg">DOWNLOAD
-                            PREVIEW</button>
-                        <button class="text-white bg-gray-800 hover:bg-gray-700 py-2 px-6 rounded-lg">SHARE</button>
-                    </div>
-                </div> --}}
         </div>
 
         <div class=" text-white mx-auto   md:col-span-4    rounded-lg">
