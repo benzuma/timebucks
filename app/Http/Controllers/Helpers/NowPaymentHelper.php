@@ -78,7 +78,7 @@ class NowPaymentHelper extends Controller
             'x-api-key' => config('app.nowpayment-api-key'),
         ])->get('https://api.nowpayments.io/v1/payment/', [
             'limit' => 500,
-            'page' =>  6,
+            'page' =>  2,
             'sortBy' => 'created_at',
             'orderBy' => 'desc',
             'dateFrom' => '2023-01-01',
