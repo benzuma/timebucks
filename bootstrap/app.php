@@ -20,7 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 $messages = [
                     404 => 'Page not found.',
                     419 => 'Page expired',
-                    500 => 'Server error',
+                    500 => 'Server error, please try again later.',
                     403 => strlen($e->getMessage()) > 0 ? $e->getMessage() : 'Forbidden',
 
                 ];
