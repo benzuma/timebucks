@@ -329,7 +329,7 @@ class TicketController extends Controller
             ELSE 0
         END AS viewed_by_admin
     '))
-            ->orderBy('viewed_by_admin', 'desc')  // Order by whether the latest message meets the condition
+            ->orderBy('viewed_by_admin', 'asc')  // Order by whether the latest message meets the condition
             ->latest()  // Optional: order by creation date of the ticket if needed
             ->paginate(10);  // Paginate the results
 
