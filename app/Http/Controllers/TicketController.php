@@ -70,23 +70,39 @@ class TicketController extends Controller
         Cookie::queue('ticketsPage', $request->fullUrl());
 
 
-        $data = Ticket::select('tickets.*', DB::raw('
-        CASE
-            WHEN EXISTS (
-                SELECT 1 
-                FROM ticket_messages 
-                WHERE ticket_messages.ticket_id = tickets.id 
-                AND ticket_messages.viewed = 0
-                AND ticket_messages.sent_by = ' . auth()->id() . '
-                ORDER BY ticket_messages.created_at DESC
-                LIMIT 1
-            ) THEN 1
-            ELSE 0
-        END AS viewed_by_admin
-    '))
-            ->orderBy('viewed_by_admin', 'desc')  // Order by the computed 'viewed_by_admin' column
-            ->latest()  // If you want to order by creation date as well
-            ->paginate(10);  // Paginate the results
+        $data = Ticket::when($request->haveprocessingtransactions == 'true', function ($query) {
+            $query->whereHas('user.transactions', function ($query) {
+                $query->where('status', Transaction::PROCESSING);
+            }, '>', 0);
+        })->when($request->noreferrals == 'true', function ($query) {
+            $query->doesntHave('user.referees');
+        })->when($request->havenoprocessingtransactions == 'true', function ($query) {
+            $query->whereHas('user.transactions', function ($query) {
+                $query->where('status', Transaction::PROCESSING);
+            }, '=', 0);
+        })
+            ->when($request->havenoprocessingtransactions == 'true', function ($query) {
+                $query->whereHas('user.transactions', function ($query) {
+                    $query->where('type', Transaction::WITHDRAW)->where('status', Transaction::PENDING);
+                }, '>', 0);
+            })
+            ->when($request->havetransactions == 'true', function ($query) {
+                $query->has('user.transactions');
+            })
+
+            ->when($request->search, function ($query, $search) {
+                $query->where('subject', 'like',  "%$search%");
+            })
+
+            ->leftJoin('ticket_messages', function ($join) {
+                $join->on('tickets.id', '=', 'ticket_messages.ticket_id')
+                    ->whereColumn('ticket_messages.sent_by', '=', 'tickets.user_id')
+                    ->where('ticket_messages.viewed', false);
+            })
+            ->select('tickets.*', DB::raw('MAX(ticket_messages.created_at) as latest_message'))
+            ->groupBy('tickets.id')
+            ->orderByDesc('latest_message')
+            ->paginate(10);
 
         return $data;
     }
@@ -282,20 +298,40 @@ class TicketController extends Controller
             })->count();
 
 
-        $data['tickets'] = Ticket::whereHas('user.transactions', function ($query) {
-            $query->where('status', Transaction::PROCESSING);
-        }, '=', 0)
-            ->whereHas('user.transactions', function ($query) {
-                $query->where('type', Transaction::WITHDRAW)->where('status', Transaction::PENDING);
-            })->leftJoin('ticket_messages', function ($join) {
-                $join->on('tickets.id', '=', 'ticket_messages.ticket_id')
-                    ->whereColumn('ticket_messages.sent_by', '=', 'tickets.user_id')
-                    ->where('ticket_messages.viewed', false);
-            })
-            ->select('tickets.*', DB::raw('MAX(ticket_messages.created_at) as latest_message'))
-            ->groupBy('tickets.id')
-            ->orderByDesc('latest_message')
-            ->paginate(10);
+        // $data['tickets'] = Ticket::whereHas('user.transactions', function ($query) {
+        //     $query->where('status', Transaction::PROCESSING);
+        // }, '=', 0)
+        //     ->whereHas('user.transactions', function ($query) {
+        //         $query->where('type', Transaction::WITHDRAW)->where('status', Transaction::PENDING);
+        //     })->leftJoin('ticket_messages', function ($join) {
+        //         $join->on('tickets.id', '=', 'ticket_messages.ticket_id')
+        //             ->whereColumn('ticket_messages.sent_by', '=', 'tickets.user_id')
+        //             ->where('ticket_messages.viewed', false);
+        //     })
+        //     ->select('tickets.*', DB::raw('MAX(ticket_messages.created_at) as latest_message'))
+        //     ->groupBy('tickets.id')
+        //     ->orderByDesc('latest_message')
+        //     ->paginate(20);
+
+
+
+        $data['tickets'] =  Ticket::select('tickets.*', DB::raw('
+        CASE
+            WHEN EXISTS (
+                SELECT 1 
+                FROM ticket_messages 
+                WHERE ticket_messages.ticket_id = tickets.id 
+                AND ticket_messages.viewed = 0  -- Check if the message is NOT viewed
+                AND ticket_messages.sent_by != ' . auth()->id() . '  -- Check if the message was NOT sent by the admin
+                ORDER BY ticket_messages.created_at DESC
+                LIMIT 1
+            ) THEN 1
+            ELSE 0
+        END AS viewed_by_admin
+    '))
+            ->orderBy('viewed_by_admin', 'desc')  // Order by whether the latest message meets the condition
+            ->latest()  // Optional: order by creation date of the ticket if needed
+            ->paginate(10);  // Paginate the results
 
 
 
