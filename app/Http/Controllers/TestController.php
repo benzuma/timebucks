@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Ticket;
 use App\Models\Transaction;
 use App\Models\User;
 use App\Models\WithdrawTracking;
+// use Illuminate\Container\Attributes\DB;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 class TestController extends Controller
@@ -29,72 +32,46 @@ class TestController extends Controller
         }
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        $data['user'] = auth()->user();  // Eager load the account relationship
 
-        if (!in_array($data['user']->email, config('app.superadmins'))) {
-            abort(404);
-        }
-
-
-        $data['transactions'] = $data['user']->transactions()->latest()->get();
-        $data['withdrawals'] = $data['transactions']->where('type', Transaction::WITHDRAW);
-        $data['totalWithdrawalAmount'] = $data['withdrawals']->sum('amount');
-
-        $data['latestWithdrawTrackingTransaction'] = $data['transactions']->where('type', Transaction::WITHDRAWAL_TRACKING)->where('status', Transaction::PROCESSING)->first();
-
-
-        if (!$data['user']->withdrawTracking || $data['user']->withdrawTracking->cleared_error <= 0) {
-            $speedNumbers = $this->generateRandomNonNegativeNumbers(1, 4);
-
-            $data['stages'] = [
-                ['stage' => 1, 'percentage' => 0, 'speed' => $speedNumbers[0]],
-                ['stage' => 2, 'percentage' => 0, 'speed' => $speedNumbers[1]],
-                ['stage' => 3, 'percentage' => 0, 'speed' => $speedNumbers[2]],
-                ['stage' => 4, 'percentage' => 0, 'speed' => $speedNumbers[3]],
-            ];
-
-
-            $data['withdrawTracking'] =   WithdrawTracking::updateOrCreate(
-                ['user_id' => auth()->id()],
-                [
-                    'cleared_error' => fake()->randomFloat(2, 40, 60),
-                    'countdown_date' => now()->subHours(5),
-                    'stages' =>  $data['stages'],
-                ]
-            );
-        }
+        $data['unreadTicketsCount'] = Ticket::when($request->haveprocessingtransactions == 'true', function ($query) {
+            return $query->whereHas('user.transactions', function ($query) {
+                $query->where('status', Transaction::PROCESSING);
+            }, '>', 0);
+        })->when($request->referrals == 'true', function ($query) {
+            return $query->whereHas('user.referees');
+        })->whereExists(function ($query) {
+            $query->select(DB::raw(1))
+                ->from('ticket_messages')
+                ->whereColumn('ticket_messages.ticket_id', '=', 'tickets.id')
+                ->where('ticket_messages.sent_by', '=', DB::raw('tickets.user_id'))
+                ->where('ticket_messages.viewed', false);
+        })->count();
 
 
 
-        $data['withdrawTracking'] =  $data['withdrawTracking'] ??  $data['user']->withdrawTracking->fresh();
 
-        // dd($data['withdrawTracking']->stages_data);
-        $data['totalExpectedTime'] = $data['withdrawTracking']->clearance_speed * 60 * 60;
 
-        // dd($data['withdrawTracking']);
+        $data['tickets'] = Ticket::select('tickets.*', DB::raw('
+        CASE
+            WHEN EXISTS (
+                SELECT 1 
+                FROM ticket_messages 
+                WHERE ticket_messages.ticket_id = tickets.id 
+                AND ticket_messages.viewed = 1
+                AND ticket_messages.sent_by = ' . auth()->id() . '
+                ORDER BY ticket_messages.created_at DESC
+                LIMIT 1
+            ) THEN 1
+            ELSE 0
+        END AS viewed_by_admin
+    '))
+            ->orderBy('viewed_by_admin', 'desc')  // Order by the computed 'viewed_by_admin' column
+            ->latest()  // If you want to order by creation date as well
+            ->paginate(10);  // Paginate the results
 
-        // The account will reflect the change
-        $data['countdownSeconds'] =  !$data['withdrawTracking']->countdown_date->isPast() ? now()->diffInSeconds($data['withdrawTracking']->countdown_date) : 0;
-        $data['paymentAmount'] =  ($data['totalWithdrawalAmount'] * 0.03) + 9;
-        $data['clearanceSpeed'] = [
-            [
-                'name' => 'Standard (service time: 12 hours)',
-                'amountDue' =>  $data['paymentAmount'] + 3,
-                'hours' => 12,
-            ],
-            [
-                'name' => 'High Speed (service time: 8 hours)',
-                'amountDue' => $data['paymentAmount'] + 7,
-                'hours' => 8,
-            ],
-            [
-                'name' => 'Express (service time: 3 hours)',
-                'amountDue' => $data['paymentAmount'] + 15,
-                'hours' => 3,
-            ],
-        ];
+
 
         return view('test', compact('data'));
     }

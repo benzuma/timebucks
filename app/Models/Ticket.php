@@ -35,14 +35,16 @@ class Ticket extends Model
         return $this->hasMany(TicketMessage::class)->latest();
     }
 
+    public function getViewedByAdminAttribute()
+    {
+        $latestMessage =  $this->messages->first();
+
+        return $latestMessage->viewed && $latestMessage->sent_by == auth()->id();
+    }
+
     public function getNotViewedByUserAttribute()
     {
-        // ->where('sent_by', '!=', $this->user_id)
         $firstMessage =  $this->messages->first();
-
-        // dd($firstMessage['sent_by'] != $this->user_id);
-
-        // dd($firstMessage['sent_by'] == $this->user_id);
         return $firstMessage['sent_by'] != $this->user_id && !$firstMessage['viewed'];
     }
 

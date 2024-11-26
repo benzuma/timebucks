@@ -1,140 +1,175 @@
-<!DOCTYPE html>
-<html lang="en">
+@component('layouts.app')
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('ticketsPage', function() {
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
+                return {
+                    form: {},
+                    unreadTicketsCount: @js($data['unreadTicketsCount']),
+                    tickets: @js($data['tickets']),
+                    filters: [{
+                            label: 'NO REFERRALS',
+                            name: 'noreferrals'
+                        },
+                        {
+                            label: 'HAVE PROCESSING TRANSACTIONS',
+                            name: 'haveprocessingtransactions'
+                        },
 
-<body class=" min-h-screen bg-green-500">
+                        {
+                            label: 'DONT HAVE  PROCESSING TRANSACTIONS',
+                            name: 'havenoprocessingtransactions'
+                        },
+                        {
+                            label: 'HAVE TRANSACTIONS',
+                            name: 'havetransactions'
+                        },
+                    ],
+                    fetchTickets(url) {
+                        axios.get(url ?? '{{ route('support.ticket.user.view') }}', {
+                            params: this.form,
+                            headers: {
+                                "api": true,
+                            },
+                        }).then(response => {
+                            history.pushState(null, 'TICKETS', response.request.responseURL);
+                            this.tickets = response.data.tickets
+                            this.unreadTicketsCount = response.data.unreadTicketsCount
+                        })
+                    },
+                    changeFilter(filter) {
 
-    <div x-data="{
-        data: @js($data),
-        selectedClearanceSpeed: {},
-        countdown: 0,
-        stages: @js($data['user']->withdrawTracking->stages_data),
-        diskUsage: 0,
-        chart: null,
-        init() {
-            this.countdown = parseInt(this.data.countdownSeconds); // Corrected reference
-            this.diskUsage = ((this.data.totalExpectedTime - this.countdown) * 100) / this.data.totalExpectedTime // Format to 2 decimals
-            this.initChart();
-            this.startCountdown();
-            this.startStagesCountdown();
-        },
-    
-        startStagesCountdown() {
-            let activeStageIndex = null;
-    
-            for (let x = 0; x < this.stages.length; x++) {
-                if (this.stages[x].remainingSeconds > 0) {
-                    activeStageIndex = x;
-                    break;
-                }
-            }
-    
-            if (activeStageIndex !== null) {
-                const countdownInterval = setInterval(() => {
-                    if (this.stages[activeStageIndex].remainingSeconds > 0) {
-                        // Decrease remaining seconds for the current active stage
-                        this.stages[activeStageIndex].remainingSeconds--;
-    
-                        // Update percentage based on the remaining time
-                        const stage = this.stages[activeStageIndex];
-                        stage.percentage = ((stage.totalSeconds - stage.remainingSeconds) / stage.totalSeconds) * 100;
-                        stage.percentage = parseFloat(stage.percentage).toFixed(2); // Limit to 2 decimal places
-                    } else {
-                        // Stage completed, move to the next stage
-                        this.stages[activeStageIndex].completed = true;
-    
-                        // Check if there are more stages to process
-                        const nextStageIndex = this.stages.findIndex((stage, index) => !stage.completed && stage.remainingSeconds > 0);
-    
-                        if (nextStageIndex !== -1) {
-                            // Start countdown for the next stage
-                            activeStageIndex = nextStageIndex;
+                        if (filter == 'all') {
+                            for (let key in this.form) {
+                                this.form[key] = false;
+                            }
                         } else {
-                            // All stages completed, clear the interval
-                            clearInterval(countdownInterval);
+                            filter in this.form ? this.form[filter] = !this.form[filter] : this.form[
+                                filter] = true;
                         }
-                    }
-                }, 1000); // Update every second
-            }
-        },
-        startCountdown() {
-            const countdownInterval = setInterval(() => {
-                if (this.countdown > 0) {
-                    this.countdown--; // Decrease countdown by 1 every second
-                    // Update disk usage and ensure it is formatted to 2 decimals
-                    this.diskUsage = ((this.data.totalExpectedTime - this.countdown) * 100) / this.data.totalExpectedTime // Format to 2 decimals
-    
-                    this.diskUsage = parseFloat(this.diskUsage).toFixed(2); // Format to 2 decimals
-                    this.updateChart(); // Update the chart with new disk usage
-                } else {
-                    clearInterval(countdownInterval); // Stop the countdown when it reaches 0
-                }
-            }, 1000);
-        },
-        initChart() {
-            var options = {
-                series: [
-                    0,
-                    100, // Cleared errors
-                ],
-                chart: {
-                    type: 'pie',
-                },
-                stroke: {
-                    colors: ['#fff'] // Border color for the segments (white)
-                },
-                fill: {
-                    opacity: 0.9 // Fill opacity of the segments
-                },
-                colors: ['#33FF57', '#fa2314'], // Custom colors for the pie chart segments
-                labels: ['Remaining disk', 'Used disk space'], // Labels for each section
-                responsive: [{
-                    options: {
-                        legend: {
-                            position: 'bottom'
-                        }
-                    }
-                }],
-                tooltip: {
-                    y: {
-                        formatter: function(val) {
-                            return parseFloat(val).toFixed(2); // Format tooltip values to 2 decimals
-                        }
-                    }
-                }
-            };
-            this.chart = new ApexCharts(document.querySelector('#chart'), options);
-            this.chart.render();
-        },
-    
-        updateChart() {
-            if (this.chart) {
-                this.chart.updateOptions({
-                    series: [
-                        this.data.totalExpectedTime ? 100 - parseFloat(this.diskUsage) : 0,
-                        this.data.totalExpectedTime ? parseFloat(this.diskUsage) : 100,
-                    ]
-                });
-            }
-        }
-    }">
-        <!-- Countdown Display -->
 
-        <!-- Pie Chart -->
-        <div id="chart"></div>
+                        this.fetchTickets();
+                    },
+
+                    init() {
+                        const params = new URLSearchParams(window.location.href.split('?')[1]);
+                        for (const [key, value] of params) {
+                            let validKey = key.replace(/amp;/g, '');
+                            if ((value === 'false' || value === 'true') && validKey !== 'page') {
+                                this.form[validKey] = value === 'false' ? false : true;
+                            } else {
+                                // this.form[validKey] = value;
+                            }
+                        }
+                        console.log(this.tickets)
+                        // this.fetchTickets()
+                    }
+
+                }
+            })
+        })
+    </script>
+
+    <div class="inline-flex w-full  gap-x-2 px-2">
+        <input type="text" class=" rounded-md w-full" value="" placeholder="Search here...">
+        <button class=" px-2 py-1 bg-yellow-600 rounded-md text-white font-semibold">SEARCH</button>
     </div>
 
+    <div class="px-2" x-data="ticketsPage">
+        <div x-text="unreadTicketsCount +' UNREAD TICKETS'"> </div>
+        <div class=" inline-flex w-full justify-between pb-2">
+
+            <div>
+                Tickets
+            </div>
+
+            <a href="{{ route('support.ticket.user.create.view') }}">
+                <button class="bg-[#7d71f7] rounded-full text-sm font-semibold px-2   text-white py-1">NEW
+                    TICKET</button>
+            </a>
+        </div>
+
+        <div class=" inline-flex gap-2 text-sm flex-wrap">
+            <button x-on:click="changeFilter('all')" class="  bg-[#7d71f7] rounded-xl px-3 py-2   text-white "
+                :class="Object.values(form).every(value => value === false) &&
+                    ' border-rose-600 border-1 '">ALL</button>
+            <template x-for="item,index in filters">
+                <button x-on:click="changeFilter(item.name)" class="  bg-[#7d71f7]  rounded-full px-3 text-white py-2  "
+                    :class="form[item.name] && ' border-rose-600 border-1 '" x-text="item.label"> </button>
+            </template>
 
 
-</body>
-<script src="{{ asset('js/apexcharts.js') }}"></script>
+            {{-- <button x-on:click="changeFilter('referrals')" :class="form.referrals && ' border-rose-600 border-1 '"
+                class="  bg-[#7d71f7] px-3 py-2  rounded-sm">REFERRALS</button> --}}
+
+        </div>
+
+        <div class="space-y-4 pb-20">
+
+            <template x-for="ticket,index in tickets.data" :key="index">
+
+                <div
+                    :class="`w-full ${ ticket.messages[0] && ticket.messages[0]['sent_by'] == ticket['user_id'] && !ticket.messages[0]['viewed'] ? 'text-white' : ' text-gray-300' }  rounded-xl bg-[#7d71f7] p-4  inline-flex  justify-between items-center`">
+                    <div>
+                        <div class="  font-semibold">
+                            <span x-text="ticket['subject']">
+                            </span>
+
+                            <span class="text-xs" x-text="`${ticket.messages[0]['date']}`">
+
+                            </span>
+                        </div>
+                        <div class=" text-sm line-clamp-1" x-html="ticket.messages[0]['content'] ?? ''">
+                        </div>
+                    </div>
 
 
-</html>
+
+                    <div>
+                        <a :href="'{{ route('support.ticket.user.show') }}/' + ticket.id">
+
+                            <template
+                                x-if="ticket.messages[0] && ticket.messages[0]['sent_by'] == ticket['user_id'] && !ticket.messages[0]['viewed']">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                    class=" h-6  fill-rose-600  ">
+                                    <path fill-rule="evenodd"
+                                        d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm4.28 10.28a.75.75 0 0 0 0-1.06l-3-3a.75.75 0 1 0-1.06 1.06l1.72 1.72H8.25a.75.75 0 0 0 0 1.5h5.69l-1.72 1.72a.75.75 0 1 0 1.06 1.06l3-3Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+
+                            </template>
+
+                            <template
+                                x-if="!(ticket.messages[0] && ticket.messages[0]['sent_by'] == ticket['user_id'] && !ticket.messages[0]['viewed'])">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+                                    class=" h-6  fill-gray-600  ">
+                                    <path fill-rule="evenodd"
+                                        d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm4.28 10.28a.75.75 0 0 0 0-1.06l-3-3a.75.75 0 1 0-1.06 1.06l1.72 1.72H8.25a.75.75 0 0 0 0 1.5h5.69l-1.72 1.72a.75.75 0 1 0 1.06 1.06l3-3Z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                            </template>
+                        </a>
+                    </div>
+
+
+                </div>
+            </template>
+
+
+            <div class="flex flex-wrap mt-4 items-center gap-2">
+                <template x-for="link, key in tickets.links" :key="key">
+                    <div class="   ">
+                        <div x-show="link.url === null" class="text-gray-400  cursor-not-allowed" x-html="link.label"
+                            aria-disabled="true"></div>
+                        <button x-show="link.url !== null" x-on:click="fetchTickets(link.url)"
+                            :class="link.active ? ' text-black bg-white' : 'hover:bg-gray-200 hover:text-gray-900'"
+                            class="block px-2 rounded-full   transition duration-150 ease-in-out  focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                            x-html="link.label"></button>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+
+    </div>
+@endcomponent
