@@ -19,6 +19,7 @@ class Ticket extends Model
     protected $appends = [
         'date',
         'message_count',
+        'viewed_by_admin',
         'not_viewed_by_user'
     ];
 
