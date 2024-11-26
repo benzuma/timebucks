@@ -128,23 +128,22 @@ class TicketController extends Controller
                 $query->where('subject', 'like',  "%$search%");
             })
             ->select('tickets.*', DB::raw('
-        CASE
-            WHEN EXISTS (
-                SELECT 1 
-                FROM ticket_messages 
-                WHERE ticket_messages.ticket_id = tickets.id 
-                AND ticket_messages.viewed = 0  -- Check if the message is NOT viewed
-                AND ticket_messages.sent_by != ' . auth()->id() . '  -- Check if the message was NOT sent by the admin
-                ORDER BY ticket_messages.created_at DESC
-                LIMIT 1
-            ) THEN 1
-            ELSE 0
-        END AS viewed_by_admin
-    '))
-            ->orderBy('viewed_by_admin', 'desc')  // Order by whether the latest message meets the condition
-            ->latest()  // Optional: order by creation date of the ticket if needed
-            ->paginate(10);  // Paginate the results
-
+            CASE
+                WHEN EXISTS (
+                    SELECT 1 
+                    FROM ticket_messages 
+                    WHERE ticket_messages.ticket_id = tickets.id 
+                    AND ticket_messages.sent_by = tickets.user_id  -- Ensure the message was sent by the user
+                    AND ticket_messages.viewed = 0  -- Ensure the message is NOT viewed
+                    ORDER BY ticket_messages.created_at DESC
+                    LIMIT 1
+                ) THEN 1
+                ELSE 0
+            END AS has_unviewed_message_by_user
+        '))
+            ->orderBy('has_unviewed_message_by_user', 'desc')  // Ensure tickets with the unviewed message come first
+            ->latest()  // Optional: order by ticket creation date if needed
+            ->paginate(10);  // Paginate the results (10 tickets per page)
 
 
         return $data;
