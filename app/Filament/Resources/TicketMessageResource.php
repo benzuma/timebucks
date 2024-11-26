@@ -74,6 +74,8 @@ class TicketMessageResource extends Resource
                 TextColumn::make('ticket.user.email'),
                 TextColumn::make('sentBy.email'),
                 TextColumn::make('content'),
+
+                ToggleColumn::make('viewed'),
                 TextColumn::make('created_at')->since(),
             ])
             ->filters([
