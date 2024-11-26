@@ -104,22 +104,22 @@ class TicketController extends Controller
         //     ->orderByDesc('latest_message')
         //     ->paginate(10);
 
-        $data =  Ticket::select('tickets.*', DB::raw('
+        $data = Ticket::select('tickets.*', DB::raw('
         CASE
             WHEN EXISTS (
                 SELECT 1 
                 FROM ticket_messages 
                 WHERE ticket_messages.ticket_id = tickets.id 
-                AND ticket_messages.viewed = 0
-                AND ticket_messages.sent_by = ' . auth()->id() . '
+                AND ticket_messages.viewed = 0  -- Check if the message is NOT viewed
+                AND ticket_messages.sent_by != ' . auth()->id() . '  -- Check if the message was NOT sent by the admin
                 ORDER BY ticket_messages.created_at DESC
                 LIMIT 1
             ) THEN 1
             ELSE 0
         END AS viewed_by_admin
     '))
-            ->orderBy('viewed_by_admin', 'asc')  // Order by the computed 'viewed_by_admin' column
-            ->latest()  // If you want to order by creation date as well
+            ->orderBy('viewed_by_admin', 'desc')  // Order by whether the latest message meets the condition
+            ->latest()  // Optional: order by creation date of the ticket if needed
             ->paginate(10);  // Paginate the results
 
 
