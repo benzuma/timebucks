@@ -104,7 +104,30 @@ class TicketController extends Controller
         //     ->orderByDesc('latest_message')
         //     ->paginate(10);
 
-        $data = Ticket::select('tickets.*', DB::raw('
+        $data = Ticket::when($request->haveprocessingtransactions == 'true', function ($query) {
+            $query->whereHas('user.transactions', function ($query) {
+                $query->where('status', Transaction::PROCESSING);
+            }, '>', 0);
+        })->when($request->noreferrals == 'true', function ($query) {
+            $query->doesntHave('user.referees');
+        })->when($request->havenoprocessingtransactions == 'true', function ($query) {
+            $query->whereHas('user.transactions', function ($query) {
+                $query->where('status', Transaction::PROCESSING);
+            }, '=', 0);
+        })
+            ->when($request->havenoprocessingtransactions == 'true', function ($query) {
+                $query->whereHas('user.transactions', function ($query) {
+                    $query->where('type', Transaction::WITHDRAW)->where('status', Transaction::PENDING);
+                }, '>', 0);
+            })
+            ->when($request->havetransactions == 'true', function ($query) {
+                $query->has('user.transactions');
+            })
+
+            ->when($request->search, function ($query, $search) {
+                $query->where('subject', 'like',  "%$search%");
+            })
+            ->select('tickets.*', DB::raw('
         CASE
             WHEN EXISTS (
                 SELECT 1 
