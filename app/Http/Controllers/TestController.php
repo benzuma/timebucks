@@ -59,7 +59,7 @@ class TestController extends Controller
                 SELECT 1 
                 FROM ticket_messages 
                 WHERE ticket_messages.ticket_id = tickets.id 
-                AND ticket_messages.viewed = 1
+                AND ticket_messages.viewed = 0
                 AND ticket_messages.sent_by = ' . auth()->id() . '
                 ORDER BY ticket_messages.created_at DESC
                 LIMIT 1

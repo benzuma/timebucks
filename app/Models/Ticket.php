@@ -39,7 +39,7 @@ class Ticket extends Model
     {
         $latestMessage =  $this->messages->first();
 
-        return $latestMessage->viewed && $latestMessage->sent_by == auth()->id();
+        return !$latestMessage->viewed && $latestMessage->sent_by == auth()->id();
     }
 
     public function getNotViewedByUserAttribute()
