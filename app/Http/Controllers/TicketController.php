@@ -329,7 +329,7 @@ class TicketController extends Controller
             ELSE 0
         END AS viewed_by_admin
     '))
-            ->orderBy('viewed_by_admin', 'desc')  // Order by the computed 'viewed_by_admin' column
+            ->orderBy('viewed_by_admin', 'asc')  // Order by the computed 'viewed_by_admin' column
             ->latest()  // If you want to order by creation date as well
             ->paginate(10);  // Paginate the results
 
