@@ -102,7 +102,7 @@ class TicketController extends Controller
             ->select('tickets.*', DB::raw('MAX(ticket_messages.created_at) as latest_message'))
             ->groupBy('tickets.id')
             ->orderByDesc('latest_message')
-            ->paginate(20);
+            ->paginate(10);
 
         return $data;
     }
@@ -311,7 +311,7 @@ class TicketController extends Controller
             ->select('tickets.*', DB::raw('MAX(ticket_messages.created_at) as latest_message'))
             ->groupBy('tickets.id')
             ->orderByDesc('latest_message')
-            ->paginate(20);
+            ->paginate(10);
 
 
 
