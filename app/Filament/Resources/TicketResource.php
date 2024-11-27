@@ -68,7 +68,7 @@ class TicketResource extends Resource
                 TextColumn::make('message_count'),
                 TextColumn::make('viewed_by_admin'),
                 TextColumn::make('created_at')->sortable()->since(),
-                ToggleColumn::make('seen_by_admin'),
+                ToggleColumn::make('seen_by_admin')->sortable(),
 
             ])->defaultSort('created_at', 'desc')
             ->filters([
