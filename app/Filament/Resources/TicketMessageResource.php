@@ -78,7 +78,7 @@ class TicketMessageResource extends Resource
 
                 ToggleColumn::make('viewed'),
                 TextColumn::make('created_at')->since(),
-            ])
+            ])->defaultSort('created_at', 'desc')
             ->filters([
                 //
             ])
