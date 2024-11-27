@@ -246,7 +246,9 @@ class TicketController extends Controller
 
         if (in_array(auth()->user()->email, config('app.admins'))) {
             // NewTicketMessage::dispatch($ticket->user, 'You have received a new ticket message');
-            $ticket->update(['seen_by_admin' => true]);
+            $update =   $ticket->update(['seen_by_admin' => true]);
+
+            dd($update);
         } else {
             $ticket->update(['seen_by_admin' => false]);
         }
