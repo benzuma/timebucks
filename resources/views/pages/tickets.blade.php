@@ -1,7 +1,7 @@
 @component('layouts.app')
     <div class="py-5 text-xs">
         <div> Customer support: <span class="text-pink-500">
-                Margaret Anne Thompson
+                {{ activeAgent() }}
 
             </span>
         </div>
