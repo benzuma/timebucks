@@ -311,7 +311,7 @@ class TicketController extends Controller
 
 
 
-        $user->tickets()->create(['subject' => $request->subject])->messages()->create([
+        $user->tickets()->create(['subject' => $request->subject, "seen_by_admin" => false])->messages()->create([
             'content' => $request->content,
             'attachments' => $savedFilePaths ?? [],
             'sent_by' => auth()->id(),
