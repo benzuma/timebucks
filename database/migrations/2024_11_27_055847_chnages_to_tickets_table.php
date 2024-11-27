@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('tickets', function (Blueprint $table) {
-            $table->boolean('seen_by_admin')->default(false);
+            $table->boolean('seen_by_admin')->default(true);
         });
     }
 
