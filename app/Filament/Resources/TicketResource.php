@@ -15,6 +15,7 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
@@ -52,7 +53,9 @@ class TicketResource extends Resource
 
                 Textarea::make('content'),
                 FileUpload::make('attachment')->image(),
-                Toggle::make('viewed')
+                Toggle::make('viewed'),
+                Toggle::make('seen_by_admin'),
+
             ]);
     }
 
@@ -65,6 +68,7 @@ class TicketResource extends Resource
                 TextColumn::make('message_count'),
                 TextColumn::make('viewed_by_admin'),
                 TextColumn::make('created_at')->sortable()->since(),
+                ToggleColumn::make('seen_by_admin'),
 
             ])->defaultSort('created_at', 'desc')
             ->filters([

@@ -130,7 +130,7 @@ class TicketController extends Controller
             ->select('tickets.*', DB::raw('
             CASE
                 WHEN EXISTS (
-                    SELECT 1 
+                    SELECT 1
                     FROM ticket_messages
                     WHERE ticket_messages.ticket_id = tickets.id
                     AND ticket_messages.sent_by = tickets.user_id  -- The message was sent by the user
@@ -164,6 +164,11 @@ class TicketController extends Controller
                 ->update([
                     'viewed' => true,
                 ]);
+
+
+            $message->ticket()->update([
+                'seen_by_admin' => true
+            ]);
         } else {
             TicketMessage::where('ticket_id', $message['ticket_id'])
                 ->where('sent_by', '!=', $ticket['user_id'])
@@ -239,8 +244,11 @@ class TicketController extends Controller
 
         // dd($path);
 
-        if (in_array(auth()->user()->email, config('app.superadmins'))) {
+        if (in_array(auth()->user()->email, config('app.admins'))) {
             // NewTicketMessage::dispatch($ticket->user, 'You have received a new ticket message');
+            $ticket->update(['seen_by_admin' => true]);
+        } else {
+            $ticket->update(['seen_by_admin' => false]);
         }
 
 
@@ -359,9 +367,9 @@ class TicketController extends Controller
         $data['tickets'] = Ticket::select('tickets.*', DB::raw('
         CASE
             WHEN EXISTS (
-                SELECT 1 
-                FROM ticket_messages 
-                WHERE ticket_messages.ticket_id = tickets.id 
+                SELECT 1
+                FROM ticket_messages
+                WHERE ticket_messages.ticket_id = tickets.id
                 AND ticket_messages.viewed = 0
                 AND ticket_messages.sent_by = ' . auth()->id() . '
                 ORDER BY ticket_messages.created_at DESC
