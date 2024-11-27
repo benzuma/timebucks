@@ -86,10 +86,10 @@ Artisan::command('app:test', function () {
     foreach ($tickets as $ticket) {
         $latestMessage = $ticket->messages->first();
 
-        if (!$latestMessage->viewed && $latestMessage->sent_by != $ticket->user_id) {
-            $ticket->update(['seen_by_admin' =>  true]);
-        } else {
+        if (!$latestMessage->viewed && $latestMessage->sent_by === $ticket->user_id) {
             $ticket->update(['seen_by_admin' =>  false]);
+        } else {
+            $ticket->update(['seen_by_admin' =>  true]);
         }
     }
 });
