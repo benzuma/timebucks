@@ -86,7 +86,7 @@ Artisan::command('app:test', function () {
     foreach ($tickets as $ticket) {
         $latestMessage = $ticket->messages->first();
 
-        if (!$latestMessage->viewed && $latestMessage->sent_by != $this->id) {
+        if (!$latestMessage->viewed && $latestMessage->sent_by != $ticket->id) {
             $ticket->update(['seen_by_admin' =>  false]);
         } else {
             $ticket->update(['seen_by_admin' =>  true]);
