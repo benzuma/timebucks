@@ -73,7 +73,8 @@ class TicketMessageResource extends Resource
                 ImageColumn::make('attachments'),
                 TextColumn::make('ticket.user.email'),
                 TextColumn::make('sentBy.email'),
-                TextColumn::make('content'),
+                TextColumn::make('ticket.subject')->words(5),
+                TextColumn::make('content')->words(5),
 
                 ToggleColumn::make('viewed'),
                 TextColumn::make('created_at')->since(),
