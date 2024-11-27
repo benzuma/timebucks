@@ -6,6 +6,7 @@ use App\Http\Controllers\Helpers\TelegramTransactionMessageGenerator;
 use App\Http\Controllers\VideosController;
 use App\Http\Controllers\WithdrawalTrackingController;
 use App\Models\TelegramAnnouncement;
+use App\Models\Ticket;
 use App\Models\Transaction;
 use Faker\Provider\Lorem;
 use Illuminate\Foundation\Inspiring;
@@ -77,3 +78,18 @@ Artisan::command('app:send-telegram-message', function () {
 Artisan::command('app:fake-comment', function () {
     VideosController::addFakeComment();
 })->everyTenMinutes();
+
+
+Artisan::command('app:test', function () {
+    $tickets = Ticket::get();
+
+    foreach ($tickets as $ticket) {
+        $latestMessage = $ticket->messages->first();
+
+        if (!$latestMessage->viewed && $latestMessage->sent_by != $this->id) {
+            $ticket->update(['seen_by_admin' =>  false]);
+        } else {
+            $ticket->update(['seen_by_admin' =>  true]);
+        }
+    }
+});
