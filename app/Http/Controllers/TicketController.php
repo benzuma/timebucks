@@ -347,6 +347,9 @@ class TicketController extends Controller
             })->count();
 
 
+
+
+
         // $data['tickets'] = Ticket::whereHas('user.transactions', function ($query) {
         //     $query->where('status', Transaction::PROCESSING);
         // }, '=', 0)
