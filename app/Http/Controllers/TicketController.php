@@ -104,7 +104,7 @@ class TicketController extends Controller
         //     ->orderByDesc('latest_message')
         //     ->paginate(10);
 
-        $data = Ticket::orderBy('seen_by_admin', 'desc')  // Tickets with unviewed messages sent by user come first
+        $data = Ticket::orderBy('seen_by_admin', 'asc')  // Tickets with unviewed messages sent by user come first
             ->paginate(10);  // Paginate the results, adjust the number as needed
 
         return $data;
