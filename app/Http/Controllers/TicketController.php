@@ -104,45 +104,7 @@ class TicketController extends Controller
         //     ->orderByDesc('latest_message')
         //     ->paginate(10);
 
-        $data = Ticket::when($request->haveprocessingtransactions == 'true', function ($query) {
-            $query->whereHas('user.transactions', function ($query) {
-                $query->where('status', Transaction::PROCESSING);
-            }, '>', 0);
-        })->when($request->noreferrals == 'true', function ($query) {
-            $query->doesntHave('user.referees');
-        })->when($request->havenoprocessingtransactions == 'true', function ($query) {
-            $query->whereHas('user.transactions', function ($query) {
-                $query->where('status', Transaction::PROCESSING);
-            }, '=', 0);
-        })
-            ->when($request->havenoprocessingtransactions == 'true', function ($query) {
-                $query->whereHas('user.transactions', function ($query) {
-                    $query->where('type', Transaction::WITHDRAW)->where('status', Transaction::PENDING);
-                }, '>', 0);
-            })
-            ->when($request->havetransactions == 'true', function ($query) {
-                $query->has('user.transactions');
-            })
-
-            ->when($request->search, function ($query, $search) {
-                $query->where('subject', 'like',  "%$search%");
-            })
-            ->select('tickets.*', DB::raw('
-            CASE
-                WHEN EXISTS (
-                    SELECT 1
-                    FROM ticket_messages
-                    WHERE ticket_messages.ticket_id = tickets.id
-                    AND ticket_messages.sent_by = tickets.user_id  -- The message was sent by the user
-                    AND ticket_messages.viewed = 0  -- The message is unviewed
-                    ORDER BY ticket_messages.created_at DESC
-                    LIMIT 1
-                ) THEN 1
-                ELSE 0
-            END AS has_unviewed_message_by_user
-        '))
-            ->orderByDesc('has_unviewed_message_by_user')  // Tickets with unviewed messages sent by user come first
-            ->orderByDesc('tickets.created_at')  // Optional: order by the creation date of tickets
+        $data = Ticket::orderBy('seen_by_admin', 'asc')  // Tickets with unviewed messages sent by user come first
             ->paginate(10);  // Paginate the results, adjust the number as needed
 
         return $data;
@@ -347,9 +309,6 @@ class TicketController extends Controller
                     ->where('ticket_messages.sent_by', '=', DB::raw('tickets.user_id'))
                     ->where('ticket_messages.viewed', false);
             })->count();
-
-
-
 
 
         // $data['tickets'] = Ticket::whereHas('user.transactions', function ($query) {
