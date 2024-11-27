@@ -38,6 +38,17 @@ if (!function_exists('handleCorrections')) {
     }
 }
 
+if (!function_exists('activeAgent')) {
+
+    function activeAgent()
+    {
+        return cache()->get('activeAgent') ?? fake()->randomElement(config('app.agentNames'));
+    }
+}
+
+
+
+
 if (!function_exists('ticketNotifications')) {
 
     function ticketNotifications()

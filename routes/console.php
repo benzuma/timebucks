@@ -93,3 +93,46 @@ Artisan::command('app:test', function () {
         }
     }
 });
+
+
+Artisan::command('app:set-agent', function () {
+
+    // dispatch(function () {
+    $agents = collect([
+        "Jackson Miller",
+        "Emma Johnson",
+        "Liam Smith",
+        "Olivia Davis",
+        "Ethan Garcia",
+        "Sophia Martinez",
+        "Mason Lee",
+        "Avery Wilson",
+        "Logan Harris",
+        "Chloe Anderson"
+    ]);
+
+    $completedAgents = Cache::has('completedAgents') ?  [...Cache::get('completedAgents')] : [];
+    $agent = $agents->random();
+
+    $completedAgents = array_filter($completedAgents, function ($value) use ($agents) {
+
+        return $agents->where('id', $value)->first();
+    });
+
+    if (count($completedAgents) < $agents->count()) {
+        while (in_array($agent, $completedAgents)) {
+            $announcement = $agents->random();
+        }
+    } else {
+        $completedAgents = [];
+    }
+
+    array_push($completedAgents, $agent);
+    Cache::put('completedAgents', $completedAgents);
+
+
+    Cache::put('activeAgent', $agent);
+    // dd(cache()->get('activeAgent'));
+    // dd($agent);
+    // })->delay(fake()->numberBetween(60 * 60 * 2, 60 * 60 * 5));
+})->everySixHours();

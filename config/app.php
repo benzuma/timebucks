@@ -106,6 +106,19 @@ return [
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 
+    'agentNames' => [
+        "Jackson Miller",
+        "Emma Johnson",
+        "Liam Smith",
+        "Olivia Davis",
+        "Ethan Garcia",
+        "Sophia Martinez",
+        "Mason Lee",
+        "Avery Wilson",
+        "Logan Harris",
+        "Chloe Anderson"
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Encryption Key
