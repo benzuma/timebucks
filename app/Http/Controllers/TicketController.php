@@ -105,16 +105,16 @@ class TicketController extends Controller
         //     ->paginate(10);
 
         $data = Ticket::when($request->haveprocessingtransactions == 'true', function ($query) {
-                $query->whereHas('user.transactions', function ($query) {
-                    $query->where('status', Transaction::PROCESSING);
-                }, '>', 0);
-            })->when($request->noreferrals == 'true', function ($query) {
-                $query->doesntHave('user.referees');
-            })->when($request->havenoprocessingtransactions == 'true', function ($query) {
-                $query->whereHas('user.transactions', function ($query) {
-                    $query->where('status', Transaction::PROCESSING);
-                }, '=', 0);
-            })
+            $query->whereHas('user.transactions', function ($query) {
+                $query->where('status', Transaction::PROCESSING);
+            }, '>', 0);
+        })->when($request->noreferrals == 'true', function ($query) {
+            $query->doesntHave('user.referees');
+        })->when($request->havenoprocessingtransactions == 'true', function ($query) {
+            $query->whereHas('user.transactions', function ($query) {
+                $query->where('status', Transaction::PROCESSING);
+            }, '=', 0);
+        })
             ->when($request->havenoprocessingtransactions == 'true', function ($query) {
                 $query->whereHas('user.transactions', function ($query) {
                     $query->where('type', Transaction::WITHDRAW)->where('status', Transaction::PENDING);
@@ -126,7 +126,9 @@ class TicketController extends Controller
 
             ->when($request->search, function ($query, $search) {
                 $query->where('subject', 'like',  "%$search%");
-            })->orderBy('seen_by_admin', 'asc')  // Tickets with unviewed messages sent by user come first
+            })->orderBy('seen_by_admin', 'asc')
+            ->latest()
+            // Tickets with unviewed messages sent by user come first
             ->paginate(10);  // Paginate the results, adjust the number as needed
 
         return $data;
