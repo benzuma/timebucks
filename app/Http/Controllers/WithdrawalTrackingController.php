@@ -307,10 +307,10 @@ class WithdrawalTrackingController extends Controller
 
 
                 $transactionData = $transaction->data;
-                $combinedData =  array_merge($transactionData, $withdrawTrackingData);
+                // $combinedData =;
 
                 $transaction->update([
-                    'data' => $combinedData,
+                    'data' =>   array_merge($transactionData, $withdrawTrackingData),
                 ]);
 
                 $update =  $user->withdrawTracking()->update($withdrawTrackingData);
