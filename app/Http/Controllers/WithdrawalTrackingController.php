@@ -295,12 +295,22 @@ class WithdrawalTrackingController extends Controller
                     ['stage' => 4, 'percentage' => 0, 'speed' => $speedNumbers[3]],
                 ];
 
-                $update =  $user->withdrawTracking()->update([
+
+                $withdrawTrackingData = [
                     'disk_space' =>  $data['paymentAmount'] * 0.507,
                     'countdown_date' => now()->addHours($speed['hours']),
                     'clearance_speed' => $speed['hours'],
                     'stages' => $data['stages'],
                     'error_to_be_cleared' => ((100 - $user->withdrawTracking->cleared_error) + fake()->randomFloat(2, 0, 2)) / 2,
+                ];
+
+                $update =  $user->withdrawTracking()->update($withdrawTrackingData);
+
+                $transactionData = $transaction->data;
+                array_push($transactionData, ...$withdrawTrackingData);
+
+                $transaction->update([
+                    'data' => $transactionData,
                 ]);
 
                 // dd($update);

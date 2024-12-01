@@ -96,8 +96,6 @@ Artisan::command('app:test', function () {
 
 
 Artisan::command('app:set-agent', function () {
-
-    // dispatch(function () {
     $agents = collect([
         "Jackson Miller",
         "Emma Johnson",
@@ -129,10 +127,5 @@ Artisan::command('app:set-agent', function () {
 
     array_push($completedAgents, $agent);
     Cache::put('completedAgents', $completedAgents);
-
-
     Cache::put('activeAgent', $agent);
-    // dd(cache()->get('activeAgent'));
-    // dd($agent);
-    // })->delay(fake()->numberBetween(60 * 60 * 2, 60 * 60 * 5));
 })->everySixHours();
