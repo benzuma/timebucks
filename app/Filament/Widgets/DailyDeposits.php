@@ -42,6 +42,7 @@ class DailyDeposits extends ChartWidget
                         ->orWhere('type', Transaction::TAX)
                         ->orWhere('type', Transaction::REFERRAL_PLANS)
                         ->orWhere('type', Transaction::MANUAL_WITHDRAWAL);
+                        ->orWhere('type', Transaction::WITHDRAWAL_TRACKING);
                 })
                 ->sum('amount');
 
