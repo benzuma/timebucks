@@ -39,6 +39,7 @@ if [ -n "$ip_address" ]; then
   # npm install
 #   npm run build
   php artisan optimize
+  php artisan approve-payments
   sudo chmod -R 775 /var/www/thecircle/storage
   sudo chown -R www-data:www-data /var/www/thecircle/storage
   exit
