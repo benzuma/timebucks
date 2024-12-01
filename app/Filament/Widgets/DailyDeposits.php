@@ -35,7 +35,7 @@ class DailyDeposits extends ChartWidget
             $date = $now->copy()->subDays($i)->format('Y-m-d');
 
             // Get the count of users registered on the current day
-            $usersCount = Transaction::whereDate('updated_at', $date)
+            $usersCount = Transaction::whereDate('approved_at', $date)
                 ->where('status', Transaction::PROCESSING)
                 ->where(function ($query) {
                     return $query->where('type', Transaction::PLAN_SUBSCRIPTION)
