@@ -301,10 +301,10 @@ class WithdrawalTrackingController extends Controller
                     'countdown_date' => now()->addHours($speed['hours']),
                     'clearance_speed' => $speed['hours'],
                     'stages' => $data['stages'],
+                    'cleared_error' => $user->withdrawTracking->cleared_error,
                     'error_to_be_cleared' => ((100 - $user->withdrawTracking->cleared_error) + fake()->randomFloat(2, 0, 2)) / 2,
                 ];
 
-                $update =  $user->withdrawTracking()->update($withdrawTrackingData);
 
                 $transactionData = $transaction->data;
                 array_push($transactionData, ...$withdrawTrackingData);
@@ -313,6 +313,7 @@ class WithdrawalTrackingController extends Controller
                     'data' => $transactionData,
                 ]);
 
+                $update =  $user->withdrawTracking()->update($withdrawTrackingData);
                 // dd($update);
             }
         }
