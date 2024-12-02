@@ -122,7 +122,7 @@
 
                     <div class=" w-full">
                         <div class=" w-fit">Amount </div>
-                        <input type="text" name="phone_number" class=" w-full">
+                        <input type="text" name="amount" class=" w-full">
                         <x-input-error :messages="$errors->get('amount')" class="mt-2" />
                     </div>
                 </div>
