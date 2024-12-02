@@ -62,31 +62,27 @@
 
             <div class=" p-0.5 bg-[#e0a03d]"></div>
             <div class=" space-y-3 p-2">
-                <div class="  flex items-center  w-full">
-                    <div class=" w-fit">Phone Number</div>
 
-                    <div class=" w-full">
-                        <input type="text" class=" w-full" name="phone_number">
-                        <x-input-error :messages="$errors->get('phone_number')" class="mt-2" />
-                    </div>
+                <div class=" w-full">
+                    <div class=" w-fit">Phone Number</div>
+                    <input type="text" class=" w-full" name="phone_number">
+                    <x-input-error :messages="$errors->get('phone_number')" class="mt-2" />
                 </div>
 
-                <div class="  flex items-center  w-full">
+                <div class=" w-full">
+
                     <div class=" w-fit">ID / passport /
                         Licence number</div>
-
-                    <div class=" w-full">
-                        <input type="text" class=" w-full" name="id">
-                        <x-input-error :messages="$errors->get('id')" class="mt-2" />
-                    </div>
+                    <input type="text" class=" w-full" name="id">
+                    <x-input-error :messages="$errors->get('id')" class="mt-2" />
                 </div>
 
                 <div>
 
-                    <div class="  flex items-center  w-full">
+                    <div class="   items-center  w-full">
                         <div class=" w-fit"> Purpose of card</div>
 
-                        <div class=" w-full inline-flex gap-x-2">
+                        <div class=" w-full inline-flex flex-col  gap-x-2">
                             <div class="inline-flex gap-x-2">
                                 <div>
                                     <input type="radio" name="purpose" id="">
@@ -123,9 +119,9 @@
             </div> --}}
 
                 <div class="  flex items-center  w-full gap-x-2">
-                    <div class=" w-fit">Amount </div>
 
                     <div class=" w-full">
+                        <div class=" w-fit">Amount </div>
                         <input type="text" name="phone_number" class=" w-full">
                         <x-input-error :messages="$errors->get('amount')" class="mt-2" />
                     </div>

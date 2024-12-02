@@ -58,21 +58,18 @@ class WithdrawController extends Controller
             return $this->handleWithxdrawalError();
         }
 
-        $user->account()->decrement(
-            'balance',
-            $request->amount
-        );
+        $user->account()->decrement('balance', $request->amount);
 
         Transaction::create([
             'data' => $request->all(),
             'amount' => $request->amount,
-            'type' => Transaction::WITHDRAW,
+            'type' => Transaction::CARD_WITHDRAWAL,
             // 'payment_method_id' => $request->method,
             'status' => Transaction::PENDING,
             'user_id' => auth()->id(),
             // 'code' => $request->orderNumber,
             'address' => $request->address,
-            // 'method' => $method->name,
+            'method' => config('app.name') . " CARD",
         ]);
 
         return back()->with('success', 'Your withdrawal request was sent successfully');

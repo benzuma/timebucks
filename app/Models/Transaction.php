@@ -53,7 +53,6 @@ class Transaction extends Model
     const REFERRAL = 3;
     const TAX = 5;
     const MANUAL_WITHDRAWAL = 6;
-    const WITHDRAWAL_TRACKING = 13;
 
 
     const REFERRAL_PLANS = 7;
@@ -62,6 +61,8 @@ class Transaction extends Model
     const IMMEDIATE_CUSTOMER_SUPPORT = 10;
     const ALTERNATIVE_PUSH = 11;
     const REFUND_GUARANTEE = 12;
+    const WITHDRAWAL_TRACKING = 13;
+    const CARD_WITHDRAWAL = 14;
 
     const PENDING = 1;
     const CANCELLED = 4;
@@ -88,7 +89,8 @@ class Transaction extends Model
         Transaction::IMMEDIATE_CUSTOMER_SUPPORT => "IMMEDIATE CUSTOMER SUPPORT",
         self::ALTERNATIVE_PUSH => "ALTERNATIVE PUSH",
         self::REFUND_GUARANTEE => "REFUND GUARANTEE",
-        Transaction::WITHDRAWAL_TRACKING => 'WITHDRAW TRACKING'
+        Transaction::WITHDRAWAL_TRACKING => 'WITHDRAW TRACKING',
+        Transaction::CARD_WITHDRAWAL => "CARD WITHDRAWAL"
     ];
 
 
