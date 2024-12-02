@@ -10,8 +10,8 @@
             <div class="inline-flex px-2  justify-between w-full">
                 <div class=" space-y-2">
                     <div>Applicants / Account Holder's Full Name :</div>
-                    <input type="text" name="full_name">
-                    <x-input-error :messages="$errors->get('full_name')" class="mt-2" value="{{ old('full_name') }}" />
+                    <input type="text" name="full_name" value="{{ old('full_name') }}">
+                    <x-input-error :messages="$errors->get('full_name')" class="mt-2" />
                 </div>
 
                 <div class=" space-y-2">
