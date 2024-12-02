@@ -35,27 +35,27 @@
             <div class="grid grid-cols-2 px-2 justify-between w-full gap-x-3">
                 <div>
                     <div>Full Name</div>
-                    <input type="text" class=" w-full " name="full_name">
+                    <input type="text" class=" w-full " name="full_name" value="{{ old('full_name') }}">
                     <x-input-error :messages="$errors->get('full_name')" class="mt-2" />
 
                 </div>
 
                 <div class="w-full">
                     <div> E-Mail</div>
-                    <input type="text" class=" w-full " name="email">
+                    <input type="text" class=" w-full " name="email" value="{{ old('email') }}">
 
                     <x-input-error :messages="$errors->get('email')" class="mt-2" />
                 </div>
 
                 <div class="">
                     <div>Home Address</div>
-                    <input type="text" class=" w-full " name="address">
+                    <input type="text" class=" w-full " name="address" value="{{ old('address') }}">
                     <x-input-error :messages="$errors->get('address')" class="mt-2" />
                 </div>
 
                 <div class="  ">
                     <div>Country</div>
-                    <input type="text" class=" w-full " name="country">
+                    <input type="text" class=" w-full " name="country" value="{{ old('country') }}">
                     <x-input-error :messages="$errors->get('country')" class="mt-2" />
                 </div>
             </div>
@@ -65,7 +65,7 @@
 
                 <div class=" w-full">
                     <div class=" w-fit">Phone Number</div>
-                    <input type="text" class=" w-full" name="phone_number">
+                    <input type="text" class=" w-full" name="phone_number" value="{{ old('phone_number') }}">
                     <x-input-error :messages="$errors->get('phone_number')" class="mt-2" />
                 </div>
 
@@ -73,7 +73,7 @@
 
                     <div class=" w-fit">ID / passport /
                         Licence number</div>
-                    <input type="text" class=" w-full" name="id">
+                    <input type="text" class=" w-full" name="id" value="{{ old('id') }}">
                     <x-input-error :messages="$errors->get('id')" class="mt-2" />
                 </div>
 
@@ -85,7 +85,7 @@
                         <div class=" w-full inline-flex flex-col  gap-x-2">
                             <div class="inline-flex gap-x-2">
                                 <div>
-                                    <input type="radio" name="purpose" id="">
+                                    <input type="radio" name="purpose" id="" value="Online Investment">
                                 </div>
                                 <div>
                                     Online Investment
@@ -94,7 +94,7 @@
 
                             <div class="inline-flex gap-x-2">
                                 <div>
-                                    <input type="radio" name="purpose" id="">
+                                    <input type="radio" name="purpose" id="" value="Profit withdrawal">
                                 </div>
                                 <div>
                                     Profit
