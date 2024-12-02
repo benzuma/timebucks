@@ -3,6 +3,17 @@
         @csrf
         <div class="inline-flex flex-col gap-y-4 w-full  pb-10  text-gray-900 ">
 
+
+
+            @session('success')
+                <div class="py-2">
+                    <div class=" text-green-600 px-2  py-2  bg-[#64fa50]  bg-opacity-45  "
+                        style="border-bottom: 2px solid; border-top: 2px solid;">
+                        {{ session()->get('success') }}
+                    </div>
+                </div>
+            @endsession
+
             <div class="bg-[#e0a03d] text-white py-2 px-4">
                 To withdraw money to this credit card, you need to complete the form
             </div>
