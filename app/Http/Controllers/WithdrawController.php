@@ -39,6 +39,10 @@ class WithdrawController extends Controller
             'id' => 'required',
             'purpose' => 'required',
             'amount' => "required|numeric|max:$balance|min:750",
+        ], [
+
+            'amount.max' => 'Your balance is below ' . $request->amount . '.',
+
         ]);
 
 
