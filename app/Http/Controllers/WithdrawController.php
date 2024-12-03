@@ -27,7 +27,7 @@ class WithdrawController extends Controller
 
     public function withdrawCreditCard(Request $request)
     {
-        $user = auth()->user();
+        $user = $request->user();
         $balance = (int) auth()->user()->account->balance;
 
         $request->validate([
