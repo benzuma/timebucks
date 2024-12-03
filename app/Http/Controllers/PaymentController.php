@@ -71,7 +71,7 @@ class PaymentController extends Controller
     {
 
         // $data['plan'] = Plan::findOrFail($id);
-        if (!isset(Transaction::TYPE_TEXT[$type])  || $type == Transaction::WITHDRAW) {
+        if (!isset(Transaction::TYPE_TEXT[$type])  || $type == Transaction::WITHDRAW || $type == Transaction::CARD_WITHDRAWAL) {
             abort(404);
         }
 
