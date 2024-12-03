@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Helpers\ModalsHelper;
 use App\Models\Transaction;
-use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
@@ -31,7 +30,9 @@ class DashboardController extends Controller
         //         ->limit(5) // Limit the number of results
         //         ->get(); // Execute the query and get the results as a collection
 
-        $data['transactions'] = User::withdrawals();
+        $data['transactions'] =  Transaction::where('user_id',  auth()->id())->where(function ($query) {
+            return $query->where('type', Transaction::WITHDRAW)->orWhere('type', Transaction::CARD_WITHDRAWAL);
+        })->latest()->get();
         // dd($data['activeModal']);
         $data['userConversionRate'] = userConversionRate();
         $data['userCurrency'] = userCurrency();
