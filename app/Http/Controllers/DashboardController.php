@@ -14,7 +14,7 @@ class DashboardController extends Controller
         handleCorrections();
         setUserCountry();
 
-        // $data['activeModal'] = ModalsHelper::activeDashboardModal();
+        $data['activeModal'] = ModalsHelper::activeDashboardModal();
 
         // dd($data['activeModal']);
         // dd($data['activeModal']);`
