@@ -44,6 +44,13 @@
                                     Withdraw</a>
                             </li>
 
+
+                            <li class="MediaNav-item MediaNav-item--small">
+                                <a href="{{ route('credit-card-withdrawal') }}" class="MediaNav-link"
+                                    data-qa="nav-link-news-archival" data-track-nav-click="News & Archival Link">
+                                    Apply Credit Card Withdrawal</a>
+                            </li>
+
                             <li class="MediaNav-item MediaNav-item--small">
                                 <a href="{{ route('home') }}" class="MediaNav-link" data-qa="nav-link-news-archival"
                                     data-track-nav-click="News & Archival Link">
