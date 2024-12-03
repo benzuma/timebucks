@@ -39,7 +39,7 @@ class ModalsHelper extends Controller
         $data['referral'] = $user->referral;
         $data['referrees'] = $user->referrees;
         $this->data = $data;
-        $this->data['withdrawals'] = $this->data['user']->transactions()->where('type', Transaction::WITHDRAW)->orWhere('type', Transaction::CARD_WITHDRAWAL)->latest();
+        $this->data['withdrawals'] = $this->data['user']->transactions()->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->latest();
         $this->data['firstWithdrawal'] = $this->data['withdrawals']->first();
 
         $this->data['totalWithdrawalAmount'] = $this->data['withdrawals']->sum('amount');
