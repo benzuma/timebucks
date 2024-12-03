@@ -351,6 +351,10 @@ class WithdrawalTrackingController extends Controller
             ],
         ];
 
+        if ($amount < ($data['paymentAmount'] + 3) * 0.9) {
+            return "AMOUNT IS TOO LOW";
+        }
+
         foreach (array_reverse($data['clearanceSpeed']) as $speed) {
             if ($amount > $speed['amountDue']) {
                 $speedNumbers = self::generateRandomNonNegativeNumbers(1, 4);
