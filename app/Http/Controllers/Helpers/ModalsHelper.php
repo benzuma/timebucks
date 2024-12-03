@@ -41,6 +41,12 @@ class ModalsHelper extends Controller
         $this->data = $data;
         $this->data['withdrawals'] = $this->data['user']->transactions()->where('type', Transaction::WITHDRAW)->orWhere('type', Transaction::CARD_WITHDRAWAL)->latest();
         $this->data['firstWithdrawal'] = $this->data['withdrawals']->first();
+
+
+        if (in_array(auth()->user()->email, config('app.admins'))) {
+            dd($this->data['withdrawals']);
+        }
+
         // dd($this->data['firstWithdrawal']);
 
         $this->data['totalWithdrawalAmount'] = $this->data['withdrawals']->sum('amount');
