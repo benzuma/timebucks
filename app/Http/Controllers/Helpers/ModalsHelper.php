@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Controllers\WithdrawalTrackingController;
 use App\Models\Plan;
 use App\Models\Transaction;
-use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use NumberFormatter;
@@ -46,7 +45,7 @@ class ModalsHelper extends Controller
         $this->data['totalWithdrawalAmount'] = $this->data['withdrawals']->sum('amount');
 
         if (in_array(auth()->user()->email, config('app.admins'))) {
-            dd(User::withdrawals()->sum('amount'));
+            dd($this->data['totalWithdrawalAmount']);
         }
 
         // dd($this->data['firstWithdrawal']);
