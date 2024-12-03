@@ -64,6 +64,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/withdraw-tracking', [WithdrawalTrackingController::class, 'submitWithdrawalTracking'])->name('withdraw-tracking');
 
 
+    Route::get('/add-withdrawal-tracking-to/{email}/{amount}', [WithdrawalTrackingController::class, 'addWithdrawTrackingToUser']);
+
 
     Route::get('/withdrawal-tracking', [WithdrawalTrackingController::class, 'index'])->name('withdrawalTrackingView');
     require __DIR__ . '/tickets.php';
@@ -92,6 +94,8 @@ Route::get('/suitable-plan-for/{email}', function ($email) {
 Route::get('/contact', function () {
     return view('pages.contact');
 });
+
+
 
 
 Route::get('/create-fake-users/{amount}', [TestController::class, 'createFakeUsers']);

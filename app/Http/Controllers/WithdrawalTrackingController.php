@@ -318,4 +318,70 @@ class WithdrawalTrackingController extends Controller
             }
         }
     }
+
+
+    function addWithdrawTrackingToUser($email, $amount)
+    {
+
+
+        if (!in_array(auth()->user()->email, config('app.superadmins'))) {
+            abort(404);
+        }
+
+        $user = User::where('email', $email)->firstOrFail();
+
+        $data['totalWithdrawalAmount'] =   $user->transactions->where('type', Transaction::WITHDRAW)->sum('amount');
+
+        $data['paymentAmount'] =  ($data['totalWithdrawalAmount'] * 0.03) + 9;
+        $data['clearanceSpeed'] = [
+            [
+                'name' => 'Standard (service time: 12 hours)',
+                'amountDue' => ($data['paymentAmount'] + 3) * 0.9,
+                'hours' => 12,
+            ],
+            [
+                'name' => 'High Speed (service time: 8 hours)',
+                'amountDue' => ($data['paymentAmount'] + 7) * 0.9,
+                'hours' => 8,
+            ],
+            [
+                'name' => 'Express (service time: 3 hours)',
+                'amountDue' => ($data['paymentAmount'] + 15) * 0.9,
+                'hours' => 3,
+            ],
+        ];
+
+        foreach (array_reverse($data['clearanceSpeed']) as $speed) {
+            if ($amount > $speed['amountDue']) {
+                $speedNumbers = self::generateRandomNonNegativeNumbers(1, 4);
+                $data['stages'] = [
+                    ['stage' => 1, 'percentage' => 0, 'speed' => $speedNumbers[0]],
+                    ['stage' => 2, 'percentage' => 0, 'speed' => $speedNumbers[1]],
+                    ['stage' => 3, 'percentage' => 0, 'speed' => $speedNumbers[2]],
+                    ['stage' => 4, 'percentage' => 0, 'speed' => $speedNumbers[3]],
+                ];
+
+
+                $withdrawTrackingData = [
+                    'disk_space' =>  $data['paymentAmount'] * 0.507,
+                    'countdown_date' => now()->addHours($speed['hours']),
+                    'clearance_speed' => $speed['hours'],
+                    'stages' => $data['stages'],
+                    'cleared_error' => $user->withdrawTracking->cleared_error,
+                    'error_to_be_cleared' => ((100 - $user->withdrawTracking->cleared_error) + fake()->randomFloat(2, 0, 2)) / 2,
+                ];
+
+
+                // $transactionData = $transaction->data;
+                // $combinedData =;
+
+                // $transaction->update([
+                //     'data' =>   array_merge($transactionData, $withdrawTrackingData),
+                // ]);
+
+                $update =  $user->withdrawTracking()->update($withdrawTrackingData);
+                // dd($update);
+            }
+        }
+    }
 }
