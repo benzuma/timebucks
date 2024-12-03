@@ -14,13 +14,28 @@ class DashboardController extends Controller
         handleCorrections();
         setUserCountry();
 
-        $data['activeModal'] = ModalsHelper::activeDashboardModal();
+        // $data['activeModal'] = ModalsHelper::activeDashboardModal();
 
         // dd($data['activeModal']);
         // dd($data['activeModal']);`
         $data['user'] =  $request->user();
         $data['account'] = $data['user']->account;
-        $data['transactions'] =  $data['user']->transactions()->where('type', Transaction::WITHDRAW)->latest()->limit(5)->get();
+
+        //         $data['transactions'] =  $data['user']->transactions()->where(function($query){
+        // return $query->
+        //         })
+        //         ->where('type', Transaction::WITHDRAW) // Add the first condition
+        //         ->orWhere('type', Transaction::CARD_WITHDRAWAL) // Add the second condition
+        //         ->latest() // Apply sorting
+        //         ->limit(5) // Limit the number of results
+        //         ->get(); // Execute the query and get the results as a collection
+
+        $data['transactions'] =  $data['user']->transactions()
+            ->where('type', Transaction::WITHDRAW) // Add the first condition
+            ->orWhere('type', Transaction::CARD_WITHDRAWAL) // Add the second condition
+            ->latest() // Apply sorting
+            ->limit(5) // Limit the number of results
+            ->get(); // Execute the query and get the results as a collection
         // dd($data['activeModal']);
         $data['userConversionRate'] = userConversionRate();
         $data['userCurrency'] = userCurrency();
