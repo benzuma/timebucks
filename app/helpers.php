@@ -42,7 +42,7 @@ if (!function_exists('activeAgent')) {
 
     function activeAgent()
     {
-        return cache()->get('activeAgent') ?? fake()->randomElement(config('app.agentNames'));
+        return cache()->get('activeAgent') ?? fake()->randomElement(config('app.ticket-agent-names'));
     }
 }
 
