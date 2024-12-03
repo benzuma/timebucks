@@ -158,7 +158,7 @@
                 @foreach ($data['transactions'] as $transaction)
                     <div class="grid grid-cols-4 ">
                         <div class=" flex-col inline-flex text-xs">
-                            <div>Withdrawal</div>
+                            <div> {{ $transaction->type_text }} </div>
                             <div class=" text-xs">#{{ $transaction->fake_id }} </div>
                         </div>
                         <div class=" flex-col inline-flex text-xs ">
