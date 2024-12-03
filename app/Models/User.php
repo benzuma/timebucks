@@ -36,7 +36,7 @@ class User extends Authenticatable implements FilamentUser
     public static function withdrawals($id = null)
     {
         return Transaction::where('user_id', $id ?? auth()->id())->where(function ($query) {
-            return $query->where('type', Transaction::WITHDRAW)->where('type', Transaction::CARD_WITHDRAWAL);
+            return $query->where('type', Transaction::WITHDRAW)->orWhere('type', Transaction::CARD_WITHDRAWAL);
         })->get();
     }
 
