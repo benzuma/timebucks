@@ -106,7 +106,7 @@ return [
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 
-    'agentNames' => [
+    'ticket-agent-names' => [
         "Jackson Miller",
         "Emma Johnson",
         "Liam Smith",

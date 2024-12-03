@@ -100,18 +100,10 @@ Artisan::command('app:test', function () {
 
 
 Artisan::command('app:set-agent', function () {
-    $agents = collect([
-        "Jackson Miller",
-        "Emma Johnson",
-        "Liam Smith",
-        "Olivia Davis",
-        "Ethan Garcia",
-        "Sophia Martinez",
-        "Mason Lee",
-        "Avery Wilson",
-        "Logan Harris",
-        "Chloe Anderson"
-    ]);
+
+
+    $agents = collect(config('app.ticket-agent-names'));
+
 
     $completedAgents = Cache::has('completedAgents') ?  [...Cache::get('completedAgents')] : [];
     $agent = $agents->random();
