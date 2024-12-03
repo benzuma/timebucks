@@ -383,5 +383,7 @@ class WithdrawalTrackingController extends Controller
                 // dd($update);
             }
         }
+
+        return "SUCCESS";
     }
 }
