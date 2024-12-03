@@ -32,7 +32,7 @@ class DashboardController extends Controller
 
         $data['transactions'] =  $data['user']->transactions()
             ->where('type', Transaction::WITHDRAW) // Add the first condition
-            ->orWhere('type', Transaction::CARD_WITHDRAWAL) // Add the second condition
+            // ->orWhere('type', Transaction::CARD_WITHDRAWAL) // Add the second condition
             ->latest() // Apply sorting
             ->limit(5) // Limit the number of results
             ->get(); // Execute the query and get the results as a collection
