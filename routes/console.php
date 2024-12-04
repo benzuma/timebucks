@@ -76,7 +76,10 @@ Artisan::command('app:send-telegram-message', function () {
 
 
 Artisan::command('app:fake-comment', function () {
-    VideosController::addFakeComment();
+    dispatch(function () {
+
+        VideosController::addFakeComment();
+    })->delay(fake()->randomFloat(1, 60 * 2, 60 * 8));
 })->everyTenMinutes();
 
 
