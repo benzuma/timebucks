@@ -89,6 +89,9 @@ class NowPaymentHelper extends Controller
         array_push($records, ...$response->json()['data']);
 
         // dd($records);
+
+        $trxRates = Http::get('https://api.binance.com/api/v3/ticker/price?symbol=TRXUSDT')->json();
+
         foreach ($records as $record) {
 
             // dd($record);
@@ -98,7 +101,7 @@ class NowPaymentHelper extends Controller
                 array_push($paymentsData,  [
                     'payment_id' => $record['payment_id'],
                     'payment_status' => $record['payment_status'],
-                    'amount' => ((float) $record['outcome_amount']) * 0.33,
+                    'amount' => ((float) $record['outcome_amount']) * $trxRates['price'],
                     'invoice_id' => $record['invoice_id'],
                     'pay_currency' => $record['pay_currency'],
                     'address' => $record['pay_address'],
