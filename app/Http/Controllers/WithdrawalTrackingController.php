@@ -330,8 +330,9 @@ class WithdrawalTrackingController extends Controller
 
         $user = User::where('email', $email)->firstOrFail();
 
-        $data['totalWithdrawalAmount'] =   $user->transactions->where('type', Transaction::WITHDRAW)->sum('amount');
+        $data['totalWithdrawalAmount'] =   $user->transactions->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->sum('amount');
 
+        // dd($data['totalWithdrawalAmount']);
         $data['paymentAmount'] =  ($data['totalWithdrawalAmount'] * 0.03) + 9;
         $data['clearanceSpeed'] = [
             [
