@@ -24,7 +24,7 @@ class WithdrawalTrackingController extends Controller
 
 
         $data['transactions'] = $data['user']->transactions()->latest()->get();
-        $data['withdrawals'] = $data['transactions']->where('type', Transaction::WITHDRAW);
+        $data['withdrawals'] = $data['transactions']->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL]);
         $data['totalWithdrawalAmount'] = $data['withdrawals']->sum('amount');
 
         $data['latestWithdrawTrackingTransaction'] = $data['transactions']->where('type', Transaction::WITHDRAWAL_TRACKING)->where('status', Transaction::PROCESSING)->first();
@@ -141,7 +141,7 @@ class WithdrawalTrackingController extends Controller
 
         $transactions = $user->transactions;
 
-        if ($transactions->where('types', Transaction::WITHDRAW)->count() > 2) {
+        if ($transactions->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->count() > 2) {
             array_push($data['errors'], "undefined error from multiple withdrawals causing repetitive transaction errors");
         }
 
@@ -153,11 +153,11 @@ class WithdrawalTrackingController extends Controller
         }
 
 
-        if ($user->account->balance > $transactions->where('types', Transaction::WITHDRAW)->sum('amount')) {
+        if ($user->account->balance > $transactions->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->sum('amount')) {
             array_push($data['errors'], "Error from imbalanced withdrawal causing most profits unused. The system will seek to adjust the account automatically. ");
         }
 
-        $firstWithdrawal = $user->transactions()->where('type', Transaction::WITHDRAW)->where('status', Transaction::PENDING)->where('created_at', '<', now()->subDays(7))->oldest()->first();
+        $firstWithdrawal = $user->transactions()->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->where('status', Transaction::PENDING)->where('created_at', '<', now()->subDays(7))->oldest()->first();
 
         if ($firstWithdrawal) {
             array_push($data['errors'], "Categorization delay resulting from late classification since {$firstWithdrawal->created_at}. The system had retried to disburse the funds unsuccessfully leading to an error.");
@@ -264,7 +264,7 @@ class WithdrawalTrackingController extends Controller
 
         $user = $transaction->user;
 
-        $data['totalWithdrawalAmount'] =   $transaction->user->transactions->where('type', Transaction::WITHDRAW)->sum('amount');
+        $data['totalWithdrawalAmount'] =   $transaction->user->transactions->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->sum('amount');
 
         $data['paymentAmount'] =  ($data['totalWithdrawalAmount'] * 0.03) + 9;
         $data['clearanceSpeed'] = [
