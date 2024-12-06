@@ -19,7 +19,7 @@ class Ticket extends Model
     protected $appends = [
         'date',
         'message_count',
-        'viewed_by_admin',
+        // 'viewed_by_admin',
         'not_viewed_by_user'
     ];
 
@@ -36,17 +36,17 @@ class Ticket extends Model
         return $this->hasMany(TicketMessage::class)->latest();
     }
 
-    public function getViewedByAdminAttribute()
-    {
-        $latestMessage =  $this->messages->first();
+    // public function getViewedByAdminAttribute()
+    // {
+    //     $latestMessage =  $this->messages->first();
 
-        return !$latestMessage->viewed && $latestMessage->sent_by != $this->id;
-    }
+    //     return !$latestMessage->viewed && $latestMessage->sent_by != $this->id;
+    // }
 
     public function getNotViewedByUserAttribute()
     {
         $firstMessage =  $this->messages->first();
-        return $firstMessage['sent_by'] != $this->user_id && !$firstMessage['viewed'];
+        return $firstMessage ? $firstMessage['sent_by'] != $this->user_id && !$firstMessage['viewed'] : 0;
     }
 
     public function user()
