@@ -127,7 +127,7 @@ class TicketController extends Controller
             ->when($request->search, function ($query, $search) {
                 $query->where('subject', 'like',  "%$search%");
             })->orderBy('seen_by_admin', 'asc')
-            ->latest()
+            ->oldest()
             // Tickets with unviewed messages sent by user come first
             ->paginate(10);  // Paginate the results, adjust the number as needed
 
