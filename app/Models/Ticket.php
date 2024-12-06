@@ -46,7 +46,7 @@ class Ticket extends Model
     public function getNotViewedByUserAttribute()
     {
         $firstMessage =  $this->messages->first();
-        return $firstMessage['sent_by'] != $this->user_id && !$firstMessage['viewed'];
+        return $firstMessage ? $firstMessage['sent_by'] != $this->user_id && !$firstMessage['viewed'] : 0;
     }
 
     public function user()
