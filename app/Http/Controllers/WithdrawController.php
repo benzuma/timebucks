@@ -27,7 +27,7 @@ class WithdrawController extends Controller
 
     public function withdrawCreditCard(Request $request)
     {
-        $user = auth()->user();
+        $user = $request->user();
         $balance = (int) auth()->user()->account->balance;
 
         $request->validate([
@@ -39,6 +39,10 @@ class WithdrawController extends Controller
             'id' => 'required',
             'purpose' => 'required',
             'amount' => "required|numeric|max:$balance|min:750",
+        ], [
+
+            'amount.max' => 'Your balance is below ' . $request->amount . '.',
+
         ]);
 
 
@@ -85,10 +89,10 @@ class WithdrawController extends Controller
         $data['user'] = auth()->user();
 
         $data['plans'] = Plan::orderBy('amount', 'asc')->get();
-        $data['latestWithdrawal'] = $data['user']->transactions()->where('type', Transaction::WITHDRAW)->latest()->firstOrFail();
+        $data['latestWithdrawal'] = $data['user']->transactions()->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->latest()->firstOrFail();
         // dd($data['plans']);
         // dd($data['latestWithdrawal']);
-        $data['totalWithdrawal'] = $data['user']->transactions->where('type', Transaction::WITHDRAW)->sum('amount');
+        $data['totalWithdrawal'] = $data['user']->transactions()->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->sum('amount');
         return view('pages.withdrawal-class-and-membership', compact('data'));
     }
 

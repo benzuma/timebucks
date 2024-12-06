@@ -11,8 +11,8 @@ class TransactionsController extends Controller
     {
         $data['user'] = auth()->user();
 
-        $data['transactions'] = $data['user']->transactions()->where('type', Transaction::WITHDRAW)->orWhere('type', Transaction::CARD_WITHDRAWAL)->latest()->get();
-        $data['limitedTransactions'] = $data['user']->transactions()->where('type', Transaction::WITHDRAW)->orWhere('type', Transaction::CARD_WITHDRAWAL)->latest()->get();
+        $data['transactions'] = $data['user']->transactions()->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->latest()->get();
+        $data['limitedTransactions'] = $data['user']->transactions()->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->latest()->get();
 
         return view('pages.transactions', compact('data'));
     }

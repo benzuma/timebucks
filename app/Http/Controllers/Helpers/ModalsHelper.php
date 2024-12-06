@@ -39,11 +39,17 @@ class ModalsHelper extends Controller
         $data['referral'] = $user->referral;
         $data['referrees'] = $user->referrees;
         $this->data = $data;
-        $this->data['withdrawals'] = $this->data['user']->transactions()->where('type', Transaction::WITHDRAW)->orWhere('type', Transaction::CARD_WITHDRAWAL)->latest();
+        $this->data['withdrawals'] = $this->data['user']->transactions()->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->latest();
         $this->data['firstWithdrawal'] = $this->data['withdrawals']->first();
-        // dd($this->data['firstWithdrawal']);
 
         $this->data['totalWithdrawalAmount'] = $this->data['withdrawals']->sum('amount');
+
+        // if (in_array(auth()->user()->email, config('app.admins'))) {
+        //     dd($this->data['totalWithdrawalAmount']);
+        // }
+
+        // dd($this->data['firstWithdrawal']);
+
     }
 
     public static function activeDashboardModal($user = null)
@@ -237,8 +243,6 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
 
 
         $this->data['hasPaidPlan'] = $this->data['transactions']->where('status', Transaction::PROCESSING)->where('type', Transaction::PLAN_SUBSCRIPTION)->first();
-
-        // $this->data['totalWithdrawalAmount']  = $this->data['user']->transactions()->where('type', Transaction::WITHDRAW)->orWhere('type', Transaction::CARD_WITHDRAWAL)->sum('amount');
 
         $this->data['totalWithdrawalMoney'] = number_format($this->data['totalWithdrawalAmount'], 2) . 'USD';
         return [
