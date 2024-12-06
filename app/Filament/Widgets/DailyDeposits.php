@@ -37,13 +37,7 @@ class DailyDeposits extends ChartWidget
             // Get the count of users registered on the current day
             $usersCount = Transaction::whereDate('approved_at', $date)
                 ->where('status', Transaction::PROCESSING)
-                ->where(function ($query) {
-                    return $query->where('type', Transaction::PLAN_SUBSCRIPTION)
-                        ->orWhere('type', Transaction::TAX)
-                        ->orWhere('type', Transaction::REFERRAL_PLANS)
-                        ->orWhere('type', Transaction::MANUAL_WITHDRAWAL)
-                        ->orWhere('type', Transaction::WITHDRAWAL_TRACKING);
-                })
+                ->whereNot('type', Transaction::WITHDRAW)
                 ->sum('amount');
 
             // Add the users count to the array
