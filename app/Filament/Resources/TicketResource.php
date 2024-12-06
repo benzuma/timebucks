@@ -66,7 +66,7 @@ class TicketResource extends Resource
                 TextColumn::make('user.email')->searchable()->sortable(),
                 TextColumn::make('subject')->searchable(),
                 TextColumn::make('message_count'),
-                TextColumn::make('viewed_by_admin'),
+                // TextColumn::make('viewed_by_admin'),
                 TextColumn::make('created_at')->sortable()->since(),
                 ToggleColumn::make('seen_by_admin')->sortable(),
 
