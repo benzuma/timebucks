@@ -90,9 +90,9 @@ class NowPaymentHelper extends Controller
 
         // dd($records);
 
-        $trxRates = Http::get('https://api.binance.com/api/v3/ticker/price?symbol=TRXUSDT')->json();
+        // $trxRates = Http::get('https://api.binance.com/api/v3/ticker/price?symbol=TRXUSDT')->json();
 
-        dd($trxRates);
+        // dd($trxRates);
         foreach ($records as $record) {
 
             // dd($record);
