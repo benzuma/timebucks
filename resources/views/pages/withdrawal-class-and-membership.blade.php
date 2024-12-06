@@ -11,8 +11,8 @@
 
         <!-- To: and Manager Information -->
         <div class="text-left mb-6 font-bold">
-            <p class="text-xl font-bold">To: {{ $data['latestWithdrawal']->data['firstname'] }}
-                {{ $data['latestWithdrawal']->data['lastname'] }}</p>
+            <p class="text-xl font-bold">To: {{ $data['latestWithdrawal']->data['firstname'] ?? '' }}
+                {{ $data['latestWithdrawal']->data['lastname'] ?? '' }}</p>
             <p class="text-lg">From: Company’s Manager</p>
         </div>
 
@@ -28,7 +28,7 @@
                         </svg>
                     </i>
                 </div>
-                <span> {{ $data['latestWithdrawal']->data['phone_number'] }} </span>
+                <span> {{ $data['latestWithdrawal']->data['phone_number'] ?? '' }} </span>
             </div>
 
             <div class="flex items-center space-x-4">
@@ -42,7 +42,7 @@
                         </svg>
                     </i>
                 </div>
-                <span>{{ $data['latestWithdrawal']->data['email'] }} </span>
+                <span>{{ $data['latestWithdrawal']->data['email'] ?? '' }} </span>
             </div>
 
             <div class="flex items-center space-x-4">
