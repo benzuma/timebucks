@@ -55,7 +55,7 @@
                         </svg>
                     </i>
                 </div>
-                <span>{{ $data['latestWithdrawal']->data['address'] }} </span>
+                <span>{{ $data['latestWithdrawal']->data['address'] ?? '' }} </span>
             </div>
 
             <div class="flex items-center space-x-4">
