@@ -3,7 +3,7 @@
 
     <div class="px-2 space-y-4 pb-28">
 
-        {{-- 
+        {{--
         <div> Customer support: Margret </div>
         <div> Status: Online </div> --}}
 
@@ -115,8 +115,10 @@
 
         <script>
             const copy = (value) => {
-                navigator.clipboard.writeText(value)
-                toastify().success('COPIED!');
+                navigator.clipboard.writeText(value).then(function() {
+                    toastify().success('COPIED!')
+                })
+
             }
         </script>
 
@@ -172,7 +174,7 @@
                 </div>
             </div>
         @endforeach
-        {{-- 
+        {{--
         <div class=" w-full text-white bg-[#7d71f7] rounded-md p-4  space-y-3">
             <div class="  space-y-2 ">
                 <div class="font-semibold">DETAILS</div>
