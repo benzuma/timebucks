@@ -121,7 +121,7 @@ class NowPaymentHelper extends Controller
             if ($paidAccount) {
 
 
-                $userLatestTransaction = Transaction::whereNot('type', Transaction::WITHDRAW)->where('status', Transaction::PENDING)->where('user_id', $paidAccount['user_id'])->latest()->first();
+                $userLatestTransaction = Transaction::whereNotIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->where('status', Transaction::PENDING)->where('user_id', $paidAccount['user_id'])->latest()->first();
 
                 // dd($userLatestTransaction);
 
