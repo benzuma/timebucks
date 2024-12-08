@@ -88,11 +88,13 @@ class WithdrawController extends Controller
     {
         $data['user'] = auth()->user();
 
+        // dd('dfddd');
         $data['plans'] = Plan::orderBy('amount', 'asc')->get();
-        $data['latestWithdrawal'] = $data['user']->transactions()->whereIn('type', [Transaction::WITHDRAW])->latest()->firstOrFail();
-        // dd($data['plans']);
-        // dd($data['latestWithdrawal']);
+        $data['latestWithdrawal'] = $data['user']->transactions()->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->latest()->firstOrFail();
         $data['totalWithdrawal'] = $data['user']->transactions()->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->sum('amount');
+
+
+        // dd('djkdhjkd');
         return view('pages.withdrawal-class-and-membership', compact('data'));
     }
 
