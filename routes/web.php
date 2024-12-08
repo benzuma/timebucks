@@ -49,7 +49,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/purchase-invoice/{amount}/{type}', [PaymentController::class, 'planPurchaseInvoice'])->name('plan-purchase-invoice-view');
     Route::get('/methods/{amount}/{type}', [PaymentController::class, 'paymentMethods'])->name('payment-methods');
     Route::get('/fiat-payment-methods/{amount}/{type}', [PaymentController::class, 'fiatPaymentMethods'])->name('fiat-payment-methods');
-    // Route::get('/countries', CountryHelper::class);
 
     Route::get('/friends', [TeamController::class, 'index'])->name('team');
     // Route::get('/sponsored-referrals', [TeamController::class, 'hireMarketer'])->name('sponsored-referrals');
