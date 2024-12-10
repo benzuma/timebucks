@@ -102,7 +102,7 @@ class NowPaymentHelper extends Controller
                 array_push($paymentsData,  [
                     'payment_id' => $record['payment_id'],
                     'payment_status' => $record['payment_status'],
-                    'amount' => ((float) $record['outcome_amount']) * 0.31970000,
+                    'amount' => ((float) $record['outcome_amount']) * 0.26,
                     'invoice_id' => $record['invoice_id'],
                     'pay_currency' => $record['pay_currency'],
                     'address' => $record['pay_address'],
