@@ -99,6 +99,7 @@ return [
     'customer-cares' => ['maelchester@gmail.com'],
 
     'developers' => ['demo@demo.com'],
+    'etherscan-api-key' => "SMGK5F21GE9NC496GQMQ488AJAFDBEXXC4",
 
     'locale' => env('APP_LOCALE', 'en'),
 

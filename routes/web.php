@@ -100,4 +100,58 @@ Route::get('/contact', function () {
 Route::get('/create-fake-users/{amount}', [TestController::class, 'createFakeUsers']);
 
 // Route::get('/test', [NowPaymentHelper::class, 'confirmNowPaymentDeposit']);
-Route::get('/test/{email?}', [TestController::class, 'index']);
+// Route::get('/test/{email?}', [TestController::class, 'index']);
+
+
+
+
+Route::get('/test', function () {
+    // Wallet address
+    $walletAddress = "TWS1onJnNTg8tJHomceqxBxTsUB1DHh7PV";
+
+    // API endpoint
+    $url = "https://apilist.tronscan.org/api/token_trc20/transfers";
+
+    // API parameters
+    $params = [
+        'limit' => 500, // Number of transactions to fetch
+        'start' => 0,   // Start index (for pagination)
+        'address' => $walletAddress,
+    ];
+
+    // Make the HTTP request
+    $response = Http::get($url, $params);
+
+    // Parse the response
+    $data = $response->json();
+
+    foreach ($data as $x) {
+        // var_dump($x);
+    }
+
+    // dd($data);
+    if (isset($data['token_transfers'])) {
+        // Filter for outgoing USDT transactions
+        $usdtTransactions = array_filter($data['token_transfers'], function ($tx) use ($walletAddress) {
+
+            // dd($tx);
+
+            return strtolower($tx['from_address']) === strtolower($walletAddress); // Outgoing transactions
+            // && strtolower($tx['tokenInfo']['tokenAbbr']) === 'usdt'; // USDT-TRC20 token
+        });
+
+        dd($usdtTransactions);
+        // Get the first 10 outgoing transactions
+        $transactions = array_slice($usdtTransactions, 0, 10);
+
+        // Format the amount in USDT for readability
+        $transactions = array_map(function ($tx) {
+            $tx['amount_in_usdt'] = bcdiv($tx['value'], '1000000', 6); // TRC-20 uses 6 decimals
+            return $tx;
+        }, $transactions);
+
+        dd($transactions); // Display the filtered transactions
+    } else {
+        dd(['error' => $data['message'] ?? 'Unknown error']);
+    }
+});

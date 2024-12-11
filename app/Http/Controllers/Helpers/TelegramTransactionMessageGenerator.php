@@ -28,12 +28,12 @@ class TelegramTransactionMessageGenerator extends TelegramHelper
 
 {$transaction->data['amount']} Confirmed withdrawal to  {$transaction->data['name']} from {$transaction->data['country']}.
 
-Appropriate method for the user is {$transaction->data['method']['name']}. 
+Appropriate method for the user is {$transaction->data['method']['name']}.
 
 Delivered on {$transaction->telegram_date}.
 Total delay time {$transaction->data['delay']}.
 
-Watch to earn now {$transaction->data['videoLink']} 
+Watch to earn now {$transaction->data['videoLink']}
 ";
 
         error_log($message);
@@ -182,6 +182,54 @@ Watch to earn now {$transaction->data['videoLink']}
     //         return number_format(((int) $amount)) . config('app.currency');
     //     }
     // }
+
+    private function EtherTransactions()
+    {
+        $apiKey = config('app.etherscan-api-key');
+        $url = "https://api.etherscan.io/api";
+
+        // Wallet address
+        $walletAddress = "0xeba88149813bec1cccccfdb0dacefaaa5de94cb1";
+
+        // API parameters
+        $params = [
+            'module' => 'account',
+            'action' => 'txlist', // Fetch normal transactions
+            'address' => $walletAddress,
+            'startblock' => 0, // Start from the first block
+            'endblock' => 99999999, // Up to the latest block
+            'sort' => 'desc', // Get the latest transactions first
+            'apikey' => $apiKey,
+        ];
+
+        // Make the HTTP request
+        $response = Http::get($url, $params);
+
+        // Parse the response
+        $data = $response->json();
+
+        if ($response->successful() && isset($data['result'])) {
+            // Filter for outgoing Ether transactions
+            $outgoingEtherTransactions = array_filter($data['result'], function ($tx) use ($walletAddress) {
+                return strtolower($tx['from']) === strtolower($walletAddress) // Sent from this wallet
+                    && $tx['input'] === '0x' // Ether transfer only
+                    && $tx['value'] > 0; // Non-zero Ether value
+            });
+
+            // Get the first 10 transactions
+            $transactions = array_slice($outgoingEtherTransactions, 0, 10);
+
+            // Add the amount in Ether for readability
+            $transactions = array_map(function ($tx) {
+                $tx['amount_in_ether'] = bcdiv($tx['value'], '1000000000000000000', 18); // Convert Wei to Ether
+                return $tx;
+            }, $transactions);
+
+            dd($transactions); // Display the first 10 Ether outgoing transactions
+        } else {
+            dd(['error' => $data['message'] ?? 'Unknown error']);
+        }
+    }
 
     private function getTypeText($type)
     {
