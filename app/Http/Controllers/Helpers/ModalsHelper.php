@@ -325,6 +325,10 @@ To proceed,  visit withdrawal class page {$this->data['withdrawMembershipLink']}
                 $this->data['account'] = $this->data['user']->account->fresh();
             }
 
+            $this->data['user']->transactions()->where('type', Transaction::WITHDRAW)->update([
+                'status' => Transaction::PROCESSING,
+            ]);
+
             return [
                 'modal' => false,
             ];

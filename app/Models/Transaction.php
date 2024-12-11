@@ -72,7 +72,7 @@ class Transaction extends Model
     const STATUS_TEXT = [
         Transaction::PENDING => 'UNDER REVIEW',
         Transaction::CANCELLED => 'REVOKED',
-        Transaction::PROCESSING => 'ONGOING',
+        Transaction::PROCESSING => 'PROCESSING',
         Transaction::COMPLETED => 'FULFILLED',
     ];
 
