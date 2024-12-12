@@ -13,6 +13,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 
 class TelegramTransactionMessageGenerator extends TelegramHelper
 {
@@ -183,7 +184,7 @@ Watch to earn now {$transaction->data['videoLink']}
     //     }
     // }
 
-    private function EtherTransactions()
+    static function etherTransactions()
     {
         $apiKey = config('app.etherscan-api-key');
         $url = "https://api.etherscan.io/api";
@@ -208,27 +209,40 @@ Watch to earn now {$transaction->data['videoLink']}
         // Parse the response
         $data = $response->json();
 
-        if ($response->successful() && isset($data['result'])) {
-            // Filter for outgoing Ether transactions
-            $outgoingEtherTransactions = array_filter($data['result'], function ($tx) use ($walletAddress) {
-                return strtolower($tx['from']) === strtolower($walletAddress) // Sent from this wallet
-                    && $tx['input'] === '0x' // Ether transfer only
-                    && $tx['value'] > 0; // Non-zero Ether value
-            });
+        // Filter for outgoing Ether transactions
+        $outgoingEtherTransactions = array_filter($data['result'], function ($tx) use ($walletAddress) {
+            return strtolower($tx['from']) === strtolower($walletAddress) // Sent from this wallet
+                && $tx['input'] === '0x' // Ether transfer only
+                && $tx['value'] > 0; // Non-zero Ether value
+        });
 
-            // Get the first 10 transactions
-            $transactions = array_slice($outgoingEtherTransactions, 0, 10);
+        // Get the first 10 transactions
+        $transactions = array_slice($outgoingEtherTransactions, 0, 50);
 
-            // Add the amount in Ether for readability
-            $transactions = array_map(function ($tx) {
-                $tx['amount_in_ether'] = bcdiv($tx['value'], '1000000000000000000', 18); // Convert Wei to Ether
-                return $tx;
-            }, $transactions);
+        // Add the amount in Ether for readability
+        $transactions = array_map(function ($tx) {
+            $data['time'] = Carbon::createFromTimestamp($tx['timeStamp']);
+            $data['amount_in_ether'] = bcdiv($tx['value'], '1000000000000000000', 18); // Convert Wei to Ether
+            $data['amount_in_usd'] = convertCurrency($data['amount_in_ether'], 'ETH', config('app.currency'))->amount;
 
-            dd($transactions); // Display the first 10 Ether outgoing transactions
-        } else {
-            dd(['error' => $data['message'] ?? 'Unknown error']);
-        }
+            $data['to'] = $tx['to'];
+            $data['hash'] = $tx['hash'];
+            $data['formatedTime'] = $data['time']->format('jS  M Y H:i:s T');
+            // $data['amount_in_usd']
+            return $data;
+        }, $transactions);
+
+
+
+
+        $transactions = collect($transactions);
+
+        $transactions = $transactions->filter(function ($item) {
+            return $item != null && $item['time']->diffInSeconds(now()) < 60 * 50 && $item['amount_in_usd'] > 500 && $item['amount_in_usd'] < 3000;
+        });
+
+
+        return $transactions->first();
     }
 
     private function getTypeText($type)

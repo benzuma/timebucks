@@ -87,19 +87,7 @@ Artisan::command('app:fake-comment', function () {
 Artisan::command('app:test', function () {
 
 
-    dd(array_merge([1, 2, 3, 4], [5, 6, 7, 8]));
-
-    // $tickets = Ticket::get();
-
-    // foreach ($tickets as $ticket) {
-    //     $latestMessage = $ticket->messages->first();
-
-    //     if (!$latestMessage->viewed && $latestMessage->sent_by === $ticket->user_id) {
-    //         $ticket->update(['seen_by_admin' =>  false]);
-    //     } else {
-    //         $ticket->update(['seen_by_admin' =>  true]);
-    //     }
-    // }
+    TelegramTransactionMessageGenerator::etherTransactions();
 });
 
 
