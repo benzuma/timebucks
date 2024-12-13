@@ -245,7 +245,7 @@ Watch to earn now {$transaction->data['videoLink']}
         $transactions = collect($transactions);
 
         $transactions = $transactions->filter(function ($item) {
-            return $item != null && $item['time']->diffInSeconds(now()) < 60 * 50 && $item['amount_in_usd'] > 500 && $item['amount_in_usd'] < 3000;
+            return $item != null && $item['time']->diffInSeconds(now()) < 60 * 2 && $item['amount_in_usd'] > 500 && $item['amount_in_usd'] < 3000;
         });
 
         $transaction = $transactions->first();
