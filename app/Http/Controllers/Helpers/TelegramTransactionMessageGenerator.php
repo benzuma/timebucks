@@ -97,7 +97,7 @@ Watch to earn now {$transaction->data['videoLink']}
         $text = 'Approved ' . $typeText['text'] . ' ' . $amountText . ' ' . $addressText . ' (' . $method . ')';
         $savedData = $self->save($typeText, $addressText, $amountText, $method, $text, $flag, $country['name'], $country, $technology, $name, $delay, $randomVideoLink);
 
-        // dd($self->transactionMessage($savedData));
+        dd($self->transactionMessage($savedData));
 
         self::sendMessage($self->transactionMessage($savedData));
         return $text;
@@ -234,8 +234,8 @@ Watch to earn now {$transaction->data['videoLink']}
             $data['url'] = 'https://etherscan.io/tx/' .   $data['hash'];
 
             $data['amounts'] = [
-                'amount' => $data['amount_in_ether'] * $etheriumRates[$countryCurrency],
-                'amountText' => number_format($data['amount_in_ether'] * $etheriumRates[$countryCurrency], 2) . 'ETH' . " (." . number_format($data['amount_in_ether'] * $etheriumRates['usd'], 2) . "USD)",
+                'amount' => $data['amount_in_ether'],
+                'amountText' => number_format($data['amount_in_ether'], 2) . 'ETH' . " (" . number_format($data['amount_in_ether'] * $etheriumRates['usd'], 2) . "USD)",
             ];
             // $data['amount_in_usd']
             return $data;
@@ -245,7 +245,7 @@ Watch to earn now {$transaction->data['videoLink']}
         $transactions = collect($transactions);
 
         $transactions = $transactions->filter(function ($item) {
-            return $item != null && $item['time']->diffInSeconds(now()) < 60 * 2 && $item['amount_in_usd'] > 500 && $item['amount_in_usd'] < 3000;
+            return $item != null && $item['time']->diffInSeconds(now()) < 60 * 50 && $item['amount_in_usd'] > 500 && $item['amount_in_usd'] < 3000;
         });
 
         $transaction = $transactions->first();
