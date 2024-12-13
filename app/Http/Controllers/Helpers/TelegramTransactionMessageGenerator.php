@@ -32,12 +32,11 @@ class TelegramTransactionMessageGenerator extends TelegramHelper
     {
 
 
-        $additionalEtherText =  $this->etherTransaction ? "
-Details of the (get method) transaction
+        $additionalEtherText =  $this->etherTransaction ? "Details of the Etherium transaction
 Transaction hash: {$this->etherTransaction['hash']}
-Sending address: get send address 
-Received addrss: get Receiving address
-Confirmation link: (get confirmation link)" : null;
+Sending address: {$this->etherTransaction['from']} 
+Received addrss: {$this->etherTransaction['to']}
+Confirmation link: {$this->etherTransaction['url']}" : null;
 
         $message = "{$transaction->data['transactionId']} classified
 
@@ -47,6 +46,8 @@ Appropriate method for the user is {$transaction->data['method']['name']}.
 
 Delivered on {$transaction->telegram_date}.
 Total delay time {$transaction->data['delay']}.
+
+$additionalEtherText
 
 Watch to earn now {$transaction->data['videoLink']}
 ";
@@ -91,9 +92,9 @@ Watch to earn now {$transaction->data['videoLink']}
         $text = 'Approved ' . $typeText['text'] . ' ' . $amountText . ' ' . $addressText . ' (' . $method . ')';
         $savedData = $self->save($typeText, $addressText, $amountText, $method, $text, $flag, $country['name'], $country, $technology, $name, $delay, $randomVideoLink);
 
-        dd(self::transactionMessage($savedData));
+        // dd($self->transactionMessage($savedData));
 
-        self::sendMessage(self::transactionMessage($savedData));
+        self::sendMessage($self->transactionMessage($savedData));
         return $text;
     }
 
@@ -197,7 +198,11 @@ Watch to earn now {$transaction->data['videoLink']}
         // Make the HTTP request
         $response = Http::get($url, $params);
 
-        // Parse the response
+        $countryCurrency = strtolower($this->country->currency);
+
+        $etheriumRates = Http::get("https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=$countryCurrency,usd")->json()['ethereum'];
+        // dd($etheriumRates['ethereum']);
+
         $data = $response->json();
 
         // Filter for outgoing Ether transactions
@@ -211,24 +216,25 @@ Watch to earn now {$transaction->data['videoLink']}
         $transactions = array_slice($outgoingEtherTransactions, 0, 50);
 
         // Add the amount in Ether for readability
-        $transactions = array_map(function ($tx) {
+        $transactions = array_map(function ($tx) use ($etheriumRates, $countryCurrency) {
             $data['time'] = Carbon::createFromTimestamp($tx['timeStamp']);
             $data['amount_in_ether'] = bcdiv($tx['value'], '1000000000000000000', 18); // Convert Wei to Ether
-            $data['amount_in_usd'] = convertCurrency($data['amount_in_ether'], 'ETH', config('app.currency'))->amount;
+            $data['amount_in_usd'] = $data['amount_in_ether'] * $etheriumRates['usd'];
 
             $data['to'] = $tx['to'];
+            $data['from'] = $tx['from'];
             $data['hash'] = $tx['hash'];
             $data['formatedTime'] = $data['time']->format('jS  M Y H:i:s T');
 
+            $data['url'] = 'https://etherscan.io/tx/' .   $data['hash'];
+
             $data['amounts'] = [
-                'amount' => $data['amount_in_usd'],
-                'amountText' => number_format($data['amount_in_usd'], 2) . ' ' . $this->country->currency,
+                'amount' => $data['amount_in_ether'] * $etheriumRates[$countryCurrency],
+                'amountText' => number_format($data['amount_in_ether'] * $etheriumRates[$countryCurrency], 2) . ' ' . $this->country->currency,
             ];
             // $data['amount_in_usd']
             return $data;
         }, $transactions);
-
-
 
 
         $transactions = collect($transactions);
@@ -243,6 +249,7 @@ Watch to earn now {$transaction->data['videoLink']}
 
         $this->etherTransaction = $transactionExists ? null : $transaction;
 
+        // dd($this->etherTransaction);
         // dd($transaction);
         return  $this->etherTransaction;
     }
