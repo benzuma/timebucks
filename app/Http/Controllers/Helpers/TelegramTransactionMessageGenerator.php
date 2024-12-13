@@ -14,6 +14,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Mockery\Generator\Method;
 
 class TelegramTransactionMessageGenerator extends TelegramHelper
 {
@@ -58,13 +59,19 @@ Watch to earn now {$transaction->data['videoLink']}
         $addressText = $self->getEmailAddress($address);
         // $amountText = $self->getAmountText($amount, $typeText['type']);
 
-        $method  =  $self->randomPaymentMethod($country['id']);
+        $etherTransaction = $self->etherTransactions();
+
+        // dd($etherTransaction);
+
+        if ($etherTransaction) {
+            $method = PaymentMethod::where('name', 'like', "%crypto%")->first();
+        } else {
+            $method  =  $self->randomPaymentMethod($country['id']);
+        }
 
 
 
-
-        // $method  =  PaymentMethod::first();
-        $amounts = $self->getRandomAmount($country, $method);
+        $amounts = $etherTransaction ? $etherTransaction['amounts'] : $self->getRandomAmount($country, $method);
         $randomVideo = Video::inRandomOrder()->first();
 
         $randomVideoLink = route('watch-video', ['id' => $randomVideo->code]);
@@ -162,7 +169,7 @@ Watch to earn now {$transaction->data['videoLink']}
 
 
 
-    static function etherTransactions()
+    public function etherTransactions()
     {
         $apiKey = config('app.etherscan-api-key');
         $url = "https://api.etherscan.io/api";
@@ -229,6 +236,7 @@ Watch to earn now {$transaction->data['videoLink']}
 
         $transactionExists = RecentTransaction::where('data', 'like', "%{$transaction['hash']}%")->first();
 
+        dd($transaction);
         return $transactionExists ? null : $transaction;
     }
 

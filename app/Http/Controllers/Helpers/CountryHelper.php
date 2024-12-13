@@ -12,7 +12,7 @@ class CountryHelper extends Controller
 {
     public function __invoke()
     {
-        Country::truncate();
+        // Country::truncate();
 
         if (Country::count() > 0) {
             return Country::get();
@@ -20,9 +20,16 @@ class CountryHelper extends Controller
 
         $data = Cache::get('api');
         if (!$data) {
-            $response =  Http::get('https://restcountries.com/v3.1/all?fields=name,flags,currencies');
+            $response = Http::withOptions([
+                    'verify' => false,  // Disable SSL certificate verification
+                ])->get('https://restcountries.com/v3.1/all?fields=name,flags,currencies');
+            // $response =  Http::get('https://restcountries.com/v3.1/all?fields=name,flags,currencies');
+            dd($response);
+
             Cache::put('api', $response->json());
             $data = Cache::get('api');
+
+            dd($response);
         }
 
         foreach ($data as $item) {

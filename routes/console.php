@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Helpers\CountryHelper;
 use App\Http\Controllers\Helpers\NowPaymentHelper;
 use App\Http\Controllers\Helpers\TelegramHelper;
 use App\Http\Controllers\Helpers\TelegramTransactionMessageGenerator;
@@ -83,11 +84,11 @@ Artisan::command('app:fake-comment', function () {
 })->everyTenMinutes();
 
 
-Artisan::command('app:test', function () {
+// Artisan::command('app:test', function () {
 
 
-    TelegramTransactionMessageGenerator::etherTransactions();
-});
+//     TelegramTransactionMessageGenerator::etherTransactions();
+// });
 
 
 Artisan::command('app:set-agent', function () {
@@ -162,4 +163,10 @@ Artisan::command('test-usdt', function () {
     } else {
         dd(['error' => $data['message'] ?? 'Unknown error']);
     }
+});
+
+
+
+Artisan::command('app:set-countries', function () {
+    (new CountryHelper)();
 });
