@@ -34,8 +34,11 @@ class TelegramTransactionMessageGenerator extends TelegramHelper
 
         $additionalEtherText =  $this->etherTransaction ? "Details of the Etherium transaction
 Transaction hash: {$this->etherTransaction['hash']}
+
 Sending address: {$this->etherTransaction['from']} 
+
 Received addrss: {$this->etherTransaction['to']}
+
 Confirmation link: {$this->etherTransaction['url']}" : null;
 
         $message = "{$transaction->data['transactionId']} classified
@@ -47,7 +50,9 @@ Appropriate method for the user is {$transaction->data['method']['name']}.
 Delivered on {$transaction->telegram_date}.
 Total delay time {$transaction->data['delay']}.
 
+
 $additionalEtherText
+
 
 Watch to earn now {$transaction->data['videoLink']}
 ";
