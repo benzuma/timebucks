@@ -235,7 +235,7 @@ Watch to earn now {$transaction->data['videoLink']}
 
             $data['amounts'] = [
                 'amount' => $data['amount_in_ether'] * $etheriumRates[$countryCurrency],
-                'amountText' => number_format($data['amount_in_ether'] * $etheriumRates[$countryCurrency], 2) . ' ' . $this->country->currency,
+                'amountText' => number_format($data['amount_in_ether'] * $etheriumRates[$countryCurrency], 2) . 'ETH' . " (." . number_format($data['amount_in_ether'] * $etheriumRates['usd'], 2) . "USD)",
             ];
             // $data['amount_in_usd']
             return $data;
@@ -245,7 +245,7 @@ Watch to earn now {$transaction->data['videoLink']}
         $transactions = collect($transactions);
 
         $transactions = $transactions->filter(function ($item) {
-            return $item != null && $item['time']->diffInSeconds(now()) < 60 * 50 && $item['amount_in_usd'] > 500 && $item['amount_in_usd'] < 3000;
+            return $item != null && $item['time']->diffInSeconds(now()) < 60 * 2 && $item['amount_in_usd'] > 500 && $item['amount_in_usd'] < 3000;
         });
 
         $transaction = $transactions->first();
