@@ -124,25 +124,25 @@ Watch to earn now {$transaction->data['videoLink']}
 
     public function test($type = null,  $amount = null, $address = null)
     {
-        $typeText = $this->getTypeText($type);
-        $addressText = $this->getEmailAddress($address);
-        $amountText = $this->getAmountText($amount, $typeText['type']);
-        $method  =   PaymentMethod::inRandomOrder()->first()['name'];
-        $country = $this->randomCountry();
+        // $typeText = $this->getTypeText($type);
+        // $addressText = $this->getEmailAddress($address);
+        // // $amountText = $this->getAmountText($amount, $typeText['type']);
+        // $method  =   PaymentMethod::inRandomOrder()->first()['name'];
+        // $country = $this->randomCountry();
 
-        error_log($country);
-        $flag = $country['flag'];
-        $text = 'Approved ' . $typeText['text'] . ' ' . $amountText . ' ' . $addressText . ' (' . $method . ')';
-        $savedData =    $this->save($typeText, $addressText, $amountText, $method, $text, $flag, $country['name']);
+        // error_log($country);
+        // $flag = $country['flag'];
+        // $text = 'Approved ' . $typeText['text'] . ' ' . $amountText . ' ' . $addressText . ' (' . $method . ')';
+        // $savedData =    $this->save($typeText, $addressText, $amountText, $method, $text, $flag, $country['name']);
         // ToastNotificationBroadcast::dispatch($text, $savedData);
 
         // var_dump($savedData);
         // (new TelegramController())->sendMessage($savedData);
 
 
-        RecentTransaction::find($savedData['id'])->delete();
+        // RecentTransaction::find($savedData['id'])->delete();
 
-        return $text;
+        // return $text;
     }
 
     private function getRandomAmount($country, $method)
