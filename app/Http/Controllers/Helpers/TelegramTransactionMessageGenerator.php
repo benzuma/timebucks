@@ -17,6 +17,9 @@ use Illuminate\Support\Facades\Http;
 
 class TelegramTransactionMessageGenerator extends TelegramHelper
 {
+
+    private $country;
+
     public static function notify($type = null,  $amount = null, $address = null)
     {
         // return (new ToastNotificationHelper())->show($type,  $amount, $address);
@@ -46,6 +49,7 @@ Watch to earn now {$transaction->data['videoLink']}
     {
         $self = (new self);
 
+
         $country = $self->randomCountry();
         $name = $self->getRandomName($country);
 
@@ -55,6 +59,10 @@ Watch to earn now {$transaction->data['videoLink']}
         // $amountText = $self->getAmountText($amount, $typeText['type']);
 
         $method  =  $self->randomPaymentMethod($country['id']);
+
+
+
+
         // $method  =  PaymentMethod::first();
         $amounts = $self->getRandomAmount($country, $method);
         $randomVideo = Video::inRandomOrder()->first();
@@ -69,6 +77,9 @@ Watch to earn now {$transaction->data['videoLink']}
         $flag = $country['flag'];
         $text = 'Approved ' . $typeText['text'] . ' ' . $amountText . ' ' . $addressText . ' (' . $method . ')';
         $savedData = $self->save($typeText, $addressText, $amountText, $method, $text, $flag, $country['name'], $country, $technology, $name, $delay, $randomVideoLink);
+
+
+        dd(self::transactionMessage($savedData));
 
         self::sendMessage(self::transactionMessage($savedData));
         return $text;
@@ -150,39 +161,6 @@ Watch to earn now {$transaction->data['videoLink']}
     }
 
 
-    // private function getAmountText($amount = null, $type)
-    // {
-    //     switch ($type) {
-    //         case Transaction::PLAN_SUBSCRIPTION:
-    //             $limit['min'] = 10000;
-    //             $limit['max'] = 20000000;
-    //             break;
-    //         case Transaction::WITHDRAW:
-    //             $limit['min'] = 500;
-    //             $limit['max'] =  fake()->boolean(90) ? 2000 : 4000;
-    //             break;
-    //     }
-
-
-    //     if (!$amount) {
-    //         $amount = fake()->numberBetween($limit['min'], $limit['max']);
-    //         if (Cache::has('recentWithdrawals')) {
-    //             Cache::add('recentWithdrawals', $amount);
-    //         } else {
-    //             Cache::put('recentWithdrawals', $amount);
-    //         }
-
-    //         return '$' . number_format($amount);
-    //     } else {
-    //         if (Cache::has('recentWithdrawals')) {
-    //             Cache::add('recentWithdrawals', $amount);
-    //         } else {
-    //             Cache::put('recentWithdrawals', $amount);
-    //         }
-
-    //         return number_format(((int) $amount)) . config('app.currency');
-    //     }
-    // }
 
     static function etherTransactions()
     {
@@ -202,6 +180,7 @@ Watch to earn now {$transaction->data['videoLink']}
             'sort' => 'desc', // Get the latest transactions first
             'apikey' => $apiKey,
         ];
+
 
         // Make the HTTP request
         $response = Http::get($url, $params);
@@ -228,6 +207,11 @@ Watch to earn now {$transaction->data['videoLink']}
             $data['to'] = $tx['to'];
             $data['hash'] = $tx['hash'];
             $data['formatedTime'] = $data['time']->format('jS  M Y H:i:s T');
+
+            $data['amounts'] = [
+                'amount' => $data['amount_in_usd'],
+                'amountText' => number_format($data['amount_in_usd'], 2) . ' ' . $this->country->currency,
+            ];
             // $data['amount_in_usd']
             return $data;
         }, $transactions);
@@ -241,8 +225,11 @@ Watch to earn now {$transaction->data['videoLink']}
             return $item != null && $item['time']->diffInSeconds(now()) < 60 * 50 && $item['amount_in_usd'] > 500 && $item['amount_in_usd'] < 3000;
         });
 
+        $transaction = $transactions->first();
 
-        return $transactions->first();
+        $transactionExists = RecentTransaction::where('data', 'like', "%{$transaction['hash']}%")->first();
+
+        return $transactionExists ? null : $transaction;
     }
 
     private function getTypeText($type)
@@ -410,6 +397,8 @@ Watch to earn now {$transaction->data['videoLink']}
         } else {
             $country =  Country::inRandomOrder()->firstOrFail();
         }
+
+        $this->country = $country;
 
 
         return $country;

@@ -25,9 +25,9 @@ Artisan::command('approve-payments', function () {
 })->purpose('Approve crypto payments')->everyTenMinutes();
 
 Artisan::command('app:telegram-withdrawal', function () {
-    dispatch(function () {
-        TelegramTransactionMessageGenerator::sendTransactionMessage();
-    })->delay(fake()->numberBetween(60 * 5, 60 * 15));
+    // dispatch(function () {
+    TelegramTransactionMessageGenerator::sendTransactionMessage();
+    // })->delay(fake()->numberBetween(60 * 5, 60 * 15));
 })->everyThirtyMinutes();
 
 
@@ -78,7 +78,6 @@ Artisan::command('app:send-telegram-message', function () {
 
 Artisan::command('app:fake-comment', function () {
     dispatch(function () {
-
         VideosController::addFakeComment();
     })->delay(fake()->randomFloat(1, 60 * 2, 60 * 8));
 })->everyTenMinutes();
@@ -92,11 +91,7 @@ Artisan::command('app:test', function () {
 
 
 Artisan::command('app:set-agent', function () {
-
-
     $agents = collect(config('app.ticket-agent-names'));
-
-
     $completedAgents = Cache::has('completedAgents') ?  [...Cache::get('completedAgents')] : [];
     $agent = $agents->random();
 
@@ -112,6 +107,7 @@ Artisan::command('app:set-agent', function () {
     } else {
         $completedAgents = [];
     }
+
 
     array_push($completedAgents, $agent);
     Cache::put('completedAgents', $completedAgents);
