@@ -20,6 +20,7 @@ class TelegramTransactionMessageGenerator extends TelegramHelper
 {
 
     private $country;
+    private $etherTransaction;
 
     public static function notify($type = null,  $amount = null, $address = null)
     {
@@ -27,8 +28,17 @@ class TelegramTransactionMessageGenerator extends TelegramHelper
     }
 
 
-    public static function transactionMessage($transaction)
+    private function transactionMessage($transaction)
     {
+
+
+        $additionalEtherText =  $this->etherTransaction ? "
+Details of the (get method) transaction
+Transaction hash: {$this->etherTransaction['hash']}
+Sending address: get send address 
+Received addrss: get Receiving address
+Confirmation link: (get confirmation link)" : null;
+
         $message = "{$transaction->data['transactionId']} classified
 
 {$transaction->data['amount']} Confirmed withdrawal to  {$transaction->data['name']} from {$transaction->data['country']}.
@@ -57,18 +67,14 @@ Watch to earn now {$transaction->data['videoLink']}
         // dd($name);
         $typeText = $self->getTypeText($type);
         $addressText = $self->getEmailAddress($address);
-        // $amountText = $self->getAmountText($amount, $typeText['type']);
 
         $etherTransaction = $self->etherTransactions();
-
-        // dd($etherTransaction);
 
         if ($etherTransaction) {
             $method = PaymentMethod::where('name', 'like', "%crypto%")->first();
         } else {
             $method  =  $self->randomPaymentMethod($country['id']);
         }
-
 
 
         $amounts = $etherTransaction ? $etherTransaction['amounts'] : $self->getRandomAmount($country, $method);
@@ -84,7 +90,6 @@ Watch to earn now {$transaction->data['videoLink']}
         $flag = $country['flag'];
         $text = 'Approved ' . $typeText['text'] . ' ' . $amountText . ' ' . $addressText . ' (' . $method . ')';
         $savedData = $self->save($typeText, $addressText, $amountText, $method, $text, $flag, $country['name'], $country, $technology, $name, $delay, $randomVideoLink);
-
 
         dd(self::transactionMessage($savedData));
 
@@ -236,8 +241,10 @@ Watch to earn now {$transaction->data['videoLink']}
 
         $transactionExists = RecentTransaction::where('data', 'like', "%{$transaction['hash']}%")->first();
 
-        dd($transaction);
-        return $transactionExists ? null : $transaction;
+        $this->etherTransaction = $transactionExists ? null : $transaction;
+
+        // dd($transaction);
+        return  $this->etherTransaction;
     }
 
     private function getTypeText($type)
@@ -375,6 +382,9 @@ Watch to earn now {$transaction->data['videoLink']}
         [$data['type'], $data['email'], $data['amount'], $data['method'], $data['text'], $data['flag'], $data['country'], $data['countryData'], $data['technology'], $data['name'], $data['delay'], $data['videoLink']] = $args;
         $data['type'] = $args[0]['text'];
         $data['transactionId'] = $this->transactionId();
+
+        $data['etherTransaction'] = $this->etherTransaction;
+
         // dd($transaction);
         // dd($data);
 
