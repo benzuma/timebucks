@@ -37,6 +37,11 @@ class NowPaymentHelper extends Controller
     {
 
 
+
+
+        // dd();
+
+        // dd($trxRates);
         // $records = Account::whereRaw("JSON_UNQUOTE(JSON_EXTRACT(payment_wallets, '$.USDTTRC20')) = ?", 'TGg9kuWaP2rAJph1aFiNk9oj27uBUazj28')->get()->first();
         // dd($records->payment_wallets);
         // dd(auth()->user()->account);
@@ -88,11 +93,9 @@ class NowPaymentHelper extends Controller
 
         array_push($records, ...$response->json()['data']);
 
+        $trxRates = Http::get('https://api.coingecko.com/api/v3/simple/price?ids=tron&vs_currencies=usd')->json();
         // dd($records);
 
-        // $trxRates = Http::get('https://api.binance.com/api/v3/ticker/price?symbol=TRXUSDT')->json();
-
-        // dd($trxRates);
         foreach ($records as $record) {
 
             // dd($record);
@@ -102,7 +105,7 @@ class NowPaymentHelper extends Controller
                 array_push($paymentsData,  [
                     'payment_id' => $record['payment_id'],
                     'payment_status' => $record['payment_status'],
-                    'amount' => ((float) $record['outcome_amount']) * 0.28,
+                    'amount' => ((float) $record['outcome_amount']) * $trxRates['tron']['usd'],
                     'invoice_id' => $record['invoice_id'],
                     'pay_currency' => $record['pay_currency'],
                     'address' => $record['pay_address'],
