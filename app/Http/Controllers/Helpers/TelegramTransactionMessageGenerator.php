@@ -32,14 +32,16 @@ class TelegramTransactionMessageGenerator extends TelegramHelper
     {
 
 
-        $additionalEtherText =  $this->etherTransaction ? "Details of the Etherium transaction
+        $additionalEtherText =  $this->etherTransaction ? "
+Details of the Etherium transaction
 Transaction hash: {$this->etherTransaction['hash']}
 
 Sending address: {$this->etherTransaction['from']} 
 
 Received addrss: {$this->etherTransaction['to']}
 
-Confirmation link: {$this->etherTransaction['url']}" : null;
+Confirmation link: {$this->etherTransaction['url']}
+" : null;
 
         $message = "{$transaction->data['transactionId']} classified
 
@@ -49,10 +51,7 @@ Appropriate method for the user is {$transaction->data['method']['name']}.
 
 Delivered on {$transaction->telegram_date}.
 Total delay time {$transaction->data['delay']}.
-
-
 $additionalEtherText
-
 
 Watch to earn now {$transaction->data['videoLink']}
 ";
@@ -97,7 +96,7 @@ Watch to earn now {$transaction->data['videoLink']}
         $text = 'Approved ' . $typeText['text'] . ' ' . $amountText . ' ' . $addressText . ' (' . $method . ')';
         $savedData = $self->save($typeText, $addressText, $amountText, $method, $text, $flag, $country['name'], $country, $technology, $name, $delay, $randomVideoLink);
 
-        // dd($self->transactionMessage($savedData));
+        dd($self->transactionMessage($savedData));
 
         self::sendMessage($self->transactionMessage($savedData));
         return $text;
@@ -249,6 +248,10 @@ Watch to earn now {$transaction->data['videoLink']}
         });
 
         $transaction = $transactions->first();
+
+        if (!$transaction) {
+            return  null;
+        }
 
         $transactionExists = RecentTransaction::where('data', 'like', "%{$transaction['hash']}%")->first();
 
