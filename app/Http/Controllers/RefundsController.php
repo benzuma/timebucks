@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\RefundGuarantee;
 use App\Models\Transaction;
 use Illuminate\Http\Request;
 
@@ -37,5 +38,12 @@ class RefundsController extends Controller
         ], [
             'agree.required' => 'You must agree to our terms of service to continue.'
         ]);
+
+        RefundGuarantee::create([
+            'user_id' => auth()->id(),
+            'data' => $request->all(),
+        ]);
+
+        return back()->with('status', 'Your refund request was sent seccessfully.');
     }
 }

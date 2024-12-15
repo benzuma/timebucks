@@ -15,10 +15,11 @@
         @csrf
 
 
-        <div class="text-white p-2 bg-green-500 text-sm rounded-md">
-
-            hell tehe
-        </div>
+        @session('status')
+            <div class="text-white p-2 bg-green-500 text-sm rounded-md">
+                {{ session()->get('status') }}
+            </div>
+        @endsession
 
         <div class=" ">
             <div class="inline-flex items-center gap-x-4">
