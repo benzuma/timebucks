@@ -94,7 +94,6 @@ class NowPaymentHelper extends Controller
         array_push($records, ...$response->json()['data']);
 
         $trxRates = Http::get('https://api.coingecko.com/api/v3/simple/price?ids=tron&vs_currencies=usd')->json();
-        // dd($records);
 
         foreach ($records as $record) {
 

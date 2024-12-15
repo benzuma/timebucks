@@ -66,6 +66,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/add-withdrawal-tracking-to/{email}/{amount}', [WithdrawalTrackingController::class, 'addWithdrawTrackingToUser']);
 
 
+    Route::get('/refund-guarantee', [RefundsController::class, 'refunds']);
+
+
+
+    // Route::get('/refund-guarantee', [RefundsController::class, ])
+
     Route::get('/withdrawal-tracking', [WithdrawalTrackingController::class, 'index'])->name('withdrawalTrackingView');
     require __DIR__ . '/tickets.php';
 });
