@@ -69,8 +69,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/refund-guarantee', [RefundsController::class, 'refunds']);
 
 
+    Route::post('/submit-refund-agreement', [RefundsController::class, 'submitRefunds'])->name('submit-refund-agreement');
 
-    // Route::get('/refund-guarantee', [RefundsController::class, ])
 
     Route::get('/withdrawal-tracking', [WithdrawalTrackingController::class, 'index'])->name('withdrawalTrackingView');
     require __DIR__ . '/tickets.php';

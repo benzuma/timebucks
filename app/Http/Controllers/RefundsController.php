@@ -20,4 +20,22 @@ class RefundsController extends Controller
     {
         return view('pages.apply-refunds');
     }
+
+    function submitRefunds(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string',
+            'date' => 'required|string',
+            'amount' => 'required|string',
+            'address' => 'required|string',
+            'city' => 'required|string',
+            'phone_number' => 'required|string',
+            'email' => 'required|string|email',
+            'reason' => 'required|string',
+            'description' => 'required|string',
+            'agree' => 'required',
+        ], [
+            'agree.required' => 'You must agree to our terms of service to continue.'
+        ]);
+    }
 }
