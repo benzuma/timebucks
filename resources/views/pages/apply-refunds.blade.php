@@ -16,8 +16,8 @@
 
 
         <div class="text-white p-2 bg-green-500 text-sm rounded-md">
-            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Doloribus illo totam deserunt ipsam expedita amet
-            autem magnam sit? Recusandae ipsam soluta adipisci nostrum odio, non quia fuga asperiores officia provident.
+
+            hell tehe
         </div>
 
         <div class=" ">
