@@ -24,7 +24,7 @@
         <div class=" ">
             <div class="inline-flex items-center gap-x-4">
                 <div>
-                    <img class=" h-14" src="{{ asset('iconrefund.png') }}" alt="">
+                    <img class=" h-14" src="{{ asset('logo.png') }}" alt="">
                 </div>
                 <div class=" border-l-2 h-12 border-yellow-600"></div>
                 <div class="text-yellow-600">
