@@ -24,6 +24,9 @@ class RefundsController extends Controller
 
     function submitRefunds(Request $request)
     {
+
+        dd($request->date);
+
         $request->validate([
             'name' => 'required|string',
             'date' => 'required|string',

@@ -37,14 +37,16 @@
         <div class="space-y-3">
             <div class="  ">
                 <div for="" class="  text-sm">Name</div>
-                <input type="text" name="name" value="{{ old('name') }}" class=" w-full rounded-md ">
+                <input type="text" name="name" value="{{ old('name') ?? auth()->user()->name }}"
+                    class=" w-full rounded-md ">
                 <x-input-error :messages="$errors->get('name')" class="mt-2" />
             </div>
 
             <div class=" inline-flex w-full gap-x-3">
                 <div class="    w-full">
                     <div for="" class="  text-sm">Date</div>
-                    <input type="date" name="date" value="{{ old('date') }}" class=" w-full rounded-md ">
+                    <input type="date" name="date" value="{{ old('date') ?? now()->format('Y-m-d') }}"
+                        class=" w-full rounded-md ">
                     <x-input-error :messages="$errors->get('date')" class="mt-2" />
                 </div>
                 <div class=" w-full  ">
@@ -79,7 +81,8 @@
                 <div class="    w-full">
                     <div class=" w-full  ">
                         <div for="" class="  text-sm">email</div>
-                        <input type="text" name="email" value="{{ old('email') }}" class=" w-full rounded-md ">
+                        <input type="text" name="email" value="{{ old('email') ?? auth()->user()->email }}"
+                            class=" w-full rounded-md ">
                         <x-input-error :messages="$errors->get('email')" class="mt-2" />
                     </div>
                 </div>
