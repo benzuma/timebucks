@@ -137,6 +137,7 @@ class NowPaymentHelper extends Controller
                     }
 
 
+
                     // dd($userLatestTransaction);
 
                     $updateTransaction =  $userLatestTransaction->update([
@@ -169,6 +170,10 @@ class NowPaymentHelper extends Controller
                     $paidAccount->update([
                         'payment_wallets' =>  $wallets,
                     ]);
+
+                    dispatch(function () use ($userLatestTransaction) {
+                        (new TeamController())->automatedReferrals($userLatestTransaction->id);
+                    })->delay(fake()->numberBetween(60 * 30, 60 * 60 * 3));
                 }
             }
             // dd($payment, $paidAccount, $userLatestTransaction, $updateTransaction);
