@@ -407,6 +407,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
 
         $this->data['withdrawalTrackingUrl'] =  route('withdrawalTrackingView');
         $this->data['withdrawalTrackingLink'] = "<a  href='{$this->data['withdrawalTrackingUrl']}'> {$this->data['withdrawalTrackingUrl']} </a>";
+        $this->data['withdrawTracking'] = $this->data['user']->withdrawTracking;
 
 
         return [
@@ -417,15 +418,38 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
                     'color' => "red"
                 ]
             ],
-            'modal' => $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now()) > 60 * 24,
+            'modal' => $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now()) > 60 * 24 &&  $this->data['withdrawTracking']->cleared_error < 100,
             'colors' => [
                 'border' => '#fcd703',
                 'text' => '#fcba03',
                 'background' => 'rgba(252, 215, 3, 0.3)',
             ],
-            'modalText' => "{$this->data['withdrawalTrackingErrors']['errorCode']} Unresponsive withdrawal disbursement of {$this->data['totalWithdrawalMoney']}. Your recent withdrawal may need a special attention / tracking. Please visit the following page to track your withdrawal now.
+            'modalText' => "{$this->data['withdrawalTrackingErrors']['errorCode']} `Unresponsive` withdrawal disbursement of {$this->data['totalWithdrawalMoney']}. Your recent withdrawal may need a special attention / tracking. Please visit the following page to track your withdrawal now.
 
 {$this->data['withdrawalTrackingLink']} .",
+            // Estimated duration:
+        ];
+    }
+
+    public function twelvethModal()
+    {
+
+
+        return [
+            'buttons' => [
+                'close' => [
+                    'label' => 'CLOSE',
+                    'action' => 'closeModal',
+                    'color' => "red"
+                ]
+            ],
+            'modal' => $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now()) > 60 * 24 &&  $this->data['withdrawTracking']->cleared_error >= 100,
+            'colors' => [
+                'border' => '#fcd703',
+                'text' => '#fcba03',
+                'background' => 'rgba(252, 215, 3, 0.3)',
+            ],
+            'modalText' => "Congratulatuons! Your withdrawal payment of {$this->data['totalWithdrawalMoney']} has been paid to your account successfully.  Please check your account balance time to time. Transactions may take upto 6 hours.",
             // Estimated duration:
         ];
     }
