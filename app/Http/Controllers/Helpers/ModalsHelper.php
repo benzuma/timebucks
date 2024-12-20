@@ -26,7 +26,8 @@ class ModalsHelper extends Controller
         'eighthModal',
         'ninethModal',
         'tenthModal',
-        'eleventhModal'
+        'eleventhModal',
+        'twelvethModal'
     ];
 
     public function set($user = null)
