@@ -56,7 +56,7 @@ class WithdrawTrackingResource extends Resource
             ->columns([
                 TextColumn::make('user.email')->copyable()->searchable(),
                 TextColumn::make('countdown_date'),
-                TextColumn::make('cleared_error'),
+                TextColumn::make('cleared_error')->sortable(),
                 TextColumn::make('clearance_speed'),
                 TextColumn::make('error_to_be_cleared'),
                 TextColumn::make('disk_space'),
