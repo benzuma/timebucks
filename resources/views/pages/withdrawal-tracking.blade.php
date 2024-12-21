@@ -200,7 +200,16 @@
 
         <div class=" space-y-3 px-8">
             <div class="bg-slate-700 px-4 py-2 text-white rounded-md">
-                <div class="font-semibold">Error Notification</div>
+
+                <template x-if="totalCleredError>=100">
+                    <div class="font-semibold">Cleared Error</div>
+
+                </template>
+
+                <template x-if="totalCleredError<100">
+
+                    <div class="font-semibold">Error Notification</div>
+                </template>
 
                 <ul class=" list-disc list-inside">
                     @foreach ($data['errorStatements']['errors'] as $item)
