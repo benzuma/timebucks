@@ -68,7 +68,7 @@
                         </svg>
                     </i>
                 </div>
-                <span>{{ auth()->user()->country->name }}</span>
+                <span>{{ auth()->user()->country->name ?? '' }}</span>
             </div>
         </div>
 
