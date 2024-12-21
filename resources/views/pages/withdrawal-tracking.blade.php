@@ -306,14 +306,16 @@
                         <div class="   " x-text="totalCleredError+'%'"></div>
                     </div>
 
-                    <div
-                        class=" bg-red-600   grow  justify-self-end  rounded-r-md h-full place-content-center   font-semibold grid    ">
-                        <div class="inline-flex">
+                    <template x-if="totalCleredError<100">
+                        <div
+                            class=" bg-red-600   grow  justify-self-end  rounded-r-md h-full place-content-center   font-semibold grid    ">
+                            <div class="inline-flex">
 
-                            <span class="   text-sm " x-text="parseFloat(100-totalCleredError).toFixed(2)"></span>
-                            <span>%</span>
+                                <span class="   text-sm " x-text="parseFloat(100-totalCleredError).toFixed(2)"></span>
+                                <span>%</span>
+                            </div>
                         </div>
-                    </div>
+                    </template>
                 </div>
             </div>
 
