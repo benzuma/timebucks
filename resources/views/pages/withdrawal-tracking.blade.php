@@ -292,8 +292,7 @@
         </div>
 
 
-        <div class="  px-3">
-
+        <div class="px-3">
             <div>
                 <div class="font-semibold text-xl">Progress Indicator Section</div>
                 <div class="font-semibold">Progress Bar/Percentage</div>

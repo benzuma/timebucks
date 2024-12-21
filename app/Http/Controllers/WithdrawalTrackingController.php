@@ -59,6 +59,11 @@ class WithdrawalTrackingController extends Controller
                 'error_to_be_cleared' => 0,
                 'cleared_error' => $data['user']->withdrawTracking->cleared_error + $data['user']->withdrawTracking->error_to_be_cleared,
             ]);
+        } else if ($data['user']->withdrawTracking->cleared_error >= 100) {
+            $data['user']->withdrawTracking()->update([
+                'error_to_be_cleared' => 0,
+                'cleared_error' => 100,
+            ]);
         }
 
 
