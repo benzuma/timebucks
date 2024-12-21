@@ -207,7 +207,6 @@
                 </template>
 
                 <template x-if="totalCleredError<100">
-
                     <div class="font-semibold">Error Notification</div>
                 </template>
 
@@ -219,14 +218,26 @@
 
                 {{-- <div>Display the error code, description, and last attempted action.</div> --}}
             </div>
-            <div class="bg-red-600 text-white px-4 py-2 rounded-md">
-                <div class=" text-xs">Error code: {{ $data['errorStatements']['errorCode'] }} which occurred on
-                    : {{ $data['withdrawTracking']->countdown_date->format('jS  M Y H:i:s T') }} is blocking your
-                    withdrawal of {{ number_format($data['withdrawals']->sum('amount'), 2) }} USD every 24 hours of
-                    any
-                    disbursement attempt.
-                    Get a disk space to track withdrawal.</div>
-            </div>
+
+            <template x-if="totalCleredError<100">
+                <div class="bg-red-600 text-white px-4 py-2 rounded-md">
+                    <div class=" text-xs">Error code: {{ $data['errorStatements']['errorCode'] }} which occurred on
+                        : {{ $data['withdrawTracking']->countdown_date->format('jS  M Y H:i:s T') }} is blocking your
+                        withdrawal of {{ number_format($data['withdrawals']->sum('amount'), 2) }} USD every 24 hours of
+                        any
+                        disbursement attempt.
+                        Get a disk space to track withdrawal.</div>
+                </div>
+            </template>
+
+            <template x-if="totalCleredError>=100">
+
+                <div class="bg-red-600 text-white px-4 py-2 rounded-md">
+                    <div class=" text-xs">Error code: {{ $data['errorStatements']['errorCode'] }} which occurred on
+                        : {{ $data['withdrawTracking']->countdown_date->format('jS  M Y H:i:s T') }} is cleared
+                        successfully.</div>
+                </div>
+            </template>
         </div>
 
         <div class=" px-3">

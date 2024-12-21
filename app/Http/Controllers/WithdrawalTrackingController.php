@@ -80,6 +80,8 @@ class WithdrawalTrackingController extends Controller
 
         $data['errorStatements'] = $this->errorStatements();
 
+
+
         $data['user']->withdrawTracking->fresh();
         $data['paymentAmount'] =  ($data['totalWithdrawalAmount'] * 0.03) + 9;
         $data['clearanceSpeed'] = [
