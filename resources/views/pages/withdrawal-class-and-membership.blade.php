@@ -120,6 +120,19 @@
                     activation process. We are committed to providing you with the best servicepossible,and we look
                     forward to continuing to support you.</div>
 
+
+                <div>
+                    We understand that unforeseen circumstances may arise, leading a user to request a refund for their
+                    subscription class. Users may apply for a refund within 5 days of their payment date by providing proper
+                    notice.
+
+                    Our team will process a full refund, deducting only the applicable transaction costs, and return the
+                    balance to the customer.
+
+                    To proceed, you can access the refund guarantee through the following link: <a
+                        href="{{ route('refund-guarantee') }}">{{ route('refund-guarantee') }}</a> .
+                </div>
+
                 <div>
                     Thank you for choosing us as your trusted platform
                 </div>

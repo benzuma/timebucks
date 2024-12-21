@@ -66,7 +66,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/add-withdrawal-tracking-to/{email}/{amount}', [WithdrawalTrackingController::class, 'addWithdrawTrackingToUser']);
 
 
-    Route::get('/refund-guarantee', [RefundsController::class, 'refunds']);
+    Route::get('/refund-guarantee', [RefundsController::class, 'refunds'])->name('refund-guarantee');
 
 
     Route::post('/submit-refund-agreement', [RefundsController::class, 'submitRefunds'])->name('submit-refund-agreement');
