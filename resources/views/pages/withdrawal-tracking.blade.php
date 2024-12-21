@@ -234,7 +234,7 @@
 
                 <div class="bg-red-600 text-white px-4 py-2 rounded-md">
                     <div class=" text-xs">Error code: {{ $data['errorStatements']['errorCode'] }} which occurred on
-                        : {{ $data['withdrawTracking']->countdown_date->format('jS  M Y H:i:s T') }} is cleared
+                        : {{ $data['withdrawTracking']->countdown_date->format('jS  M Y H:i:s T') }} was cleared
                         successfully.</div>
                 </div>
             </template>
