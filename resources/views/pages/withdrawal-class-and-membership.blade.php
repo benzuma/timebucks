@@ -122,6 +122,8 @@
 
 
                 <div>
+
+                    <div class="font-semibold ">Security and Refunds</div>
                     We understand that unforeseen circumstances may arise, leading a user to request a refund for their
                     subscription class. Users may apply for a refund within 5 days of their payment date by providing proper
                     notice.
