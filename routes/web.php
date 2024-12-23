@@ -6,6 +6,7 @@ use App\Http\Controllers\Helpers\CountryHelper;
 use App\Http\Controllers\Helpers\ModalsHelper;
 use App\Http\Controllers\Helpers\NowPaymentHelper;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RefundsController;
@@ -70,6 +71,9 @@ Route::middleware('auth')->group(function () {
 
 
     Route::post('/submit-refund-agreement', [RefundsController::class, 'submitRefunds'])->name('submit-refund-agreement');
+
+
+    Route::get('/invoice', [InvoiceController::class, 'index']);
 
 
     Route::get('/withdrawal-tracking', [WithdrawalTrackingController::class, 'index'])->name('withdrawalTrackingView');

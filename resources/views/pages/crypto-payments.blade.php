@@ -157,7 +157,7 @@
 
         <div class="inline-flex w-full justify-between pt-6">
             <div class=" signature text-3xl underline underline-offset-[20px]
-            ">Richard Malooh</div>
+            ">Richard </div>
             <div class=" px-4 ">
                 <img src="{{ asset('logo.png') }}" class=" h-12" alt="">
             </div>
