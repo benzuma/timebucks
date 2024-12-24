@@ -34,19 +34,10 @@
                 Invoice No : 01234
             </div>
         </div>
-
     </div>
-
-
-
-
-
-
     <div class="inline-flex justify-between px-2 w-full py-4">
-
         <div>
             <div class="pb-3">
-
                 <div>Invoice To</div>
                 <div class=" font-bold text-3xl capitalize text-[#a21973]"> {{ auth()->user()->name }} </div>
             </div>
@@ -140,20 +131,16 @@
 
     <div class=" flex   justify-end w-full">
 
-        <div class="  w-fit gap-x-10 text-white inline-flex  font-semibold px-2 py-2  rounded-l-lg bg-blue-600">
+        <div class="  w-fit gap-x-10 text-white inline-flex  font-semibold px-2 py-2  rounded-l-lg  bg-[#013064]">
             <div>Click to pay total tax due:</div>
             <div>$10</div>
         </div>
     </div>
 
 
-    <div class=" px-2">
+    <div class=" px-2 pt-4">
         <div class="font-semibold">Term and Conditions</div>
-
-
-
         <div class="inline-flex w-full justify-between  gap-x-14 ">
-
             <div class="  text-sm">
                 Tax Invoice Notification
                 A total amount of [get total amount withdrawal]
@@ -173,13 +160,11 @@
 
                 <div class="inline-flex text-center w-full gap-y-3 justify-between flex-col pt-6">
                     <div class=" signature text-3xl underline underline-offset-[10px]
-                    ">Richard
+                    ">BARTHOLOMEW
                     </div>
                     {{-- <div class=" px-4 ">
                         <img src="{{ asset('logo.png') }}" class=" h-12" alt="">
                     </div> --}}
-
-
                     <div>
                         BARTHOLOMEW
                     </div>
@@ -190,6 +175,12 @@
     </div>
 
 
+    <div class="  py-2 bg-[#013064] inline-flex px-2 mt-10 justify-between items-center w-full text-white">
+        <div class="  bg-[#a21973] py-2  w-[20%] rounded-lg px-2">
+            {{-- <img src="{{ asset('logo.png') }}" class=" h-20" alt=""> --}}
+        </div>
+
+    </div>
 
 
 
