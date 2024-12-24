@@ -20,6 +20,28 @@
 
 <body>
 
+    <div class=" px-2 py-2 bg-[#013064] inline-flex justify-between items-center w-full text-white">
+
+        <div class=" bg-[#a21973] py-2  w-fit rounded-lg px-2">
+            <img src="{{ asset('logo.png') }}" class=" h-20" alt="">
+        </div>
+
+        <div class=" text-end font ">
+            <div class=" font-bold text-xl">
+                INVOICE
+            </div>
+            <div>
+                Invoice No : 01234
+            </div>
+        </div>
+
+    </div>
+
+
+
+
+
+
     <div class="inline-flex justify-between px-2 w-full">
 
         <div>
