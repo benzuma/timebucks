@@ -20,20 +20,10 @@
 
 <body>
 
-    <div class="space-y-4">
-        {{-- <div class="flex items-center space-x-4">
-            <div class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center text-white">
-                <i class="fas fa-phone"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                        class="size-6">
-                        <path fill-rule="evenodd"
-                            d="M1.5 4.5a3 3 0 0 1 3-3h1.372c.86 0 1.61.586 1.819 1.42l1.105 4.423a1.875 1.875 0 0 1-.694 1.955l-1.293.97c-.135.101-.164.249-.126.352a11.285 11.285 0 0 0 6.697 6.697c.103.038.25.009.352-.126l.97-1.293a1.875 1.875 0 0 1 1.955-.694l4.423 1.105c.834.209 1.42.959 1.42 1.82V19.5a3 3 0 0 1-3 3h-2.25C8.552 22.5 1.5 15.448 1.5 6.75V4.5Z"
-                            clip-rule="evenodd" />
-                    </svg>
-                </i>
-            </div>
-            <span> 333 </span>
-        </div> --}}
+    <div>Invoice To</div>
+    <div class=" font-bold text-3xl capitalize text-[#a21973]"> {{ auth()->user()->name }} </div>
 
+    <div class="space-y-4">
         <div class="flex items-center space-x-4">
             <div class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center text-white">
                 <i class="fas fa-envelope"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
@@ -48,7 +38,7 @@
             <span>{{ auth()->user()->email }} </span>
         </div>
 
-        {{-- <div class="flex items-center space-x-4">
+        <div class="flex items-center space-x-4">
             <div class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center text-white">
                 <i class="fas fa-map-marker-alt"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                         fill="currentColor" class="size-6">
@@ -58,10 +48,10 @@
                     </svg>
                 </i>
             </div>
-            <span>{{ $data['latestWithdrawal']->data['address'] ?? '' }} </span>
+            <span>{{ auth()->user()->name }} </span>
         </div>
 
-        <div class="flex items-center space-x-4">
+        {{-- <div class="flex items-center space-x-4">
             <div class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center text-white">
                 <i class="fas fa-globe"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
                         class="size-6">
@@ -73,6 +63,14 @@
             </div>
             <span>{{ auth()->user()->country->name ?? '' }}</span>
         </div> --}}
+    </div>
+
+    <div class=" bg-[#013064] py-2 w-full text-white inline-flex justify-between font-semibold my-3">
+        <div class=" basis-2/6">Description</div>
+        <div class=" basis-1/6">Account</div>
+        <div class=" basis-1/6">Amount</div>
+        <div class=" basis-1/6"> Date</div>
+        <div class=" basis-1/6">Trx ID</div>
     </div>
 
     @for ($i = 0; $i < 10; $i++)
@@ -93,6 +91,7 @@
         <div class=" invisible basis-1/6"></div>
         <div class=" basis-1/6 ">$10000</div>
     </div>
+
 
 
     <div class="inline-flex   py-3  w-full">
