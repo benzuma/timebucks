@@ -20,52 +20,67 @@
 
 <body>
 
-    <div>Invoice To</div>
-    <div class=" font-bold text-3xl capitalize text-[#a21973]"> {{ auth()->user()->name }} </div>
+    <div class="inline-flex justify-between px-2 w-full">
 
-    <div class="space-y-4">
-        <div class="flex items-center space-x-4">
-            <div class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center text-white">
-                <i class="fas fa-envelope"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                        fill="currentColor" class="size-6">
-                        <path
-                            d="M1.5 8.67v8.58a3 3 0 0 0 3 3h15a3 3 0 0 0 3-3V8.67l-8.928 5.493a3 3 0 0 1-3.144 0L1.5 8.67Z" />
-                        <path
-                            d="M22.5 6.908V6.75a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3v.158l9.714 5.978a1.5 1.5 0 0 0 1.572 0L22.5 6.908Z" />
-                    </svg>
-                </i>
+        <div>
+            <div class="pb-3">
+
+                <div>Invoice To</div>
+                <div class=" font-bold text-3xl capitalize text-[#a21973]"> {{ auth()->user()->name }} </div>
             </div>
-            <span>{{ auth()->user()->email }} </span>
-        </div>
 
-        <div class="flex items-center space-x-4">
-            <div class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center text-white">
-                <i class="fas fa-map-marker-alt"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                        fill="currentColor" class="size-6">
-                        <path fill-rule="evenodd"
-                            d="m11.54 22.351.07.04.028.016a.76.76 0 0 0 .723 0l.028-.015.071-.041a16.975 16.975 0 0 0 1.144-.742 19.58 19.58 0 0 0 2.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 0 0-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 0 0 2.682 2.282 16.975 16.975 0 0 0 1.145.742ZM12 13.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
-                            clip-rule="evenodd" />
-                    </svg>
-                </i>
-            </div>
-            <span>{{ auth()->user()->name }} </span>
-        </div>
-
-        {{-- <div class="flex items-center space-x-4">
+            <div class="space-y-4">
+                <div class="flex items-center space-x-4">
+                    <div class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center text-white">
+                        <i class="fas fa-envelope"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                fill="currentColor" class="size-6">
+                                <path
+                                    d="M1.5 8.67v8.58a3 3 0 0 0 3 3h15a3 3 0 0 0 3-3V8.67l-8.928 5.493a3 3 0 0 1-3.144 0L1.5 8.67Z" />
+                                <path
+                                    d="M22.5 6.908V6.75a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3v.158l9.714 5.978a1.5 1.5 0 0 0 1.572 0L22.5 6.908Z" />
+                            </svg>
+                        </i>
+                    </div>
+                    <span>{{ auth()->user()->email }} </span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center text-white">
+                        <i class="fas fa-map-marker-alt"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                fill="currentColor" class="size-6">
+                                <path fill-rule="evenodd"
+                                    d="m11.54 22.351.07.04.028.016a.76.76 0 0 0 .723 0l.028-.015.071-.041a16.975 16.975 0 0 0 1.144-.742 19.58 19.58 0 0 0 2.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 0 0-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 0 0 2.682 2.282 16.975 16.975 0 0 0 1.145.742ZM12 13.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </i>
+                    </div>
+                    <span>{{ auth()->user()->name }} </span>
+                </div>
+                {{-- <div class="flex items-center space-x-4">
             <div class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center text-white">
                 <i class="fas fa-globe"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
                         class="size-6">
                         <path fill-rule="evenodd"
                             d="m11.54 22.351.07.04.028.016a.76.76 0 0 0 .723 0l.028-.015.071-.041a16.975 16.975 0 0 0 1.144-.742 19.58 19.58 0 0 0 2.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 0 0-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 0 0 2.682 2.282 16.975 16.975 0 0 0 1.145.742ZM12 13.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
                             clip-rule="evenodd" />
-                    </svg>
-                </i>
+                        </svg>
+                    </i>
+                </div>
+                <span>{{ auth()->user()->country->name ?? '' }}</span>
+            </div> --}}
             </div>
-            <span>{{ auth()->user()->country->name ?? '' }}</span>
-        </div> --}}
-    </div>
+        </div>
 
-    <div class=" bg-[#013064] py-2 w-full text-white inline-flex justify-between font-semibold my-3">
+        <div class=" text-end inline-flex flex-col justify-between">
+            <div>
+                <div>Total Paid:</div>
+                <div class=" font-bold text-3xl capitalize text-[#a21973]"> $1,580.00 </div>
+            </div>
+
+            <div>Invoice Date : May 30, 2024</div>
+
+        </div>
+    </div>
+    <div class=" bg-[#013064] px-2 py-2 w-full text-white inline-flex justify-between font-semibold my-3">
         <div class=" basis-2/6">Description</div>
         <div class=" basis-1/6">Account</div>
         <div class=" basis-1/6">Amount</div>
@@ -74,8 +89,7 @@
     </div>
 
     @for ($i = 0; $i < 10; $i++)
-        <div class="inline-flex py-2 border-b border-gray-800 text-xs sm:text-sm justify-between w-full">
-
+        <div class="inline-flex py-2 px-2 border-b border-gray-800 text-xs sm:text-sm justify-between w-full">
             <div class=" basis-2/6">Withdraw payment</div>
             <div class=" basis-1/6">2</div>
             <div class=" basis-1/6">$100</div>
