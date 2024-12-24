@@ -42,7 +42,7 @@
 
 
 
-    <div class="inline-flex justify-between px-2 w-full">
+    <div class="inline-flex justify-between px-2 w-full py-4">
 
         <div>
             <div class="pb-3">
@@ -121,7 +121,7 @@
     @endfor
 
 
-    <div class="inline-flex   pt-3  w-full">
+    <div class="inline-flex   pt-3  w-full px-2">
 
         <div class=" basis-2/6">Total disbursement</div>
         <div class=" invisible basis-1/6"></div>
@@ -130,7 +130,7 @@
 
 
 
-    <div class="inline-flex   py-3  w-full">
+    <div class="inline-flex   py-3  w-full px-2">
 
         <div class=" basis-2/6">Tax</div>
         <div class=" invisible basis-1/6"></div>
@@ -147,12 +147,12 @@
     </div>
 
 
-    <div>
+    <div class=" px-2">
         <div class="font-semibold">Term and Conditions</div>
 
 
 
-        <div class="inline-flex w-full justify-between  gap-x-14">
+        <div class="inline-flex w-full justify-between  gap-x-14 ">
 
             <div class="  text-sm">
                 Tax Invoice Notification
