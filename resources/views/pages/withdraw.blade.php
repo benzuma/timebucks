@@ -172,9 +172,9 @@
 
                     {{-- Type: Optical storage --}}
 
-                    <div class="text-xs col-span-12">Enter the amount in USD. (Note* the amount may be converted to (get
-                        local
-                        currency) when you withdraw with local methods.)</div>
+                    <div class="text-xs col-span-12">Enter the amount in USD. (Note* the amount may be converted to
+                        {{ userCurrency() }} when you
+                        withdraw with local methods.)</div>
 
 
                     <div class="inline-flex col-span-12  w-full flex-col  gap-x-2">
