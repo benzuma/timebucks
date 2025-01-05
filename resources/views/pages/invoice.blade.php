@@ -105,7 +105,7 @@
 
     @foreach ($data['transactions'] as $item)
         <div class="inline-flex py-2 px-2 border-b border-gray-800 text-xs sm:text-sm justify-between w-full">
-            <div class=" basis-2/6"> {{ $item['type_text'] }} </div>
+            <div class=" basis-2/6  capitalize"> {{ strtolower($item['type_text']) }} </div>
             {{-- <div class=" basis-1/6">$100</div> --}}
             <div class=" basis-1/6"> {{ number_format($item['amount'], 2) }} </div>
             <div class=" basis-1/6"> {{ $item['date'] }} </div>
