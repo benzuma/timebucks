@@ -18,7 +18,7 @@ git add .
 git commit -m "$commitMessage"
 git push
 
-STOCKBUll_PASSWORD="woMxeInSeh7tpjG0Gen5"
+STOCKBUll_PASSWORD="3rUgAAYMkERe8sZ6pwSC"
 
 ip_address="63.250.32.220"
 
