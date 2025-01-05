@@ -20,6 +20,7 @@ use App\Models\Plan;
 use App\Models\Transaction;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 use NunoMaduro\Collision\Adapters\Laravel\Commands\TestCommand;
 
@@ -75,6 +76,8 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/invoice', [InvoiceController::class, 'index']);
 
+
+    
 
     Route::get('/withdrawal-tracking', [WithdrawalTrackingController::class, 'index'])->name('withdrawalTrackingView');
     require __DIR__ . '/tickets.php';

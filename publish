@@ -20,7 +20,7 @@ git push
 
 STOCKBUll_PASSWORD="woMxeInSeh7tpjG0Gen5"
 
-ip_address="192.64.113.248"
+ip_address="63.250.32.220"
 
 if [ -n "$ip_address" ]; then
   echo -e "IP address of ${BLUE}$domain${RESET} is ${YELLOW}$ip_address${RESET}"
