@@ -95,28 +95,30 @@
     </div>
     <div class=" bg-[#013064] px-2 py-2 w-full text-white inline-flex justify-between font-semibold my-3">
         <div class=" basis-2/6">Description</div>
-        <div class=" basis-1/6">Account</div>
+        {{-- <div class=" basis-1/6">Account</div> --}}
         <div class=" basis-1/6">Amount</div>
         <div class=" basis-1/6"> Date</div>
         <div class=" basis-1/6">Trx ID</div>
     </div>
 
-    @for ($i = 0; $i < 10; $i++)
+
+
+    @foreach ($data['transactions'] as $item)
         <div class="inline-flex py-2 px-2 border-b border-gray-800 text-xs sm:text-sm justify-between w-full">
-            <div class=" basis-2/6">Withdraw payment</div>
-            <div class=" basis-1/6">2</div>
-            <div class=" basis-1/6">$100</div>
-            <div class=" basis-1/6"> date</div>
-            <div class=" basis-1/6">E0026F</div>
+            <div class=" basis-2/6"> {{ $item['type_text'] }} </div>
+            {{-- <div class=" basis-1/6">$100</div> --}}
+            <div class=" basis-1/6"> {{ number_format($item['amount'], 2) }} </div>
+            <div class=" basis-1/6"> {{ $item['date'] }} </div>
+            <div class=" basis-1/6">{{ $item['code'] }}</div>
         </div>
-    @endfor
+    @endforeach
 
 
     <div class="inline-flex   pt-3  w-full px-2">
 
         <div class=" basis-2/6">Total disbursement</div>
         <div class=" invisible basis-1/6"></div>
-        <div class=" basis-1/6 ">$10000</div>
+        <div class=" basis-1/6 "> ${{ number_format($data['transactions']->sum('amount'), 2) }} </div>
     </div>
 
 
