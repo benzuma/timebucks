@@ -86,7 +86,8 @@
         <div class=" text-end inline-flex flex-col justify-between">
             <div>
                 <div>Total Paid:</div>
-                <div class=" font-bold text-3xl capitalize text-[#a21973]"> $1,580.00 </div>
+                <div class=" font-bold text-3xl capitalize text-[#a21973]">
+                    ${{ number_format($data['transactions']->sum('')) }} </div>
             </div>
 
             <div>Invoice Date : May 30, 2024</div>
