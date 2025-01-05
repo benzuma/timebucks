@@ -40,8 +40,8 @@ if [ -n "$ip_address" ]; then
   # npm run build
   php artisan optimize
   php artisan filament:optimize
-  sudo chmod -R 775 /var/www/thecircle/storage
-  sudo chown -R www-data:www-data /var/www/thecircle/storage
+  sudo chmod -R 775 /var/www/pond5/storage
+  sudo chown -R www-data:www-data /var/www/pond5/storage
   exit
   '
   echo -e "${GREEN}You have successfully published your changes.${RESET}"
