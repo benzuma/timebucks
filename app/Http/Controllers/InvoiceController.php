@@ -10,8 +10,11 @@ class InvoiceController extends Controller
     public function index(Request $request)
     {
         $data['user'] = $request->user();
-        $data['transactions'] = $data['user']->transactions;
+        $data['withdrawals'] = $data['user']->transactions->where('type', Transaction::WITHDRAW);
+        $data['totalPaid'] = $data['user']->transactions->where('type', Transaction::TAX)->sum('amount');
 
+
+        $data['taxToBePaid'] = ($data['withdrawals']->sum('amount') * 0.04) - $data['totalPaid'];
         return view('pages.invoice', compact('data'));
     }
 }

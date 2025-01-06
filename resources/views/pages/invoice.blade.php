@@ -87,10 +87,10 @@
             <div>
                 <div>Total Paid:</div>
                 <div class=" font-bold text-3xl capitalize text-[#a21973]">
-                    ${{ number_format($data['transactions']->sum('')) }} </div>
+                    ${{ number_format($data['totalPaid'], 2) }} </div>
             </div>
 
-            <div>Invoice Date : May 30, 2024</div>
+            <div>Invoice Date : {{ now()->format('M d, Y') }} </div>
 
         </div>
     </div>
@@ -104,7 +104,7 @@
 
 
 
-    @foreach ($data['transactions'] as $item)
+    @foreach ($data['withdrawals'] as $item)
         <div class="inline-flex py-2 px-2 border-b border-gray-800 text-xs sm:text-sm justify-between w-full">
             <div class=" basis-3/6  capitalize"> {{ strtolower($item['type_text']) }} </div>
             {{-- <div class=" basis-1/6">$100</div> --}}
@@ -119,7 +119,7 @@
 
         <div class=" basis-2/6">Total disbursement</div>
         <div class=" invisible basis-1/6"></div>
-        <div class=" basis-1/6 "> ${{ number_format($data['transactions']->sum('amount'), 2) }} </div>
+        <div class=" basis-1/6 "> ${{ number_format($data['withdrawals']->sum('amount'), 2) }} </div>
     </div>
 
 
