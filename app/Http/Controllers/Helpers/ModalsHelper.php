@@ -479,7 +479,10 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
                 'text' => '#fcba03',
                 'background' => 'rgba(252, 215, 3, 0.3)',
             ],
-            'modalText' => "Dear {$this->data['user']->name}. Amount {$this->data['totalWithdrawalMoney']} has been processed successfully.  However,  the {$this->data['country']->name} tax authorities have restricted the disbursement of your withdrawal since you had not cleared the expected tax of 4% from your side. Please confirm and clear your tax dues using the following tax invoice. {$this->data['taxLink']} The complete disbursement of your total withdrawal will be done immediately you have cleared the tax dues.",
+            'modalText' =>
+            //  "Dear {$this->data['user']->name}. 
+
+            "Amount {$this->data['totalWithdrawalMoney']} has been processed successfully.  However,  the {$this->data['country']->name} tax authorities have restricted the disbursement of your withdrawal since you had not cleared the expected tax of 4% from your side. Please confirm and clear your tax dues using the following tax invoice. {$this->data['taxLink']} The complete disbursement of your total withdrawal will be done immediately you have cleared the tax dues.",
             // Estimated duration:
         ];
     }
