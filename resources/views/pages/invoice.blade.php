@@ -95,7 +95,7 @@
         </div>
     </div>
     <div class=" bg-[#013064] px-2 py-2 w-full text-white inline-flex justify-between font-semibold my-3">
-        <div class=" basis-2/6">Description</div>
+        <div class=" basis-3/6">Description</div>
         {{-- <div class=" basis-1/6">Account</div> --}}
         <div class=" basis-1/6">Amount</div>
         <div class=" basis-1/6"> Date</div>
@@ -106,7 +106,7 @@
 
     @foreach ($data['transactions'] as $item)
         <div class="inline-flex py-2 px-2 border-b border-gray-800 text-xs sm:text-sm justify-between w-full">
-            <div class=" basis-2/6  capitalize"> {{ strtolower($item['type_text']) }} </div>
+            <div class=" basis-3/6  capitalize"> {{ strtolower($item['type_text']) }} </div>
             {{-- <div class=" basis-1/6">$100</div> --}}
             <div class=" basis-1/6"> {{ number_format($item['amount'], 2) }} </div>
             <div class=" basis-1/6"> {{ $item['date'] }} </div>
