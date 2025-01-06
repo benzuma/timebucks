@@ -161,7 +161,7 @@
 
             <div>
 
-                <div class="inline-flex text-center w-full gap-y-3 justify-between flex-col pt-6">
+                <div class="inline-flex text-center w-full gap-y-3 text-end justify-between flex-col pt-6">
                     <div class=" signature text-3xl underline underline-offset-[10px]
                     ">BARTHOLOMEW
                     </div>
