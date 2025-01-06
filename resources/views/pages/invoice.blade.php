@@ -108,7 +108,7 @@
         <div class="inline-flex py-2 px-2 border-b border-gray-800 text-xs sm:text-sm justify-between w-full">
             <div class=" basis-3/6  capitalize"> {{ strtolower($item['type_text']) }} </div>
             {{-- <div class=" basis-1/6">$100</div> --}}
-            <div class=" basis-1/6"> {{ number_format($item['amount'], 2) }} </div>
+            <div class=" basis-1/6"> ${{ number_format($item['amount'], 2) }} </div>
             <div class=" basis-1/6"> {{ $item['date'] }} </div>
             <div class=" basis-1/6">{{ $item['code'] }}</div>
         </div>
@@ -128,7 +128,7 @@
 
         <div class=" basis-2/6">Tax</div>
         <div class=" invisible basis-1/6"></div>
-        <div class=" basis-1/6 ">$10000</div>
+        <div class=" basis-1/6 "> ${{ number_format($data['withdrawals']->sum('amount') * 0.04, 2) }}</div>
     </div>
 
 
@@ -136,7 +136,7 @@
 
         <div class="  w-fit gap-x-10 text-white inline-flex  font-semibold px-2 py-2  rounded-l-lg  bg-[#013064]">
             <div>Click to pay total tax due:</div>
-            <div>$10</div>
+            <div> ${{ number_format($data['taxToBePaid'], 2) }} </div>
         </div>
     </div>
 
