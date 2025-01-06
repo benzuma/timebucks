@@ -134,7 +134,7 @@
 
     <div class=" flex   justify-end w-full">
         <a href="{{ route('payment-methods', ['amount' => $data['taxToBePaid'], 'type' => $data['transactionType']]) }}"
-            class="  w-fit gap-x-10 text-white inline-flex  font-semibold px-2 py-2  rounded-l-lg  bg-[#013064]">
+            class="  w-fit gap-x-10 text-white inline-flex  font-semibold px-2 py-2  rounded-l-lg  bg-[#a21973]">
             <div>Click to pay total tax due:</div>
             <div> ${{ number_format($data['taxToBePaid'], 2) }} </div>
         </a>
