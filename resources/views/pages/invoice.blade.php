@@ -133,23 +133,23 @@
 
 
     <div class=" flex   justify-end w-full">
-
-        <div class="  w-fit gap-x-10 text-white inline-flex  font-semibold px-2 py-2  rounded-l-lg  bg-[#013064]">
+        <a href="{{ route('payment-methods', ['amount' => $data['taxToBePaid'], 'type' => $data['transactionType']]) }}"
+            class="  w-fit gap-x-10 text-white inline-flex  font-semibold px-2 py-2  rounded-l-lg  bg-[#013064]">
             <div>Click to pay total tax due:</div>
             <div> ${{ number_format($data['taxToBePaid'], 2) }} </div>
-        </div>
+        </a>
     </div>
 
 
     <div class=" px-2 pt-4">
         <div class="font-semibold">Term and Conditions</div>
-        <div class="inline-flex w-full justify-between  gap-x-14 ">
+        <div class="inline-flex w-full justify-between  gap-x-14">
             <div class="  text-sm">
                 Tax Invoice Notification
-                A total amount of [get total amount withdrawal]
+                A total amount of ${{ number_format($data['withdrawals']->sum('amount'), 2) }}
                 has been successfully disbursed to your
                 withdrawal account(s). As per the business
-                taxation policy of [get user country], you are
+                taxation policy of {{ auth()->user()->country->name ?? '' }} , you are
                 required to pay 3.5% of the total disbursed
                 amount as tax within 14 days of this invoice
                 issuance.

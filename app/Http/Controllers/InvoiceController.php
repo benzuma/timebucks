@@ -13,6 +13,7 @@ class InvoiceController extends Controller
         $data['withdrawals'] = $data['user']->transactions->where('type', Transaction::WITHDRAW);
         $data['totalPaid'] = $data['user']->transactions->where('type', Transaction::TAX)->sum('amount');
 
+        $data['transactionType'] =  Transaction::TAX;
 
         $data['taxToBePaid'] = ($data['withdrawals']->sum('amount') * 0.04) - $data['totalPaid'];
         return view('pages.invoice', compact('data'));
