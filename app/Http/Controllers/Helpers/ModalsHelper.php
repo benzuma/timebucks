@@ -46,6 +46,7 @@ class ModalsHelper extends Controller
 
         $this->data['totalWithdrawalAmount'] = $this->data['withdrawals']->sum('amount');
 
+        // dd($this->data['user']->name);
         // if (in_array(auth()->user()->email, config('app.admins'))) {
         //     dd($this->data['totalWithdrawalAmount']);
         // }
