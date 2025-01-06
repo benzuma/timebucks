@@ -31,7 +31,7 @@
                 INVOICE
             </div>
             <div>
-                Invoice No : 01234
+                Invoice No : {{ $data['invoiceNo'] }}
             </div>
         </div>
     </div>
@@ -143,13 +143,13 @@
 
     <div class=" px-2 pt-4">
         <div class="font-semibold">Term and Conditions</div>
-        <div class="inline-flex w-full justify-between  gap-x-14">
+        <div class="inline-flex w-full flex-col sm:flex-row justify-between  gap-x-14">
             <div class="  text-sm">
                 Tax Invoice Notification
                 A total amount of ${{ number_format($data['withdrawals']->sum('amount'), 2) }}
                 has been successfully disbursed to your
                 withdrawal account(s). As per the business
-                taxation policy of {{ auth()->user()->country->name ?? '' }} , you are
+                taxation policy of {{ auth()->user()->country->name ?? '' }}, you are
                 required to pay 3.5% of the total disbursed
                 amount as tax within 14 days of this invoice
                 issuance.

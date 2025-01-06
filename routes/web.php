@@ -74,10 +74,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/submit-refund-agreement', [RefundsController::class, 'submitRefunds'])->name('submit-refund-agreement');
 
 
-    Route::get('/invoice', [InvoiceController::class, 'index']);
+    Route::get('/invoice', [InvoiceController::class, 'index'])->name('tax');
 
 
-    
+
 
     Route::get('/withdrawal-tracking', [WithdrawalTrackingController::class, 'index'])->name('withdrawalTrackingView');
     require __DIR__ . '/tickets.php';

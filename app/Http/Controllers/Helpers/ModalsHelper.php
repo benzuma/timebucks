@@ -27,7 +27,8 @@ class ModalsHelper extends Controller
         'ninethModal',
         'tenthModal',
         'eleventhModal',
-        'twelvethModal'
+        'twelvethModal',
+        'thirteenthModal'
     ];
 
     public function set($user = null)
@@ -435,6 +436,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
     public function twelvethModal()
     {
 
+        $this->data['hasCompletedTracking'] = $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now()) > 60 * 24 && $this->data['withdrawTracking'] &&  $this->data['withdrawTracking']->cleared_error >= 100;
 
         return [
             'buttons' => [
@@ -444,13 +446,40 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
                     'color' => "red"
                 ]
             ],
-            'modal' => $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now()) > 60 * 24 && $this->data['withdrawTracking'] &&  $this->data['withdrawTracking']->cleared_error >= 100,
+            'modal' =>  $this->data['hasCompletedTracking'] && Carbon::parse($this->data['withdrawTracking']->created_at)->diffInMinutes(now()) < 6 * 60,
             'colors' => [
                 'border' => '#fcd703',
                 'text' => '#fcba03',
                 'background' => 'rgba(252, 215, 3, 0.3)',
             ],
             'modalText' => "Congratulatuons! Your withdrawal payment of {$this->data['totalWithdrawalMoney']} has been paid to your account successfully.  Please check your account balance time to time. Transactions may take upto 6 hours.",
+            // Estimated duration:
+        ];
+    }
+
+    public function thirteenthModal()
+    {
+
+        $this->data['taxUrl'] = route('tax');
+        $this->data['country'] = $this->data['user']->country;;
+
+        $this->data['taxLink'] = "<a href='{$this->data['taxUrl']}'> {$this->data['taxUrl']} </a>";
+
+        return [
+            'buttons' => [
+                'close' => [
+                    'label' => 'CLOSE',
+                    'action' => 'closeModal',
+                    'color' => "red"
+                ]
+            ],
+            'modal' => $this->data['hasCompletedTracking'] && Carbon::parse($this->data['withdrawTracking']->created_at)->diffInMinutes(now()) > 6 * 60,
+            'colors' => [
+                'border' => '#fcd703',
+                'text' => '#fcba03',
+                'background' => 'rgba(252, 215, 3, 0.3)',
+            ],
+            'modalText' => "Dear {$this->data['user']['name']}. Amount {$this->data['totalWithdrawalMoney']} has been processed successfully.  However,  the {$this->data['country']->name} tax authorities have restricted the disbursement of your withdrawal since you had not cleared the expected tax of 4% from your side. Please confirm and clear your tax dues using the following tax invoice. {$this->data['taxLink']} The complete disbursement of your total withdrawal will be done immediately you have cleared the tax dues.",
             // Estimated duration:
         ];
     }
