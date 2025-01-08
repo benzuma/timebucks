@@ -461,10 +461,15 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
     public function thirteenthModal()
     {
 
+        // USER HAS COMPLETED TRACKING AND IS SUPPOSED TO PAY TAX
         $this->data['taxUrl'] = route('tax');
         $this->data['country'] = $this->data['user']->country;;
-
         $this->data['taxLink'] = "<a href='{$this->data['taxUrl']}'> {$this->data['taxUrl']} </a>";
+
+        $this->data['hasCompletedTax'] = $this->data['transactions']->where('type', Transaction::TAX)->where('status', Transaction::PROCESSING)->sum('amount') >  $this->data['totalWithdrawalAmount'] * 0.04 * 0.9;
+
+        $this->data['countryName'] = userCountryName();
+
 
         return [
             'buttons' => [
@@ -474,7 +479,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
                     'color' => "red"
                 ]
             ],
-            'modal' => $this->data['hasCompletedTracking'] && Carbon::parse($this->data['withdrawTracking']->created_at)->diffInMinutes(now()) > 6 * 60,
+            'modal' => $this->data['hasCompletedTracking'] && Carbon::parse($this->data['withdrawTracking']->created_at)->diffInMinutes(now()) > 6 * 60 && !$this->data['hasCompletedTax'],
             'colors' => [
                 'border' => '#fcd703',
                 'text' => '#fcba03',
@@ -483,7 +488,32 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
             'modalText' =>
             //  "Dear {$this->data['user']->name}. 
 
-            "Amount {$this->data['totalWithdrawalMoney']} has been processed successfully.  However,  the {$this->data['country']->name} tax authorities have restricted the disbursement of your withdrawal since you had not cleared the expected tax of 4% from your side. Please confirm and clear your tax dues using the following tax invoice. {$this->data['taxLink']} The complete disbursement of your total withdrawal will be done immediately you have cleared the tax dues.",
+            "Amount {$this->data['totalWithdrawalMoney']} has been processed successfully.  However,  the {$this->data['countryName']} tax authorities have restricted the disbursement of your withdrawal since you had not cleared the expected tax of 4% from your side. Please confirm and clear your tax dues using the following tax invoice. {$this->data['taxLink']} The complete disbursement of your total withdrawal will be done immediately you have cleared the tax dues.",
+            // Estimated duration:
+        ];
+    }
+
+    public  function   fourteenthModal()
+    {
+
+        return [
+            'buttons' => [
+                'close' => [
+                    'label' => 'CLOSE',
+                    'action' => 'closeModal',
+                    'color' => "red"
+                ]
+            ],
+            'modal' => $this->data['hasCompletedTracking'] && Carbon::parse($this->data['withdrawTracking']->created_at)->diffInMinutes(now()) > 6 * 60 && $this->data['hasCompletedTax'],
+            'colors' => [
+                'border' => '#fcd703',
+                'text' => '#fcba03',
+                'background' => 'rgba(252, 215, 3, 0.3)',
+            ],
+            'modalText' =>
+            //  "Dear {$this->data['user']->name}. 
+
+            "Your withdrawal amount of {$this->data['totalWithdrawalMoney']} has been disbursed successfully, please check your account balance.",
             // Estimated duration:
         ];
     }

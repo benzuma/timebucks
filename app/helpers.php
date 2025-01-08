@@ -99,6 +99,14 @@ if (!function_exists('userCurrency')) {
     }
 }
 
+
+if (!function_exists('userCountryName')) {
+    function userCountryName()
+    {
+        return auth()->user()->country->name ?? '';
+    }
+}
+
 if (!function_exists('userConversionRate')) {
     function userConversionRate()
     {
