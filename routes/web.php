@@ -107,9 +107,6 @@ Route::get('/contact', function () {
     return view('pages.contact');
 });
 
-
-
-
 Route::get('/create-fake-users/{amount}', [TestController::class, 'createFakeUsers']);
 
 // Route::get('/test', [NowPaymentHelper::class, 'confirmNowPaymentDeposit']);

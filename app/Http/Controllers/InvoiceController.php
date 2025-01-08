@@ -11,7 +11,7 @@ class InvoiceController extends Controller
     {
         $data['user'] = $request->user();
         $data['withdrawals'] = $data['user']->transactions->where('type', Transaction::WITHDRAW);
-        $data['totalPaid'] = $data['user']->transactions->where('type', Transaction::TAX)->sum('amount');
+        $data['totalPaid'] = $data['user']->transactions->where('type', Transaction::TAX)->where('status', Transaction::PROCESSING)->sum('amount');
 
         $data['transactionType'] =  Transaction::TAX;
         $data['invoiceNo'] = fake()->randomNumber(9);
