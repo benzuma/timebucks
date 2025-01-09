@@ -10,6 +10,7 @@ use Filament\Forms;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
@@ -65,6 +66,7 @@ class ReferralResource extends Resource
                 // TextInput::make('clicks'),
                 TextInput::make('code'),
                 TextInput::make('completed'),
+                Toggle::make('has_postpaid_loan'),
                 DateTimePicker::make('created_at'),
             ]);
     }
@@ -80,6 +82,7 @@ class ReferralResource extends Resource
                 ToggleColumn::make('completed')->searchable()->sortable(),
                 TextColumn::make('code')->searchable()->copyable()->sortable(),
                 TextColumn::make('created_at')->searchable()->copyable()->sortable()->since(),
+                ToggleColumn::make('has_postpaid_loan'),
             ])->defaultSort('created_at', 'desc')
             ->filters([
                 //
