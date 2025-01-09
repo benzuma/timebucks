@@ -17,7 +17,6 @@
                 href="{{ auth()->user()->referral->link }}">{{ auth()->user()->referral->link }}</a> but short on
             funds? Hire Amelia now and pay later after your invites are successfully
             added to your account.</div>
-
         <div>The entire job will be completed within 48 hours. To verify your invites,
             simply visit the Friends page. Once the invites start engaging with content,
             you'll meet the requirements for withdrawal.</div>
@@ -41,14 +40,14 @@
             </div>
         @endforeach
 
+        <div class=" text-pink-400">VERIFIED</div>
+
+        <button class="bg-pink-500 font-seemibold   text-white px-2 py-1 rounded-md">CLICK TO HIRE
+            {{ strtoupper($data['plan']->name) }}
+            AND PAY 140USD LATER</button>
+    </div>
     </div>
 
-    <div class=" text-pink-400">VERIFIED</div>
-
-    <button class="bg-pink-500 font-seemibold   text-white px-2 py-1 rounded-md">CLICK TO HIRE
-        {{ strtoupper($data['plan']->name) }}
-        AND PAY 140USD LATER</button>
-    </div>
 </body>
 
 </html>
