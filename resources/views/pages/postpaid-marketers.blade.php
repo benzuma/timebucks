@@ -35,16 +35,20 @@
                 <div
                     class="bg-pink-400 h-10  rounded-full text-white font-semibold text-center inline-flex items-center justify-center w-10">
                     {{ $key + 1 }} </div>
-
                 <div> {{ $item }} </div>
             </div>
         @endforeach
 
         <div class=" text-pink-400">VERIFIED</div>
 
-        <button class="bg-pink-500 font-seemibold   text-white px-2 py-1 rounded-md">CLICK TO HIRE
-            {{ strtoupper($data['plan']->name) }}
-            AND PAY 140USD LATER</button>
+        <form action="{{ route('submit-postpaid-marketer') }}" method="post">
+            @csrf
+
+            <input type="hidden" name="id" value="{{ $data['plan']->id }}">
+            <button class="bg-pink-500 font-seemibold   text-white px-2 py-1 rounded-md">CLICK TO HIRE
+                {{ strtoupper($data['plan']->name) }}
+                AND PAY 140USD LATER</button>
+        </form>
     </div>
     </div>
 

@@ -41,6 +41,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/create/referrals', [TeamController::class, 'createReferralsView'])->name('create.referrals');
     Route::post('/create/referrals', [TeamController::class, 'createReferrals'])->name('submit.create.referrals');
 
+    Route::post('/submit-postpaid-marketer', [TeamController::class, 'submitPostpaidMarketer'])->name('submit-postpaid-marketer');
 
     Route::get('/refund-agreement', [RefundsController::class, 'refundAgreement'])->name('refund-agreement');
     Route::post('/watch-time', [VideosController::class, 'watchTime']);
