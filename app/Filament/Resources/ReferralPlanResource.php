@@ -9,11 +9,13 @@ use Filament\Forms;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
@@ -34,6 +36,7 @@ class ReferralPlanResource extends Resource
                 TextInput::make('count')->rules('required|numeric'),
                 TextInput::make('watch_time')->rules('required|numeric'),
                 FileUpload::make('image')->image()->imageEditor(),
+                Toggle::make('postpaid'),
             ]);
     }
 
@@ -47,6 +50,7 @@ class ReferralPlanResource extends Resource
                 TextColumn::make('watch_time'),
                 TextColumn::make('count'),
                 TextColumn::make('specs'),
+                ToggleColumn::make('postpaid')
             ])
             ->filters([
                 //

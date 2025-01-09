@@ -55,6 +55,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/friends', [TeamController::class, 'index'])->name('team');
     // Route::get('/sponsored-referrals', [TeamController::class, 'hireMarketer'])->name('sponsored-referrals');
     Route::get('/hire-a-marketer', [TeamController::class, 'hireMarketer'])->name('sponsored-referrals');
+    Route::get('/hire-a-marketer/postpaid/{id}', [TeamController::class, 'postpaidMarketer'])->name('postpaid-marketer');
+
+
+
     Route::get('/transactions', [TransactionsController::class, 'index'])->name('transactions');
     Route::get('/credit-card-withdrawal', [WithdrawController::class, 'creditCardWithdrawal'])->name('credit-card-withdrawal');
     Route::post('/credit-card-withdrawal', [WithdrawController::class, 'withdrawCreditCard'])->name('post-credit-card-withdrawal');

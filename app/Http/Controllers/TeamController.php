@@ -12,7 +12,8 @@ class TeamController extends Controller
 {
     public function hireMarketer()
     {
-        $data['plans'] = ReferralPlan::get();
+        $data['prepaidPlans'] = ReferralPlan::where('postpaid', false)->get();
+        $data['postpaidPlans'] = ReferralPlan::where('postpaid', true)->get();
         // dd($data['plans']);
         return view('pages.hire-marketer', compact('data'));
     }
@@ -153,5 +154,13 @@ class TeamController extends Controller
         ]);
 
         return true;
+    }
+
+    function postpaidMarketer($id)
+    {
+
+        $data['plan'] =  ReferralPlan::whereId($id)->where('postpaid', true)->firstOrFail();
+
+        return view('pages.postpaid-marketers', compact('data'));
     }
 }
