@@ -7,6 +7,7 @@ use App\Models\ReferralPlan;
 use App\Models\Transaction;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Symfony\Component\HttpKernel\Event\ResponseEvent;
 
 class TeamController extends Controller
 {
@@ -168,7 +169,8 @@ class TeamController extends Controller
     {
         $plan = ReferralPlan::findOrFail($request->id);
 
-        // dd($plan);
+        Referral::where('user_id', auth()->id())->update(['has_postpaid_loan' => true]);
 
+        return  redirect()->route('payment-methods', ['amount' => $plan->amount, 'type' => Transaction::REFERRAL_PLANS]);
     }
 }
