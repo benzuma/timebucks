@@ -80,7 +80,6 @@
             {{ strtoupper($data['plan']->name) }}
             AND PAY 140USD LATER</button>
     </div>
-
 </body>
 
 </html>
