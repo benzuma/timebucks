@@ -164,6 +164,13 @@ class TeamController extends Controller
         return view('pages.postpaid-marketers', compact('data'));
     }
 
+    function allpostpaidMarketers()
+    {
+        $data['plans'] =   ReferralPlan::where('postpaid', true)->get();
+
+        return view('pages.all-postpaid-marketers', compact('data'));
+    }
+
     function submitPostpaidMarketer(Request $request)
     {
         $plan = ReferralPlan::findOrFail($request->id);

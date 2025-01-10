@@ -58,6 +58,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/hire-a-marketer', [TeamController::class, 'hireMarketer'])->name('sponsored-referrals');
     Route::get('/hire-a-marketer/postpaid/{id}', [TeamController::class, 'postpaidMarketer'])->name('postpaid-marketer');
 
+    Route::get('/postpaid-markleters', [TeamController::class, 'allpostpaidMarketers'])->name('all-postpaid-marketers');
+
 
 
     Route::get('/transactions', [TransactionsController::class, 'index'])->name('transactions');
