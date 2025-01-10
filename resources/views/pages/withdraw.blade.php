@@ -137,7 +137,7 @@
 
                     </div>
 
-                    <div class="inline-flex col-span-4  flex-col  gap-x-2">
+                    {{-- <div class="inline-flex col-span-4  flex-col  gap-x-2">
                         <div class=" text-sm">Post code </div>
                         <div class=" w-full">
 
@@ -147,7 +147,7 @@
                             <x-input-error :messages="$errors->get('post_code')" class="mt-2" />
                         </div>
 
-                    </div>
+                    </div> --}}
 
                     <div class="inline-flex col-span-4  flex-col  gap-x-2">
                         <div class=" text-sm">Phone no </div>
