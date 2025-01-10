@@ -10,12 +10,13 @@
 </head>
 
 <body class=" text-sm px-2 py-5" x-data="{ showConfirmation: false }">
-    <div class="font-semibold text-base pb-4">Borrow marketing services with Amelia and withdraw your earnings.</div>
+    <div class="font-semibold text-base pb-4">Borrow marketing services with {{ $data['plan']->name }} and withdraw your
+        earnings.</div>
 
     <div class=" pb-3">
         <div>Need help promoting your referral link <a
                 href="{{ auth()->user()->referral->link }}">{{ auth()->user()->referral->link }}</a> but short on
-            funds? Hire Amelia now and pay later after your invites are successfully
+            funds? Hire {{ $data['plan']->name }} now and pay later after your invites are successfully
             added to your account.</div>
         <div>The entire job will be completed within 48 hours. To verify your invites,
             simply visit the Friends page. Once the invites start engaging with content,
