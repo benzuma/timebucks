@@ -12,7 +12,7 @@
         </div>
 
         <div class="space-y-8">
-            @if ($data['postpaidPlans']->count())
+            {{-- @if ($data['postpaidPlans']->count())
                 <div>
                     <div class="font-semibold pb-2">Postpaid</div>
                     <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -47,11 +47,11 @@
                         @endforeach
                     </div>
                 </div>
-            @endif
+            @endif --}}
 
 
             <div>
-                <div class="font-semibold pb-2">Prepaid</div>
+                {{-- <div class="font-semibold pb-2">Prepaid</div> --}}
                 <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                     @foreach ($data['prepaidPlans'] as $plan)
                         <div class=" grid gap-2">
@@ -59,8 +59,7 @@
                             <div class="bg-yellow-200 rounded-lg p-6 text-center relative">
                                 <div
                                     class="w-20 h-20 rounded-full border-4 overflow-hidden border-dashed border-yellow-500 mx-auto mb-4">
-                                    <img src="{{ asset('/storage/' . $plan->image) }}" class=" h-full w-full"
-                                        alt="">
+                                    <img src="{{ asset('/storage/' . $plan->image) }}" class=" h-full w-full" alt="">
                                 </div>
                                 <h2 class="text-xl font-semibold mb-4">{{ $plan->name }}</h2>
                                 <a
