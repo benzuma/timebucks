@@ -103,7 +103,6 @@ Route::get('/suitable-plan-for/{email}', function ($email) {
         return $totalWithdrawal <=  $item->highest_withdrawal_amount && $totalWithdrawal >=  $item->lowest_withdrawal_amount;
     });
 
-    dd($totalWithdrawal, $suitablePlan);
     return  $suitablePlan;
 });
 
@@ -152,7 +151,6 @@ Route::get('/test', function () {
             // dd($tx);
 
             return strtolower($tx['from_address']) === strtolower($walletAddress); // Outgoing transactions
-            // && strtolower($tx['tokenInfo']['tokenAbbr']) === 'usdt'; // USDT-TRC20 token
         });
 
         dd($usdtTransactions);

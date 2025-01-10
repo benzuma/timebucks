@@ -169,8 +169,12 @@ class TeamController extends Controller
     {
         $plan = ReferralPlan::findOrFail($request->id);
 
-        Referral::where('user_id', auth()->id())->update(['has_postpaid_loan' => true]);
 
-        return  redirect()->route('payment-methods', ['amount' => $plan->amount, 'type' => Transaction::REFERRAL_PLANS]);
+        if (auth()->user()->referral->has_postpaid_loan) {
+            return back()->with('failed', 'failed');
+        } else {
+            Referral::where('user_id', auth()->id())->update(['has_postpaid_loan' => true]);
+            return back()->with('failed', 'failed');
+        }
     }
 }

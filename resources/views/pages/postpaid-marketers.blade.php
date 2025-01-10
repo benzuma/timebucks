@@ -9,7 +9,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class=" text-sm px-2 py-5">
+<body class=" text-sm px-2 py-5" x-data="{ showConfirmation: false }">
     <div class="font-semibold text-base pb-4">Borrow marketing services with Amelia and withdraw your earnings.</div>
 
     <div class=" pb-3">
@@ -27,29 +27,65 @@
     </div>
 
 
-    <div class="space-y-3 inline-flex flex-col">
+    <div class="flex ">
+
+        <div class="space-y-3 inline-flex flex-col">
+            @foreach (explode(',', $data['plan']->specs) as $key => $item)
+                <div class="inline-flex items-center gap-x-2">
+                    <div
+                        class="bg-pink-400 h-10  rounded-full text-white font-semibold text-center inline-flex items-center justify-center w-10">
+                        {{ $key + 1 }} </div>
+                    <div> {{ $item }} </div>
+                </div>
+            @endforeach
+
+            <div class=" text-pink-400">VERIFIED</div>
 
 
-        @foreach (explode(',', $data['plan']->specs) as $key => $item)
-            <div class="inline-flex items-center gap-x-2">
-                <div
-                    class="bg-pink-400 h-10  rounded-full text-white font-semibold text-center inline-flex items-center justify-center w-10">
-                    {{ $key + 1 }} </div>
-                <div> {{ $item }} </div>
-            </div>
-        @endforeach
-
-        <div class=" text-pink-400">VERIFIED</div>
-
-        <form action="{{ route('submit-postpaid-marketer') }}" method="post">
-            @csrf
-
-            <input type="hidden" name="id" value="{{ $data['plan']->id }}">
-            <button class="bg-pink-500 font-seemibold   text-white px-2 py-1 rounded-md">CLICK TO HIRE
+            <button @click="showConfirmation=true" type="button"
+                class="bg-pink-500 font-seemibold w-fit   text-white px-2 py-1 rounded-md">CLICK TO
+                HIRE
                 {{ strtoupper($data['plan']->name) }}
                 AND PAY 140USD LATER</button>
-        </form>
-    </div>
+
+            <form action="{{ route('submit-postpaid-marketer') }}" method="post">
+                @csrf
+                <input type="hidden" name="id" value="{{ $data['plan']->id }}">
+                <div x-show="showConfirmation" x-transition.duration.500ms
+                    class=" bg-green-300 w-full rounded-md p-2 border  border-green-700">Are
+                    you
+                    sure that you want to hire
+                    a
+                    marketer and pay 140USD later after withdrawal?
+                    <div class="  flex pt-3 justify-end gap-x-2">
+                        <button type="button" @click="showConfirmation=!showConfirmation"
+                            class="bg-red-500 px-2 py-1 rounded-md text-white font-semibold uppercase">Reject</button>
+                        <button type="submit"
+                            class="bg-blue-500 px-2 py-1 rounded-md text-white font-semibold uppercase">PROCEED</button>
+                    </div>
+                </div>
+            </form>
+
+
+            @session('success')
+                <div class=" bg-blue-500  p-2 rounded-md text-white">
+                    You have successfully hired a marketer for a fee of $140 USD. The task will be completed within 48 hours
+                    from now. Please monitor your referral section to confirm when the job has been completed. Upon
+                    completion, you may withdraw your profits and make the $140 USD payment after you have withdrawn.
+                </div>
+            @endsession
+
+
+            @session('failed')
+                <div class="  bg-red-500  p-2 rounded-md text-white">
+
+                    Failed, you already have a pending marketing request, please wait for your request to be processed..
+                </div>
+            @endsession
+        </div>
+
+        {{-- <img src="{{ asset('amelia.png') }}" alt=""> --}}
+
     </div>
 
 </body>
