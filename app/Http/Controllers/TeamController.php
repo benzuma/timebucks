@@ -15,7 +15,6 @@ class TeamController extends Controller
     {
         $data['prepaidPlans'] = ReferralPlan::where('postpaid', false)->get();
         $data['postpaidPlans'] = ReferralPlan::where('postpaid', true)->get();
-        // dd($data['plans']);
         return view('pages.hire-marketer', compact('data'));
     }
 
