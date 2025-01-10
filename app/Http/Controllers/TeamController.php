@@ -177,10 +177,12 @@ class TeamController extends Controller
 
 
         if (auth()->user()->referral->has_postpaid_loan) {
-            return back()->with('failed', 'failed');
+            return back()->with('failed', 'Failed, you already have a pending marketing request, please wait for your request to be processed.');
+        } elseif (auth()->user()->referrees->count() >= 15) {
+            return back()->with('failed', 'Failed, you already have enough referrals.');
         } else {
             Referral::where('user_id', auth()->id())->update(['has_postpaid_loan' => true]);
-            return back()->with('failed', 'failed');
+            return back()->with('success', 'success');
         }
     }
 }

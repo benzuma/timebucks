@@ -12,6 +12,7 @@
 <body class=" text-sm px-2 py-5" x-data="{ showConfirmation: false }">
     <div class="font-semibold text-base pb-4">Borrow marketing services with {{ $data['plan']->name }} and withdraw your
         earnings.</div>
+    <h1 class=" font-bold mb-4">Postpaid service</h1>
 
     <div class=" pb-3">
         <div>Need help promoting your referral link <a
@@ -85,6 +86,14 @@
 
 
             @session('failed')
+                <div class="  bg-red-500  p-2 rounded-md text-white">
+
+                    Failed, you already have a pending marketing request, please wait for your request to be processed.
+                </div>
+            @endsession
+
+
+            @session('hasReferrals')
                 <div class="  bg-red-500  p-2 rounded-md text-white">
 
                     Failed, you already have a pending marketing request, please wait for your request to be processed..
