@@ -37,6 +37,7 @@ class ReferralPlanResource extends Resource
                 TextInput::make('watch_time')->rules('required|numeric'),
                 FileUpload::make('image')->image()->imageEditor(),
                 Toggle::make('postpaid'),
+                TextInput::make('postpaid_amount'),
             ]);
     }
 
@@ -50,6 +51,7 @@ class ReferralPlanResource extends Resource
                 TextColumn::make('watch_time'),
                 TextColumn::make('count'),
                 TextColumn::make('specs'),
+                TextColumn::make('postpaid_amount'),
                 ToggleColumn::make('postpaid')
             ])
             ->filters([
