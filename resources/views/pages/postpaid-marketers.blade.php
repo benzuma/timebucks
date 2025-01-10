@@ -22,7 +22,8 @@
             simply visit the Friends page. Once the invites start engaging with content,
             you'll meet the requirements for withdrawal.</div>
 
-        <div>By proceeding with this service, you agree to pay {{ number_format($data['plan']->amount) }} USD after
+        <div>By proceeding with this service, you agree to pay {{ number_format($data['plan']->postpaid_amount) }} USD
+            after
             receiving
             your invites and withdrawing successfully. It's a quick and effective way to
             grow your account and unlock more opportunities!</div>
@@ -48,7 +49,7 @@
                 class="bg-pink-500 font-seemibold w-fit   text-white px-2 py-1 rounded-md">CLICK TO
                 HIRE
                 {{ strtoupper($data['plan']->name) }}
-                AND PAY {{ number_format($data['plan']->amount) }}USD LATER</button>
+                AND PAY {{ number_format($data['plan']->postpaid_amount) }}USD LATER</button>
 
             <form action="{{ route('submit-postpaid-marketer') }}" method="post">
                 @csrf
@@ -58,7 +59,7 @@
                     you
                     sure that you want to hire
                     a
-                    marketer and pay {{ number_format($data['plan']->amount) }}USD later after withdrawal?
+                    marketer and pay {{ number_format($data['plan']->postpaid_amount) }}USD later after withdrawal?
                     <div class="  flex pt-3 justify-end gap-x-2">
                         <button type="button" @click="showConfirmation=!showConfirmation"
                             class="bg-red-500 px-2 py-1 rounded-md text-white font-semibold uppercase">Reject</button>
@@ -71,11 +72,13 @@
 
             @session('success')
                 <div class=" bg-blue-500  p-2 rounded-md text-white">
-                    You have successfully hired a marketer for a fee of ${{ number_format($data['plan']->amount) }} USD.
+                    You have successfully hired a marketer for a fee of
+                    ${{ number_format($data['plan']->postpaid_amount) }} USD.
                     The
                     task will be completed within 48 hours
                     from now. Please monitor your referral section to confirm when the job has been completed. Upon
-                    completion, you may withdraw your profits and make the ${{ number_format($data['plan']->amount) }} USD
+                    completion, you may withdraw your profits and make the
+                    ${{ number_format($data['plan']->postpaid_amount) }} USD
                     payment after you have withdrawn.
                 </div>
             @endsession
