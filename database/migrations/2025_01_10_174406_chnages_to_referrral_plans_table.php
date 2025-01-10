@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('referrral_plans', function (Blueprint $table) {
+        Schema::table('referral_plans', function (Blueprint $table) {
             $table->decimal('postpaid_amount')->nullable();
         });
     }
