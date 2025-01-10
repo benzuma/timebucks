@@ -4,10 +4,12 @@
         <div class="bg-white  rounded-lg  text-center">
 
             <h1 class="text-3xl font-bold mb-4">Hire a Marketer</h1>
+            <h1 class=" font-bold mb-4">Postpaid service</h1>
             <p class="text-gray-700 mb-4">
-                Having trouble in referring friends to help with your account withdrawal requirements? Think no more. Our
-                marketers got you covered. All you need to do is to select a suitable marketer from the list below, and you
-                will have the work of inviting friends done within sure 48 hours.
+                Are you having trouble referring friends to help with your account withdrawal requirements? Don't worry,
+                we've got you covered. Simply choose a marketer from the list below, and they'll take care of the
+                invitations for you, ensuring everything is completed within 48 hours. Best of all, this is a post-paid
+                service—pay only after you've benefited from the results.
             </p>
         </div>
 
@@ -59,7 +61,8 @@
                             <div class="bg-yellow-200 rounded-lg p-6 text-center relative">
                                 <div
                                     class="w-20 h-20 rounded-full border-4 overflow-hidden border-dashed border-yellow-500 mx-auto mb-4">
-                                    <img src="{{ asset('/storage/' . $plan->image) }}" class=" h-full w-full" alt="">
+                                    <img src="{{ asset('/storage/' . $plan->image) }}" class=" h-full w-full"
+                                        alt="">
                                 </div>
                                 <h2 class="text-xl font-semibold mb-4">{{ $plan->name }}</h2>
                                 <a
