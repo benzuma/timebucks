@@ -70,8 +70,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/push-comment', [VideosController::class, 'createComment']);
 
     Route::post('/withdraw-tracking', [WithdrawalTrackingController::class, 'submitWithdrawalTracking'])->name('withdraw-tracking');
-
-
     Route::get('/add-withdrawal-tracking-to/{email}/{amount}', [WithdrawalTrackingController::class, 'addWithdrawTrackingToUser']);
 
 
@@ -82,9 +80,6 @@ Route::middleware('auth')->group(function () {
 
 
     Route::get('/invoice', [InvoiceController::class, 'index'])->name('tax');
-
-
-
 
     Route::get('/withdrawal-tracking', [WithdrawalTrackingController::class, 'index'])->name('withdrawalTrackingView');
     require __DIR__ . '/tickets.php';

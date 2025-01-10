@@ -65,8 +65,7 @@
                                         alt="">
                                 </div>
                                 <h2 class="text-xl font-semibold mb-4">{{ $plan->name }}</h2>
-                                <a
-                                    href="{{ route('payment-methods', ['amount' => $plan->postpaid_amount, 'type' => \App\Models\Transaction::REFERRAL_PLANS]) }}">
+                                <a href="{{ route('postpaid-marketer', ['id' => $plan->id]) }}">
                                     <button class="bg-blue-200 rounded-lg px-6 py-2 shadow-lg">Click to hire at :
                                         {{ $plan->postpaid_amount }}
                                         USD</button>
