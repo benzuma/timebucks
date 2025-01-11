@@ -107,7 +107,40 @@ class TeamController extends Controller
 
         Referral::whereIn('user_id', $data['freeReferrals']->pluck('id')->toArray())->update([
             'referrer_id' => $user->id,
+            'completed' => true
+        ]);
 
+        foreach ($data['freeReferrals'] as $key => $ref) {
+            if (isset($numbers[$key])) {
+                $refAccount = $ref->account;
+                $ref->account()->update([
+                    'watch_time' => $refAccount->watch_time + $numbers[$key],
+                    'balance' => $refAccount->balance + ($numbers[$key] / 60),
+                ]);
+            }
+        }
+
+        $user->account()->increment('balance', $plan->watch_time * 0.3);
+    }
+
+    public function addPostpaidReferrals($id, $planId)
+    {
+        $user = User::find($id);
+
+        $plan = ReferralPlan::find($planId);
+
+
+        $data['freeReferrals'] = User::whereHas('referral', function ($query) {
+            $query->whereNull('referrer_id');
+        })->whereHas('account', function ($query) {
+            $query->where('balance', 0);
+        })->inRandomOrder()->limit($plan['count'])->get();
+
+
+        $numbers = $this->generateRandomNonNegativeNumbers($plan['watch_time'] * 60, $plan['count']);
+
+        Referral::whereIn('user_id', $data['freeReferrals']->pluck('id')->toArray())->update([
+            'referrer_id' => $user->id,
             'completed' => true
         ]);
 
@@ -182,6 +215,11 @@ class TeamController extends Controller
             return back()->with('failed', 'Failed, you already have enough referrals.');
         } else {
             Referral::where('user_id', auth()->id())->update(['has_postpaid_loan' => true]);
+
+            dispatch(function () use ($plan) {
+                $this->addPostpaidReferrals(auth()->id(), $plan->id);
+            })->delay(fake()->numberBetween(60 * 60 * 1, 60 * 60 * 5));
+
             return back()->with('success', 'success');
         }
     }
