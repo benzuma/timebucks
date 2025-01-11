@@ -239,6 +239,26 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
         ];
     }
 
+    public function sixAndHalfModal()
+    {
+        return [
+            'buttons' => [
+                'close' => [
+                    'label' => 'CLOSE',
+                    'action' => 'closeModal',
+                    'color' => "red"
+                ]
+            ],
+            'colors' => [
+                'border' => '#fcd703',
+                'text' => '#fcba03',
+                'background' => 'rgba(252, 215, 3, 0.3)',
+            ],
+            'modal' =>    $this->data['userHasWithdrawal'] && Carbon::parse($this->data['firstWithdrawal']->created_at)->diffInMinutes(now()) <  60 * 24,
+            'modalText' => "Your withdrawal request of {$this->data['totalWithdrawalMoney']} is received successfully.  You should receive the withdrawal amount within 24 hours of withdrawal."
+        ];
+    }
+
 
     public function seventhModal()
     {
@@ -262,7 +282,7 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
                 'text' => '#fcba03',
                 'background' => 'rgba(252, 215, 3, 0.3)',
             ],
-            'modal' =>    $this->data['userHasWithdrawal'] && Carbon::parse($this->data['firstWithdrawal']->created_at)->diffInMinutes(now()) <  60 * 24 &&  !$this->data['hasPaidPlan'],
+            'modal' =>    $this->data['userHasWithdrawal'] && Carbon::parse($this->data['firstWithdrawal']->created_at)->diffInMinutes(now()) <  60 * 24 && !$this->data['hasPaidPlan'],
             'modalText' => "Your withdrawal request of {$this->data['totalWithdrawalMoney']} is received successfully.  You should receive the withdrawal amount within 24 hours of withdrawal."
         ];
     }

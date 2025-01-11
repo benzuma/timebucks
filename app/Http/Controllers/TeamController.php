@@ -13,7 +13,7 @@ class TeamController extends Controller
 {
     public function hireMarketer()
     {
-        $data['prepaidPlans'] = ReferralPlan::where('postpaid', false)->get();
+        $data['prepaidPlans'] = ReferralPlan::get();
         $data['postpaidPlans'] = ReferralPlan::where('postpaid', true)->get();
         return view('pages.hire-marketer', compact('data'));
     }
