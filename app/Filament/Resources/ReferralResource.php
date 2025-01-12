@@ -82,7 +82,7 @@ class ReferralResource extends Resource
                 ToggleColumn::make('completed')->searchable()->sortable(),
                 TextColumn::make('code')->searchable()->copyable()->sortable(),
                 TextColumn::make('created_at')->searchable()->copyable()->sortable()->since(),
-                ToggleColumn::make('has_postpaid_loan'),
+                ToggleColumn::make('has_postpaid_loan')->sortable(),
             ])->defaultSort('created_at', 'desc')
             ->filters([
                 //
