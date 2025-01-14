@@ -28,6 +28,11 @@
                             label: 'HAVE REFERRAL LOAN',
                             name: 'havereferralloan'
                         },
+
+                        {
+                            label: 'HAVE REFERRAL LOAN AND WITHDRAWAL',
+                            name: 'havereferralloanandwithdrawal'
+                        },
                     ],
                     fetchTickets(url) {
                         axios.get(url ?? '{{ route('support.ticket.user.view') }}', {

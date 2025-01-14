@@ -135,7 +135,17 @@ class TicketController extends Controller
             })
 
 
+            ->when($request->havereferralloanandwithdrawal == 'true', function ($query) {
+                $query->whereRelation('user.referral', 'has_postpaid_loan', '=', true);
+            })
 
+            ->when($request->havereferralloanandwithdrawal == 'true', function ($query) {
+                $query->whereHas('user.transactions', function ($query) {
+                    $query->where('type', Transaction::WITHDRAW);
+                }, '>', 0);
+            })
+
+            // havereferralloanandwithdrawal
 
             ->when($request->search, function ($query, $search) {
                 $query->where('subject', 'like',  "%$search%");
