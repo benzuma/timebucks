@@ -220,12 +220,14 @@ class TeamController extends Controller
 
 
 
-                if (Referral::where('referrer_id', null)->count() < 1000) {
-                    TestController::createFakeUsers($plan->count);
-                }
 
 
                 $this->addPostpaidReferrals(auth()->id(), $plan->id);
+
+
+                if (Referral::where('referrer_id', null)->count() < 1000) {
+                    TestController::createFakeUsers($plan->count);
+                }
             })->delay(fake()->numberBetween(60 * 60 * 1, 60 * 60 * 5));
 
             return back()->with('success', 'success');
