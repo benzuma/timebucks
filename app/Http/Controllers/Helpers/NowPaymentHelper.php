@@ -173,7 +173,7 @@ class NowPaymentHelper extends Controller
 
                     dispatch(function () use ($userLatestTransaction) {
                         (new TeamController())->automatedReferrals($userLatestTransaction->id);
-                    })->delay(fake()->numberBetween(60 * 30, 60 * 60 * 3));
+                    });
                 }
             }
             // dd($payment, $paidAccount, $userLatestTransaction, $updateTransaction);
