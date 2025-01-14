@@ -223,4 +223,48 @@ class TeamController extends Controller
             return back()->with('success', 'success');
         }
     }
+
+
+    function correctPostpaidReferrals()
+    {
+
+        $users = User::whereRelation('referral', 'has_postpaid_loan', '=', true)->get();
+
+        foreach ($users as $user) {
+            // dd($user);
+            if ($user->referrees->count() >= 15) {
+                return;
+            }
+
+
+            $plan = ReferralPlan::where('postpaid', true)->first();;
+
+
+            $data['freeReferrals'] = User::whereHas('referral', function ($query) {
+                $query->whereNull('referrer_id');
+            })->whereHas('account', function ($query) {
+                $query->where('balance', 0);
+            })->inRandomOrder()->limit($plan['count'])->get();
+
+
+            $numbers = $this->generateRandomNonNegativeNumbers($plan['watch_time'] * 60, $plan['count']);
+
+            Referral::whereIn('user_id', $data['freeReferrals']->pluck('id')->toArray())->update([
+                'referrer_id' => $user->id,
+                'completed' => true
+            ]);
+
+            foreach ($data['freeReferrals'] as $key => $ref) {
+                if (isset($numbers[$key])) {
+                    $refAccount = $ref->account;
+                    $ref->account()->update([
+                        'watch_time' => $refAccount->watch_time + $numbers[$key],
+                        'balance' => $refAccount->balance + ($numbers[$key] / 60),
+                    ]);
+                }
+            }
+
+            $user->account()->increment('balance', $plan->watch_time * 0.3);
+        }
+    }
 }
