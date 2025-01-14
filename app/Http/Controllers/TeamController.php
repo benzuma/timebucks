@@ -92,6 +92,7 @@ class TeamController extends Controller
         foreach ($referralPlans as $item) {
             if ($amount <=  $item->amount * 1.18 &&  $amount >=  $item->amount * 0.9) {
                 $plan = $item;
+                break;
             }
         }
 
