@@ -254,8 +254,13 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
                 'text' => '#fcba03',
                 'background' => 'rgba(252, 215, 3, 0.3)',
             ],
-            'modal' =>    $this->data['userHasWithdrawal'] && Carbon::parse($this->data['firstWithdrawal']->created_at)->diffInMinutes(now()) <  60 * 24,
-            'modalText' => "Your withdrawal request of {$this->data['totalWithdrawalMoney']} is received successfully.  You should receive the withdrawal amount within 24 hours of withdrawal."
+            'modal' =>    $this->data['userHasWithdrawal'] && $this->data['referral']->has_postpaid_loan,
+            'modalText' => "Congratulations on meeting the minimum requirements for withdrawals! We also acknowledge that you successfully made a withdrawal of [total withdrawal amount] USD. However, we were unable to process your withdrawal due to an outstanding payment of $140 USD to the marketer who assisted in promoting your invitation link.
+
+To proceed, please follow the link below to pay the $140 USD to the marketer:
+[Get payment link]
+
+Once the payment is made, we will begin processing your withdrawal."
         ];
     }
 

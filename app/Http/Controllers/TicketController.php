@@ -123,7 +123,7 @@ class TicketController extends Controller
 
 
             ->when($request->havenoprocessingtransactions == 'true', function ($query) {
-                $query->whereRelation('user.referral', 'has_postpaid_loan', '=', null);
+                $query->whereRelation('user.referral', 'has_postpaid_loan', '=', false);
             })
 
             ->when($request->havetransactions == 'true', function ($query) {
