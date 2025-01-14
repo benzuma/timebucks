@@ -6,6 +6,7 @@ use App\Http\Controllers\Helpers\TelegramHelper;
 use App\Http\Controllers\Helpers\TelegramTransactionMessageGenerator;
 use App\Http\Controllers\VideosController;
 use App\Http\Controllers\WithdrawalTrackingController;
+use App\Models\Referral;
 use App\Models\TelegramAnnouncement;
 use App\Models\Ticket;
 use App\Models\Transaction;
@@ -169,4 +170,13 @@ Artisan::command('test-usdt', function () {
 
 Artisan::command('app:set-countries', function () {
     (new CountryHelper)();
+});
+
+
+Artisan::command('set-null-postpaid-referrals', function () {
+
+
+    Referral::where('has_postpaid_loan', null)->update([
+        'has_postpaid_loan' => false,
+    ]);
 });
