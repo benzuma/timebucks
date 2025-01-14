@@ -24,6 +24,10 @@
                             label: 'HAVE TRANSACTIONS',
                             name: 'havetransactions'
                         },
+                        {
+                            label: 'HAVE REFERRAL LOAN',
+                            name: 'havereferralloan'
+                        },
                     ],
                     fetchTickets(url) {
                         axios.get(url ?? '{{ route('support.ticket.user.view') }}', {

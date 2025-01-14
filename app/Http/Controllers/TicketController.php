@@ -126,9 +126,16 @@ class TicketController extends Controller
                 $query->whereRelation('user.referral', 'has_postpaid_loan', '=', false);
             })
 
+
+            ->when($request->havereferralloan == 'true', function ($query) {
+                $query->whereRelation('user.referral', 'has_postpaid_loan', '=', true);
+            })
             ->when($request->havetransactions == 'true', function ($query) {
                 $query->has('user.transactions');
             })
+
+
+
 
             ->when($request->search, function ($query, $search) {
                 $query->where('subject', 'like',  "%$search%");
