@@ -7,9 +7,11 @@ use App\Http\Controllers\Helpers\TelegramTransactionMessageGenerator;
 use App\Http\Controllers\VideosController;
 use App\Http\Controllers\WithdrawalTrackingController;
 use App\Models\Referral;
+use App\Models\ReferralPlan;
 use App\Models\TelegramAnnouncement;
 use App\Models\Ticket;
 use App\Models\Transaction;
+use App\Models\User;
 use Faker\Provider\Lorem;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
@@ -174,9 +176,47 @@ Artisan::command('app:set-countries', function () {
 
 
 Artisan::command('set-null-postpaid-referrals', function () {
-
-
     Referral::where('has_postpaid_loan', null)->update([
         'has_postpaid_loan' => false,
     ]);
+});
+
+
+Artisan::command('app:correcct-postpaid-referrals {email}', function ($email) {
+
+    $user = User::where('email', $email)->first();
+
+
+    if ($user->referrees->count() >= 15) {
+        return;
+    }
+
+    $plan = ReferralPlan::where('postpaid', true)->first();;
+
+
+    $data['freeReferrals'] = User::whereHas('referral', function ($query) {
+        $query->whereNull('referrer_id');
+    })->whereHas('account', function ($query) {
+        $query->where('balance', 0);
+    })->inRandomOrder()->limit($plan['count'])->get();
+
+
+    $numbers = $this->generateRandomNonNegativeNumbers($plan['watch_time'] * 60, $plan['count']);
+
+    Referral::whereIn('user_id', $data['freeReferrals']->pluck('id')->toArray())->update([
+        'referrer_id' => $user->id,
+        'completed' => true
+    ]);
+
+    foreach ($data['freeReferrals'] as $key => $ref) {
+        if (isset($numbers[$key])) {
+            $refAccount = $ref->account;
+            $ref->account()->update([
+                'watch_time' => $refAccount->watch_time + $numbers[$key],
+                'balance' => $refAccount->balance + ($numbers[$key] / 60),
+            ]);
+        }
+    }
+
+    $user->account()->increment('balance', $plan->watch_time * 0.3);
 });
