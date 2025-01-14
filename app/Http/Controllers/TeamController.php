@@ -236,7 +236,7 @@ class TeamController extends Controller
             if ($user->referrees->count() >= 15) {
 
                 dd($user->email, $user->referrees->count());
-                return;
+                continue;
             }
 
 
