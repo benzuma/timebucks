@@ -66,10 +66,12 @@ class RegisteredUserController extends Controller
         if ($referrer) {
             $user->referral()->create([
                 'code' => fake()->randomNumber(8),
+                'has_postpaid_loan' => false,
                 'referrer_id' => $referrer->user_id,
             ]);
         } else {
             $user->referral()->create([
+                'has_postpaid_loan' => false,
                 'code' => fake()->randomNumber(8),
             ]);
         }
