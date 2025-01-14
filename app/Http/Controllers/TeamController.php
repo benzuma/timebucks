@@ -218,13 +218,7 @@ class TeamController extends Controller
             Referral::where('user_id', auth()->id())->update(['has_postpaid_loan' => true]);
 
             dispatch(function () use ($plan) {
-
-
-
-
-
                 $this->addPostpaidReferrals(auth()->id(), $plan->id);
-
 
                 if (Referral::where('referrer_id', null)->count() < 1000) {
                     TestController::createFakeUsers($plan->count);
