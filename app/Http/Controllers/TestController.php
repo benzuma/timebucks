@@ -6,17 +6,16 @@ use App\Models\Ticket;
 use App\Models\Transaction;
 use App\Models\User;
 use App\Models\WithdrawTracking;
-// use Illuminate\Container\Attributes\DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 class TestController extends Controller
 {
-    public function createFakeUsers()
+    public static function createFakeUsers($count = 0)
     {
 
-        for ($i = 0; $i < 20; $i++) {
+        for ($i = 0; $i < $count; $i++) {
 
             $user = User::create([
                 'name' => fake()->firstName(),
@@ -28,6 +27,7 @@ class TestController extends Controller
 
             $user->referral()->create([
                 'code' => fake()->randomNumber(8),
+                'has_postpaid_loan' => false,
             ]);
         }
     }
@@ -51,12 +51,7 @@ class TestController extends Controller
 
 
 
-
-
         $data['tickets'] = $this->adminTickets();
-
-
-
         return view('test', compact('data'));
     }
 

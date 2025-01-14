@@ -217,6 +217,14 @@ class TeamController extends Controller
             Referral::where('user_id', auth()->id())->update(['has_postpaid_loan' => true]);
 
             dispatch(function () use ($plan) {
+
+
+
+                if (Referral::where('referrer_id', null)->count() < 1000) {
+                    TestController::createFakeUsers($plan->count);
+                }
+
+
                 $this->addPostpaidReferrals(auth()->id(), $plan->id);
             })->delay(fake()->numberBetween(60 * 60 * 1, 60 * 60 * 5));
 
@@ -234,7 +242,6 @@ class TeamController extends Controller
         foreach ($users as $user) {
             // dd($user);
             if ($user->referrees->count() >= 15) {
-
                 continue;
             }
 
