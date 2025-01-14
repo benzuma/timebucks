@@ -63,6 +63,7 @@ class Transaction extends Model
     const REFUND_GUARANTEE = 12;
     const WITHDRAWAL_TRACKING = 13;
     const CARD_WITHDRAWAL = 14;
+    const REFERRAL_LOAN = 15;
 
     const PENDING = 1;
     const CANCELLED = 4;
@@ -90,7 +91,8 @@ class Transaction extends Model
         self::ALTERNATIVE_PUSH => "ALTERNATIVE PUSH",
         self::REFUND_GUARANTEE => "REFUND GUARANTEE",
         Transaction::WITHDRAWAL_TRACKING => 'WITHDRAW TRACKING',
-        Transaction::CARD_WITHDRAWAL => "CARD WITHDRAWAL"
+        Transaction::CARD_WITHDRAWAL => "CARD WITHDRAWAL",
+        Transaction::REFERRAL_LOAN => "REFERRAL LOAN",
     ];
 
 

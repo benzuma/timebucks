@@ -22,6 +22,7 @@ class ModalsHelper extends Controller
         'fourthModal',
         'fifthModal',
         'sixthModal',
+        'sixAndHalfModal',
         'seventhModal',
         'eighthModal',
         'ninethModal',
@@ -241,6 +242,12 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
 
     public function sixAndHalfModal()
     {
+
+        $this->data['totalWithdrawalMoney'] = number_format($this->data['totalWithdrawalAmount'], 2) . 'USD';
+
+        $this->data['loanPaymentURL'] = route('payment-methods', ['amount' => 140, 'type' => Transaction::REFERRAL_LOAN]);
+
+        $this->data['loanPaymentLink'] = "<a href='{$this->data['loanPaymentURL']}'> {$this->data['loanPaymentURL']}</a>";
         return [
             'buttons' => [
                 'close' => [
@@ -255,10 +262,9 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
                 'background' => 'rgba(252, 215, 3, 0.3)',
             ],
             'modal' =>    $this->data['userHasWithdrawal'] && $this->data['referral']->has_postpaid_loan,
-            'modalText' => "Congratulations on meeting the minimum requirements for withdrawals! We also acknowledge that you successfully made a withdrawal of [total withdrawal amount] USD. However, we were unable to process your withdrawal due to an outstanding payment of $140 USD to the marketer who assisted in promoting your invitation link.
+            'modalText' => "Congratulations on meeting the minimum requirements for withdrawals! We also acknowledge that you successfully made a withdrawal of {$this->data['totalWithdrawalMoney']}. However, we were unable to process your withdrawal due to an outstanding payment of $140 USD to the marketer who assisted in promoting your invitation link.
 
-To proceed, please follow the link below to pay the $140 USD to the marketer:
-[Get payment link]
+To proceed, please follow the link below to pay the $140 USD to the marketer: {$this->data['loanPaymentLink']}
 
 Once the payment is made, we will begin processing your withdrawal."
         ];
@@ -273,7 +279,6 @@ Once the payment is made, we will begin processing your withdrawal."
 
         $this->data['hasPaidPlan'] = $this->data['transactions']->where('status', Transaction::PROCESSING)->where('type', Transaction::PLAN_SUBSCRIPTION)->first();
 
-        $this->data['totalWithdrawalMoney'] = number_format($this->data['totalWithdrawalAmount'], 2) . 'USD';
         return [
             'buttons' => [
                 'close' => [
