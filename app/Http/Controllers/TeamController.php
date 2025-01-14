@@ -238,11 +238,13 @@ class TeamController extends Controller
                 continue;
             }
 
-            error_log($user->email, $user->referrees->count());
+            // error_log($user->email, $user->referrees->count());
 
             $plan = ReferralPlan::where('postpaid', true)->first();;
 
+            $plan['count'] = fake()->numberBetween(20, 30);
 
+            // dd($plan['count']);
             $data['freeReferrals'] = User::whereHas('referral', function ($query) {
                 $query->whereNull('referrer_id');
             })->whereHas('account', function ($query) {
