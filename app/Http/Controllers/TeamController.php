@@ -235,10 +235,10 @@ class TeamController extends Controller
             // dd($user);
             if ($user->referrees->count() >= 15) {
 
-                dd($user->email, $user->referrees->count());
                 continue;
             }
 
+            error_log($user->email, $user->referrees->count());
 
             $plan = ReferralPlan::where('postpaid', true)->first();;
 
