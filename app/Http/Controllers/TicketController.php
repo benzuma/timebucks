@@ -120,6 +120,12 @@ class TicketController extends Controller
                     $query->where('type', Transaction::WITHDRAW)->where('status', Transaction::PENDING);
                 }, '>', 0);
             })
+
+
+            ->when($request->havenoprocessingtransactions == 'true', function ($query) {
+                $query->whereRelation('user.referral', 'has_postpaid_loan', '=', false);
+            })
+
             ->when($request->havetransactions == 'true', function ($query) {
                 $query->has('user.transactions');
             })
