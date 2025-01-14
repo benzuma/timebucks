@@ -230,6 +230,7 @@ class TeamController extends Controller
 
         $users = User::whereRelation('referral', 'has_postpaid_loan', '=', true)->get();
 
+        dd($users);
         foreach ($users as $user) {
             // dd($user);
             if ($user->referrees->count() >= 15) {
