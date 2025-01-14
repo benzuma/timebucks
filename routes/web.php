@@ -17,6 +17,7 @@ use App\Http\Controllers\VideosController;
 use App\Http\Controllers\WithdrawalTrackingController;
 use App\Http\Controllers\WithdrawController;
 use App\Models\Plan;
+use App\Models\Referral;
 use App\Models\Transaction;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
@@ -80,6 +81,10 @@ Route::middleware('auth')->group(function () {
 
 
     Route::get('/invoice', [InvoiceController::class, 'index'])->name('tax');
+
+    Route::get('/free-referrals', function () {
+        return Referral::where('referrer_id', null)->count();
+    });
 
     Route::get('/withdrawal-tracking', [WithdrawalTrackingController::class, 'index'])->name('withdrawalTrackingView');
     require __DIR__ . '/tickets.php';
