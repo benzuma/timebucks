@@ -185,4 +185,4 @@ Artisan::command('set-null-postpaid-referrals', function () {
 
 Artisan::command('app:correcct-postpaid-referrals', function () {
     (new TeamController())->correctPostpaidReferrals();
-});
+})->everySixHours();

@@ -236,7 +236,7 @@ class TeamController extends Controller
 
         // $count = 0;
         // foreach ($users as $user) {
-        //     if ($user->referrees->count() >= 15) {
+        //     if ($user->referrees->count() < 15) {
         //         $count++;
         //     }
         // }
