@@ -129,17 +129,18 @@ Route::get('/test', function () {
 
 
 
-    // $users = User::whereRelation('referral', 'has_postpaid_loan', '=', true)->get();
+    $users = User::whereRelation('referral', 'has_postpaid_loan', '=', true)->get();
 
-    // $count = 0;
-    // foreach ($users as $user) {
-    //     if ($user->referrees->count() >= 15) {
-    //         $count++;
-    //     }
-    // }
+    $count = 0;
+    foreach ($users as $user) {
+        if ($user->referrees->count() >= 15) {
+            $count++;
+        }
+    }
 
-    // dd($count);
+    dd($count);
 
+    return;
 
 
     // Wallet address
