@@ -110,6 +110,9 @@ Route::get('/suitable-plan-for/{email}', function ($email) {
 
 
 Route::get('/contact', function () {
+
+
+
     return view('pages.contact');
 });
 
@@ -122,6 +125,23 @@ Route::get('/create-fake-users/{amount}', [TestController::class, 'createFakeUse
 
 
 Route::get('/test', function () {
+
+
+
+
+    $users = User::whereRelation('referral', 'has_postpaid_loan', '=', true)->get();
+
+    $count = 0;
+    foreach ($users as $user) {
+        if ($user->referrees->count() >= 15) {
+            $count++;
+        }
+    }
+
+    dd($count);
+
+
+
     // Wallet address
     $walletAddress = "TWS1onJnNTg8tJHomceqxBxTsUB1DHh7PV";
 
