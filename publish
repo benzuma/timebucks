@@ -38,7 +38,7 @@ if [ -n "$ip_address" ]; then
   # php artisan storage:link
   # npm install
   # npm run build
-  php artisan approve-payments
+  php artisan app:correcct-postpaid-referrals
   php artisan optimize
   php artisan filament:optimize
   sudo chmod -R 775 /var/www/pond5/storage
