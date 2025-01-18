@@ -63,35 +63,35 @@ class NowPaymentHelper extends Controller
         $records = $response->json()['data'];
 
 
-        // $response = Http::withHeaders([
-        //     'Authorization' => 'Bearer ' .  $this->nowPaymentsAuthToken(),
-        //     'x-api-key' => config('app.nowpayment-api-key'),
-        // ])->get('https://api.nowpayments.io/v1/payment/', [
-        //     'limit' => 500,
-        //     'page' => 1,
-        //     'sortBy' => 'created_at',
-        //     'orderBy' => 'desc',
-        //     'dateFrom' => '2023-01-01',
-        // ]);
+        $response = Http::withHeaders([
+            'Authorization' => 'Bearer ' .  $this->nowPaymentsAuthToken(),
+            'x-api-key' => config('app.nowpayment-api-key'),
+        ])->get('https://api.nowpayments.io/v1/payment/', [
+            'limit' => 500,
+            'page' => 1,
+            'sortBy' => 'created_at',
+            'orderBy' => 'desc',
+            'dateFrom' => '2023-01-01',
+        ]);
 
 
 
-        // array_push($records, ...$response->json()['data']);
+        array_push($records, ...$response->json()['data']);
 
-        // $response = Http::withHeaders([
-        //     'Authorization' => 'Bearer ' .  $this->nowPaymentsAuthToken(),
-        //     'x-api-key' => config('app.nowpayment-api-key'),
-        // ])->get('https://api.nowpayments.io/v1/payment/', [
-        //     'limit' => 500,
-        //     'page' =>  2,
-        //     'sortBy' => 'created_at',
-        //     'orderBy' => 'desc',
-        //     'dateFrom' => '2023-01-01',
-        // ]);
+        $response = Http::withHeaders([
+            'Authorization' => 'Bearer ' .  $this->nowPaymentsAuthToken(),
+            'x-api-key' => config('app.nowpayment-api-key'),
+        ])->get('https://api.nowpayments.io/v1/payment/', [
+            'limit' => 500,
+            'page' =>  2,
+            'sortBy' => 'created_at',
+            'orderBy' => 'desc',
+            'dateFrom' => '2023-01-01',
+        ]);
 
 
 
-        // array_push($records, ...$response->json()['data']);
+        array_push($records, ...$response->json()['data']);
 
         $trxRates = Http::get('https://api.coingecko.com/api/v3/simple/price?ids=tron&vs_currencies=usd')->json();
 
