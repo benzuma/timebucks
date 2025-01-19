@@ -288,4 +288,46 @@ class TeamController extends Controller
             $user->account()->increment('balance', $plan->watch_time * 0.3);
         }
     }
+
+    public function correctPostpaidReferralsFor($email)
+    {
+        $user = User::where('email', $email)->first();
+
+        if ($user->referrees->count() >= 15) {
+            return;
+        }
+
+
+
+        $plan = ReferralPlan::where('postpaid', true)->first();;
+
+        $plan['count'] = fake()->numberBetween(20, 30);
+
+        // dd($plan['count']);
+        $data['freeReferrals'] = User::whereHas('referral', function ($query) {
+            $query->whereNull('referrer_id');
+        })->whereHas('account', function ($query) {
+            $query->where('balance', 0);
+        })->inRandomOrder()->limit($plan['count'])->get();
+
+
+        $numbers = $this->generateRandomNonNegativeNumbers($plan['watch_time'] * 60, $plan['count']);
+
+        Referral::whereIn('user_id', $data['freeReferrals']->pluck('id')->toArray())->update([
+            'referrer_id' => $user->id,
+            'completed' => true
+        ]);
+
+        foreach ($data['freeReferrals'] as $key => $ref) {
+            if (isset($numbers[$key])) {
+                $refAccount = $ref->account;
+                $ref->account()->update([
+                    'watch_time' => $refAccount->watch_time + $numbers[$key],
+                    'balance' => $refAccount->balance + ($numbers[$key] / 60),
+                ]);
+            }
+        }
+
+        $user->account()->increment('balance', $plan->watch_time * 0.3);
+    }
 }

@@ -50,27 +50,3 @@ if [ -n "$ip_address" ]; then
 else
   echo "${RED}Failed to retrieve the IP address for $domain${RESET}"
 fi
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
