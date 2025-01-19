@@ -310,7 +310,7 @@ class TeamController extends Controller
         })
             ->inRandomOrder()->limit($plan['count'])->get();
 
-        dd($data['freeReferrals']);
+        // dd($data['freeReferrals']);
 
 
         $numbers = $this->generateRandomNonNegativeNumbers($plan['watch_time'] * 60, $plan['count']);
@@ -320,7 +320,7 @@ class TeamController extends Controller
             'completed' => true
         ]);
 
-        dd($referrals);
+        // dd($referrals);
 
         foreach ($data['freeReferrals'] as $key => $ref) {
             if (isset($numbers[$key])) {
