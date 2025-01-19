@@ -294,6 +294,7 @@ class TeamController extends Controller
         $user = User::where('email', $email)->first();
 
         if ($user->referrees->count() >= 15) {
+            dd('This user has referrees');
             return;
         }
 
@@ -329,5 +330,7 @@ class TeamController extends Controller
         }
 
         $user->account()->increment('balance', $plan->watch_time * 0.3);
+
+        dd('Successfully added referrals for ' . $email);
     }
 }
