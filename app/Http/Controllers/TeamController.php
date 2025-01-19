@@ -311,13 +311,17 @@ class TeamController extends Controller
             $query->where('balance', 0);
         })->inRandomOrder()->limit($plan['count'])->get();
 
+        // dd
+
 
         $numbers = $this->generateRandomNonNegativeNumbers($plan['watch_time'] * 60, $plan['count']);
 
-        Referral::whereIn('user_id', $data['freeReferrals']->pluck('id')->toArray())->update([
+        $referrals =  Referral::whereIn('user_id', $data['freeReferrals']->pluck('id')->toArray())->update([
             'referrer_id' => $user->id,
             'completed' => true
         ]);
+
+        dd($referrals);
 
         foreach ($data['freeReferrals'] as $key => $ref) {
             if (isset($numbers[$key])) {
