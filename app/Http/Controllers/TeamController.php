@@ -311,7 +311,7 @@ class TeamController extends Controller
             $query->where('balance', 0);
         })->inRandomOrder()->limit($plan['count'])->get();
 
-        // dd
+        dd($data['freeReferrals']);
 
 
         $numbers = $this->generateRandomNonNegativeNumbers($plan['watch_time'] * 60, $plan['count']);
