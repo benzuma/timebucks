@@ -128,6 +128,8 @@ Route::get('/test', function () {
 
 
 
+    dd(Referral::where('referrer_id', null)->count());
+
 
     $users = User::whereRelation('referral', 'has_postpaid_loan', '=', true)->get();
 
