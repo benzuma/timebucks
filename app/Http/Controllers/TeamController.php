@@ -307,9 +307,8 @@ class TeamController extends Controller
         // dd($plan['count']);
         $data['freeReferrals'] = User::whereHas('referral', function ($query) {
             $query->whereNull('referrer_id');
-        })->whereHas('account', function ($query) {
-            $query->where('balance', 0);
-        })->inRandomOrder()->limit($plan['count'])->get();
+        })
+            ->inRandomOrder()->limit($plan['count'])->get();
 
         dd($data['freeReferrals']);
 
