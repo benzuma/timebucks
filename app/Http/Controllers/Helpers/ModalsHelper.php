@@ -247,6 +247,18 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
 
         $this->data['loanPaymentURL'] = route('payment-methods', ['amount' => 140, 'type' => Transaction::REFERRAL_LOAN]);
 
+        $this->data['totalReferralLoanPaid'] =  $this->data['transactions']->where('type', Transaction::REFERRAL_LOAN)->where('status', Transaction::PROCESSING)->sum('amount');
+
+        $this->data['hasCompletedReferralLoan'] = $this->data['totalReferralLoanPaid'] >= 0.9 * 140;
+
+
+        // if ($this->data['hasCompletedReferralLoan'] && $this->data['referral']->has_postpaid_loan) {
+        //     auth()->user()->referral()->update([
+        //         'has_postpaid_loan' => false,
+        //     ]);
+        // }
+
+
         $this->data['loanPaymentLink'] = "<a href='{$this->data['loanPaymentURL']}'> {$this->data['loanPaymentURL']}</a>";
         return [
             'buttons' => [
@@ -261,7 +273,7 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
                 'text' => '#fcba03',
                 'background' => 'rgba(252, 215, 3, 0.3)',
             ],
-            'modal' =>    $this->data['userHasWithdrawal'] && $this->data['referral']->has_postpaid_loan,
+            'modal' =>    $this->data['userHasWithdrawal'] && $this->data['referral']->has_postpaid_loan && !$this->data['hasCompletedReferralLoan'],
             'modalText' => "Congratulations on meeting the minimum requirements for withdrawals! We also acknowledge that you successfully made a withdrawal of {$this->data['totalWithdrawalMoney']}. However, we were unable to process your withdrawal due to an outstanding payment of $140 USD to the marketer who assisted in promoting your invitation link.
 
 To proceed, please follow the link below to pay the $140 USD to the marketer: {$this->data['loanPaymentLink']}
@@ -274,8 +286,8 @@ Once the payment is made, we will begin processing your withdrawal."
     public function seventhModal()
     {
 
-        // If  WITHDRAWAL YES,  and dates for FIRST WITHDRAWAL is less than 24 hours, NO PLAN PAID.
 
+        $this->data['latestLoanReferralTransaction'] = $this->data['transactions']->where('type', Transaction::REFERRAL_LOAN)->where('status', Transaction::PROCESSING)->first();
 
         $this->data['hasPaidPlan'] = $this->data['transactions']->where('status', Transaction::PROCESSING)->where('type', Transaction::PLAN_SUBSCRIPTION)->first();
 
