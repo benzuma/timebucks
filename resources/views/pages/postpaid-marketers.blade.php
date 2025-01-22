@@ -104,7 +104,7 @@
 
             <div>
                 <div class="font-semibold">Testimonials</div>
-                @component('components.comments')
+                @component('components.comments', ['data' => $data])
                 @endcomponent
             </div>
 

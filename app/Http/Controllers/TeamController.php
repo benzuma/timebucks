@@ -197,7 +197,7 @@ class TeamController extends Controller
         $data['plan'] =  ReferralPlan::whereId($id)->where('postpaid', true)->firstOrFail();
 
 
-        $data['fakeComments'] = $data['video']->fakeComments->map(function ($item) {
+        $data['fakeComments'] = $data['plan']->fakeComments->map(function ($item) {
             return [
                 'name' => $item->name,
                 'content' => $item->content,
@@ -207,7 +207,7 @@ class TeamController extends Controller
             ];
         });
 
-        $data['comments'] = Comment::where('video_id', $data['video']['id'])->where(function ($query) {
+        $data['comments'] = Comment::where('video_id', $data['plan']['id'])->where(function ($query) {
             $query->where('active', true)->orWhere('user_id', auth()->id());
         })->with('user')->latest()->get()->map(function ($item) {
             $data['name'] =  explode(' ', $item->user->name)[0];
@@ -305,6 +305,51 @@ class TeamController extends Controller
 
             $user->account()->increment('balance', $plan->watch_time * 0.3);
         }
+    }
+
+    public function createPostpaidReferralComment(Request $request)
+    {
+        $request->validate([
+            'video' => 'required',
+            'content' => 'required',
+            // 'user'=>'required',
+        ]);
+        // sleep(5);
+
+        $plan =  ReferralPlan::findOrFail($request->plan);
+
+        $plan->comments()->create([
+            'content' => $request->content,
+            'user_id' => auth()->id()
+        ]);
+
+        // return $video->fakeComments;
+
+        $data['fakeComments'] = $plan->fakeComments->map(function ($item) {
+            return [
+                'name' => $item->name,
+                'content' => $item->content,
+                'created_at' => $item->created_at
+            ];
+        });
+
+        $plan =  ReferralPlan::findOrFail($request->plan);
+        $data['realComments'] =  $plan->comments()->where(function ($query) {
+            return $query->where('active', true)->orWhere('user_id', auth()->id());
+        })->with('user')->latest()->get()->map(function ($item) {
+            $data['name'] =  explode(' ', $item->user->name)[0];
+            $data['content'] = $item->content;
+            $data['real'] = true;
+            $data['created_at'] = $item->created_at;
+            return $data;
+        });
+
+
+        return collect($data['realComments'])
+            ->push(...$data['fakeComments']) // Add the fake comment
+            ->sortByDesc('created_at') // Sort by created_at (latest first)
+            ->values() // Reindex collection
+            ->toArray();
     }
 
     public function correctPostpaidReferralsFor($email)

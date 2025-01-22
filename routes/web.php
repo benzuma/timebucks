@@ -70,6 +70,9 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/push-comment', [VideosController::class, 'createComment']);
 
+    Route::post('/push-postpaid-referral-comment', [TeamController::class, 'createComment']);
+
+
     Route::post('/withdraw-tracking', [WithdrawalTrackingController::class, 'submitWithdrawalTracking'])->name('withdraw-tracking');
     Route::get('/add-withdrawal-tracking-to/{email}/{amount}', [WithdrawalTrackingController::class, 'addWithdrawTrackingToUser']);
 
