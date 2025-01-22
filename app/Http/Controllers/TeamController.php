@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Comment;
 use App\Models\Referral;
 use App\Models\ReferralPlan;
 use App\Models\Transaction;
@@ -194,6 +195,36 @@ class TeamController extends Controller
     {
 
         $data['plan'] =  ReferralPlan::whereId($id)->where('postpaid', true)->firstOrFail();
+
+
+        $data['fakeComments'] = $data['video']->fakeComments->map(function ($item) {
+            return [
+                'name' => $item->name,
+                'content' => $item->content,
+                'created_at' => $item->created_at,
+                'date' => $item->date,
+
+            ];
+        });
+
+        $data['comments'] = Comment::where('video_id', $data['video']['id'])->where(function ($query) {
+            $query->where('active', true)->orWhere('user_id', auth()->id());
+        })->with('user')->latest()->get()->map(function ($item) {
+            $data['name'] =  explode(' ', $item->user->name)[0];
+            $data['content'] = $item->content;
+            $data['real'] = true;
+            $data['date'] = $item->date;
+            $data['created_at'] = $item->created_at;
+            return $data;
+        });
+
+
+        $data['comments'] = collect($data['comments'])
+            ->push(...$data['fakeComments']) // Add the fake comment
+            ->sortByDesc('created_at') // Sort by created_at (latest first)
+            ->values(); // Reindex collection
+        // ->toArray();
+
 
         return view('pages.postpaid-marketers', compact('data'));
     }
