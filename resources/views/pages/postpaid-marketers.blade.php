@@ -99,7 +99,72 @@
                     Failed, you already have a pending marketing request, please wait for your request to be processed..
                 </div>
             @endsession
+
+
+
+            <div>
+                <div class="font-semibold">Testimonials</div>
+                @component('components.comments')
+                @endcomponent
+            </div>
+
+
+            <script>
+                document.addEventListener('alpine:init', () => {
+                    Alpine.data('commentSection', function() {
+
+                        let allTheComments = @js($data['comments']);
+                        allTheComments.splice(0, 3);
+
+                        return {
+                            states: [],
+                            comments: @js($data['comments']).slice(0, 3),
+                            processing: false,
+                            commentData: {
+                                video: "{{ request()->id }}",
+                                content: ''
+                            },
+                            showMore: function() {
+                                this.comments.push(...this.allComments.slice(0, 3));
+                                this.allComments.splice(0, 3);
+                            },
+                            showLess: function() {
+                                this.allComments.unshift(...this.comments.slice(-3));
+                                this.comments.splice(-3, 3);
+                            },
+                            allComments: allTheComments,
+                            pushComment: function() {
+                                this.processing = true;
+                                axios.post('/push-comment', this.commentData).then(response => {
+
+                                    this.allComments = response.data.slice(this.comments.length, -1)
+
+                                    if (this.comments.length >= 3) {
+                                        this.comments = response.data.slice(0, this.comments.length)
+                                    } else {
+                                        this.comments = response.data
+                                    }
+
+                                    this.commentData.content = ''
+                                    this.processing = false;
+                                }).catch(err => {
+                                    this.processing = false
+                                })
+
+                            }
+                        }
+                    })
+                })
+            </script>
+
+
+
+
+
+
         </div>
+
+
 
         {{-- <img src="{{ asset('amelia.png') }}" alt=""> --}}
 
