@@ -17,6 +17,17 @@ class ReferralPlan extends Model
         'discount_amount'
     ];
 
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
+
+    public function fakeComments()
+    {
+        return $this->hasMany(FakeComment::class);
+    }
+
     public function getDiscountAmountAttribute()
     {
 
