@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::table('fake_comments', function (Blueprint $table) {
             $table->foreignIdFor(ReferralPlan::class)->nullable();
-            $table->integer('type')->default(Comment::VIDEO);
+            $table->integer('type')->default(Comment::VIDEO)->nullable();
         });
     }
 

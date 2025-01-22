@@ -207,16 +207,18 @@ class TeamController extends Controller
             ];
         });
 
-        $data['comments'] = Comment::where('video_id', $data['plan']['id'])->where(function ($query) {
-            $query->where('active', true)->orWhere('user_id', auth()->id());
-        })->with('user')->latest()->get()->map(function ($item) {
-            $data['name'] =  explode(' ', $item->user->name)[0];
-            $data['content'] = $item->content;
-            $data['real'] = true;
-            $data['date'] = $item->date;
-            $data['created_at'] = $item->created_at;
-            return $data;
-        });
+        $data['comments'] =  $data['plan']->comments()->where(function ($query) {
+            return $query->where('active', true)->orWhere('user_id', auth()->id());
+        })
+            ->where('type', Comment::POSTPAID_MARKETER)
+            ->with('user')->latest()->get()->map(function ($item) {
+                $data['name'] =  explode(' ', $item->user->name)[0];
+                $data['content'] = $item->content;
+                $data['real'] = true;
+                $data['created_at'] = $item->created_at;
+                return $data;
+            });
+
 
 
         $data['comments'] = collect($data['comments'])
