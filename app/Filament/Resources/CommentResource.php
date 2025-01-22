@@ -61,6 +61,8 @@ class CommentResource extends Resource
 
                 TextInput::make('content'),
                 Toggle::make('active'),
+                Select::make('type')->options(Comment::TYPES),
+
             ]);
     }
 
@@ -69,10 +71,13 @@ class CommentResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('content')->copyable()->searchable(),
+                TextColumn::make('type'),
                 ToggleColumn::make('active'),
                 TextColumn::make('user.email')->searchable(),
                 TextColumn::make('video.code')->searchable()->copyable(),
                 TextColumn::make('created_at')->since()->sortable(),
+
+
             ])->defaultSort('created_at', 'desc')
             ->filters([
                 SelectFilter::make('active')->label('ACTIVE')->options(
@@ -80,6 +85,10 @@ class CommentResource extends Resource
                         0 => 'INACTIVE',
                         1 => 'ACTIVE',
                     ]
+                )->searchable(),
+
+                SelectFilter::make('type')->label('TYPE')->options(
+                    Comment::TYPES
                 )->searchable(),
 
             ])->paginated([10, 25, 50, 100, 500, 1000, 2000])

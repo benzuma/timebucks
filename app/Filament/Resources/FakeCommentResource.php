@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\FakeCommentResource\Pages;
 use App\Filament\Resources\FakeCommentResource\RelationManagers;
+use App\Models\Comment;
 use App\Models\FakeComment;
 use App\Models\Video;
 use Filament\Forms;
@@ -13,6 +14,7 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
@@ -42,7 +44,8 @@ class FakeCommentResource extends Resource
                     ),
 
                 TextInput::make('content'),
-                TextInput::make('name')
+                TextInput::make('name'),
+                Select::make('type')->options(FakeComment::TYPES),
             ]);
     }
 
@@ -53,9 +56,13 @@ class FakeCommentResource extends Resource
                 TextColumn::make('video.code'),
                 TextColumn::make('content')->words(3),
                 TextColumn::make('name'),
+                TextColumn::make('type'),
             ])
             ->filters([
-                //
+
+                SelectFilter::make('type')->label('TYPE')->options(
+                    FakeComment::TYPES
+                )->searchable(),
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),

@@ -12,6 +12,22 @@ class Comment extends Model
 
     protected $guarded = [];
 
+
+
+    public const VIDEO = 1;
+
+    public const POSTPAID_MARKETER = 2;
+
+    public const TYPES = [
+        FakeComment::VIDEO => "VIDEO",
+        FakeComment::POSTPAID_MARKETER => "POSTPAID MARKETER"
+    ];
+
+    public function getTypeAttribute($type)
+    {
+        return FakeComment::TYPES[$type];
+    }
+
     protected $appends = [
         'date',
     ];
