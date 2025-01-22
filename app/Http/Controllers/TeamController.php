@@ -310,7 +310,7 @@ class TeamController extends Controller
     public function createPostpaidReferralComment(Request $request)
     {
         $request->validate([
-            'video' => 'required',
+            'plan' => 'required',
             'content' => 'required',
             // 'user'=>'required',
         ]);
@@ -320,29 +320,34 @@ class TeamController extends Controller
 
         $plan->comments()->create([
             'content' => $request->content,
-            'user_id' => auth()->id()
+            'user_id' => auth()->id(),
+            'type' => Comment::POSTPAID_MARKETER,
         ]);
 
         // return $video->fakeComments;
 
-        $data['fakeComments'] = $plan->fakeComments->map(function ($item) {
-            return [
-                'name' => $item->name,
-                'content' => $item->content,
-                'created_at' => $item->created_at
-            ];
-        });
+        $data['fakeComments'] = $plan->fakeComments
+            ->where('type', Comment::POSTPAID_MARKETER)
+            ->map(function ($item) {
+                return [
+                    'name' => $item->name,
+                    'content' => $item->content,
+                    'created_at' => $item->created_at
+                ];
+            });
 
         $plan =  ReferralPlan::findOrFail($request->plan);
         $data['realComments'] =  $plan->comments()->where(function ($query) {
             return $query->where('active', true)->orWhere('user_id', auth()->id());
-        })->with('user')->latest()->get()->map(function ($item) {
-            $data['name'] =  explode(' ', $item->user->name)[0];
-            $data['content'] = $item->content;
-            $data['real'] = true;
-            $data['created_at'] = $item->created_at;
-            return $data;
-        });
+        })
+            ->where('type', Comment::POSTPAID_MARKETER)
+            ->with('user')->latest()->get()->map(function ($item) {
+                $data['name'] =  explode(' ', $item->user->name)[0];
+                $data['content'] = $item->content;
+                $data['real'] = true;
+                $data['created_at'] = $item->created_at;
+                return $data;
+            });
 
 
         return collect($data['realComments'])

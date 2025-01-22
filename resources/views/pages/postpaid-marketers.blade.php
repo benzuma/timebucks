@@ -121,7 +121,7 @@
                             comments: @js($data['comments']).slice(0, 3),
                             processing: false,
                             commentData: {
-                                video: "{{ request()->id }}",
+                                plan: "{{ request()->id }}",
                                 content: ''
                             },
                             showMore: function() {
@@ -135,19 +135,20 @@
                             allComments: allTheComments,
                             pushComment: function() {
                                 this.processing = true;
-                                axios.post('/push-comment', this.commentData).then(response => {
+                                axios.post('/push-postpaid-referral-comment', this.commentData).then(
+                                    response => {
 
-                                    this.allComments = response.data.slice(this.comments.length, -1)
+                                        this.allComments = response.data.slice(this.comments.length, -1)
 
-                                    if (this.comments.length >= 3) {
-                                        this.comments = response.data.slice(0, this.comments.length)
-                                    } else {
-                                        this.comments = response.data
-                                    }
+                                        if (this.comments.length >= 3) {
+                                            this.comments = response.data.slice(0, this.comments.length)
+                                        } else {
+                                            this.comments = response.data
+                                        }
 
-                                    this.commentData.content = ''
-                                    this.processing = false;
-                                }).catch(err => {
+                                        this.commentData.content = ''
+                                        this.processing = false;
+                                    }).catch(err => {
                                     this.processing = false
                                 })
 

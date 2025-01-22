@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Comment;
 use App\Models\ReferralPlan;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -14,6 +15,7 @@ return new class extends Migration
     {
         Schema::table('comments', function (Blueprint $table) {
             $table->foreignIdFor(ReferralPlan::class)->nullable();
+            $table->integer('type')->default(Comment::VIDEO);
         });
     }
 
@@ -23,7 +25,9 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('comments', function (Blueprint $table) {
+            $table->dropColumn('referral_plan_id');
             $table->dropColumn('type');
+            // $table->dropForeignIdFor(ReferralPlan::class);
         });
     }
 };
