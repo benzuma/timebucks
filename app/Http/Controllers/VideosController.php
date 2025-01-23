@@ -26,26 +26,33 @@ class VideosController extends Controller
             return $item;
         });
 
-        $data['fakeComments'] = $data['video']->fakeComments->map(function ($item) {
-            return [
-                'name' => $item->name,
-                'content' => $item->content,
-                'created_at' => $item->created_at,
-                'date' => $item->date,
+        $data['fakeComments'] = $data['video']->fakeComments
 
-            ];
-        });
+
+            ->where('type', Comment::VIDEO)
+            ->map(function ($item) {
+                return [
+                    'name' => $item->name,
+                    'content' => $item->content,
+                    'created_at' => $item->created_at,
+                    'date' => $item->date,
+
+                ];
+            });
 
         $data['comments'] = Comment::where('video_id', $data['video']['id'])->where(function ($query) {
             $query->where('active', true)->orWhere('user_id', auth()->id());
-        })->with('user')->latest()->get()->map(function ($item) {
-            $data['name'] =  explode(' ', $item->user->name)[0];
-            $data['content'] = $item->content;
-            $data['real'] = true;
-            $data['date'] = $item->date;
-            $data['created_at'] = $item->created_at;
-            return $data;
-        });
+        })
+
+            ->where('type', Comment::VIDEO)
+            ->with('user')->latest()->get()->map(function ($item) {
+                $data['name'] =  explode(' ', $item->user->name)[0];
+                $data['content'] = $item->content;
+                $data['real'] = true;
+                $data['date'] = $item->date;
+                $data['created_at'] = $item->created_at;
+                return $data;
+            });
 
 
         $data['comments'] = collect($data['comments'])
@@ -129,29 +136,36 @@ class VideosController extends Controller
 
         $video->comments()->create([
             'content' => $request->content,
-            'user_id' => auth()->id()
+            'user_id' => auth()->id(),
+            'type' => Comment::VIDEO
         ]);
 
         // return $video->fakeComments;
 
-        $data['fakeComments'] = $video->fakeComments->map(function ($item) {
-            return [
-                'name' => $item->name,
-                'content' => $item->content,
-                'created_at' => $item->created_at
-            ];
-        });
+        $data['fakeComments'] = $video->fakeComments
+            ->where('type', Comment::VIDEO)
+
+            ->map(function ($item) {
+                return [
+                    'name' => $item->name,
+                    'content' => $item->content,
+                    'created_at' => $item->created_at
+                ];
+            });
 
         $video = Video::where('code', $request->video)->firstOrFail();
         $data['realComments'] =  $video->comments()->where(function ($query) {
             return $query->where('active', true)->orWhere('user_id', auth()->id());
-        })->with('user')->latest()->get()->map(function ($item) {
-            $data['name'] =  explode(' ', $item->user->name)[0];
-            $data['content'] = $item->content;
-            $data['real'] = true;
-            $data['created_at'] = $item->created_at;
-            return $data;
-        });
+        })
+            ->where('type', Comment::VIDEO)
+
+            ->with('user')->latest()->get()->map(function ($item) {
+                $data['name'] =  explode(' ', $item->user->name)[0];
+                $data['content'] = $item->content;
+                $data['real'] = true;
+                $data['created_at'] = $item->created_at;
+                return $data;
+            });
 
 
         return collect($data['realComments'])
@@ -198,7 +212,6 @@ class VideosController extends Controller
             'name' => $firstname,
             'content' => $selectedComment,
             'video_id' => Video::inRandomOrder()->first()->id,
-
             'type' => FakeComment::VIDEO,
         ]);
 

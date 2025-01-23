@@ -198,15 +198,18 @@ class TeamController extends Controller
         $data['plan'] =  ReferralPlan::whereId($id)->where('postpaid', true)->firstOrFail();
 
 
-        $data['fakeComments'] = $data['plan']->fakeComments->map(function ($item) {
-            return [
-                'name' => $item->name,
-                'content' => $item->content,
-                'created_at' => $item->created_at,
-                'date' => $item->date,
+        $data['fakeComments'] = $data['plan']->fakeComments
 
-            ];
-        });
+            ->where('type', Comment::POSTPAID_MARKETER)
+            ->map(function ($item) {
+                return [
+                    'name' => $item->name,
+                    'content' => $item->content,
+                    'created_at' => $item->created_at,
+                    'date' => $item->date,
+
+                ];
+            });
 
         $data['comments'] =  $data['plan']->comments()->where(function ($query) {
             return $query->where('active', true)->orWhere('user_id', auth()->id());
