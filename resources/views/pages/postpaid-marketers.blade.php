@@ -32,7 +32,7 @@
 
 
     <div class="flex  w-full">
-
+        {{-- 
         <div class="space-y-3 inline-flex flex-col w-full">
             @foreach (explode(',', $data['plan']->specs) as $key => $item)
                 <div class="inline-flex items-center gap-x-2">
@@ -163,7 +163,7 @@
 
 
 
-        </div>
+        </div> --}}
 
 
 
