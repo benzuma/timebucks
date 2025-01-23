@@ -105,12 +105,11 @@
                             class=" text-black">
                             <div
                                 class=" prose  prose-p:m-0 prose-p:text-gray-700   prose-strong:bg-green-400 prose-strong:rounded-md prose-strong:px-2 prose-strong:mr-2 prose-strong:py-1 prose-p:text-sm prose-strong:text-white ">
-                                {!! $item->specs !!}
+                                {!! str_replace('[amount]', $item->discount_amount, $item->specs) !!}
                             </div>
                         </a>
                     @endforeach
                 </div>
-
 
 
                 <div>By selecting the membership class that best suits your needs, you will ensure seamless account
