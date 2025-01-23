@@ -196,7 +196,10 @@ Artisan::command('app:correcct-postpaid-referrals-for {email}', function ($email
 
 
 Artisan::command('app:add-postpaid-referral-comments', function () {
-    TeamController::addFakePostpaidComments();
+    dispatch(function () {
+
+        TeamController::addFakePostpaidComments();
+    })->delay(fake()->numberBetween(60 * 0.5, 2 * 60));
 })->everyThreeMinutes();
 
 // Artisan::command('app:set-video-comments', function () {
