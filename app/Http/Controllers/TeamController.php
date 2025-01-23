@@ -207,10 +207,12 @@ class TeamController extends Controller
                     'content' => $item->content,
                     'created_at' => $item->created_at,
                     'date' => $item->date,
+                    'type' => $item->type
 
                 ];
             });
 
+        // dd($data['fakeComments']);
         $data['comments'] =  $data['plan']->comments()->where(function ($query) {
             return $query->where('active', true)->orWhere('user_id', auth()->id());
         })

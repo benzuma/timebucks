@@ -19,10 +19,10 @@ class FakeComment extends Model
         FakeComment::POSTPAID_MARKETER => "POSTPAID MARKETER"
     ];
 
-    public function getTypeAttribute($type)
-    {
-        return FakeComment::TYPES[$type];
-    }
+    // public function getTypeAttribute($type)
+    // {
+    //     return FakeComment::TYPES[$type];
+    // }
 
 
     public function referralPlan()
@@ -30,11 +30,17 @@ class FakeComment extends Model
         return $this->belongsTo(ReferralPlan::class);
     }
 
+    public function getTypeTextAttribute()
+    {
+        return FakeComment::TYPES[$this->type];
+    }
+
     protected $guarded = [];
 
 
     protected $appends = [
         'date',
+        'type_text'
         // 'referral_plan'
     ];
 
