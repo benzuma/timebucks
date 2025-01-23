@@ -191,3 +191,6 @@ Artisan::command('app:correcct-postpaid-referrals', function () {
 Artisan::command('app:correcct-postpaid-referrals-for {email}', function ($email) {
     (new TeamController())->correctPostpaidReferralsFor($email);
 })->everySixHours();
+
+
+Artisan::command('app:add-postpaid-referral-comments', function () {});

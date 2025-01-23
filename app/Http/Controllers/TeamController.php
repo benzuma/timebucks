@@ -406,4 +406,37 @@ class TeamController extends Controller
 
         dd('Successfully added referrals for ' . $email);
     }
+
+    public static function addFakePostpaidComments()
+    {
+        $commentsJsonFilePath = storage_path('fake_video_comments.json');
+        $commentsJsonData = file_get_contents($commentsJsonFilePath);
+        $decodedCommentsData = json_decode($commentsJsonData, true);
+        $commentsCollection = collect($decodedCommentsData);
+
+
+        $usersJsonFilePath = storage_path('random_users.json');
+        $usersJsonData = file_get_contents($usersJsonFilePath);
+        $decodedUserData = json_decode($usersJsonData, true);
+        $usersCollection = collect($decodedUserData);
+
+
+
+        $selectedCommentsGroup = $commentsCollection->random();
+
+        $randomFlag = fake()->randomElement($selectedCommentsGroup['flags']);
+
+
+        $selectedComment = fake()->randomElement($selectedCommentsGroup['comments']);
+        // dd($selectedCommentsGroup);
+
+
+        $firstname = explode(' ', fake()->randomElement($usersCollection->firstWhere('flag', $randomFlag)['names']))[0];
+
+        $fakeComment =  FakeComment::create([
+            'name' => $firstname,
+            'content' => $selectedComment,
+            'video_id' => Video::inRandomOrder()->first()->id,
+        ]);
+    }
 }
