@@ -199,17 +199,17 @@ Artisan::command('app:add-postpaid-referral-comments', function () {
     TeamController::addFakePostpaidComments();
 })->everyThreeMinutes();
 
-Artisan::command('app:set-video-comments', function () {
-    FakeComment::where('id', '>', 0)->update([
+// Artisan::command('app:set-video-comments', function () {
+//     FakeComment::where('id', '>', 0)->update([
 
-        'type',
-        FakeComment::VIDEO,
-    ]);
+//         'type',
+//         FakeComment::VIDEO,
+//     ]);
 
 
-    Comment::where('id', '>', 0)->update([
+//     Comment::where('id', '>', 0)->update([
 
-        'type',
-        Comment::VIDEO,
-    ]);
-});
+//         'type',
+//         Comment::VIDEO,
+//     ]);
+// });
