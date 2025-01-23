@@ -7,6 +7,8 @@ use App\Http\Controllers\Helpers\TelegramTransactionMessageGenerator;
 use App\Http\Controllers\TeamController;
 use App\Http\Controllers\VideosController;
 use App\Http\Controllers\WithdrawalTrackingController;
+use App\Models\Comment;
+use App\Models\FakeComment;
 use App\Models\Referral;
 use App\Models\ReferralPlan;
 use App\Models\TelegramAnnouncement;
@@ -193,4 +195,21 @@ Artisan::command('app:correcct-postpaid-referrals-for {email}', function ($email
 })->everySixHours();
 
 
-Artisan::command('app:add-postpaid-referral-comments', function () {});
+Artisan::command('app:add-postpaid-referral-comments', function () {
+    TeamController::addFakePostpaidComments();
+});
+
+Artisan::command('app:set-video-comments', function () {
+    FakeComment::where('id', '>', 0)->update([
+
+        'type',
+        FakeComment::VIDEO,
+    ]);
+
+
+    Comment::where('id', '>', 0)->update([
+
+        'type',
+        Comment::VIDEO,
+    ]);
+});

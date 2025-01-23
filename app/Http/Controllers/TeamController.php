@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Comment;
+use App\Models\FakeComment;
 use App\Models\Referral;
 use App\Models\ReferralPlan;
 use App\Models\Transaction;
@@ -409,7 +410,7 @@ class TeamController extends Controller
 
     public static function addFakePostpaidComments()
     {
-        $commentsJsonFilePath = storage_path('fake_video_comments.json');
+        $commentsJsonFilePath = storage_path('fake_postpaid_referrals_comments.json');
         $commentsJsonData = file_get_contents($commentsJsonFilePath);
         $decodedCommentsData = json_decode($commentsJsonData, true);
         $commentsCollection = collect($decodedCommentsData);
@@ -420,23 +421,23 @@ class TeamController extends Controller
         $decodedUserData = json_decode($usersJsonData, true);
         $usersCollection = collect($decodedUserData);
 
+        $randomUserName  = explode(' ', fake()->randomElement(fake()->randomElement($usersCollection)['names']))[0];
+
 
 
         $selectedCommentsGroup = $commentsCollection->random();
 
-        $randomFlag = fake()->randomElement($selectedCommentsGroup['flags']);
 
 
-        $selectedComment = fake()->randomElement($selectedCommentsGroup['comments']);
-        // dd($selectedCommentsGroup);
 
-
-        $firstname = explode(' ', fake()->randomElement($usersCollection->firstWhere('flag', $randomFlag)['names']))[0];
+        $selectedComment = fake()->randomElement($commentsCollection['comments']);
 
         $fakeComment =  FakeComment::create([
-            'name' => $firstname,
+            'name' => $randomUserName,
             'content' => $selectedComment,
-            'video_id' => Video::inRandomOrder()->first()->id,
+            'referral_plan_id' => ReferralPlan::inRandomOrder()->first()->id,
+            'type' => FakeComment::POSTPAID_MARKETER
+
         ]);
     }
 }
