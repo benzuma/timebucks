@@ -198,6 +198,8 @@ class VideosController extends Controller
             'name' => $firstname,
             'content' => $selectedComment,
             'video_id' => Video::inRandomOrder()->first()->id,
+
+            'type' => FakeComment::VIDEO,
         ]);
 
 
