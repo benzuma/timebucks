@@ -39,8 +39,8 @@ if [ -n "$ip_address" ]; then
   # npm install
   # npm run build
   # php artisan app:correcct-postpaid-referrals
-  php artisan app:set-video-comments
-  
+  # php artisan app:set-video-comments
+  php artisan app:add-postpaid-referral-comments
   php artisan optimize
   php artisan filament:optimize
   sudo chmod -R 775 /var/www/pond5/storage
