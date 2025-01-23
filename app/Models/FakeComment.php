@@ -24,11 +24,18 @@ class FakeComment extends Model
         return FakeComment::TYPES[$type];
     }
 
+
+    public function referralPlan()
+    {
+        return $this->belongsTo(ReferralPlan::class);
+    }
+
     protected $guarded = [];
 
 
     protected $appends = [
         'date',
+        // 'referral_plan'
     ];
 
     public function video()

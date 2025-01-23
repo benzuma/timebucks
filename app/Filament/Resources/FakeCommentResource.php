@@ -53,6 +53,7 @@ class FakeCommentResource extends Resource
     {
         return $table
             ->columns([
+                TextColumn::make('referralPlan.name')->copyable()->searchable(),
                 TextColumn::make('video.code'),
                 TextColumn::make('content')->words(3),
                 TextColumn::make('name'),

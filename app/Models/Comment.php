@@ -23,6 +23,12 @@ class Comment extends Model
         FakeComment::POSTPAID_MARKETER => "POSTPAID MARKETER"
     ];
 
+
+    public function referralPlan()
+    {
+        return $this->belongsTo(ReferralPlan::class);
+    }
+
     public function getTypeAttribute($type)
     {
         return FakeComment::TYPES[$type];

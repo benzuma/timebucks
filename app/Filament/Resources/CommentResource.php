@@ -70,6 +70,7 @@ class CommentResource extends Resource
     {
         return $table
             ->columns([
+                TextColumn::make('referralPlan.name')->copyable()->searchable(),
                 TextColumn::make('content')->copyable()->searchable(),
                 TextColumn::make('type'),
                 ToggleColumn::make('active'),
