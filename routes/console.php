@@ -41,43 +41,43 @@ Artisan::command('app:telegram-withdrawal', function () {
 
 Artisan::command('app:send-telegram-message', function () {
 
-    dispatch(function () {
-        $announcements = TelegramAnnouncement::where('active', true)->get();
+    // dispatch(function () {
+    $announcements = TelegramAnnouncement::where('active', true)->get();
 
-        $completedAnnouncements = Cache::has('announcements') ?  [...Cache::get('announcements')] : [];
-        $announcement = $announcements->random();
+    $completedAnnouncements = Cache::has('announcements') ?  [...Cache::get('announcements')] : [];
+    $announcement = $announcements->random();
 
-        $completedAnnouncements = array_filter($completedAnnouncements, function ($value) use ($announcements) {
+    $completedAnnouncements = array_filter($completedAnnouncements, function ($value) use ($announcements) {
 
-            return $announcements->where('id', $value)->first();
-        });
+        return $announcements->where('id', $value)->first();
+    });
 
-        if (count($completedAnnouncements) < $announcements->count()) {
-            while (in_array($announcement['id'], $completedAnnouncements)) {
-                $announcement = $announcements->random();
-            }
-        } else {
-            $completedAnnouncements = [];
+    if (count($completedAnnouncements) < $announcements->count()) {
+        while (in_array($announcement['id'], $completedAnnouncements)) {
+            $announcement = $announcements->random();
         }
+    } else {
+        $completedAnnouncements = [];
+    }
 
-        array_push($completedAnnouncements, $announcement['id']);
-        Cache::put('announcements', $completedAnnouncements);
+    array_push($completedAnnouncements, $announcement['id']);
+    Cache::put('announcements', $completedAnnouncements);
 
-        if (count($announcement['images']) > 0) {
+    if (count($announcement['images']) > 0) {
 
-            var_dump($announcement['images']);
+        var_dump($announcement['images']);
 
-            foreach ($announcement['images'] as $image) {
-                TelegramHelper::sendImage(url('/storage/' . $image));
-            }
+        foreach ($announcement['images'] as $image) {
+            TelegramHelper::sendImage(url('/storage/' . $image));
         }
+    }
 
-        if ($announcement['content']) {
-            var_dump($announcement['content']);
+    if ($announcement['content']) {
+        var_dump($announcement['content']);
 
-            TelegramHelper::sendMessage($announcement['content']);
-        }
-    })->delay(fake()->numberBetween(120, 1200));
+        TelegramHelper::sendMessage($announcement['content']);
+    }
+    // })->delay(fake()->numberBetween(120, 1200));
 })->hourly();
 
 
