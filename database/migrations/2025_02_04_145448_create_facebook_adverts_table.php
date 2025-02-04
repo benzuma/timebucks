@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('name')->nullable();
             $table->json('image')->nullable();
             $table->text('content')->nullable();
+            $table->boolean('active')->nullable();
             $table->timestamps();
         });
     }

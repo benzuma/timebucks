@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('name')->nullable();
             $table->string('url')->nullable();
+            $table->boolean('active')->nullable();
+
             $table->timestamps();
         });
     }

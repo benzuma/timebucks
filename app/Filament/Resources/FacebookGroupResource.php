@@ -8,10 +8,12 @@ use App\Models\FacebookGroup;
 use Filament\Forms;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
@@ -28,6 +30,7 @@ class FacebookGroupResource extends Resource
             ->schema([
                 TextInput::make('name')->rules('required'),
                 Textarea::make('url')->rules('required'),
+                Toggle::make('active'),
             ]);
     }
 
@@ -37,6 +40,7 @@ class FacebookGroupResource extends Resource
             ->columns([
                 TextColumn::make('name'),
                 TextColumn::make('url')->words(3),
+                ToggleColumn::make('active')
             ])
             ->filters([
                 //

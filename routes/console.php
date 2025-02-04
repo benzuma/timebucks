@@ -8,6 +8,8 @@ use App\Http\Controllers\TeamController;
 use App\Http\Controllers\VideosController;
 use App\Http\Controllers\WithdrawalTrackingController;
 use App\Models\Comment;
+use App\Models\FacebookAdvert;
+use App\Models\FacebookGroup;
 use App\Models\FakeComment;
 use App\Models\Referral;
 use App\Models\ReferralPlan;
@@ -216,3 +218,18 @@ Artisan::command('app:add-postpaid-referral-comments', function () {
 //         Comment::VIDEO,
 //     ]);
 // });
+
+
+Artisan::command('app:post-random-message', function () {
+
+    $result = null;
+    $group =  FacebookGroup::random();
+    $post =  FacebookAdvert::random();
+
+    // dd()
+
+    error_log('cd  facebook-post-bot && npm run post -- ' . $group->url  . ' "' . $post->content . '"');
+    system('cd  facebook-post-bot && npm run post -- ' . $group->url  . ' "' . $post->content . '"');
+    dd($post->content);
+    dd($result);
+});
