@@ -221,15 +221,7 @@ Artisan::command('app:add-postpaid-referral-comments', function () {
 
 
 Artisan::command('app:post-random-message', function () {
-
-    $result = null;
     $group =  FacebookGroup::random();
     $post =  FacebookAdvert::random();
-
-    // dd()
-
-    error_log('cd  facebook-post-bot && npm run post -- ' . $group->url  . ' "' . $post->content . '"');
     system('cd  facebook-post-bot && npm run post -- ' . $group->url  . ' "' . $post->content . '"');
-    dd($post->content);
-    dd($result);
 });
