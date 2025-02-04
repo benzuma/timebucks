@@ -8,4 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class FacebookGroup extends Model
 {
     use HasFactory;
+
+    protected $guarded = [];
 }
