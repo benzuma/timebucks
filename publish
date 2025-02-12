@@ -27,7 +27,7 @@ if [ -n "$ip_address" ]; then
 
   sshpass -p "$STOCKBUll_PASSWORD" ssh "root@$ip_address" '
   source /root/.nvm/nvm.sh
-  cd /var/www/old_streamlabs
+  cd /var/www/pond5
   git stash
   git pull
 
