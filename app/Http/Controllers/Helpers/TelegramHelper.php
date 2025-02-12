@@ -35,4 +35,18 @@ class TelegramHelper extends Controller
 
         return $responseImage->json();
     }
+
+    public static function deleteMessage($messageId)
+    {
+
+        $telegramBotToken = config('app.telegram-bot-token');
+
+        $response = Http::post("https://api.telegram.org/bot{$telegramBotToken}/deleteMessage", [
+            'chat_id' => config('app.telegram-chat-id'),
+            'message_id' => $messageId,
+        ]);
+
+        return $response->json();
+    }
+
 }
