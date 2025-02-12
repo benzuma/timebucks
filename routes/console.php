@@ -5,6 +5,7 @@ use App\Http\Controllers\Helpers\NowPaymentHelper;
 use App\Http\Controllers\Helpers\TelegramHelper;
 use App\Http\Controllers\Helpers\TelegramTransactionMessageGenerator;
 use App\Http\Controllers\TeamController;
+use App\Http\Controllers\TelegramAdvertsController;
 use App\Http\Controllers\VideosController;
 use App\Http\Controllers\WithdrawalTrackingController;
 use App\Models\Comment;
@@ -225,3 +226,12 @@ Artisan::command('app:post-random-message', function () {
     $post =  FacebookAdvert::random();
     system('cd  facebook-post-bot && npm run post -- ' . $group->url  . ' "' . $post->content . '"');
 });
+
+
+Artisan::command('app:send-telegram-advert', function () {
+    TelegramAdvertsController::sendAdverts();
+
+    dispatch(function () {
+        TelegramAdvertsController::deleteMessages();
+    })->delay(4 * 60);
+})->everyThirtyMinutes();
