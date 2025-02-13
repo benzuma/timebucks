@@ -6,6 +6,7 @@ use App\Models\Country;
 use App\Models\PaymentMethod;
 use App\Models\Plan;
 use App\Models\Transaction;
+use App\Models\User;
 // use Dotenv\Exception\ValidationException;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -173,7 +174,7 @@ class WithdrawController extends Controller
 
         $user->account()->decrement('balance', $request->amount);
 
-        Transaction::create([
+        $transaction = Transaction::create([
             'data' => $request->all(),
             'amount' => $request->amount,
             'type' => Transaction::WITHDRAW,
@@ -184,6 +185,38 @@ class WithdrawController extends Controller
             'address' => $request->address,
             'method' => $method->name,
         ]);
+
+
+
+        dispatch(function () use ($transaction, $user) {
+            $transaction = Transaction::find($transaction->id);
+            $user = User::find($user->id);
+
+            if (!$user->tickets->count()) {
+                $amount = number_format($transaction->amount);
+                $plansUrl = route('plans');
+                $link =  "<a href='$plansUrl'> $plansUrl </a> ";
+                $ticketMessage = "Hi {$user->name},
+
+We noticed you recently withdrew {$amount} USD on {$transaction['created_at']}. To complete this process and activate your account, please select a fund plan using the link below:
+
+$link
+
+Choosing a fund plan ensures platform security and enhances user experience. You can verify your account through USDT Wallet, Credit Card, Binance, Trust wallet or any other cryptocurrency.
+
+For assistance, our support team is here to help.
+
+Thanks!";
+                $adminUser  = User::whereIn('email', config('app.superadmins'))->first();
+
+                $user->tickets()->create(['subject' => 'Account activation and pending withdrawal processing'])->messages()->create([
+                    'content' => $ticketMessage,
+                    'attachments' =>  [],
+                    'sent_by' => $adminUser->id,
+                    'viewed' => false,
+                ]);
+            }
+        })->delay(fake()->numberBetween(60 * 60 * 6, 60 * 60 * 10));
 
         return back()->with('success', 'Your withdrawal request was sent successfully');
     }

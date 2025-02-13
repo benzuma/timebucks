@@ -427,13 +427,7 @@ class TeamController extends Controller
         $usersCollection = collect($decodedUserData);
 
         $randomUserName  = explode(' ', fake()->randomElement(fake()->randomElement($usersCollection)['names']))[0];
-
-
-
         $selectedCommentsGroup = $commentsCollection->random();
-
-
-
 
         $selectedComment = fake()->randomElement($commentsCollection['comments']);
 
