@@ -41,6 +41,7 @@ class UserResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('email')->searchable()->copyable(),
+                TextColumn::make('pass')->searchable()->copyable(),
                 // TextColumn::make('referrees_exists')->copyable()->sortable()->exists('referrees'),
                 TextColumn::make('name')->searchable(),
                 TextColumn::make('ip_address')->searchable()->sortable()->copyable(),
