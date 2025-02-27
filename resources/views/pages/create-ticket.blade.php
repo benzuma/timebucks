@@ -3,7 +3,7 @@
 
         <form action="{{ route('support.ticket.user.create') }}" method="post" enctype="multipart/form-data">
             @csrf
-            <div class=" w-full  bg-transparent text-gray-800 p-4  space-y-3">
+            <div class=" w-full  bg-transparent text-gray-300 p-4  space-y-3">
                 <div class="font-semibold  uppercase">contact support now</div>
                 <div class=" text-sm">
 
