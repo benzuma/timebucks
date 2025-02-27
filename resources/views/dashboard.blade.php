@@ -205,21 +205,28 @@
                     <div>Telegram Channel</div>
                     <div>Live Updated on Telegram channel</div>
                     <hr class=" w-10 mx-auto my-3">
-                    <button class=" rounded-md basic-border  border-red-300  py-1 px-4 ">JOIN NOW</button>
+                    <a href="{{ config('') }}">
+
+                        <button class=" rounded-md basic-border  border-red-300  py-1 px-4 ">JOIN NOW</button>
+                    </a>
                 </div>
             </div>
 
             <div class="bg-gray-700 space-y-4 text-gray-300 rounded-md p-2 text-center">
                 <div
-                    class=" bg-slate-900 rounded-lg inline-flex w-full  h-max aspect-square items-center justify-center">
+                    class=" bg-slate-900 rounded-lg inline-flex w-full  h-64 aspect-square items-center justify-center">
 
                     <img src="{{ asset('watch-videos.png') }}" class="   w-40   " alt="">
                 </div>
                 <div>
-                    <div>Telegram Channel</div>
-                    <div>Live Updated on Telegram channel</div>
+                    <div>Paid videos</div>
+                    <div class=" px-4">Watch paid videos</div>
                     <hr class=" w-10 mx-auto my-3">
-                    <button class=" rounded-md basic-border  border-red-300  py-1 px-4 ">JOIN NOW</button>
+
+                    <a href="{{ route('home') }}">
+
+                        <button class=" rounded-md basic-border  border-red-300  py-1 px-4 ">JOIN NOW</button>
+                    </a>
                 </div>
             </div>
         </div>
