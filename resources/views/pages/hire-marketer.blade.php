@@ -1,11 +1,11 @@
 @component('layouts.app')
-    <div class="   pt-20 pb-10 px-2 md:px-[5%]">
+    <div class="   pt-20 pb-10 px-2 text-gray-300 md:px-[5%]">
 
-        <div class="bg-white  rounded-lg  text-center">
+        <div class="  rounded-lg  text-center">
 
             <h1 class="text-3xl font-bold mb-4">Hire a Marketer</h1>
 
-            <p class="text-gray-700 mb-4">
+            <p class=" mb-4">
                 Having trouble in referring friends to help with your account withdrawal requirements? Think no more. Our
                 marketers got you covered. All you need to do is to select a suitable marketer from the list below, and you
                 will have the work of inviting friends done within sure 48 hours.

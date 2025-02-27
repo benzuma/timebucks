@@ -105,7 +105,7 @@
                             Your browser does not support the HTML5 video tag.
                         </video>
                     </div>
-                    <div class="Hero-arcOverlay  bg-gradient-to-r  from-[#202020] via-[#696778] to-[#3329a8]"></div>
+                    <div class="Hero-arcOverlay  bg-gradient-to-r  from-[#202020]  via-gray-700 to-[#3329a8]"></div>
                 </div>
             </section>
 

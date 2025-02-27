@@ -136,7 +136,7 @@
 </head>
 
 <body
-    class="Site Site:dsktp js-siteBody  has-headerSearchHidden js-isDSM   bg-gradient-to-r  from-[#202020] via-[#696778] to-[#3329a8]">
+    class="Site Site:dsktp js-siteBody  has-headerSearchHidden js-isDSM   bg-gradient-to-r  from-[#202020]  via-gray-700 to-[#3329a8]">
 
     <button class="ZendeskButton  ">
         <span class="u-isHiddenVisually">Chat with {{ config('app.name') }}support</span>
