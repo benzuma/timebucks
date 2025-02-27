@@ -1,5 +1,5 @@
 @component('layouts.app')
-    <div class="pt-20 pb-10  space-y-10">
+    <div class="pt-20 pb-10  space-y-10 text-gray-300">
         <div class=" text-2xl font-bold text-center pt-8">Select your most appropriate payment method</div>
 
         <div>
