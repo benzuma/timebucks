@@ -22,13 +22,13 @@
         }
     </style>
 
-    <div class="text-xl text-center  font-bold">
+    <div class="text-xl text-center  text-gray-300 font-bold">
         CREDIT CARD, GOOGLE PAY, APPLE PAY AND OTHER
         LOCAL AND INTERNATIONAL FIAT PAYMENT METHODS
     </div>
-    <div class=" font-semibold pb-5  pt-2">Pg 001: Account Set up and wallet linking</div>
+    <div class=" font-semibold pb-5  text-gray-300 pt-2"> Account Set up and wallet linking</div>
 
-    <div class="space-y-4">
+    <div class="space-y-4 text-gray-300">
 
         <div class=" w-full  text-sm gap-x-3 ">
             <div class="  inline-flex items-center gap-x-1">
