@@ -1,11 +1,11 @@
 @component('layouts.app')
-    <div class="   pt-20 pb-10 px-2 md:px-[5%]">
+    <div class="    text-gray-300  pt-20 pb-10 px-2 md:px-[5%]">
 
-        <div class="bg-white  rounded-lg  text-center">
+        <div class="  rounded-lg  text-center">
 
             <h1 class="text-3xl font-bold mb-4">Hire a Marketer</h1>
             <h1 class=" font-bold mb-4">Postpaid service</h1>
-            <p class="text-gray-700 mb-4">
+            <p class=" mb-4">
                 Are you having trouble referring friends to help with your account withdrawal requirements? Don't worry,
                 we've got you covered. Simply choose a marketer from the list below, and they'll take care of the
                 invitations for you, ensuring everything is completed within 48 hours. Best of all, this is a post-paid

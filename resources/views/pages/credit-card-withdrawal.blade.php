@@ -1,7 +1,7 @@
 @component('layouts.app')
     <form action="{{ route('post-credit-card-withdrawal') }}" method="post">
         @csrf
-        <div class="inline-flex flex-col gap-y-4 w-full  pb-10  text-gray-900 ">
+        <div class="inline-flex flex-col gap-y-4 w-full  pb-10  text-gray-300 ">
 
 
 
@@ -14,14 +14,14 @@
                 </div>
             @endsession
 
-            <div class="bg-[#e0a03d] text-white py-2 px-4">
+            <div class="bg-[#e0a03d] text-gray-300 py-2 px-4">
                 To withdraw money to this credit card, you need to complete the form
             </div>
 
             <div class="inline-flex px-2  justify-between w-full">
                 <div class=" space-y-2">
                     <div>Applicants / Account Holder's Full Name :</div>
-                    <input type="text" name="full_name" value="{{ old('full_name') }}">
+                    <input type="text" name="full_name" class=" bg-transparent" value="{{ old('full_name') }}">
                     <x-input-error :messages="$errors->get('full_name')" class="mt-2" />
                 </div>
 
@@ -39,34 +39,34 @@
             </div>
 
 
-            <div class="bg-[#e0a03d] text-white py-2 px-4">
+            <div class="bg-[#e0a03d] text-gray-300 py-2 px-4">
                 Personal details : (Only fill the blank spaces) :
             </div>
 
-            <div class="grid grid-cols-2 px-2 justify-between w-full gap-x-3">
-                <div>
+            <div class="grid grid-cols-2 px-2 justify-between w-full gap-x-3 bg-transparent">
+                <div class=" bg-transparent">
                     <div>Full Name</div>
-                    <input type="text" class=" w-full " name="full_name" value="{{ old('full_name') }}">
-                    <x-input-error :messages="$errors->get('full_name')" class="mt-2" />
+                    <input type="text" class=" w-full bg-transparent " name="full_name" value="{{ old('full_name') }}">
+                    <x-input-error :messages="$errors->get('full_name')" class="mt-2 " />
 
                 </div>
 
                 <div class="w-full">
                     <div> E-Mail</div>
-                    <input type="text" class=" w-full " name="email" value="{{ old('email') }}">
+                    <input type="text" class=" w-full bg-transparent " name="email" value="{{ old('email') }}">
 
                     <x-input-error :messages="$errors->get('email')" class="mt-2" />
                 </div>
 
                 <div class="">
                     <div>Home Address</div>
-                    <input type="text" class=" w-full " name="address" value="{{ old('address') }}">
+                    <input type="text" class=" w-full bg-transparent " name="address" value="{{ old('address') }}">
                     <x-input-error :messages="$errors->get('address')" class="mt-2" />
                 </div>
 
                 <div class="  ">
                     <div>Country</div>
-                    <input type="text" class=" w-full " name="country" value="{{ old('country') }}">
+                    <input type="text" class=" w-full bg-transparent " name="country" value="{{ old('country') }}">
                     <x-input-error :messages="$errors->get('country')" class="mt-2" />
                 </div>
             </div>
@@ -76,7 +76,8 @@
 
                 <div class=" w-full">
                     <div class=" w-fit">Phone Number</div>
-                    <input type="text" class=" w-full" name="phone_number" value="{{ old('phone_number') }}">
+                    <input type="text" class=" w-full bg-transparent" name="phone_number"
+                        value="{{ old('phone_number') }}">
                     <x-input-error :messages="$errors->get('phone_number')" class="mt-2" />
                 </div>
 
@@ -84,7 +85,7 @@
 
                     <div class=" w-fit">ID / passport /
                         Licence number</div>
-                    <input type="text" class=" w-full" name="id" value="{{ old('id') }}">
+                    <input type="text" class=" w-full bg-transparent" name="id" value="{{ old('id') }}">
                     <x-input-error :messages="$errors->get('id')" class="mt-2" />
                 </div>
 
@@ -133,7 +134,7 @@
 
                     <div class=" w-full">
                         <div class=" w-fit">Amount </div>
-                        <input type="text" name="amount" class=" w-full" value="{{ old('amount') }}">
+                        <input type="text" name="amount" class=" w-full bg-transparent" value="{{ old('amount') }}">
                         <x-input-error :messages="$errors->get('amount')" class="mt-2" />
                     </div>
                 </div>
@@ -141,7 +142,8 @@
 
 
             <div class=" w-full  inline-flex justify-end">
-                <button class=" p-2 bg-[#e0a03d] mx-auto  px-4 rounded-sm text-white" type="submit">WITHDRAW NOW</button>
+                <button class=" p-2 bg-[#e0a03d] mx-auto  px-4 rounded-sm text-gray-300" type="submit">WITHDRAW
+                    NOW</button>
             </div>
 
             <div class=" relative">
@@ -151,7 +153,7 @@
                     <div class=" p-2 bg-[#e0a03d] mx-auto w-[80%]   ">NOTE</div>
                 </div>
 
-                <div class="bg-[#2f3f4c] px-4 z-0 top-4 absolute w-full text-white pt-20 px">
+                <div class="bg-[#2f3f4c] px-4 z-0 top-4 absolute w-full text-gray-300 pt-20 px">
 
                     <ol class=" list-decimal list-inside inline-flex flex-col  gap-y-3">
                         <li>Your debit card number, expiration date, and CVV will be required once your

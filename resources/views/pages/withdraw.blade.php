@@ -9,13 +9,12 @@
         },
     }">
         @csrf
-        <div class="px-2 pt-20 pb-10">
+        <div class="px-2 pt-20 pb-10 text-gray-300 ">
             @session('success')
                 <div class="py-2">
                     <div class=" text-green-600 px-2  py-2  bg-[#64fa50]  bg-opacity-45  "
                         style="border-bottom: 2px solid; border-top: 2px solid;">
                         {{ session()->get('success') }}
-                        {{-- qweqweqwe --}}
                     </div>
                 </div>
             @endsession
@@ -23,7 +22,7 @@
             <div class="inline-flex w-full justify-between text-sm  ">
                 <div class=" inline-flex flex-col">
                     <div class="font-semibold">Withdrawal device IP</div>
-                    <div style=" border: 1px solid rgb(181, 181, 181);" class=" rounded-sm bg-gray-100 p-1 w-fit">
+                    <div style=" border: 1px solid rgb(181, 181, 181);" class=" rounded-sm  p-1 w-fit">
                         {{ $data['ipAddress'] }}
                     </div>
                     <input type="hidden" name="withdrawIp" value="{{ $data['ipAddress'] }}">
@@ -35,8 +34,8 @@
                         <div class=" uppercase font-semibold">order no</div>
                         <div class="">
                             @foreach (str_split($data['orderNumber']) as $item)
-                                <button style=" border: 1px solid rgb(181, 181, 181);"
-                                    class=" bg-gray-100  w-6 rounded-sm h-6 "> {{ $item }} </button>
+                                <button style=" border: 1px solid rgb(181, 181, 181);" class="   w-6 rounded-sm h-6 ">
+                                    {{ $item }} </button>
                             @endforeach
                         </div>
                     </div>
@@ -46,7 +45,7 @@
                         <div class=" inline-flex gap-2">
                             @foreach (explode('/', $data['date']) as $item)
                                 <button style=" border: 1px solid rgb(181, 181, 181);"
-                                    class=" bg-gray-100  w-fit px-1 rounded-sm h-6 ">
+                                    class="   w-fit px-1 rounded-sm h-6 ">
                                     {{ $item }}
                                 </button>
                             @endforeach
@@ -110,7 +109,7 @@
 
                     <div class="inline-flex col-span-6  flex-col  gap-x-2 ">
                         <div class=" text-sm">First name </div>
-                        <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6  w-full"
+                        <input type="text" class="  basic-border border-gray-300 bg-transparent h-6  w-full"
                             value="{{ old('firstname') }}" name="firstname">
                         <x-input-error :messages="$errors->get('firstname')" class="mt-2" />
 
@@ -121,7 +120,7 @@
                         <div class=" w-full">
 
                             <input type="text" value="{{ old('lastname') }}"
-                                class=" bg-gray-100 basic-border border-gray-300 h-6  w-full" name="lastname">
+                                class="  basic-border border-gray-300 h-6 bg-transparent w-full" name="lastname">
                             <x-input-error :messages="$errors->get('lastname')" class="mt-2" />
                         </div>
 
@@ -131,7 +130,7 @@
                         <div class=" text-sm">Address </div>
                         <div class=" w-full">
                             <input type="text" value="{{ old('address') }}"
-                                class=" bg-gray-100 basic-border border-gray-300 h-6  w-full" name="address">
+                                class="  basic-border border-gray-300 h-6 bg-transparent  w-full" name="address">
                             <x-input-error :messages="$errors->get('address')" class="mt-2" />
                         </div>
 
@@ -142,7 +141,7 @@
                         <div class=" w-full">
 
 
-                            <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6  w-full"
+                            <input type="text" class="  basic-border border-gray-300 h-6  w-full"
                                 value="{{ old('post_code') }}" name="post_code">
                             <x-input-error :messages="$errors->get('post_code')" class="mt-2" />
                         </div>
@@ -153,7 +152,7 @@
                         <div class=" text-sm">Phone no </div>
                         <div class=" w-full">
 
-                            <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6  w-full"
+                            <input type="text" class="  basic-border bg-transparent border-gray-300 h-6  w-full"
                                 value="{{ old('phone_number') }}" name="phone_number">
                             <x-input-error :messages="$errors->get('phone_number')" class="mt-2" />
                         </div>
@@ -163,7 +162,7 @@
                         <div class=" text-sm">Email </div>
                         <div class=" w-full">
 
-                            <input type="text" class=" bg-gray-100 basic-border border-gray-300 h-6  w-full"
+                            <input type="text" class="  basic-border bg-transparent border-gray-300 h-6  w-full"
                                 value="{{ old('email') }}" name="email">
                             <x-input-error :messages="$errors->get('email')" class="mt-2" />
                         </div>
@@ -181,7 +180,7 @@
                         <div class=" text-sm">Amount(USD) </div>
                         <div class=" w-full">
 
-                            <input type="number" class=" bg-gray-100 basic-border  border-gray-300 h-6  w-full"
+                            <input type="number" class="  basic-border bg-transparent  border-gray-300 h-6  w-full"
                                 value="{{ old('amount') }}" name="amount">
                             <x-input-error :messages="$errors->get('amount')" class="mt-2" />
                         </div>
@@ -226,7 +225,7 @@
                     <template x-for="type,name in selectedPaymentMethod.inputs">
                         <div class="inline-flex flex-col   gap-x-2">
                             <div class=" text-sm capitalize" x-text="name"> </div>
-                            <input :type="type" class=" bg-gray-100 basic-border border-gray-300 h-6"
+                            <input :type="type" class="  basic-border border-gray-300 h-6"
                                 :value="oldValues[name.toLowerCase().replace(/ /g, '_')]"
                                 :name="name.toLowerCase().replace(/ /g, '_')">
                             <template x-for="item,index in errors[name.toLowerCase().replace(/ /g, '_')]">

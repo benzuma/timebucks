@@ -1,17 +1,17 @@
 @component('layouts.app')
     <div class=" px-2  pb-5 pt-20">
 
-        <div class="uppercase text-lg font-semibold text-gray-800">MY transactions</div>
+        <div class="uppercase text-lg font-semibold text-gray-300">MY transactions</div>
 
 
         @foreach ($data['transactions'] as $transaction)
-            <div class=" space-y-3 text-gray-800">
+            <div class=" space-y-3 text-gray-300">
                 <div class=" inline-flex  flex-col w-full">
                     <div class="inline-flex w-full  justify-between font-semibold">
                         <div>Type</div>
                         <div class=" capitalize "> {{ $transaction->type_text }} </div>
                     </div>
-                    <div class="inline-flex w-full  justify-between  text-gray-600 text-xs">
+                    <div class="inline-flex w-full  justify-between  text-gray-400 text-xs">
                         <div>Amount</div>
                         <div>$ {{ number_format($transaction->amount, 2) }} </div>
                     </div>
@@ -29,7 +29,7 @@
                         <div>Dates</div>
                         <div> {{ $transaction->date }} </div>
                     </div>
-                    <div class="inline-flex w-full  justify-between  text-gray-600 text-xs">
+                    <div class="inline-flex w-full  justify-between  text-gray-400 text-xs">
                         <div>Method</div>
                         <div> {{ $transaction->method }} </div>
                     </div>

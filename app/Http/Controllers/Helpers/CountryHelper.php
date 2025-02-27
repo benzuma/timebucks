@@ -21,15 +21,15 @@ class CountryHelper extends Controller
         $data = Cache::get('api');
         if (!$data) {
             $response = Http::withOptions([
-                    'verify' => false,  // Disable SSL certificate verification
-                ])->get('https://restcountries.com/v3.1/all?fields=name,flags,currencies');
+                'verify' => false,  // Disable SSL certificate verification
+            ])->get('https://restcountries.com/v3.1/all?fields=name,flags,currencies');
             // $response =  Http::get('https://restcountries.com/v3.1/all?fields=name,flags,currencies');
-            dd($response);
+            // dd($response);
 
             Cache::put('api', $response->json());
             $data = Cache::get('api');
 
-            dd($response);
+            // dd($response);
         }
 
         foreach ($data as $item) {
