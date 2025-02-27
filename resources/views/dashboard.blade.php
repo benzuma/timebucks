@@ -24,10 +24,12 @@
 
         <div class=" text-gray-300 inline-flex w-full justify-between pt-4">
             <div class="inline-flex w-fit  gap-x-4  ">
-                <button class=" bg-slate-950 rounded-md px-3 py-2 ">Friends</button>
-                <button class=" bg-slate-950 rounded-md px-3 py-2 ">Hire Marketer</button>
+
+                <a href="{{ route('team') }}" class=" bg-slate-950 rounded-md px-3 py-2 text-gray-300 ">Friends</a>
+                <a href="{{ route('sponsored-referrals') }}"
+                    class="bg-slate-950 rounded-md px-3 py-2 text-gray-300">Hire Marketer</a>
             </div>
-            <button class=" bg-slate-950 rounded-md px-3 py-2 ">Hire Marketer</button>
+            <a href="{{ route('home') }}" class="bg-slate-950 rounded-md px-3 py-2 text-gray-300">Watch paid videos</a>
         </div>
         <div class=" pt-4 space-y-2">
             <div class="">
