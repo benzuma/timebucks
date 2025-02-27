@@ -38,7 +38,8 @@
             </a>
         </div>
 
-        <div class=" text-center px-4">When choosing a payment method for withdrawal son THECIRCLE, select one that is
+        <div class=" text-center px-4  text-gray-300">When choosing a payment method for withdrawal son THECIRCLE, select
+            one that is
             accessible and easy for you to use. All approved methods have been tested for successful
             transactions, and by choosing a method, you agree to its terms. If you face any issues, our
             support team is available via live chat to assist you.</div>
