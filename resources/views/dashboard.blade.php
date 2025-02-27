@@ -205,7 +205,7 @@
                     <div>Telegram Channel</div>
                     <div>Live Updated on Telegram channel</div>
                     <hr class=" w-10 mx-auto my-3">
-                    <a href="{{ config('') }}">
+                    <a href="{{ config('app.telegram-channel') }}">
 
                         <button class=" rounded-md basic-border  border-red-300  py-1 px-4 ">JOIN NOW</button>
                     </a>
