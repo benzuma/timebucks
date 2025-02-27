@@ -225,7 +225,7 @@
 
                     <a href="{{ route('home') }}">
 
-                        <button class=" rounded-md basic-border  border-red-300  py-1 px-4 ">JOIN NOW</button>
+                        <button class=" rounded-md basic-border  border-red-300  py-1 px-4 ">VIEW NOW</button>
                     </a>
                 </div>
             </div>
