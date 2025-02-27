@@ -1,5 +1,6 @@
-<header class="Header dsm Container Container--fluid js-navHeader ">
-    <div class="Header-gridWrapper js-navAnimateElement">
+<header
+    class="Header dsm Container Container--fluid js-navHeader  bg-gradient-to-r from-[#202020] via-[#696778] to-[#3329a8] text-white">
+    <div class="Header-gridWrapper js-navAnimateElement  bg-gradient-to-r  from-[#202020] via-[#696778] to-[#3329a8]">
         <div class="Header-logoSection">
             <a class="Header-logo" href="{{ route('home') }}" data-track-nav-click="{{ config('app.name') }}Home Link">
                 <svg width='100' height='1px'>
@@ -332,9 +333,11 @@
             <button class="Header-hamburgerIcon HamburgerIcon js-navMobileToggle">
                 <span class="u-isHiddenVisually">Mobile navigation</span>
                 <span class="HamburgerIcon-left"></span>
-                <span class="HamburgerIcon-right"></span>
+                {{-- djdpjdpo --}}
+                <span class="HamburgerIcon-right  stroke-gray-300 fill-gray-300"></span>
             </button>
-            <button class="Header-mobileBackButton icon-left js-toggleMoreMobile"></button>
+            <button
+                class="Header-mobileBackButton icon-left js-toggleMoreMobile  stroke-gray-300 fill-gray-300"></button>
         </div>
     </div>
 </header>

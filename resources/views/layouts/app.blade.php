@@ -64,8 +64,8 @@
 
     <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
-    <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
-    <link rel="apple-touch-icon" href="/apple-touch-favicon-120x120.png">
+    {{-- <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16"> --}}
+    {{-- <link rel="apple-touch-icon" href="/apple-touch-favicon-120x120.png"> --}}
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-favicon-180x180.png">
     <link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-favicon-152x152.png">
     <link rel="apple-touch-icon" sizes="167x167" href="/apple-touch-favicon-167x167.png">
@@ -135,9 +135,10 @@
 
 </head>
 
-<body class="Site Site:dsktp js-siteBody  has-headerSearchHidden js-isDSM">
+<body
+    class="Site Site:dsktp js-siteBody  has-headerSearchHidden js-isDSM   bg-gradient-to-r  from-[#202020] via-[#696778] to-[#3329a8]">
 
-    <button class="ZendeskButton">
+    <button class="ZendeskButton  ">
         <span class="u-isHiddenVisually">Chat with {{ config('app.name') }}support</span>
         <div class="ZendeskButton-wrapper">
             <svg class="ZendeskButton-svg" width="24px" height="24px" viewBox="0 0 24 24"

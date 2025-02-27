@@ -1,7 +1,7 @@
 @foreach ($data['categories'] as $category)
     <section class="Section PopularItems">
         <div class="Container">
-            <h2 class="Section-title">{{ $category['name'] }}</h2>
+            <h2 class="Section-title text-gray-300">{{ $category['name'] }}</h2>
             <div class="Section-subtitle">
                 <p> {{ $category->description }} </p>
             </div>

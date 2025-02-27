@@ -1,5 +1,5 @@
 @component('layouts.app')
-    <div class="main CmsEnabled js-isCms" id="main" role="main">
+    <div class="main CmsEnabled js-isCms " id="main" role="main">
 
         <div>
             <article class="PromoBanner js-promoBanner">
@@ -10,7 +10,7 @@
                     <i data-qa="promo_close" class="PromoBanner-close icon-close js-promoBannerClose"></i>
                 </div>
             </article>
-            <section class="Hero Hero--search js-cmsHeroSearch">
+            <section class="Hero Hero--search js-cmsHeroSearch  ">
                 <div class="Hero-wrapper">
                     <div class="Container">
                         <div class="Hero-content">
@@ -98,14 +98,14 @@
                             </section> --}}
                         </div>
                     </div>
-                    <div class="Hero-backgroundWrapper">
+                    <div class="Hero-backgroundWrapper ">
                         <video class="Hero-video js-footageHeroVideo" preload="auto" muted playsinline aria-hidden="true">
                             <source src="https://c.pond5.com/stock_videos_thats_not_stocky_1ad6d5a2f6.mp4" type="video/mp4">
                             <source src="https://c.pond5.com/stock_videos_thats_not_stocky_1ad6d5a2f6.mp4" type="video/mp4">
                             Your browser does not support the HTML5 video tag.
                         </video>
                     </div>
-                    <div class="Hero-arcOverlay"></div>
+                    <div class="Hero-arcOverlay  bg-gradient-to-r  from-[#202020] via-[#696778] to-[#3329a8]"></div>
                 </div>
             </section>
 

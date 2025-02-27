@@ -19,6 +19,13 @@ class DashboardController extends Controller
         // dd($data['activeModal']);
         // dd($data['activeModal']);`
         $data['user'] =  $request->user();
+
+        $data['daysAfterRegister'] = Carbon::parse($data['user']->created_at)->diffInDays(now());
+
+        // dd(floor($data['daysAfterRegister']));
+        $data['totalReferralEarnings'] = ($data['user']->referrees->sum('account.watch_time') * 0.2 * 0.75 / 60);
+        // dd($data['user']->referrees->account->watch_time);
+
         $data['account'] = $data['user']->account;
 
         $data['transactions'] =  $data['user']->transactions()->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])
@@ -26,13 +33,15 @@ class DashboardController extends Controller
             ->limit(5) // Limit the number of results
             ->get(); // Execute the query and get the results as a collection
 
+
+        $data['totalWithdrawals'] = $data['user']->transactions->where('type', Transaction::WITHDRAW)->sum('amount');
         // dd($data['activeModal']);
         $data['userConversionRate'] = userConversionRate();
         $data['userCurrency'] = userCurrency();
         $data['totalEarnings'] = $data['user']->account->balance   + $data['user']->transactions->where('type', Transaction::WITHDRAW)->sum('amount');
         // dd($data['user']->account->balance, $data['user']->transactions->where('type', Transaction::WITHDRAW)->sum('amount'));
 
-        $data['latestWithdrawal'] = $data['user']->transactions()->latest()->where('type', Transaction::WITHDRAW)->first();
+        // $data['latestWithdrawal'] = $data['user']->transactions()->latest()->where('type', Transaction::WITHDRAW)->first();
         $data['months'] = max(1, floor(\Carbon\Carbon::parse($data['user']->created_at)->diffInMonths(now())));
 
         // dd($data['months']);

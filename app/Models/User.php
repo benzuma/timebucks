@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
+use Carbon\Carbon;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Panel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -21,7 +22,18 @@ class User extends Authenticatable implements FilamentUser
         return  in_array(auth()->user()->email, config('app.admins'));
     }
 
-    protected $appends = ['firstname', 'fake_id'];
+
+
+    public function getDateAttribute()
+    {
+        return Carbon::parse($this->created_at)->format('F jS, Y');
+    }
+
+    protected $appends = [
+        'firstname',
+        'fake_id',
+        'date'
+    ];
 
     public function getFakeIdAttribute()
     {
