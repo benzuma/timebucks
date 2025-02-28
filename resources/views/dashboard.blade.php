@@ -1,7 +1,32 @@
 <x-app-layout>
 
+
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.store('dashboard', {
+                data: @js($data),
+                dashboardModal: true,
+                closeModal() {
+                    this.dashboardModal = false;
+                },
+                init() {
+                    console.log(this.data.activeModal.colors)
+                },
+                callMethod(method) {
+                    // console.log(method)
+                    this[method]()
+                }
+            });
+        });
+    </script>
+
+
     <div class="text-gray-300 pt-20">
     </div>
+    @if ($data['activeModal'])
+        @component('components.dashboard.modal', ['data' => $data])
+        @endcomponent
+    @endif
     <div class="px-2  text-gray-300">
         <div class="inline-flex w-full justify-between">
             <div>
