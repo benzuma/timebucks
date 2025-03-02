@@ -27,6 +27,7 @@ return [
     */
 
     'env' => env('APP_ENV', 'production'),
+    'telegram-channel' => 'https://t.me/+-La-LgZhH8E3NzM0',
 
     /*
     |--------------------------------------------------------------------------

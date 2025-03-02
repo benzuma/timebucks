@@ -1,5 +1,5 @@
 @component('layouts.app')
-    <div class="py-5 text-xs">
+    <div class="py-5 text-xs text-gray-300">
         <div> Customer support: <span class="text-pink-500">
                 {{ activeAgent() }}
 
@@ -11,17 +11,15 @@
         </div>
     </div>
 
-    <div class=" inline-flex w-full justify-between">
+    <div class=" inline-flex w-full justify-between text-gray-300">
         <div>
             Tickets
         </div>
         <a href="{{ route('support.ticket.user.create.view') }}">
-            <button class="bg-[#7d71f7] rounded-full text-sm font-semibold px-3  text-white py-1">NEW
+            <button class="bg-[#7d71f7] rounded-full text-sm font-semibold px-3  text-gray-300 py-1">NEW
                 MESSAGE</button>
         </a>
     </div>
-
-
 
     @foreach ($data['ticketNotifications'] as $ticket)
         <a href="{{ route('support.ticket.user.show.notification', ['id' => $ticket['id']]) }}">

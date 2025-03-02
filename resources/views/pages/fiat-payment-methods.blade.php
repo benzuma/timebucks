@@ -22,13 +22,13 @@
         }
     </style>
 
-    <div class="text-xl text-center  font-bold">
+    <div class="text-xl text-center  text-gray-300 font-bold">
         CREDIT CARD, GOOGLE PAY, APPLE PAY AND OTHER
         LOCAL AND INTERNATIONAL FIAT PAYMENT METHODS
     </div>
-    <div class=" font-semibold pb-5  pt-2">Pg 001: Account Set up and wallet linking</div>
+    <div class=" font-semibold pb-5  text-gray-300 pt-2"> Account Set up and wallet linking</div>
 
-    <div class="space-y-4">
+    <div class="space-y-4 text-gray-300">
 
         <div class=" w-full  text-sm gap-x-3 ">
             <div class="  inline-flex items-center gap-x-1">
@@ -287,7 +287,7 @@
 
 
 
-    <div class="pb-8 pt-10">
+    <div class="pb-8 pt-10 text-gray-300">
 
         <div class=" font-bold text-xl text-center">
             SELECT A MERCHANT TO PROCEED
@@ -300,7 +300,7 @@
     <div
         class=" w-full   items-center  grid grid-cols-1 sm:grid-cols-2  md:grid-cols-4      justify-items-center lg:grid-cols-6 gap-10  ">
         <a href="https://alchemypay.org/"
-            class=" text-black     flex-col items-center max-w-60     rounded-md w-full inline-flex ">
+            class="   text-gray-300    flex-col items-center max-w-60     rounded-md w-full inline-flex ">
             <div class="font-semibold">Alchemy Pay</div>
 
             <img class=" h-20" src="{{ asset('alchemy.png') }}" alt="">
@@ -313,7 +313,7 @@
 
         </a>
 
-        <a href="https://global.transak.com/" class="text-black    w-fit inline-flex  flex-col items-center max-w-60">
+        <a href="https://global.transak.com/" class="text-gray-300    w-fit inline-flex  flex-col items-center max-w-60">
             <div class="font-semibold">Transak</div>
             <img class=" h-20" src="{{ asset('transak.png') }}" alt="">
 
@@ -326,7 +326,7 @@
         </a>
 
         <a href="https://www.moonpay.com/buy/usdt"
-            class="text-black    w-fit inline-flex  flex-col items-center max-w-60">
+            class="text-gray-300    w-fit inline-flex  flex-col items-center max-w-60">
             <div class="font-semibold">Moonpay</div>
             <img src="{{ asset('moonpay.png') }}" class=" h-20" alt="">
 
@@ -337,7 +337,7 @@
 
         </a>
 
-        <a href="https://ramp.network/buy" class="text-black    w-fit inline-flex  flex-col items-center max-w-60">
+        <a href="https://ramp.network/buy" class="text-gray-300    w-fit inline-flex  flex-col items-center max-w-60">
             <div class="font-semibold">Ramp</div>
             <img src="{{ asset('ramp.png') }}" class=" h-20" alt="">
 
@@ -349,7 +349,7 @@
         </a>
 
 
-        <a class="  w-fit inline-flex text-black    flex-col items-center max-w-60">
+        <a class="  w-fit inline-flex text-gray-300    flex-col items-center max-w-60">
             <div class="font-semibold">mercuryo</div>
             <img src="{{ asset('mercuryo-logo.png') }}" class=" h-20" alt="">
 
@@ -363,7 +363,7 @@
 
 
         <a href="https://mercuryo.io/explore/coin/usdt"
-            class=" text-black    w-fit inline-flex  flex-col items-center max-w-60">
+            class=" text-gray-300    w-fit inline-flex  flex-col items-center max-w-60">
             <div class="font-semibold">banxa</div>
             <img src="{{ asset('banxa.webp') }}" class=" h-20" alt="">
 

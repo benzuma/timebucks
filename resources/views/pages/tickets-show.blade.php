@@ -53,9 +53,10 @@
 
 
 
-        <form action="{{ route('support.ticket.user.edit') }}" method="post" enctype="multipart/form-data">
+        <form action="{{ route('support.ticket.user.edit') }}" method="post" class=" text-gray-300"
+            enctype="multipart/form-data">
             @csrf
-            <div class=" w-full   p-4  space-y-3 text-gray-800">
+            <div class=" w-full   p-4  space-y-3 text-gray-300">
                 <div class="font-semibold ">ADD NEW MESSAGE</div>
 
                 <input type="hidden" name="ticket" value="{{ $data['ticket']['id'] }}">
@@ -68,8 +69,8 @@
 
                 <div>
                     <label for="">Message body</label>
-                    <textarea name="content" placeholder="Enter message body" id="" class=" bg-transparent  rounded-md  w-full"
-                        rows="5">{{ old('content') }}</textarea>
+                    <textarea name="content" placeholder="Enter message body" id=""
+                        class=" bg-transparent text-gray-300  rounded-md  w-full" rows="5">{{ old('content') }}</textarea>
 
                     <x-input-error :messages="$errors->get('content')" class="mt-2" />
                 </div>

@@ -1,7 +1,32 @@
 <x-app-layout>
 
+
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.store('dashboard', {
+                data: @js($data),
+                dashboardModal: true,
+                closeModal() {
+                    this.dashboardModal = false;
+                },
+                init() {
+                    console.log(this.data.activeModal.colors)
+                },
+                callMethod(method) {
+                    // console.log(method)
+                    this[method]()
+                }
+            });
+        });
+    </script>
+
+
     <div class="text-gray-300 pt-20">
     </div>
+    @if ($data['activeModal'])
+        @component('components.dashboard.modal', ['data' => $data])
+        @endcomponent
+    @endif
     <div class="px-2  text-gray-300">
         <div class="inline-flex w-full justify-between">
             <div>
@@ -24,10 +49,12 @@
 
         <div class=" text-gray-300 inline-flex w-full justify-between pt-4">
             <div class="inline-flex w-fit  gap-x-4  ">
-                <button class=" bg-slate-950 rounded-md px-3 py-2 ">Friends</button>
-                <button class=" bg-slate-950 rounded-md px-3 py-2 ">Hire Marketer</button>
+
+                <a href="{{ route('team') }}" class=" bg-slate-950 rounded-md px-3 py-2 text-gray-300 ">Friends</a>
+                <a href="{{ route('sponsored-referrals') }}"
+                    class="bg-slate-950 rounded-md px-3 py-2 text-gray-300">Hire Marketer</a>
             </div>
-            <button class=" bg-slate-950 rounded-md px-3 py-2 ">Hire Marketer</button>
+            <a href="{{ route('home') }}" class="bg-slate-950 rounded-md px-3 py-2 text-gray-300">Watch paid videos</a>
         </div>
         <div class=" pt-4 space-y-2">
             <div class="">
@@ -203,21 +230,28 @@
                     <div>Telegram Channel</div>
                     <div>Live Updated on Telegram channel</div>
                     <hr class=" w-10 mx-auto my-3">
-                    <button class=" rounded-md basic-border  border-red-300  py-1 px-4 ">JOIN NOW</button>
+                    <a href="{{ config('app.telegram-channel') }}">
+
+                        <button class=" rounded-md basic-border  border-red-300  py-1 px-4 ">JOIN NOW</button>
+                    </a>
                 </div>
             </div>
 
             <div class="bg-gray-700 space-y-4 text-gray-300 rounded-md p-2 text-center">
                 <div
-                    class=" bg-slate-900 rounded-lg inline-flex w-full  h-max aspect-square items-center justify-center">
+                    class=" bg-slate-900 rounded-lg inline-flex w-full  h-64 aspect-square items-center justify-center">
 
                     <img src="{{ asset('watch-videos.png') }}" class="   w-40   " alt="">
                 </div>
                 <div>
-                    <div>Telegram Channel</div>
-                    <div>Live Updated on Telegram channel</div>
+                    <div>Paid videos</div>
+                    <div class=" px-4">Watch paid videos</div>
                     <hr class=" w-10 mx-auto my-3">
-                    <button class=" rounded-md basic-border  border-red-300  py-1 px-4 ">JOIN NOW</button>
+
+                    <a href="{{ route('home') }}">
+
+                        <button class=" rounded-md basic-border  border-red-300  py-1 px-4 ">VIEW NOW</button>
+                    </a>
                 </div>
             </div>
         </div>

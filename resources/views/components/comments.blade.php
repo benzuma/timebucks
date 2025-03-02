@@ -1,11 +1,11 @@
 <section class="recommended-block pt-10" x-data="commentSection">
     <div class="container-fluid">
         <section class="overflow-hidden">
-            <div class="px-2">
-                <div class="inline-flex justify-end w-full">
+            <div class="px-2 text-gray-300">
+                <div class="inline-flex justify-end w-full pb-4">
                     <div> {{ $data['comments']->count() }} Comments</div>
                 </div>
-                <hr class=" border-white border  w-full">
+                {{-- <hr class=" border-white border  w-full"> --}}
 
                 <div class="space-y-1 pb-3">
 
@@ -53,13 +53,13 @@
                                 </div> --}}
                                     <div class="    w-full rounded-md p-2">
                                         <div class=" inline-flex items-center gap-x-2">
-                                            <div class=" font-semibold text-gray-900 first-letter:uppercase"
+                                            <div class=" font-semibold text-gray-500 first-letter:uppercase"
                                                 x-text="comment.name">
                                             </div>
                                             <div class=" text-sm" x-text="comment.date">
                                             </div>
                                         </div>
-                                        <div class="text-xs text-gray-800" x-text="comment.content">
+                                        <div class="text-xs text-gray-300" x-text="comment.content">
                                             {{-- {{ $comment['content'] }} --}}
                                         </div>
                                     </div>
