@@ -43,7 +43,7 @@ if [ -n "$ip_address" ]; then
   php artisan filament:optimize
   sudo chmod -R 775 /var/www/pond5/storage
   sudo chown -R www-data:www-data /var/www/pond5/storage
-  php artisan app:corrections-command
+#   php artisan app:corrections-command
   exit
   '
   echo -e "${GREEN}You have successfully published your changes.${RESET}"
