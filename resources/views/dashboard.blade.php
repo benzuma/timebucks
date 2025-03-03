@@ -31,9 +31,9 @@
         <div class="inline-flex w-full justify-between">
             <div>
                 <div class="text-xs">Profit Value</div>
-                <div class=" font-bold text-xl"> {{ number_format($data['user']->account->balance / 60, 2) }} </div>
+                <div class=" font-bold text-xl"> {{ number_format($data['user']->account->balance, 2) }} </div>
                 <div class="text-xs">
-                    {{ number_format(($data['user']->account->balance * userConversionRate()) / 60, 2) . ' ' . userCurrency() }}
+                    {{ number_format($data['user']->account->balance * userConversionRate(), 2) . ' ' . userCurrency() }}
                 </div>
             </div>
             <div>
