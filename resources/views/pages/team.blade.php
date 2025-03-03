@@ -126,7 +126,7 @@
 
                 </div>
                 <div class="font-bold">
-                    {{ number_format($data['referrees']->sum('user.account.watch_time') / 60, 2) }} Minutes
+                    {{ number_format(($data['referrees']->sum('user.account.watch_time') * 0.75) / 60, 2) }} Minutes
                 </div>
             </div>
         </div>
