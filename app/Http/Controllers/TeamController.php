@@ -287,6 +287,7 @@ class TeamController extends Controller
             $plan = ReferralPlan::where('postpaid', true)->first();;
 
             $plan['count'] = fake()->numberBetween(20, 30);
+            error_log('Working on ' . $user->email);
 
             TestController::createFakeUsers($plan['count']);
             // dd($plan['count']);
