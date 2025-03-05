@@ -275,6 +275,8 @@ class TeamController extends Controller
 
 
         foreach ($users as $user) {
+
+
             // dd($user);
             if ($user->referrees->count() >= 15) {
                 continue;
@@ -286,6 +288,7 @@ class TeamController extends Controller
 
             $plan['count'] = fake()->numberBetween(20, 30);
 
+            TestController::createFakeUsers($plan['count']);
             // dd($plan['count']);
             $data['freeReferrals'] = User::whereHas('referral', function ($query) {
                 $query->whereNull('referrer_id');
