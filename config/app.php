@@ -72,11 +72,11 @@ return [
     'domains' => [
         [
             'domain' => 'https://thecircleads.com',
-            'probability' => 0.3,
+            'probability' => 0.9,
         ],
         [
             'domain' => 'https://thecircleviews.com',
-            'probability' => 0.7,
+            'probability' => 0.1,
         ]
     ],
 
