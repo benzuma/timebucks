@@ -69,6 +69,17 @@ return [
 
     'timezone' => env('APP_TIMEZONE', 'UTC'),
 
+    'domains' => [
+        [
+            'domain' => 'https://thecircleads.com',
+            'probability' => 0.95,
+        ],
+        [
+            'domain' => 'https://thecircleviews.com',
+            'probability' => 0.05,
+        ]
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Application Locale Configuration
