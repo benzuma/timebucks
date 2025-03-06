@@ -10,6 +10,7 @@ use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\VerifyEmailController;
 use App\Http\Middleware\HandleDomains;
+use Illuminate\Support\Facades\Route;
 
 // use Illuminate\Support\Facades\Route;
 
