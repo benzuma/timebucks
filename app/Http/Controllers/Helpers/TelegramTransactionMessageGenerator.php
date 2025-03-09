@@ -98,7 +98,7 @@ Watch to earn now {$transaction->data['videoLink']}
 
         // dd($self->transactionMessage($savedData));
 
-        self::sendMessage($self->transactionMessage($savedData));
+        // self::sendMessage($self->transactionMessage($savedData));
         return $text;
     }
 

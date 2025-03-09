@@ -187,7 +187,7 @@
 
 
         <div class=" pt-4">
-            <div class=" text-lg">Recent Transactions</div>
+            <div class=" text-lg">My Recent Transactions</div>
             <div class="  space-y-2 ">
                 @foreach ($data['transactions'] as $transaction)
                     <div class="bg-slate-900 rounded-md text-gray-300 p-2">
@@ -209,6 +209,39 @@
                             <div>
                                 <div class="text-xs text-end">{{ $transaction->status_text }}</div>
                                 <div class="text-xs">{{ $transaction->date }}</div>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+
+
+        <div class=" pt-4">
+            <div class=" text-lg">Live withdrawals</div>
+            <div class="  space-y-2 ">
+                @foreach ($data['recentTransactions'] as $transaction)
+                    <div
+                        class="bg-green-900 hover:scale-105 transition-all  duration-700 rounded-md text-gray-300 p-2">
+                        <div class="inline-flex  justify-between w-full items-center">
+                            <div class=" inline-flex gap-x-3 items-center">
+                                <div class="p-2 bg-blue-900 w-fit h-fit rounded-full">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="size-6">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-lg font-semibold">$
+                                        {{ $transaction->data['amount'] }}
+                                    </div>
+                                    <div class="text-xs"> {{ $transaction->data['email'] }}</div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-end">{{ $transaction->data['country'] }}</div>
+                                <div class="text-xs text-end">{{ $transaction->date }}</div>
                             </div>
                         </div>
                     </div>
