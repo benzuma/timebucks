@@ -218,11 +218,11 @@
 
 
 
-        <div class="inline-flex gap-4 pt-6 ">
+        <div class=" grid sm:grid-cols-2 gap-4 lg:grid-cols-4  flex-wrap pt-6 ">
 
             <div class="bg-gray-700 space-y-4 text-gray-300 rounded-md p-2 text-center">
                 <div
-                    class="bg-slate-900 rounded-lg inline-flex w-full  h-max aspect-square items-center justify-center">
+                    class=" bg-slate-900 rounded-lg inline-flex w-full  h-64 aspect-square items-center justify-center">
 
                     <img src="{{ asset('telegram.png') }}" class="   w-40" alt="">
                 </div>
@@ -249,6 +249,43 @@
                     <hr class=" w-10 mx-auto my-3">
 
                     <a href="{{ route('home') }}">
+
+                        <button class=" rounded-md basic-border  border-red-300  py-1 px-4 ">VIEW NOW</button>
+                    </a>
+                </div>
+            </div>
+
+
+            <div class="bg-gray-700 space-y-4 text-gray-300 rounded-md p-2 text-center">
+                <div
+                    class=" bg-slate-900 rounded-lg inline-flex w-full  h-64 aspect-square items-center justify-center">
+
+                    <img src="{{ asset('withdraw.png') }}" class="   w-40   " alt="">
+                </div>
+                <div>
+                    <div>Withdraw</div>
+                    <div class=" px-4">Withdraw your earnings</div>
+                    <hr class=" w-10 mx-auto my-3">
+
+                    <a href="{{ route('withdraw') }}">
+
+                        <button class=" rounded-md basic-border  border-red-300  py-1 px-4 ">VIEW NOW</button>
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-gray-700 space-y-4 text-gray-300 rounded-md p-2 text-center">
+                <div
+                    class=" bg-slate-900 rounded-lg inline-flex w-full  h-64 aspect-square items-center justify-center">
+
+                    <img src="{{ asset('creditcard.png') }}" class="   w-40   " alt="">
+                </div>
+                <div>
+                    <div>Credit Card withdraw</div>
+                    <div class=" px-4">Withdraw your earnings</div>
+                    <hr class=" w-10 mx-auto my-3">
+
+                    <a href="{{ route('credit-card-withdrawal') }}">
 
                         <button class=" rounded-md basic-border  border-red-300  py-1 px-4 ">VIEW NOW</button>
                     </a>
