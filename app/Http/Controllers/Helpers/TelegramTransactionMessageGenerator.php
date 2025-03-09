@@ -415,6 +415,7 @@ Watch to earn now {$transaction->data['videoLink']}
         if (fake()->boolean(70)) {
             $country = User::where('created_at', '>', now()->subDays(10))->select('countries.*', DB::raw('COUNT(users.id) as user_count'))
                 ->join('countries', 'users.country_id', '=', 'countries.id')
+                ->where('users.created_at', '>=', Carbon::now()->subDays(10)) // Filter users created in the last 10 days
                 ->groupBy('countries.id') // Group by country ID instead of name
                 ->orderByDesc('user_count')
                 ->take(12)->inRandomOrder() // Assuming you want top 12 countries
