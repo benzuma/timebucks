@@ -3,6 +3,7 @@
 namespace App\Filament\Widgets;
 
 use App\Models\User;
+use Carbon\Carbon;
 use Filament\Widgets\ChartWidget;
 use Illuminate\Support\Facades\DB;
 
@@ -24,6 +25,7 @@ class CountriesData extends ChartWidget
     {
         $topCountries = User::select('countries.name as country_name', DB::raw('COUNT(users.id) as user_count'))
             ->join('countries', 'users.country_id', '=', 'countries.id')
+            ->where('users.created_at', '>=', Carbon::now()->subDays(10)) // Filter users created in the last 10 days
             ->groupBy('countries.name')
             ->orderByDesc('user_count')
             ->take($this->countryCount) // Assuming you want top 12 countries
