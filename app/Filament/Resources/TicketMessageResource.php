@@ -61,7 +61,7 @@ class TicketMessageResource extends Resource
                             ->get()
                             ->pluck('subject', 'id')->toArray()
                     ),
-                Textarea::make('content'),
+                TextInput::make('content'),
 
             ]);
     }
