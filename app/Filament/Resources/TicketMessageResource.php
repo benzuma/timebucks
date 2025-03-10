@@ -7,6 +7,7 @@ use App\Filament\Resources\TicketMessageResource\RelationManagers;
 use App\Models\TicketMessage;
 use App\Models\User;
 use Filament\Forms;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -61,7 +62,7 @@ class TicketMessageResource extends Resource
                             ->get()
                             ->pluck('subject', 'id')->toArray()
                     ),
-                TextInput::make('content'),
+                RichEditor::make('content'),
 
             ]);
     }
