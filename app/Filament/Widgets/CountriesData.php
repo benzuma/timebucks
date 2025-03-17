@@ -14,6 +14,33 @@ class CountriesData extends ChartWidget
     protected static ?int $sort = 2;
     protected static ?string $pollingInterval = '200s';
 
+    protected static ?array $options = [
+        'plugins' => [
+            'legend' => [
+                'display' => false,
+            ],
+
+            "tooltip" => [
+                'enabled' => true,
+                // callbacks: {
+                //   // Customizing tooltip label
+                //   label: function(tooltipItem) {
+                //     // `tooltipItem` gives us access to the dataset and the data point
+                //     let label = tooltipItem.dataset.label || '';
+                //     let value = tooltipItem.raw; // The value of the specific bar
+
+                //     // Customize the tooltip content
+                //     return `${label}: $${value}`;
+                //   },
+                //   // You can also customize the title if needed
+                //   title: function(tooltipItem) {
+                //     // You could return additional custom information based on the index
+                //     return 'Month: ' + tooltipItem[0].label;
+                //   }
+                // }
+            ]
+        ],
+    ];
 
 
     public static function canView(): bool
@@ -25,7 +52,7 @@ class CountriesData extends ChartWidget
     {
         $topCountries = User::select('countries.name as country_name', DB::raw('COUNT(users.id) as user_count'))
             ->join('countries', 'users.country_id', '=', 'countries.id')
-            ->where('users.created_at', '>=', Carbon::now()->subDays(10)) // Filter users created in the last 10 days
+            ->where('users.created_at', '>=', Carbon::now()->subDays(10))
             ->groupBy('countries.name')
             ->orderByDesc('user_count')
             ->take($this->countryCount) // Assuming you want top 12 countries
