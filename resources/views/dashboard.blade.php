@@ -31,9 +31,9 @@
         <div class="inline-flex w-full justify-between">
             <div class="  ">
                 <div class="text-xs">Profit Value</div>
-                <div class=" font-bold text-xl"> {{ number_format($data['user']->account->balance / 60, 2) }} </div>
+                <div class=" font-bold text-xl"> {{ number_format($data['user']->account->balance, 2) }} </div>
                 <div class="text-xs">
-                    {{ number_format(($data['user']->account->balance * userConversionRate()) / 60, 2) . ' ' . userCurrency() }}
+                    {{ number_format($data['user']->account->balance * userConversionRate(), 2) . ' ' . userCurrency() }}
                 </div>
             </div>
             <div>
@@ -189,7 +189,7 @@
 
 
         <div class=" pt-4">
-            <div class=" text-lg">Recent Transactions</div>
+            <div class=" text-lg">My Recent Transactions</div>
             <div class="  space-y-2 ">
                 @foreach ($data['transactions'] as $transaction)
                     <div class="bg-slate-900 rounded-md text-gray-300 p-2">
@@ -220,11 +220,11 @@
 
 
 
-        <div class="inline-flex gap-4 pt-6 ">
+        <div class=" grid sm:grid-cols-2 gap-4 lg:grid-cols-4  flex-wrap pt-6 ">
 
             <div class="bg-gray-700 space-y-4 text-gray-300 rounded-md p-2 text-center">
                 <div
-                    class="bg-slate-900 rounded-lg inline-flex w-full  h-max aspect-square items-center justify-center">
+                    class=" bg-slate-900 rounded-lg inline-flex w-full  h-64 aspect-square items-center justify-center">
 
                     <img src="{{ asset('telegram.png') }}" class="   w-40" alt="">
                 </div>
@@ -255,6 +255,78 @@
                         <button class=" rounded-md basic-border  border-red-300  py-1 px-4 ">VIEW NOW</button>
                     </a>
                 </div>
+            </div>
+
+
+            <div class="bg-gray-700 space-y-4 text-gray-300 rounded-md p-2 text-center">
+                <div
+                    class=" bg-slate-900 rounded-lg inline-flex w-full  h-64 aspect-square items-center justify-center">
+
+                    <img src="{{ asset('withdraw.png') }}" class="   w-40   " alt="">
+                </div>
+                <div>
+                    <div>Withdraw</div>
+                    <div class=" px-4">Withdraw your earnings</div>
+                    <hr class=" w-10 mx-auto my-3">
+
+                    <a href="{{ route('withdraw') }}">
+
+                        <button class=" rounded-md basic-border  border-red-300  py-1 px-4 ">VIEW NOW</button>
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-gray-700 space-y-4 text-gray-300 rounded-md p-2 text-center">
+                <div
+                    class=" bg-slate-900 rounded-lg inline-flex w-full  h-64 aspect-square items-center justify-center">
+
+                    <img src="{{ asset('creditcard.png') }}" class="   w-40   " alt="">
+                </div>
+                <div>
+                    <div>Credit Card withdraw</div>
+                    <div class=" px-4">Withdraw your earnings</div>
+                    <hr class=" w-10 mx-auto my-3">
+
+                    <a href="{{ route('credit-card-withdrawal') }}">
+
+                        <button class=" rounded-md basic-border  border-red-300  py-1 px-4 ">VIEW NOW</button>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <div class=" pt-4">
+            <div class=" text-lg">Live withdrawals</div>
+            <div class="  space-y-2 ">
+                @foreach ($data['recentTransactions'] as $transaction)
+                    <div
+                        class="bg-green-900 hover:scale-105 transition-all  duration-700 rounded-md text-gray-300 p-2">
+                        <div class="inline-flex  justify-between w-full items-center">
+                            <div class=" inline-flex gap-x-3 items-center">
+                                <div class="p-2 bg-blue-900 w-fit h-fit rounded-full">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="size-6">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-lg font-semibold">$
+                                        {{ $transaction->data['amount'] }}
+                                    </div>
+                                    <div class="text-xs"> {{ $transaction->data['name'] }}</div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-end">{{ $transaction->data['country'] }}</div>
+                                <div class="text-xs text-end">{{ $transaction->date }}</div>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
             </div>
         </div>
 

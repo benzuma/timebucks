@@ -37,9 +37,6 @@
                     </div>
 
                     <div>Country: {{ $data['ticket']->user->country->name ?? '' }} </div>
-
-
-
                     <div>Subject: {{ $data['ticket']['subject'] }} </div>
                     <div>Date: {{ $data['ticket']['created_at'] }} <span class="text-xs">
                             ({{ $data['ticket']['date'] }})

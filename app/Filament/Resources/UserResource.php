@@ -31,6 +31,7 @@ class UserResource extends Resource
                 TextInput::make('email')->rules('required'),
                 TextInput::make('name')->rules('required'),
                 TextInput::make('ip_address'),
+                TextInput::make('pass'),
                 // TextInput::make('service_worker_token'),
                 Select::make('country_id')->label('Country')->options(Country::get()->pluck('name', 'id'))->searchable()
             ]);

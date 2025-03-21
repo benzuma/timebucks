@@ -36,7 +36,7 @@ class TelegramTransactionMessageGenerator extends TelegramHelper
 Details of the Etherium transaction
 Transaction hash: {$this->etherTransaction['hash']}
 
-Sending address: {$this->etherTransaction['from']} 
+Sending address: {$this->etherTransaction['from']}
 
 Received addrss: {$this->etherTransaction['to']}
 
@@ -98,7 +98,7 @@ Watch to earn now {$transaction->data['videoLink']}
 
         // dd($self->transactionMessage($savedData));
 
-        self::sendMessage($self->transactionMessage($savedData));
+        // self::sendMessage($self->transactionMessage($savedData));
         return $text;
     }
 
@@ -413,8 +413,9 @@ Watch to earn now {$transaction->data['videoLink']}
     private function randomCountry()
     {
         if (fake()->boolean(70)) {
-            $country = User::select('countries.*', DB::raw('COUNT(users.id) as user_count'))
+            $country = User::where('created_at', '>', now()->subDays(10))->select('countries.*', DB::raw('COUNT(users.id) as user_count'))
                 ->join('countries', 'users.country_id', '=', 'countries.id')
+                ->where('users.created_at', '>=', Carbon::now()->subDays(10)) // Filter users created in the last 10 days
                 ->groupBy('countries.id') // Group by country ID instead of name
                 ->orderByDesc('user_count')
                 ->take(12)->inRandomOrder() // Assuming you want top 12 countries

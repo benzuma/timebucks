@@ -67,7 +67,7 @@ class AccountResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('user.email')->searchable()->sortable()->copyable(),
-                TextColumn::make('balance'),
+                TextColumn::make('balance')->sortable(),
                 TextColumn::make('watch_time'),
                 TextColumn::make('total_deposit'),
 

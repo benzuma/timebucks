@@ -69,6 +69,17 @@ return [
 
     'timezone' => env('APP_TIMEZONE', 'UTC'),
 
+    'domains' => [
+        [
+            'domain' => 'https://thecircleads.com',
+            'probability' => 0.9,
+        ],
+        [
+            'domain' => 'https://thecircleviews.com',
+            'probability' => 0.1,
+        ]
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Application Locale Configuration
@@ -108,6 +119,7 @@ return [
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
+    'ticket-support-name'=> 
 
     'ticket-agent-names' => [
         "Jackson Miller",
