@@ -37,9 +37,6 @@
                     </div>
 
                     <div>Country: {{ $data['ticket']->user->country->name ?? '' }} </div>
-
-
-
                     <div>Subject: {{ $data['ticket']['subject'] }} </div>
                     <div>Date: {{ $data['ticket']['created_at'] }} <span class="text-xs">
                             ({{ $data['ticket']['date'] }})
@@ -131,7 +128,7 @@
                     <div class="inline-flex w-full justify-between">
 
                         <label class="  capitalize" for="">
-                            {{ strtolower($message->sent_by == $data['ticket']['user_id'] ? $data['ticket']['user']['name'] : config('app.ticket-support-name')) }}
+                            {{ strtolower($message->sent_by == $data['ticket']['user_id'] ? $data['ticket']['user']['name'] : activeAgent()) }}
                         </label>
                         @if (in_array(auth()->user()->email, config('app.superadmins')))
                             <button class=" bg-slate-900  p-1 rounded-md hover:scale-125 transition-all"
