@@ -130,6 +130,7 @@ Route::get('/create-fake-users/{amount}', [TestController::class, 'createFakeUse
 
 Route::get('/test', function () {
 
+    dd(activeAgent());
 
 
     dd(Referral::where('referrer_id', null)->count());
