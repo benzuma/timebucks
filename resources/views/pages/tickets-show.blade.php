@@ -128,7 +128,7 @@
                     <div class="inline-flex w-full justify-between">
 
                         <label class="  capitalize" for="">
-                            {{ strtolower($message->sent_by == $data['ticket']['user_id'] ? $data['ticket']['user']['name'] : activeAgent()) }}
+                            {{ strtolower($message->sent_by == $data['ticket']['user_id'] ? $data['ticket']['user']['name'] : config('app.ticket-support-name')) }}
                         </label>
                         @if (in_array(auth()->user()->email, config('app.superadmins')))
                             <button class=" bg-slate-900  p-1 rounded-md hover:scale-125 transition-all"

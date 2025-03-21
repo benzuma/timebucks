@@ -119,6 +119,7 @@ return [
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
+    'ticket-support-name'=> 
 
     'ticket-agent-names' => [
         "Jackson Miller",
