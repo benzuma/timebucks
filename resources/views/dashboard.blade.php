@@ -29,7 +29,7 @@
     @endif
     <div class="px-2  text-gray-300">
         <div class="inline-flex w-full justify-between">
-            <div>
+            <div class="  ">
                 <div class="text-xs">Profit Value</div>
                 <div class=" font-bold text-xl"> {{ number_format($data['user']->account->balance, 2) }} </div>
                 <div class="text-xs">
@@ -47,14 +47,16 @@
             </div>
         </div>
 
-        <div class=" text-gray-300 inline-flex w-full justify-between pt-4">
+        <div class=" text-gray-300 inline-flex w-full  gap-4 flex-col sm:flex-row justify-between pt-4 ">
             <div class="inline-flex w-fit  gap-x-4  ">
-
                 <a href="{{ route('team') }}" class=" bg-slate-950 rounded-md px-3 py-2 text-gray-300 ">Friends</a>
                 <a href="{{ route('sponsored-referrals') }}"
                     class="bg-slate-950 rounded-md px-3 py-2 text-gray-300">Hire Marketer</a>
             </div>
-            <a href="{{ route('home') }}" class="bg-slate-950 rounded-md px-3 py-2 text-gray-300">Watch paid videos</a>
+            <div class=" w-full ">
+                <a href="{{ route('home') }}" class="bg-slate-950  rounded-md px-3 py-2 text-gray-300">Watch paid
+                    videos</a>
+            </div>
         </div>
         <div class=" pt-4 space-y-2">
             <div class="">
