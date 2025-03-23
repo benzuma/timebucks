@@ -70,7 +70,7 @@
 
 
 
-                    <div>Remember, when you choose this service, you cannot cancel</div>
+                    <div>Remember, when you choose this service, you cannot cancel.</div>
                     <div class="  flex pt-3 justify-end gap-x-2">
                         <button type="button" @click="showConfirmation=!showConfirmation"
                             class="bg-red-500 px-2 py-1 rounded-md text-white font-semibold uppercase">Reject</button>
