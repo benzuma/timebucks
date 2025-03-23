@@ -56,11 +56,21 @@
                 @csrf
                 <input type="hidden" name="id" value="{{ $data['plan']->id }}">
                 <div x-show="showConfirmation" x-transition.duration.500ms
-                    class=" bg-green-300 w-full rounded-md p-2 border  border-green-700">Are
-                    you
-                    sure that you want to hire
-                    a
-                    marketer and pay {{ number_format($data['plan']->postpaid_amount) }}USD later after withdrawal?
+                    class=" bg-green-300 w-full rounded-md p-2 border  border-green-700">
+
+                    <div>
+                        Are you sure that you want to hire a marketer and pay
+                        {{ number_format($data['plan']->postpaid_amount) }}USD later after you have submitted
+                        withdrawal but before your withdrawal is successfully processed?
+                    </div>
+
+
+
+
+
+
+
+                    <div>Remember, when you choose this service, you cannot cancel</div>
                     <div class="  flex pt-3 justify-end gap-x-2">
                         <button type="button" @click="showConfirmation=!showConfirmation"
                             class="bg-red-500 px-2 py-1 rounded-md text-white font-semibold uppercase">Reject</button>
