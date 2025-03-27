@@ -113,12 +113,8 @@ Watch to earn now {$transaction->data['videoLink']}
         // Define the flag URL you're looking for
         $flagUrl = $country->flag; // You can change this to any URL
 
-        // Filter the collection to find the country with the matching flag
         $country = $collection->firstWhere('flag', $flagUrl);
 
-        // Check if we found a country with the matching flag
-        // if ($country) {
-        // Get a random name from the 'names' array
         $randomName = collect($country['names'])->random();
 
 

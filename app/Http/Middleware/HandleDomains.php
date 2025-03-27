@@ -15,6 +15,12 @@ class HandleDomains
      */
     public function handle(Request $request, Closure $next): Response
     {
+
+        if (strpos(request()->getSchemeAndHttpHost(), 'localhost') !== false) {
+            return $next($request);
+        }
+
+
         $domain =  $this->getRandomDomain();
 
         if (!session('activeDomain')) {
