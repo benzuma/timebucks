@@ -169,6 +169,26 @@
                     <x-input-error :messages="$errors->get('method')" class="mt-2" />
                     <div class="grid grid-cols-2 px-2">
                         <template x-for="item,index  in data['paymentMethods']" :key="index">
+
+                            {{-- <div>
+                                <input type="radio" :id="item.id" name="hosting" :value="item.id"
+                                    class="hidden peer">
+                                <label :for="item.id" @click="selectedPaymentMethod = item"
+                                    class="inline-flex items-center basic-border justify-between w-full p-5 text-gray-500 bg-gray-800 border border-gray-700 rounded-lg cursor-pointer  peer-checked:border-blue-600  peer-checked:text-blue-600 hover:text-gray-600 hover:bg-gray-700 ">
+
+
+                                    <div class="block">
+                                        <div class="w-full text-lg font-semibold">500-1000 MB</div>
+                                        <div class="w-full" x-text="item.name"></div>
+                                    </div>
+                                    <svg class="w-5 h-5 ms-3 rtl:rotate-180" aria-hidden="true"
+                                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9" />
+                                    </svg>
+                                </label>
+                            </div> --}}
+
                             <div class=" inline-flex items-center gap-x-2">
                                 <input @click="selectedPaymentMethod = item" type="radio" :value="item.id"
                                     :checked="selectedPaymentMethod.id == item.id" name="method" id="">
