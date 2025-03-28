@@ -192,8 +192,7 @@
 
             <div class=" space-y-4">
                 <div class=" bg-orange-600 p-2 mt-12  font-semibold text-white">Enter Payment Details :</div>
-                <div class="grid grid-cols-2 gap-x-3 gap-y-4 ">
-
+                <div class=" flex gap-x-3 gap-y-4 ">
                     <template x-for="type,name in selectedPaymentMethod.inputs">
                         <div class="inline-flex flex-col   gap-x-2">
                             <div class=" text-sm capitalize" x-text="name"> </div>
