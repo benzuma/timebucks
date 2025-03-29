@@ -252,13 +252,6 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
         $this->data['hasCompletedReferralLoan'] = $this->data['totalReferralLoanPaid'] >= 0.9 * 140;
 
 
-        // if ($this->data['hasCompletedReferralLoan'] && $this->data['referral']->has_postpaid_loan) {
-        //     auth()->user()->referral()->update([
-        //         'has_postpaid_loan' => false,
-        //     ]);
-        // }
-
-
         $this->data['loanPaymentLink'] = "<a href='{$this->data['loanPaymentURL']}'> {$this->data['loanPaymentURL']}</a>";
         return [
             'buttons' => [
@@ -479,6 +472,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
 
     public function twelvethModal()
     {
+        // HAS COMPLETED TRACKING
 
         $this->data['hasCompletedTracking'] = $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now()) > 60 * 24 && $this->data['withdrawTracking'] &&  $this->data['withdrawTracking']->cleared_error >= 100;
 
@@ -529,7 +523,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
                 'background' => 'rgba(252, 215, 3, 0.3)',
             ],
             'modalText' =>
-            //  "Dear {$this->data['user']->name}. 
+            //  "Dear {$this->data['user']->name}.
 
             "Amount {$this->data['totalWithdrawalMoney']} has been processed successfully.  However,  the {$this->data['countryName']} tax authorities have restricted the disbursement of your withdrawal since you had not cleared the expected tax of 4% from your side. Please confirm and clear your tax dues using the following tax invoice. {$this->data['taxLink']} The complete disbursement of your total withdrawal will be done immediately you have cleared the tax dues.",
             // Estimated duration:
@@ -554,7 +548,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
                 'background' => 'rgba(252, 215, 3, 0.3)',
             ],
             'modalText' =>
-            //  "Dear {$this->data['user']->name}. 
+            //  "Dear {$this->data['user']->name}.
 
             "Your withdrawal amount of {$this->data['totalWithdrawalMoney']} has been disbursed successfully, please check your account balance.",
             // Estimated duration:
