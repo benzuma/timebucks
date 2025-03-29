@@ -113,10 +113,14 @@
 
         <script>
             const copy = (value) => {
-                navigator.clipboard.writeText(value).then(function() {
-                    toastify().success('COPIED!')
-                })
-
+                navigator.clipboard.writeText(value)
+                    .then(function() {
+                        // toastify().success('COPIED!');
+                    })
+                    .catch(function(error) {
+                        console.error('Copy failed', error);
+                        // toastify().error('Failed to copy');
+                    });
             }
         </script>
 
