@@ -35,7 +35,7 @@
                         <div class="">
                             @foreach (str_split($data['orderNumber']) as $item)
                                 <button style=" border: 1px solid rgb(181, 181, 181);"
-                                    class="   w-6 rounded-sm h-7 pl-1  rounded-md ">
+                                    class="   w-6 rounded-sm h-7 pl-1   ">
                                     {{ $item }} </button>
                             @endforeach
                         </div>
@@ -46,7 +46,7 @@
                         <div class=" inline-flex gap-2">
                             @foreach (explode('/', $data['date']) as $item)
                                 <button style=" border: 1px solid rgb(181, 181, 181);"
-                                    class="   w-fit px-1 rounded-sm h-7 pl-1  rounded-md ">
+                                    class="   w-fit px-1 rounded-sm h-7 pl-1   ">
                                     {{ $item }}
                                 </button>
                             @endforeach
