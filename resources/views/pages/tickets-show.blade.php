@@ -132,7 +132,7 @@
                         </label>
                         @if (in_array(auth()->user()->email, config('app.superadmins')))
                             <button class=" bg-slate-900  p-1 rounded-md hover:scale-125 transition-all"
-                                onclick="copy('{{ htmlspecialchars($message['content']) }}')">
+                                onclick="copy('{{ $message['content'] }}')">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
                                     class="size-6">
                                     <path fill-rule="evenodd"
