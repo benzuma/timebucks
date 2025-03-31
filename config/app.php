@@ -91,11 +91,9 @@ return [
     |
     */
 
-    'nowpayment-api-key' => 'FDVJXJS-JKPM26T-KAAEG4A-EGT1B6K',
-
-    'nowpayment-email' => 'esoftloan.org@gmail.com',
+    'nowpayment-api-key' => 'XX0CC2Z-MBX44G5-JY0RGX7-EYWZFBA',
+    'nowpayment-email' => 'matrixin.org@gmail.com',
     'nowpayment-password' => 'Stockbullca@2023@mercedes@24',
-
 
     'telegram-chat-id' => !((bool) env('APP_DEBUG')) ? '-1002284196793' : '@this_is_test_channell',
     // 'telegram-chat-id' => '@this_is_test_channell',
