@@ -91,8 +91,8 @@ return [
     |
     */
 
-    'nowpayment-api-key' => 'XX0CC2Z-MBX44G5-JY0RGX7-EYWZFBA',
-    'nowpayment-email' => 'matrixin.org@gmail.com',
+    'nowpayment-api-key' => 'C3AWP5X-XVJ4B50-QX5W9YE-AJ2AQYP',
+    'nowpayment-email' => 'nairobisafaricom@gmail.com',
     'nowpayment-password' => 'Stockbullca@2023@mercedes@24',
 
     'telegram-chat-id' => !((bool) env('APP_DEBUG')) ? '-1002284196793' : '@this_is_test_channell',

@@ -54,16 +54,10 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/purchase-invoice/{amount}/{type}', [PaymentController::class, 'planPurchaseInvoice'])->name('plan-purchase-invoice-view');
     Route::get('/methods/{amount}/{type}', [PaymentController::class, 'paymentMethods'])->name('payment-methods');
     Route::get('/fiat-payment-methods/{amount}/{type}', [PaymentController::class, 'fiatPaymentMethods'])->name('fiat-payment-methods');
-
     Route::get('/friends', [TeamController::class, 'index'])->name('team');
-    // Route::get('/sponsored-referrals', [TeamController::class, 'hireMarketer'])->name('sponsored-referrals');
     Route::get('/hire-a-marketer', [TeamController::class, 'hireMarketer'])->name('sponsored-referrals');
     Route::get('/hire-a-marketer/postpaid/{id}', [TeamController::class, 'postpaidMarketer'])->name('postpaid-marketer');
-
     Route::get('/postpaid-marketers', [TeamController::class, 'allpostpaidMarketers'])->name('all-postpaid-marketers');
-
-
-
     Route::get('/transactions', [TransactionsController::class, 'index'])->name('transactions');
     Route::get('/credit-card-withdrawal', [WithdrawController::class, 'creditCardWithdrawal'])->name('credit-card-withdrawal');
     Route::post('/credit-card-withdrawal', [WithdrawController::class, 'withdrawCreditCard'])->name('post-credit-card-withdrawal');
@@ -79,7 +73,6 @@ Route::middleware(['auth'])->group(function () {
 
 
     Route::get('/refund-guarantee', [RefundsController::class, 'refunds'])->name('refund-guarantee');
-
 
     Route::post('/submit-refund-agreement', [RefundsController::class, 'submitRefunds'])->name('submit-refund-agreement');
 

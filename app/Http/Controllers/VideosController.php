@@ -128,19 +128,14 @@ class VideosController extends Controller
             'content' => 'required',
             // 'user'=>'required',
         ]);
-        // sleep(5);
 
         $video =  Video::where('code', $request->video)->firstOrFail();
-
-
 
         $video->comments()->create([
             'content' => $request->content,
             'user_id' => auth()->id(),
             'type' => Comment::VIDEO
         ]);
-
-        // return $video->fakeComments;
 
         $data['fakeComments'] = $video->fakeComments
             ->where('type', Comment::VIDEO)
@@ -167,16 +162,11 @@ class VideosController extends Controller
                 return $data;
             });
 
-
         return collect($data['realComments'])
             ->push(...$data['fakeComments']) // Add the fake comment
             ->sortByDesc('created_at') // Sort by created_at (latest first)
             ->values() // Reindex collection
             ->toArray();
-
-
-
-        // return true;
     }
 
 
