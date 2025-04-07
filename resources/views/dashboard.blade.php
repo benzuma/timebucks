@@ -317,7 +317,7 @@
                                     </svg>
                                 </div>
                                 <div>
-                                    <div class="text-lg font-semibold">$
+                                    <div class="text-lg font-semibold">
                                         {{ $transaction->data['amount'] }}
                                     </div>
                                     <div class="text-xs capitalize"> {{ $transaction->data['name'] }}</div>
