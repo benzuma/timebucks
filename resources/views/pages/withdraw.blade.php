@@ -173,7 +173,7 @@
                                 <input type="radio" :id="item.id" name="hosting" :value="item.id"
                                     class="hidden peer">
                                 <label :for="item.id" @click="selectedPaymentMethod = item"
-                                    class="inline-flex items-center basic-border justify-between w-full border-2  p-3 text-gray-500 bg-gray-800  border-gray-700 rounded-lg cursor-pointer  peer-checked:border-blue-600  peer-checked:text-blue-600 hover:text-gray-600 hover:bg-gray-900 ">
+                                    class="inline-flex items-center basic-border justify-between w-full border-2  p-3 text-gray-500 bg-gray-800  border-gray-700 rounded-lg cursor-pointer  peer-checked:border-cyan-600  peer-checked:text-cyan-600 hover:text-gray-600 hover:bg-gray-900 ">
                                     <div class="block">
                                         {{-- <div class="w-full text-lg font-semibold">500-1000 MB</div> --}}
                                         <div class="w-full" x-text="item.name"></div>
