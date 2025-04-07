@@ -170,7 +170,7 @@
                     <div class="grid grid-cols-2 px-2">
                         <template x-for="item,index  in data['paymentMethods']" :key="index">
 
-                            {{-- <div>
+                            <div>
                                 <input type="radio" :id="item.id" name="hosting" :value="item.id"
                                     class="hidden peer">
                                 <label :for="item.id" @click="selectedPaymentMethod = item"
@@ -187,7 +187,7 @@
                                             stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9" />
                                     </svg>
                                 </label>
-                            </div> --}}
+                            </div>
 
                             <div class=" inline-flex items-center gap-x-2">
                                 <input @click="selectedPaymentMethod = item" type="radio" :value="item.id"

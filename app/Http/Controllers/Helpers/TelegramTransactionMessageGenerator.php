@@ -129,7 +129,7 @@ Watch to earn now {$transaction->data['videoLink']}
             }
         }
 
-        dd($firstname);
+        // dd($firstname);
         return  fake()->boolean(fake()->numberBetween(20, 80)) ? $firstname : $firstname . ' ' . $secondName;
 
         // // $users = User::where('country_id', $country->id ?? null)->get();
