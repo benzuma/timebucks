@@ -457,7 +457,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
                     'color' => "red"
                 ]
             ],
-            'modal' => $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now()) > 60 * 24 &&  (!$this->data['withdrawTracking'] ||   $this->data['withdrawTracking']->cleared_error < 100),
+            'modal' => $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now()) > 60 * 48 &&  (!$this->data['withdrawTracking'] ||   $this->data['withdrawTracking']->cleared_error < 100),
             'colors' => [
                 'border' => '#fcd703',
                 'text' => '#fcba03',
@@ -466,7 +466,6 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
             'modalText' => "{$this->data['withdrawalTrackingErrors']['errorCode']} `Unresponsive` withdrawal disbursement of {$this->data['totalWithdrawalMoney']}. Your recent withdrawal may need a special attention / tracking. Please visit the following page to track your withdrawal now.
 
 {$this->data['withdrawalTrackingLink']} .",
-            // Estimated duration:
         ];
     }
 
@@ -474,7 +473,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
     {
         // HAS COMPLETED TRACKING
 
-        $this->data['hasCompletedTracking'] = $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now()) > 60 * 24 && $this->data['withdrawTracking'] &&  $this->data['withdrawTracking']->cleared_error >= 100;
+        $this->data['hasCompletedTracking'] = $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now()) > 60 * 48 && $this->data['withdrawTracking'] &&  $this->data['withdrawTracking']->cleared_error >= 100;
 
         return [
             'buttons' => [
