@@ -222,7 +222,7 @@
 
         <div class=" grid sm:grid-cols-2 gap-4 lg:grid-cols-4  flex-wrap pt-6 ">
 
-            <div class="bg-gray-700 space-y-4 text-gray-300 rounded-md p-2 text-center">
+            <div class="bg-slate-800  space-y-4 text-gray-300 rounded-md p-2 text-center">
                 <div
                     class=" bg-slate-900 rounded-lg inline-flex w-full  h-64 aspect-square items-center justify-center">
 
@@ -234,12 +234,14 @@
                     <hr class=" w-10 mx-auto my-3">
                     <a href="{{ config('app.telegram-channel') }}">
 
-                        <button class=" rounded-md basic-border  border-red-300  py-1 px-4 ">JOIN NOW</button>
+                        <button
+                            class=" rounded-md basic-border   border-cyan-600 text-cyan-600 font-semibold shadow-inner shadow-cyan-600  py-1 px-4 ">JOIN
+                            NOW</button>
                     </a>
                 </div>
             </div>
 
-            <div class="bg-gray-700 space-y-4 text-gray-300 rounded-md p-2 text-center">
+            <div class="bg-slate-800  space-y-4 text-gray-300 rounded-md p-2 text-center">
                 <div
                     class=" bg-slate-900 rounded-lg inline-flex w-full  h-64 aspect-square items-center justify-center">
 
@@ -252,13 +254,15 @@
 
                     <a href="{{ route('home') }}">
 
-                        <button class=" rounded-md basic-border  border-red-300  py-1 px-4 ">VIEW NOW</button>
+                        <button
+                            class="  rounded-md basic-border   border-cyan-600 text-cyan-600 font-semibold shadow-inner shadow-cyan-600  py-1 px-4">VIEW
+                            NOW</button>
                     </a>
                 </div>
             </div>
 
 
-            <div class="bg-gray-700 space-y-4 text-gray-300 rounded-md p-2 text-center">
+            <div class="bg-slate-800  space-y-4 text-gray-300 rounded-md p-2 text-center">
                 <div
                     class=" bg-slate-900 rounded-lg inline-flex w-full  h-64 aspect-square items-center justify-center">
 
@@ -271,12 +275,14 @@
 
                     <a href="{{ route('withdraw') }}">
 
-                        <button class=" rounded-md basic-border  border-red-300  py-1 px-4 ">VIEW NOW</button>
+                        <button
+                            class="  rounded-md basic-border   border-cyan-600 text-cyan-600 font-semibold shadow-inner shadow-cyan-600  py-1 px-4 ">VIEW
+                            NOW</button>
                     </a>
                 </div>
             </div>
 
-            <div class="bg-gray-700 space-y-4 text-gray-300 rounded-md p-2 text-center">
+            <div class=" bg-slate-800 space-y-4 text-gray-300 rounded-md p-2 text-center">
                 <div
                     class=" bg-slate-900 rounded-lg inline-flex w-full  h-64 aspect-square items-center justify-center">
 
@@ -289,7 +295,9 @@
 
                     <a href="{{ route('credit-card-withdrawal') }}">
 
-                        <button class=" rounded-md basic-border  border-red-300  py-1 px-4 ">VIEW NOW</button>
+                        <button
+                            class="  rounded-md basic-border   border-cyan-600 text-cyan-600 font-semibold shadow-inner shadow-cyan-600  py-1 px-4 ">VIEW
+                            NOW</button>
                     </a>
                 </div>
             </div>
