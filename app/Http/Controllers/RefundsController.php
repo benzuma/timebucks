@@ -13,7 +13,7 @@ class RefundsController extends Controller
         $data['user'] = auth()->user();
 
         // $data['transactions'] = $data['user']->transactions()->where('type', Transaction::WITHDRAW)->orWhere('type', Transaction::CARD_WITHDRAWAL)->get();
-        $data['transactions'] = $data['user']->transactions()->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->get();
+        $data['transactions'] = $data['user']->transactions()->whereNotIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->where('status',  Transaction::PROCESSING)->get();
         return view('pages.refund-guarantee', compact('data'));
     }
 
