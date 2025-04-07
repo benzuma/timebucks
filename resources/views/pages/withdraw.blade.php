@@ -109,7 +109,7 @@
                 <div class="md:grid md:grid-cols-12 flex flex-col  gap-x-3 gap-y-4 ">
                     <div class="inline-flex col-span-6  flex-col  gap-x-2 ">
                         <div class=" text-sm">First name </div>
-                        <input type="text" class="  basic-border border-gray-300 bg-transparent h-7  rounded-md w-full"
+                        <input type="text" class=" py-1  basic-border border-gray-300 bg-transparent   rounded-md w-full"
                             value="{{ old('firstname') }}" name="firstname">
 
                         <x-input-error :messages="$errors->get('firstname')" class="mt-2" />
@@ -118,7 +118,7 @@
                         <div class=" text-sm">Last name </div>
                         <div class=" w-full">
                             <input type="text" value="{{ old('lastname') }}"
-                                class="  basic-border border-gray-300  bg-transparent h-7 pl-1  rounded-md w-full"
+                                class="  basic-border border-gray-300  bg-transparent py-1 pl-1  rounded-md w-full"
                                 name="lastname">
                             <x-input-error :messages="$errors->get('lastname')" class="mt-2" />
                         </div>
@@ -127,7 +127,7 @@
                         <div class=" text-sm">Address </div>
                         <div class=" w-full">
                             <input type="text" value="{{ old('address') }}"
-                                class="  basic-border border-gray-300 h-7 pl-1  rounded-md bg-transparent  w-full"
+                                class="  basic-border border-gray-300 py-1 pl-1  rounded-md bg-transparent  w-full"
                                 name="address">
                             <x-input-error :messages="$errors->get('address')" class="mt-2" />
                         </div>
@@ -136,7 +136,7 @@
                         <div class=" text-sm">Phone no </div>
                         <div class=" w-full">
                             <input type="text"
-                                class="  basic-border bg-transparent border-gray-300 h-7 pl-1  rounded-md  w-full"
+                                class="  basic-border bg-transparent border-gray-300 py-1 pl-1  rounded-md  w-full"
                                 value="{{ old('phone_number') }}" name="phone_number">
                             <x-input-error :messages="$errors->get('phone_number')" class="mt-2" />
                         </div>
@@ -145,7 +145,7 @@
                         <div class=" text-sm">Email </div>
                         <div class=" w-full">
                             <input type="text"
-                                class="  basic-border bg-transparent border-gray-300 h-7 pl-1  rounded-md  w-full"
+                                class="  basic-border bg-transparent border-gray-300 py-1 pl-1  rounded-md  w-full"
                                 value="{{ old('email') }}" name="email">
                             <x-input-error :messages="$errors->get('email')" class="mt-2" />
                         </div>
@@ -157,7 +157,7 @@
                         <div class=" text-sm">Amount(USD) </div>
                         <div class=" w-full">
                             <input type="number"
-                                class="  basic-border bg-transparent  border-gray-300 h-7 pl-1  rounded-md  w-full"
+                                class="  basic-border bg-transparent  border-gray-300 py-1 pl-1  rounded-md  w-full"
                                 value="{{ old('amount') }}" name="amount">
                             <x-input-error :messages="$errors->get('amount')" class="mt-2" />
                         </div>
@@ -173,7 +173,7 @@
                                 <input type="radio" :id="item.id" name="hosting" :value="item.id"
                                     class="hidden peer">
                                 <label :for="item.id" @click="selectedPaymentMethod = item"
-                                    class="inline-flex items-center basic-border justify-between w-full border-2  p-3 text-gray-500 bg-gray-800  border-gray-700 rounded-lg cursor-pointer  peer-checked:border-cyan-600  peer-checked:text-cyan-600 hover:text-gray-600 hover:bg-gray-900 ">
+                                    class="inline-flex text-gray-400 items-center basic-border justify-between w-full border-2  p-3 bg-gray-800  border-gray-400 rounded-lg cursor-pointer  peer-checked:border-cyan-600  peer-checked:text-cyan-600 hover:text-gray-600 hover:bg-gray-900 ">
                                     <div class="block">
                                         {{-- <div class="w-full text-lg font-semibold">500-1000 MB</div> --}}
                                         <div class="w-full" x-text="item.name"></div>
@@ -217,7 +217,7 @@
                         <div class="inline-flex flex-col   gap-x-2">
                             <div class=" text-sm capitalize" x-text="name"> </div>
                             <input :type="type"
-                                class="  basic-border border-gray-300 h-7 bg-transparent pl-1  rounded-md"
+                                class="  basic-border border-gray-300 py-1 bg-transparent pl-1  rounded-md"
                                 :value="oldValues[name.toLowerCase().replace(/ /g, '_')]"
                                 :name="name.toLowerCase().replace(/ /g, '_')">
                             <template x-for="item,index in errors[name.toLowerCase().replace(/ /g, '_')]">
