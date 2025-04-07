@@ -29,15 +29,14 @@ use Illuminate\Support\Facades\Http;
 // })->purpose('Display an inspiring quote')->hourly();
 
 
-
 Artisan::command('approve-payments', function () {
     (new NowPaymentHelper())->confirmNowPaymentDeposit();
 })->purpose('Approve crypto payments')->everyTenMinutes();
 
 Artisan::command('app:telegram-withdrawal', function () {
-    dispatch(function () {
-        TelegramTransactionMessageGenerator::sendTransactionMessage();
-    })->delay(fake()->numberBetween(60 * 1, 60 * 5));
+    // dispatch(function () {
+    TelegramTransactionMessageGenerator::sendTransactionMessage();
+    // })->delay(fake()->numberBetween(60 * 1, 60 * 5));
 })->everyThreeMinutes();
 
 
@@ -91,12 +90,6 @@ Artisan::command('app:fake-comment', function () {
     })->delay(fake()->randomFloat(1, 60 * 2, 60 * 8));
 })->everyTenMinutes();
 
-
-// Artisan::command('app:test', function () {
-
-
-//     TelegramTransactionMessageGenerator::etherTransactions();
-// });
 
 
 Artisan::command('app:set-agent', function () {

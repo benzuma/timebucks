@@ -18,10 +18,12 @@
 
 <div x-data>
     <template x-if="$store.dashboard.data.activeModal">
-
-        <div class="    p-4 border  mb-5 font-serif"
+        <div class="p-4 border  mb-5 font-serif   shadow-lg "
             :style="`border-bottom: 2px solid; border-top: 2px solid;
-                                        border-color: ${$store.dashboard.data.activeModal.colors.border} ; color: ${$store.dashboard.data.activeModal.colors.text}; background:${$store.dashboard.data.activeModal.colors.background}`">
+                                                                                                              --tw-shadow-color: ${$store.dashboard.data.activeModal.colors.border};
+                                                                                                    --tw-shadow: var(--tw-shadow-colored);
+            
+                                                                                                            border-color: ${$store.dashboard.data.activeModal.colors.border} ; color: ${$store.dashboard.data.activeModal.colors.text}; background:${$store.dashboard.data.activeModal.colors.background}`">
             <pre style="white-space: pre-wrap; word-wrap: break-word; " class="    font-serif "><div x-html="$store.dashboard.data.activeModal.modalText"></div></pre>
         </div>
     </template>
@@ -30,7 +32,7 @@
 
 
 
-{{-- 
+{{--
 <div x-data>
     <template x-if="$store.dashboard.data.activeModal">
 

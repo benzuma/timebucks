@@ -48,10 +48,14 @@
         </div>
 
         <div class=" text-gray-300 inline-flex w-full  gap-4 flex-col sm:flex-row justify-between pt-4 ">
-            <div class="inline-flex w-fit  gap-x-4  ">
-                <a href="{{ route('team') }}" class=" bg-slate-950 rounded-md px-3 py-2 text-gray-300 ">Friends</a>
-                <a href="{{ route('sponsored-referrals') }}"
-                    class="bg-slate-950 rounded-md px-3 py-2 text-gray-300">Hire Marketer</a>
+            <div class="inline-flex  w-full   gap-x-4  ">
+                <div>
+                    <a href="{{ route('team') }}" class=" bg-slate-950 rounded-md px-3 py-2   ">Friends</a>
+                </div>
+                <div>
+                    <a href="{{ route('sponsored-referrals') }}"
+                        class="bg-slate-950 rounded-md px-3 py-2 text-gray-300">Hire Marketer</a>
+                </div>
             </div>
             <div class=" w-full ">
                 <a href="{{ route('home') }}" class="bg-slate-950  rounded-md px-3 py-2 text-gray-300">Watch paid
@@ -311,7 +315,7 @@
             <div class="  space-y-2 ">
                 @foreach ($data['recentTransactions'] as $transaction)
                     <div
-                        class="bg-green-900 hover:scale-105 transition-all  duration-700 rounded-md text-gray-300 p-2">
+                        class=" basic-border  border-cyan-600    shadow-inner shadow-cyan-600  hover:scale-105 transition-all  duration-700 rounded-md  p-2">
                         <div class="inline-flex  justify-between w-full items-center">
                             <div class=" inline-flex gap-x-3 items-center">
                                 <div class="p-2 bg-blue-900 w-fit h-fit rounded-full">
