@@ -91,7 +91,7 @@ Watch to earn now {$transaction->data['videoLink']}
         $text = 'Approved ' . $typeText['text'] . ' ' . $amountText . ' ' . $addressText . ' (' . $method . ')';
         $savedData = $self->save($typeText, $addressText, $amountText, $method, $text, $flag, $country['name'], $country, $technology, $name, $delay, $randomVideoLink);
 
-        // self::sendMessage($self->transactionMessage($savedData));
+        self::sendMessage($self->transactionMessage($savedData));
         return $text;
     }
 
