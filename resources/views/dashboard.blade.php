@@ -189,13 +189,6 @@
                 </div>
             </div>
         </div>
-
-
-
-
-
-
-
         <div class=" pt-4">
             <div class=" text-lg">My Recent Transactions</div>
             <div class="  space-y-2 ">
@@ -225,9 +218,6 @@
                 @endforeach
             </div>
         </div>
-
-
-
         <div class=" grid sm:grid-cols-2 gap-4 lg:grid-cols-4  flex-wrap pt-6 ">
 
             <div class="bg-slate-800  space-y-4 text-gray-300 rounded-md p-2 text-center">
@@ -241,14 +231,12 @@
                     <div>Live Updated on Telegram channel</div>
                     <hr class=" w-10 mx-auto my-3">
                     <a href="{{ config('app.telegram-channel') }}">
-
                         <button
                             class=" rounded-md basic-border   border-cyan-600 text-cyan-600 font-semibold shadow-inner shadow-cyan-600  py-1 px-4 ">JOIN
                             NOW</button>
                     </a>
                 </div>
             </div>
-
             <div class="bg-slate-800  space-y-4 text-gray-300 rounded-md p-2 text-center">
                 <div
                     class=" bg-slate-900 rounded-lg inline-flex w-full  h-64 aspect-square items-center justify-center">
@@ -332,7 +320,7 @@
                                     <div class="text-lg font-semibold">$
                                         {{ $transaction->data['amount'] }}
                                     </div>
-                                    <div class="text-xs"> {{ $transaction->data['name'] }}</div>
+                                    <div class="text-xs capitalize"> {{ $transaction->data['name'] }}</div>
                                 </div>
                             </div>
                             <div>
