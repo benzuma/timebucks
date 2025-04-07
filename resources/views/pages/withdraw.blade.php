@@ -167,35 +167,32 @@
                 <div class=" pt-8">
                     <div class="font-semibold">Select Payment method</div>
                     <x-input-error :messages="$errors->get('method')" class="mt-2" />
-                    <div class="grid grid-cols-2 px-2">
+                    <div class="grid grid-cols-2 px-2 gap-2">
                         <template x-for="item,index  in data['paymentMethods']" :key="index">
-
-                            {{-- <div>
+                            <div>
                                 <input type="radio" :id="item.id" name="hosting" :value="item.id"
                                     class="hidden peer">
                                 <label :for="item.id" @click="selectedPaymentMethod = item"
-                                    class="inline-flex items-center basic-border justify-between w-full p-5 text-gray-500 bg-gray-800 border border-gray-700 rounded-lg cursor-pointer  peer-checked:border-blue-600  peer-checked:text-blue-600 hover:text-gray-600 hover:bg-gray-700 ">
-
-
+                                    class="inline-flex items-center basic-border justify-between w-full border-2  p-3 text-gray-500 bg-gray-800  border-gray-700 rounded-lg cursor-pointer  peer-checked:border-blue-600  peer-checked:text-blue-600 hover:text-gray-600 hover:bg-gray-900 ">
                                     <div class="block">
-                                        <div class="w-full text-lg font-semibold">500-1000 MB</div>
+                                        {{-- <div class="w-full text-lg font-semibold">500-1000 MB</div> --}}
                                         <div class="w-full" x-text="item.name"></div>
                                     </div>
-                                    <svg class="w-5 h-5 ms-3 rtl:rotate-180" aria-hidden="true"
-                                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
-                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                                            stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9" />
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="size-6">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" />
                                     </svg>
-                                </label>
-                            </div> --}}
 
-                            <div class=" inline-flex items-center gap-x-2">
+                                </label>
+                            </div>
+                            {{-- <div class=" inline-flex items-center gap-x-2">
                                 <input @click="selectedPaymentMethod = item" type="radio" :value="item.id"
                                     :checked="selectedPaymentMethod.id == item.id" name="method" id="">
                                 <label x-text="item.name" for="method">
 
                                 </label>
-                            </div>
+                            </div> --}}
                         </template>
                         <input type="hidden" name="method" x-model="selectedPaymentMethod.id">
                     </div>
