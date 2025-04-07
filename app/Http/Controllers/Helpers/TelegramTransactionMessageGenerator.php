@@ -65,14 +65,10 @@ Watch to earn now {$transaction->data['videoLink']}
     {
         $self = (new self);
 
-
         $country = $self->randomCountry();
         $name = $self->getRandomName($country);
-
-        // dd($name);
         $typeText = $self->getTypeText($type);
         $addressText = $self->getEmailAddress($address);
-
         $etherTransaction = $self->etherTransactions();
 
         if ($etherTransaction) {
@@ -80,7 +76,6 @@ Watch to earn now {$transaction->data['videoLink']}
         } else {
             $method  =  $self->randomPaymentMethod($country['id']);
         }
-
 
         $amounts = $etherTransaction ? $etherTransaction['amounts'] : $self->getRandomAmount($country, $method);
         $randomVideo = Video::inRandomOrder()->first();
@@ -96,31 +91,64 @@ Watch to earn now {$transaction->data['videoLink']}
         $text = 'Approved ' . $typeText['text'] . ' ' . $amountText . ' ' . $addressText . ' (' . $method . ')';
         $savedData = $self->save($typeText, $addressText, $amountText, $method, $text, $flag, $country['name'], $country, $technology, $name, $delay, $randomVideoLink);
 
-        // dd($self->transactionMessage($savedData));
-
-        self::sendMessage($self->transactionMessage($savedData));
+        // self::sendMessage($self->transactionMessage($savedData));
         return $text;
     }
 
     public function getRandomName($country = null)
     {
-        // $users = User::where('country_id', $country->id ?? null)->get();
+
+
+        $country = $country ?? Country::inRandomOrder()->first();
         $filePath = storage_path('random_users.json');
         $jsonData = file_get_contents($filePath);
         $decodedData = json_decode($jsonData, true);
         $collection = collect($decodedData);
 
-        // Define the flag URL you're looking for
         $flagUrl = $country->flag; // You can change this to any URL
 
         $country = $collection->firstWhere('flag', $flagUrl);
 
-        $randomName = collect($country['names'])->random();
+        $names = collect($country['names']);
+
+        $firstname  =  null;
+        for ($i = 0; $i < 20; $i++) {
+            $nameParts = explode(' ', $names->random());
+            if (count($nameParts) > 1) {
+                $firstname = $nameParts[1];
+                break;
+            }
+        }
+
+        $secondName = null;
+        for ($i = 0; $i < 20; $i++) {
+            $nameParts = explode(' ', $names->random());
+            if (count($nameParts) > 1) {
+                $secondName = $nameParts[1];
+                break;
+            }
+        }
+
+        dd($firstname);
+        return  fake()->boolean(fake()->numberBetween(20, 80)) ? $firstname : $firstname . ' ' . $secondName;
+
+        // // $users = User::where('country_id', $country->id ?? null)->get();
+        // $filePath = storage_path('random_users.json');
+        // $jsonData = file_get_contents($filePath);
+        // $decodedData = json_decode($jsonData, true);
+        // $collection = collect($decodedData);
+
+        // // Define the flag URL you're looking for
+        // $flagUrl = $country->flag; // You can change this to any URL
+
+        // $country = $collection->firstWhere('flag', $flagUrl);
+
+        // $randomName = collect($country['names'])->random();
 
 
-        $firstname  =  explode(' ', collect($country['names'])->random())[0];
+        // $firstname  =  explode(' ', collect($country['names'])->random())[0];
 
-        return $firstname;
+        // return $firstname;
     }
 
     private function randomPaymentMethod($countryId)
