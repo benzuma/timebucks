@@ -32,6 +32,10 @@ if [ -n "$ip_address" ]; then
   git pull
 
 
+
+
+
+
   git merge
   # composer install
 #   php artisan migrate --force
