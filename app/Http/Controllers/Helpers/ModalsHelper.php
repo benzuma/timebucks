@@ -443,7 +443,6 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
 
         $this->data['withdrawalTrackingErrors'] = WithdrawalTrackingController::errorStatements();
 
-
         $this->data['withdrawalTrackingUrl'] =  route('withdrawalTrackingView');
         $this->data['withdrawalTrackingLink'] = "<a  href='{$this->data['withdrawalTrackingUrl']}'> {$this->data['withdrawalTrackingUrl']} </a>";
         $this->data['withdrawTracking'] = $this->data['user']->withdrawTracking;
