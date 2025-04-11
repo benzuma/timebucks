@@ -31,7 +31,7 @@ class ModalsHelper extends Controller
         'twelvethModal',
         'thirteenthModal',
         'fourteenthModal',
-        'firfteenthModal'
+        // 'firfteenthModal'
     ];
 
     public function set($user = null)

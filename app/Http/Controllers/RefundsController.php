@@ -14,7 +14,7 @@ class RefundsController extends Controller
 
         // $data['transactions'] = $data['user']->transactions()->where('type', Transaction::WITHDRAW)->orWhere('type', Transaction::CARD_WITHDRAWAL)->get();
         $data['transactions'] = $data['user']->transactions()->whereNotIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->where('status',  Transaction::PROCESSING)->get();
-        return view('pages.refund-guarantee', compact('data'));
+        return view('pages.refund-agreement', compact('data'));
     }
 
     public function refunds()
