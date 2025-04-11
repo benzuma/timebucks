@@ -177,7 +177,8 @@
                     Total Due :
                 </div>
                 <div class="text-end text-3xl font-bold">
-                    $1000
+                    <div class=" ">${{ number_format($transaction->amount, 2) }} </div>
+
                 </div>
             </div>
 
