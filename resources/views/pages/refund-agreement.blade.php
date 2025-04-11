@@ -10,7 +10,7 @@
 </head>
 
 <body>
-    <div class=" px-3 pb-20 pt-5" x-data="{
+    <div class=" px-3 text-gray-200 bg-slate-900 pb-20 pt-5" x-data="{
         terms: false
     }">
         <form action="{{ route('submit-refund-agreement') }}" method="post">
@@ -288,12 +288,13 @@
 
             </div>
         </form>
-    </div>
 
-    <div class=" text-center px-3 text-xs">Note* Depending on your transaction report, sometimes, a refund consultation
-        fee
-        might be required. However,
-        this fee is non refundable</div>
+        <div class=" text-center px-3 text-xs">Note* Depending on your transaction report, sometimes, a refund
+            consultation
+            fee
+            might be required. However,
+            this fee is non refundable</div>
+    </div>
 </body>
 
 </html>
