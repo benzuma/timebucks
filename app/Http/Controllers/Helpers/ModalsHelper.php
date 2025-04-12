@@ -9,6 +9,7 @@ use App\Models\Transaction;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use NumberFormatter;
+use SebastianBergmann\Type\FalseType;
 
 class ModalsHelper extends Controller
 {
@@ -450,6 +451,17 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
         $this->data['withdrawalTrackingUrl'] =  route('withdrawalTrackingView');
         $this->data['withdrawalTrackingLink'] = "<a  href='{$this->data['withdrawalTrackingUrl']}'> {$this->data['withdrawalTrackingUrl']} </a>";
         $this->data['withdrawTracking'] = $this->data['user']->withdrawTracking;
+        $this->data['remainingError'] = 100 - $this->data['withdrawTracking']->cleared_error;
+        $this->data['latestTrackingTransaction'] = $this->data['transactions']->where('type', Transaction::WITHDRAWAL_TRACKING)->where('status', Transaction::PROCESSING)->first();
+
+
+        $this->data['hasNeverPaidTrackingMessage'] = "{$this->data['withdrawalTrackingErrors']['errorCode']} `Unresponsive` withdrawal disbursement of {$this->data['totalWithdrawalMoney']}. Your recent withdrawal may need a special attention / tracking. Please visit the following page to track your withdrawal now.
+
+{$this->data['withdrawalTrackingLink']} .";
+
+        $this->data['uncompletedTrackingMessage'] = "Tracking partialy completed. The tracking system successfully cleared error to {$this->data['withdrawTracking']->cleared_error} error unit cleared value. However,  you only remain a small error of {$this->data['remainingError']}% which you will need to clear upto 100%.
+
+Please buy an extra space for the remaining error. Visit  {$this->data['withdrawalTrackingLink']} to proceed.";
 
 
         return [
@@ -466,9 +478,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
                 'text' => '#fcba03',
                 'background' => 'rgba(252, 215, 3, 0.3)',
             ],
-            'modalText' => "{$this->data['withdrawalTrackingErrors']['errorCode']} `Unresponsive` withdrawal disbursement of {$this->data['totalWithdrawalMoney']}. Your recent withdrawal may need a special attention / tracking. Please visit the following page to track your withdrawal now.
-
-{$this->data['withdrawalTrackingLink']} .",
+            'modalText' => $this->data['latestTrackingTransaction'] ? $this->data['uncompletedTrackingMessage'] : $this->data['hasNeverPaidTrackingMessage'],
         ];
     }
 
@@ -478,7 +488,6 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
 
         $this->data['hasCompletedTracking'] = $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now()) > 60 * 48 && $this->data['withdrawTracking'] &&  $this->data['withdrawTracking']->cleared_error >= 100;
 
-        $this->data['latestTrackingTransaction'] = $this->data['transactions']->where('type', Transaction::WITHDRAWAL_TRACKING)->where('status', Transaction::PROCESSING)->first();
         return [
             'buttons' => [
                 'close' => [
