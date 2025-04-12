@@ -83,7 +83,8 @@ class WithdrawalTrackingController extends Controller
 
 
         $data['user']->withdrawTracking->fresh();
-        $data['paymentAmount'] =  ($data['totalWithdrawalAmount'] * 0.03) + 9;
+        $data['paymentAmount'] =  ($data['totalWithdrawalAmount'] * 0.03) + 9 >= 250 ? 250 : ($data['totalWithdrawalAmount'] * 0.03) + 9;
+
         $data['clearanceSpeed'] = [
             [
                 'name' => 'Standard (service time: 12 hours)',
