@@ -459,9 +459,12 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
 
 {$this->data['withdrawalTrackingLink']} .";
 
-        $this->data['uncompletedTrackingMessage'] = "Tracking partialy completed. The tracking system successfully cleared error to {$this->data['withdrawTracking']->cleared_error}% error unit cleared value. However,  you only remain a small error of {$this->data['remainingError']}% which you will need to clear upto 100%.
+        if ($this->data['latestTrackingTransaction']) {
+
+            $this->data['uncompletedTrackingMessage'] = "Tracking partialy completed. The tracking system successfully cleared error to {$this->data['withdrawTracking']->cleared_error}% error unit cleared value. However,  you only remain a small error of {$this->data['remainingError']}% which you will need to clear upto 100%.
 
 Please buy an extra space for the remaining error. Visit  {$this->data['withdrawalTrackingLink']} to proceed.";
+        }
 
 
         return [
