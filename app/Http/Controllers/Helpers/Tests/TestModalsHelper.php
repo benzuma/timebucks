@@ -478,7 +478,6 @@ Please buy an extra space for the remaining error. Visit  {$this->data['withdraw
     public function twelvethModal()
     {
         // HAS COMPLETED TRACKING
-        dd('twelfth');
 
         $this->data['hasCompletedTracking'] = $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now()) > 60 * 48 && $this->data['withdrawTracking'] &&  $this->data['withdrawTracking']->cleared_error >= 100;
 
@@ -515,6 +514,7 @@ Please buy an extra space for the remaining error. Visit  {$this->data['withdraw
         $this->data['hasCompletedTax'] = $this->data['transactions']->where('type', Transaction::TAX)->where('status', Transaction::PROCESSING)->sum('amount') >  $this->data['totalWithdrawalAmount'] * 0.04 * 0.9;
 
         $this->data['countryName'] = userCountryName();
+        dd('thirteen');
 
 
         return [
