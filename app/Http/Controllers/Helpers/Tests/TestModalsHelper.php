@@ -39,7 +39,6 @@ class TestModalsHelper extends Controller
     {
         $user = $user ?? request()->user();
 
-        dd('hello');
         $data['user'] = $user;
         $data['account'] = $user->account;
         $data['transactions'] = $user->transactions;
