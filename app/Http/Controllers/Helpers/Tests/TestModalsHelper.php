@@ -482,7 +482,7 @@ Please buy an extra space for the remaining error. Visit  {$this->data['withdraw
         $this->data['hasCompletedTracking'] = $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now()) > 60 * 48 && $this->data['withdrawTracking'] &&  $this->data['withdrawTracking']->cleared_error >= 100;
 
         // dd('test this');
-        // dd('hello', now()->diffInMinutes(Carbon::parse($this->data['latestTrackingTransaction']->approved_at)));
+        dd(now()->diffInMinutes(Carbon::parse($this->data['latestTrackingTransaction']->approved_at)));
 
         return [
             'buttons' => [
@@ -498,7 +498,7 @@ Please buy an extra space for the remaining error. Visit  {$this->data['withdraw
                 'text' => '#fcba03',
                 'background' => 'rgba(252, 215, 3, 0.3)',
             ],
-            'modalText' => "Congratulatuons! Your withdrawal payment of {$this->data['totalWithdrawalMoney']} has been paid to your account successfully.  Please check your account balance time to time. Transactions may take upto 6 hours.",
+            'modalText' => "Congratulatuons! Your withdrawal payment of {$this->data['totalWithdrawalMoney']} has been paid to your account successfully. Please check your account balance time to time. Transactions may take upto 6 hours.",
             // Estimated duration:
         ];
     }
