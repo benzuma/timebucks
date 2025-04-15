@@ -47,19 +47,8 @@ class ModalsHelper extends Controller
         $this->data = $data;
         $this->data['withdrawals'] = $this->data['user']->transactions()->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->latest();
         $this->data['firstWithdrawal'] = $this->data['withdrawals']->first();
-
         $this->data['totalWithdrawalAmount'] = $this->data['withdrawals']->sum('amount');
-
         $this->data['totalProcessingTransactionsAmount'] = $this->data['transactions']->whereNotIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->where('status',  Transaction::PROCESSING)->sum('amount');
-
-        // dd($this->data['totalProcessingTransactionsAmount']);
-        // dd($this->data['user']->name);
-        // if (in_array(auth()->user()->email, config('app.admins'))) {
-        //     dd($this->data['totalWithdrawalAmount']);
-        // }
-
-        // dd($this->data['firstWithdrawal']);
-
     }
 
     public static function activeDashboardModal($user = null)
