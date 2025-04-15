@@ -71,7 +71,6 @@ class TestModalsHelper extends Controller
 
     private function firstModal()
     {
-        dd('hello tehere');
         // If user registration date is more than  3 days ago, and wallet balance =0 and NO WITHDRAWAL
         $this->data['homeUrl'] = route('home');
         $this->data['homeLink'] = "<a href='{$this->data['homeUrl']}'> {$this->data['homeUrl']} </a>";
@@ -404,6 +403,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
     public function tenthModal()
     {
         // If  WITHDRAWAL YES,  and dates for FIRST WITHDRAWAL is GREATER THAN 24 hours, Plan paid is EXPECTED
+        dd('hello tehere');
         $countdownTime = $this->data['account']->countdown_time;
         $this->data['countdownTime'] = "<span data-countdown='{$countdownTime}'> </span>";
         $this->data['countdownText'] = !Carbon::parse($this->data['account']->countdown_time)->isPast() ? "Estimated duration: " . $this->data['countdownTime'] : '';
