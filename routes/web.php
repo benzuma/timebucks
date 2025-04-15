@@ -124,8 +124,8 @@ Route::get('/create-fake-users/{amount}', [TestController::class, 'createFakeUse
 
 Route::get('/test', function () {
 
-    (new TestModalsHelper())->activeDashboardModal();
-    dd('test this');
+    $modal =  (new TestModalsHelper())->activeDashboardModal();
+    dd($modal);
 
 
     // dd(Referral::where('referrer_id', null)->count());
