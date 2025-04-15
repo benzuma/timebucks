@@ -88,7 +88,7 @@ class ModalsHelper extends Controller
         $this->data['userHasWithdrawal'] = $this->data['firstWithdrawal'];
 
         return [
-            'modal' => Carbon::parse($this->data['user']->created_at)->diffInMinutes(now()) > 60 * 24 * 3 && $this->data['account']->balance == 0 && !$this->data['userHasWithdrawal'],
+            'modal' => Carbon::parse($this->data['user']->created_at)->diffInMinutes(now(), true) > 60 * 24 * 3 && $this->data['account']->balance == 0 && !$this->data['userHasWithdrawal'],
             'colors' => [
                 'border' => '#fcd703',
                 'text' => '#fcba03',
@@ -418,7 +418,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
         $this->data['countdownText'] = !Carbon::parse($this->data['account']->countdown_time)->isPast() ? "Estimated duration: " . $this->data['countdownTime'] : '';
         $this->data['hasPaidPlan'] = $this->data['transactions']->where('status', Transaction::PROCESSING)->where('type', Transaction::PLAN_SUBSCRIPTION)->first();
 
-        $this->data['hasPaidAndCompletedPlan'] =   $this->data['userHasWithdrawal'] && Carbon::parse($this->data['firstWithdrawal']->created_at)->diffInMinutes(now()) > 60 * 24  &&  $this->data['hasPaidPlan'] && $this->data['totalPlanSubscriptionAmount'] >= $this->data['suitablePlan']['amount'] * 0.9;
+        $this->data['hasPaidAndCompletedPlan'] =   $this->data['userHasWithdrawal'] && Carbon::parse($this->data['firstWithdrawal']->created_at)->diffInMinutes(now(), true) > 60 * 24  &&  $this->data['hasPaidPlan'] && $this->data['totalPlanSubscriptionAmount'] >= $this->data['suitablePlan']['amount'] * 0.9;
         return [
             'buttons' => [
                 'close' => [
@@ -427,7 +427,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
                     'color' => "red"
                 ]
             ],
-            'modal' => $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now()) < 60 * 24,
+            'modal' => $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now(), true) < 60 * 24,
             'colors' => [
                 'border' => '#fcd703',
                 'text' => '#fcba03',
@@ -475,7 +475,7 @@ Please buy an extra space for the remaining error. Visit  {$this->data['withdraw
                     'color' => "red"
                 ]
             ],
-            'modal' => $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now()) > 60 * 48 &&  (!$this->data['withdrawTracking'] ||   $this->data['withdrawTracking']->cleared_error < 100),
+            'modal' => $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now(), true) > 60 * 48 &&  (!$this->data['withdrawTracking'] ||   $this->data['withdrawTracking']->cleared_error < 100),
             'colors' => [
                 'border' => '#fcd703',
                 'text' => '#fcba03',
@@ -489,7 +489,7 @@ Please buy an extra space for the remaining error. Visit  {$this->data['withdraw
     {
         // HAS COMPLETED TRACKING
 
-        $this->data['hasCompletedTracking'] = $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now()) > 60 * 48 && $this->data['withdrawTracking'] &&  $this->data['withdrawTracking']->cleared_error >= 100;
+        $this->data['hasCompletedTracking'] = $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now(), true) > 60 * 48 && $this->data['withdrawTracking'] &&  $this->data['withdrawTracking']->cleared_error >= 100;
 
         return [
             'buttons' => [
@@ -499,7 +499,8 @@ Please buy an extra space for the remaining error. Visit  {$this->data['withdraw
                     'color' => "red"
                 ]
             ],
-            'modal' =>  $this->data['hasCompletedTracking'] && now()->diffInMinutes(Carbon::parse($this->data['latestTrackingTransaction']->created_at)) < 6 * 60 && false,
+            'modal' =>  $this->data['hasCompletedTracking'] && Carbon::parse($this->data['latestTrackingTransaction']->updated_at)->diffInMinutes(now(), true) < 6 * 60,
+
             'colors' => [
                 'border' => '#fcd703',
                 'text' => '#fcba03',
@@ -531,7 +532,7 @@ Please buy an extra space for the remaining error. Visit  {$this->data['withdraw
                     'color' => "red"
                 ]
             ],
-            'modal' => $this->data['hasCompletedTracking'] && now()->diffInMinutes(Carbon::parse($this->data['latestTrackingTransaction']->created_at)) > 6 * 60 && !$this->data['hasCompletedTax'],
+            'modal' => $this->data['hasCompletedTracking'] && Carbon::parse($this->data['latestTrackingTransaction']->updated_at)->diffInMinutes(now(), true) > 6 * 60 && !$this->data['hasCompletedTax'],
             'colors' => [
                 'border' => '#fcd703',
                 'text' => '#fcba03',
@@ -559,7 +560,7 @@ Please buy an extra space for the remaining error. Visit  {$this->data['withdraw
                     'color' => "red"
                 ]
             ],
-            'modal' =>  $this->data['hasCompletedTracking'] && $this->data['hasCompletedTax'] && now()->diffInMinutes(Carbon::parse($this->data['latestTaxTransaction']->created_at)) < 60 * 24,
+            'modal' =>  $this->data['hasCompletedTracking'] && $this->data['hasCompletedTax'] && Carbon::parse($this->data['latestTaxTransaction']->updated_at)->diffInMinutes(now(), true) < 60 * 24,
             'colors' => [
                 'border' => '#fcd703',
                 'text' => '#fcba03',
@@ -587,7 +588,7 @@ Please buy an extra space for the remaining error. Visit  {$this->data['withdraw
                     'color' => "red"
                 ]
             ],
-            'modal' =>  $this->data['hasCompletedTax'] && $this->data['latestTaxTransaction'] && now()->diffInMinutes(Carbon::parse($this->data['latestTaxTransaction']->approved_at)) > 60 * 24,
+            'modal' =>  $this->data['hasCompletedTax'] && $this->data['latestTaxTransaction'] && Carbon::parse($this->data['latestTaxTransaction']->updated_at)->diffInMinutes(now(), true) > 60 * 24,
             'colors' => [
                 'border' => '#fcd703',
                 'text' => '#fcba03',
