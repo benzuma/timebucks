@@ -32,7 +32,7 @@ class TestModalsHelper extends Controller
         'twelvethModal',
         'thirteenthModal',
         'fourteenthModal',
-        // 'firfteenthModal'
+        'fifteenthModal'
     ];
 
     public function set($user = null)
@@ -353,6 +353,7 @@ To proceed,  visit withdrawal class page {$this->data['withdrawMembershipLink']}
         });
 
 
+
         if (!isset($this->data['suitablePlan']['amount'])) {
             return [
                 'modal' => false,
@@ -447,6 +448,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
     {
         // IF HAS COMPLETED WITHDRAWAL AND PAID FOR THE PLAN
 
+        dd(11);
         $this->data['withdrawalTrackingErrors'] = WithdrawalTrackingController::errorStatements();
 
         $this->data['withdrawalTrackingUrl'] =  route('withdrawalTrackingView');
@@ -575,7 +577,7 @@ Please buy an extra space for the remaining error. Visit  {$this->data['withdraw
         ];
     }
 
-    public  function   firfteenthModal()
+    public  function   fifteenthModal()
     {
         // REFUND AGREEMENT
         $this->data['refundGuaranteeUrl'] = route('refund-guarantee');
