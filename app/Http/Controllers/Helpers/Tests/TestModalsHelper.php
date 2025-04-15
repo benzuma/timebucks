@@ -482,7 +482,7 @@ Please buy an extra space for the remaining error. Visit  {$this->data['withdraw
         $this->data['hasCompletedTracking'] = $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now()) > 60 * 48 && $this->data['withdrawTracking'] &&  $this->data['withdrawTracking']->cleared_error >= 100;
 
         // dd('test this');
-        dd($this->data['latestTrackingTransaction'], Carbon::parse($this->data['latestTrackingTransaction']->updated_at), Carbon::parse($this->data['latestTrackingTransaction']->updated_at)->diffInMinutes(now(), true));
+        dd($this->data['latestTrackingTransaction'], Carbon::parse($this->data['latestTrackingTransaction']->updated_at), Carbon::parse($this->data['latestTrackingTransaction']->updated_at)->diffInMinutes(null, true));
 
         return [
             'buttons' => [
