@@ -587,7 +587,7 @@ Please buy an extra space for the remaining error. Visit  {$this->data['withdraw
                     'color' => "red"
                 ]
             ],
-            'modal' => $this->data['hasCompletedTracking'] && $this->data['hasCompletedTax'] && $this->data['latestTaxTransaction'] && now()->diffInMinutes(Carbon::parse($this->data['latestTaxTransaction']->created_at)) > 60 * 24,
+            'modal' =>  $this->data['hasCompletedTax'] && $this->data['latestTaxTransaction'] && now()->diffInMinutes(Carbon::parse($this->data['latestTaxTransaction']->approved_at)) > 60 * 24,
             'colors' => [
                 'border' => '#fcd703',
                 'text' => '#fcba03',

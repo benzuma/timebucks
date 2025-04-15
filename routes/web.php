@@ -5,6 +5,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Helpers\CountryHelper;
 use App\Http\Controllers\Helpers\ModalsHelper;
 use App\Http\Controllers\Helpers\NowPaymentHelper;
+use App\Http\Controllers\Helpers\Tests\TestModalsHelper;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\PaymentController;
@@ -123,10 +124,10 @@ Route::get('/create-fake-users/{amount}', [TestController::class, 'createFakeUse
 
 Route::get('/test', function () {
 
-    dd(activeAgent());
+    (new TestModalsHelper())->activeDashboardModal();
 
 
-    dd(Referral::where('referrer_id', null)->count());
+    // dd(Referral::where('referrer_id', null)->count());
 
 
     $users = User::whereRelation('referral', 'has_postpaid_loan', '=', true)->get();
