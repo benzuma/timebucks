@@ -67,6 +67,7 @@ class TestModalsHelper extends Controller
 
         $class = (new self);
         $class->set($user);
+        dd('hello');
 
         foreach ($class->modalMethods as $method) {
             $modalData =  $class->$method();
