@@ -32,7 +32,7 @@ class ModalsHelper extends Controller
         'twelvethModal',
         'thirteenthModal',
         'fourteenthModal',
-        // 'firfteenthModal'
+        'fifteenthModal'
     ];
 
     public function set($user = null)
@@ -571,7 +571,7 @@ Please buy an extra space for the remaining error. Visit  {$this->data['withdraw
         ];
     }
 
-    public  function   firfteenthModal()
+    public  function   fifteenthModal()
     {
         // REFUND AGREEMENT
         $this->data['refundGuaranteeUrl'] = route('refund-guarantee');
