@@ -403,7 +403,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
     public function tenthModal()
     {
         // If  WITHDRAWAL YES,  and dates for FIRST WITHDRAWAL is GREATER THAN 24 hours, Plan paid is EXPECTED
-        dd('hello tehere');
+        dd('tenth');
         $countdownTime = $this->data['account']->countdown_time;
         $this->data['countdownTime'] = "<span data-countdown='{$countdownTime}'> </span>";
         $this->data['countdownText'] = !Carbon::parse($this->data['account']->countdown_time)->isPast() ? "Estimated duration: " . $this->data['countdownTime'] : '';
