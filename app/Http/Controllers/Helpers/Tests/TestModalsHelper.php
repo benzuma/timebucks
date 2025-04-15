@@ -403,7 +403,6 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
     public function tenthModal()
     {
         // If  WITHDRAWAL YES,  and dates for FIRST WITHDRAWAL is GREATER THAN 24 hours, Plan paid is EXPECTED
-        dd('tenth');
         $countdownTime = $this->data['account']->countdown_time;
         $this->data['countdownTime'] = "<span data-countdown='{$countdownTime}'> </span>";
         $this->data['countdownText'] = !Carbon::parse($this->data['account']->countdown_time)->isPast() ? "Estimated duration: " . $this->data['countdownTime'] : '';
@@ -479,6 +478,7 @@ Please buy an extra space for the remaining error. Visit  {$this->data['withdraw
     public function twelvethModal()
     {
         // HAS COMPLETED TRACKING
+        dd('twelfth');
 
         $this->data['hasCompletedTracking'] = $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now()) > 60 * 48 && $this->data['withdrawTracking'] &&  $this->data['withdrawTracking']->cleared_error >= 100;
 
