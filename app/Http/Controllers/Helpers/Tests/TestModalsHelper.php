@@ -491,6 +491,7 @@ Please buy an extra space for the remaining error. Visit  {$this->data['withdraw
 
         $this->data['hasCompletedTracking'] = $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now()) > 60 * 48 && $this->data['withdrawTracking'] &&  $this->data['withdrawTracking']->cleared_error >= 100;
 
+        dd(now()->diffInMinutes(Carbon::parse($this->data['latestTrackingTransaction']->approved_at)));
         return [
             'buttons' => [
                 'close' => [
@@ -499,7 +500,7 @@ Please buy an extra space for the remaining error. Visit  {$this->data['withdraw
                     'color' => "red"
                 ]
             ],
-            'modal' =>  $this->data['hasCompletedTracking'] && now()->diffInMinutes(Carbon::parse($this->data['latestTrackingTransaction']->created_at)) < 6 * 60 && false,
+            'modal' =>  $this->data['hasCompletedTracking'] && now()->diffInMinutes(Carbon::parse($this->data['latestTrackingTransaction']->approved_at)) < 6 * 60,
             'colors' => [
                 'border' => '#fcd703',
                 'text' => '#fcba03',
@@ -579,7 +580,7 @@ Please buy an extra space for the remaining error. Visit  {$this->data['withdraw
         $this->data['totalProcessingTransactionsAmount'] = $this->data['transactions']->whereNotIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->where('status',  Transaction::PROCESSING)->sum('amount');
         $this->data['totalProcessingTransactionsMoney'] = number_format($this->data['totalProcessingTransactionsAmount'], 2) . 'USD';
 
-        dd(now()->diffInMinutes(Carbon::parse($this->data['latestTaxTransaction']->approved_at)));
+        // dd(now()->diffInMinutes(Carbon::parse($this->data['latestTaxTransaction']->approved_at)));
         return [
             'buttons' => [
                 'close' => [
