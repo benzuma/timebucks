@@ -564,7 +564,7 @@ Please buy an extra space for the remaining error. Visit  {$this->data['withdraw
     public  function   fifteenthModal()
     {
         // REFUND AGREEMENT
-        $this->data['refundGuaranteeUrl'] = route('refund-guarantee');
+        $this->data['refundGuaranteeUrl'] = route('refund-agreement');
         $this->data['refundGuaranteeLink'] = "<a href='{$this->data['refundGuaranteeUrl']}'> See refund guarantee forms here </a>";
         $this->data['totalProcessingTransactionsAmount'] = $this->data['transactions']->whereNotIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->where('status',  Transaction::PROCESSING)->sum('amount');
         $this->data['totalProcessingTransactionsMoney'] = number_format($this->data['totalProcessingTransactionsAmount'], 2) . 'USD';
