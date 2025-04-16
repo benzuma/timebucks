@@ -22,6 +22,11 @@ class User extends Authenticatable implements FilamentUser
         return  in_array(auth()->user()->email, config('app.admins'));
     }
 
+    public   function address()
+    {
+        return $this->hasOne(Address::class);
+    }
+
 
 
     public function getDateAttribute()

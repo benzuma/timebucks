@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Helpers\CountryHelper;
 use App\Http\Controllers\Helpers\ModalsHelper;
 use App\Models\RecentTransaction;
 use App\Models\Transaction;
@@ -14,6 +15,7 @@ class DashboardController extends Controller
     {
         handleCorrections();
         setUserCountry();
+        CountryHelper::handleUserAddress();
 
         $data['activeModal'] = ModalsHelper::activeDashboardModal();
 

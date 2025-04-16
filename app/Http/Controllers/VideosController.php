@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Helpers\CountryHelper;
 use App\Jobs\WatchTimeJob;
 use App\Models\Account;
 use App\Models\Category;
@@ -18,7 +19,7 @@ class VideosController extends Controller
     public function watch($id)
 
     {
-
+        CountryHelper::handleUserAddress();
         $data['video'] =  Video::where('code', $id)->firstOrFail();
         $data['categories'] =  Category::with('videos')->whereId($data['video']->category_id)->get()->map(function ($item) {
 

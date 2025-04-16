@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Helpers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Country;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
@@ -86,5 +87,24 @@ class CountryHelper extends Controller
         }
 
         return Country::get();
+    }
+
+    public static function handleUserAddress($id = null)
+    {
+        $id = $id ?? auth()->id();
+
+        dispatch(function () use ($id) {
+
+            $user = User::whereId($id)->first();
+            if (!$user->address) {
+                $response = Http::get("https://ipinfo.io/{$user->ip_address}?token=" . config('app.ipinfo-api-key'));
+
+                $address = $user->address()->create([
+                    'data' => $response->json(),
+                ]);
+
+                $user->address = $address;
+            }
+        });
     }
 }
