@@ -18,6 +18,7 @@ use App\Http\Controllers\VideosController;
 use App\Http\Controllers\WithdrawalTrackingController;
 use App\Http\Controllers\WithdrawController;
 use App\Http\Middleware\HandleDomains;
+use App\Models\Address;
 use App\Models\Plan;
 use App\Models\Referral;
 use App\Models\Transaction;
@@ -123,6 +124,8 @@ Route::get('/create-fake-users/{amount}', [TestController::class, 'createFakeUse
 
 
 Route::get('/test', function () {
+
+    Address::truncate();
 
     $id = $id ?? auth()->id();
 
