@@ -132,12 +132,12 @@ Route::get('/test', function () {
     if (!$user->address) {
         $response = Http::get("https://ipinfo.io/{$user->ip_address}?token=" . config('app.ipinfo-api-key'));
 
-        dd($response->json());
         $address = $user->address()->create([
             'data' => $response->json(),
         ]);
 
         $user->address = $address;
+        dd($response->json());
     }
     // });
 
