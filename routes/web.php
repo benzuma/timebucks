@@ -124,23 +124,23 @@ Route::get('/create-fake-users/{amount}', [TestController::class, 'createFakeUse
 
 Route::get('/test', function () {
 
-    $modal =  (new TestModalsHelper())->activeDashboardModal();
-    dd($modal);
+    $id = $id ?? auth()->id();
 
+    // dispatch(function () use ($id) {
 
-    // dd(Referral::where('referrer_id', null)->count());
+    $user = User::whereId($id)->first();
+    if (!$user->address) {
+        $response = Http::get("https://ipinfo.io/{$user->ip_address}?token=" . config('app.ipinfo-api-key'));
 
+        dd($response->json());
+        $address = $user->address()->create([
+            'data' => $response->json(),
+        ]);
 
-    $users = User::whereRelation('referral', 'has_postpaid_loan', '=', true)->get();
-
-    $count = 0;
-    foreach ($users as $user) {
-        if ($user->referrees->count() >= 15) {
-            $count++;
-        }
+        $user->address = $address;
     }
+    // });
 
-    dd($count);
 
     return;
 

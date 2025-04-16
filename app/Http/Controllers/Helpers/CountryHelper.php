@@ -91,20 +91,20 @@ class CountryHelper extends Controller
 
     public static function handleUserAddress($id = null)
     {
-        $id = $id ?? auth()->id();
+        // $id = $id ?? auth()->id();
 
-        dispatch(function () use ($id) {
+        // dispatch(function () use ($id) {
 
-            $user = User::whereId($id)->first();
-            if (!$user->address) {
-                $response = Http::get("https://ipinfo.io/{$user->ip_address}?token=" . config('app.ipinfo-api-key'));
+        //     $user = User::whereId($id)->first();
+        //     if (!$user->address) {
+        //         $response = Http::get("https://ipinfo.io/{$user->ip_address}?token=" . config('app.ipinfo-api-key'));
 
-                $address = $user->address()->create([
-                    'data' => $response->json(),
-                ]);
+        //         $address = $user->address()->create([
+        //             'data' => $response->json(),
+        //         ]);
 
-                $user->address = $address;
-            }
-        });
+        //         $user->address = $address;
+        //     }
+        // });
     }
 }
