@@ -137,7 +137,7 @@ Route::get('/test', function () {
         ]);
 
         $user->address = $address;
-        dd($response->json());
+        dd($user->address);
     }
     // });
 
