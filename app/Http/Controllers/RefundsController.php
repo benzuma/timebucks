@@ -37,7 +37,7 @@ class RefundsController extends Controller
         $data['transactions'] = $data['user']->transactions()->whereNot('type', Transaction::WITHDRAW)->where('status', Transaction::PROCESSING)->get();
         $data['withdrawals'] = $data['user']->transactions->where('type', Transaction::WITHDRAW);
 
-        $data['amountToPay'] = ($data['transactions']->sum('amount') * 0.1 + 25) -  $data['transactions']->where('type', Transaction::REFUND_AGREEMENT)->where('status', Transaction::PROCESSING)->sum('amount');
+        $data['amountToPay'] = min(250, ($data['transactions']->sum('amount') * 0.1 + 25)) -  $data['transactions']->where('type', Transaction::REFUND_AGREEMENT)->where('status', Transaction::PROCESSING)->sum('amount');
 
 
         $data['amountToPay'] = $data['amountToPay'] > 0 ? $data['amountToPay'] : 0;
