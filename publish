@@ -43,7 +43,6 @@ if [ -n "$ip_address" ]; then
   # npm install
 #   npm run build
 
-sudo apt supervisorctl restart all
   php artisan optimize
 #   php artisan filament:optimize
   sudo chmod -R 775 /var/www/pond5/storage
