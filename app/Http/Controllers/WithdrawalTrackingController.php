@@ -168,7 +168,7 @@ class WithdrawalTrackingController extends Controller
         $firstWithdrawal = $user->transactions()->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->where('status', Transaction::PENDING)->where('created_at', '<', now()->subDays(7))->oldest()->first();
 
         if ($firstWithdrawal) {
-            array_push($data['errors'], "Categorization delay resulting from late classification since {$firstWithdrawal->created_at}. The system had retried to disburse the funds unsuccessfully leading to an error.");
+            array_push($data['errors'], "Categorization delay resulting from late verification since {$firstWithdrawal->created_at}. The system had retried to disburse the funds unsuccessfully leading to an error.");
         }
 
 
