@@ -47,7 +47,7 @@ class TicketMessageResource extends Resource
                             ->pluck('email', 'id')->toArray()
                     ),
 
-                Select::make('ticket_id')->label('Sender')
+                Select::make('ticket_id')->label('Ticket')
                     ->relationship(
                         name: 'ticket',
                         titleAttribute: 'subject',
