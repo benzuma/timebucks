@@ -218,12 +218,13 @@ class TicketController extends Controller
         if (!in_array($user->email, config('app.admins'))) {
             $latestTicket = $user->tickets()->latest()->first();
             if ($latestTicket) {
-                $latestMessage = $latestTicket->messages()->latest()->first();
-                if ($latestMessage->sent_by == $user->id) {
+
+                if ($latestTicket->seen_by_admin == false) {
                     return back()->with('fail', 'Please wait for a response to your previous question before submitting a new one.');
                 }
             }
         }
+
 
 
 
@@ -288,16 +289,20 @@ class TicketController extends Controller
     public function create(Request $request)
     {
 
-        $user = User::find(auth()->id());
+        $user = $request->user();
+        if (!in_array($user->email, config('app.admins'))) {
+            $latestTicket = $user->tickets()->latest()->first();
+            if ($latestTicket) {
+                $latestMessage = $latestTicket->messages()->latest()->first();
+                // if ($latestMessage->sent_by == $user->id) {
 
-        $latestTicket = $user->tickets()->latest()->first();
-        if ($latestTicket) {
+                if ($latestTicket->seen_by_admin == false) {
 
-            $latestMessage = $latestTicket->messages()->latest()->first();
-            if ($latestMessage->sent_by == $user->id) {
-                return back()->with('fail', 'Please wait for a response to your previous question before submitting a new one.');
+                    return back()->with('fail', 'Please wait for a response to your previous question before submitting a new one.');
+                }
             }
         }
+
 
 
 
