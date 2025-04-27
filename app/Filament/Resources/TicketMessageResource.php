@@ -72,7 +72,7 @@ class TicketMessageResource extends Resource
         return $table
             ->columns([
                 ImageColumn::make('attachments'),
-                TextColumn::make('ticket.user.email'),
+                TextColumn::make('ticket.user.email')->searchable(),
                 TextColumn::make('sentBy.email'),
                 TextColumn::make('ticket.subject')->words(5),
                 TextColumn::make('content')->words(5)->searchable()->copyable(),
