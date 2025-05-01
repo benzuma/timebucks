@@ -16,10 +16,13 @@ class HandleDomains
     public function handle(Request $request, Closure $next): Response
     {
 
-        if (strpos(request()->getSchemeAndHttpHost(), 'localhost') !== false) {
-            return $next($request);
-        }
+        // if (strpos(request()->getSchemeAndHttpHost(), 'localhost') !== false) {
+        //     return $next($request);
+        // }
+        // dd('helld');
 
+
+        $intendedPath =  parse_url(session('url.intended'), PHP_URL_PATH);
 
         $domain =  $this->getRandomDomain();
 
@@ -27,10 +30,14 @@ class HandleDomains
             session()->put('activeDomain', $domain);
         }
 
-        if (session('activeDomain') == request()->getSchemeAndHttpHost()) {
-            return $next($request);
+        if (strlen($intendedPath)) {
+            $intendedUrl = (session('activeDomain') ?? $domain) . (strlen($intendedPath) ? $intendedPath : $request->getRequestUri());
+            session(['url.intended' => $intendedUrl]);
         }
+        // if (session('activeDomain') == request()->getSchemeAndHttpHost()) {
+        // }
 
+        // return $next($request);
         return redirect()->to((session('activeDomain') ?? $domain) . $request->getRequestUri());
     }
 
