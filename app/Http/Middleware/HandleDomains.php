@@ -35,6 +35,7 @@ class HandleDomains
             session(['url.intended' => $intendedUrl]);
         }
 
+        // dd(request()->getSchemeAndHttpHost());
         if (session('activeDomain') == request()->getSchemeAndHttpHost()) {
             return $next($request);
         }
