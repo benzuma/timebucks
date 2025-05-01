@@ -505,7 +505,7 @@ Please buy an extra space for the remaining error. Visit  {$this->data['withdraw
 
         // USER HAS COMPLETED TRACKING AND IS SUPPOSED TO PAY TAX
         $this->data['taxUrl'] = route('tax');
-        $this->data['country'] = $this->data['user']->country;;
+        $this->data['country'] = $this->data['user']->country;
         $this->data['taxLink'] = "<a href='{$this->data['taxUrl']}'> {$this->data['taxUrl']} </a>";
 
         $this->data['hasCompletedTax'] = $this->data['transactions']->where('type', Transaction::TAX)->where('status', Transaction::PROCESSING)->sum('amount') >  $this->data['totalWithdrawalAmount'] * 0.04 * 0.9;
