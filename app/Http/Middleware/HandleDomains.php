@@ -34,10 +34,11 @@ class HandleDomains
             $intendedUrl = (session('activeDomain') ?? $domain) . (strlen($intendedPath) ? $intendedPath : $request->getRequestUri());
             session(['url.intended' => $intendedUrl]);
         }
-        // if (session('activeDomain') == request()->getSchemeAndHttpHost()) {
-        // }
 
-        // return $next($request);
+        if (session('activeDomain') == request()->getSchemeAndHttpHost()) {
+            return $next($request);
+        }
+
         return redirect()->to((session('activeDomain') ?? $domain) . $request->getRequestUri());
     }
 
