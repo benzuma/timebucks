@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Support\Str;
 
 class HandleDomains
 {
@@ -15,32 +16,24 @@ class HandleDomains
      */
     public function handle(Request $request, Closure $next): Response
     {
-
-        // if (strpos(request()->getSchemeAndHttpHost(), 'localhost') !== false) {
-        //     return $next($request);
-        // }
-        // dd('helld');
-
-
-        $intendedPath =  parse_url(session('url.intended'), PHP_URL_PATH);
-
-        $domain =  $this->getRandomDomain();
-
-        if (!session('activeDomain')) {
-            session()->put('activeDomain', $domain);
-        }
-
-        if (strlen($intendedPath)) {
-            $intendedUrl = (session('activeDomain') ?? $domain) . (strlen($intendedPath) ? $intendedPath : $request->getRequestUri());
-            session(['url.intended' => $intendedUrl]);
-        }
-
-        // dd(request()->getSchemeAndHttpHost());
-        if (session('activeDomain') == request()->getSchemeAndHttpHost()) {
+        session(['activeDomain' => config('app.activeDomain')]);
+        if (session('activeDomain') == request()->getSchemeAndHttpHost() || !auth()->check()) {
             return $next($request);
         }
 
-        return redirect()->to((session('activeDomain') ?? $domain) . $request->getRequestUri());
+        $domain = session('activeDomain');
+        // $domain = 'localhost:8000'
+
+        if (!$request->has('uuid')) {
+            $url = $domain . '/custom-domain';
+            $queryParams = ['uuid' => auth()->user()->uuid, 'id' => auth()->id(), 'path' => $request->getRequestUri()];
+            $separator = Str::contains($url, '?') ? '&' : '?';
+            $finalUrl = $url . $separator . http_build_query($queryParams);
+            // dd();
+            return redirect()->to($finalUrl);
+        }
+
+        return $next($request);
     }
 
     function getRandomDomain()
@@ -62,11 +55,18 @@ class HandleDomains
             $currentProbability += $domain['probability'];
             if ($randomNumber <= $currentProbability) {
                 // dd($domain['domain']);
+
+                // if (!session('activeDomain')) {
+                session()->put('activeDomain', $domain);
+                // }
+
                 return $domain['domain'];
             }
         }
 
         // Fallback: return the last domain in case of any rounding issues
+
+
         return end($domains)['domain'];
     }
 }

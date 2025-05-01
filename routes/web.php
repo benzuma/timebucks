@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DomainsController;
 use App\Http\Controllers\Helpers\CountryHelper;
 use App\Http\Controllers\Helpers\ModalsHelper;
 use App\Http\Controllers\Helpers\NowPaymentHelper;
@@ -31,7 +32,7 @@ use NunoMaduro\Collision\Adapters\Laravel\Commands\TestCommand;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', HandleDomains::class])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth'])->name('dashboard');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -85,9 +86,12 @@ Route::middleware(['auth'])->group(function () {
         return Referral::where('referrer_id', null)->count();
     });
 
+
     Route::get('/withdrawal-tracking', [WithdrawalTrackingController::class, 'index'])->name('withdrawalTrackingView');
     require __DIR__ . '/tickets.php';
 });
+
+Route::get('/custom-domain', [DomainsController::class, 'index']);
 
 require __DIR__ . '/auth.php';
 
