@@ -34,9 +34,9 @@ Artisan::command('approve-payments', function () {
 })->purpose('Approve crypto payments')->everyTenMinutes();
 
 Artisan::command('app:telegram-withdrawal', function () {
-    dispatch(function () {
-        TelegramTransactionMessageGenerator::sendTransactionMessage();
-    })->delay(fake()->numberBetween(60 * 1, 60 * 5));
+    // dispatch(function () {
+    TelegramTransactionMessageGenerator::sendTransactionMessage();
+    // })->delay(fake()->numberBetween(60 * 1, 60 * 5));
 })->everyThreeMinutes();
 
 
@@ -196,23 +196,6 @@ Artisan::command('app:add-postpaid-referral-comments', function () {
         TeamController::addFakePostpaidComments();
     })->delay(fake()->numberBetween(60 * 0.5, 2 * 60));
 })->everyThreeMinutes();
-
-// Artisan::command('app:set-video-comments', function () {
-//     FakeComment::where('id', '>', 0)->update([
-
-//         'type',
-//         FakeComment::VIDEO,
-//     ]);
-
-
-//     Comment::where('id', '>', 0)->update([
-
-//         'type',
-//         Comment::VIDEO,
-//     ]);
-// });
-
-
 Artisan::command('app:post-random-message', function () {
     $group =  FacebookGroup::random();
     $post =  FacebookAdvert::random();
