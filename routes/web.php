@@ -42,17 +42,12 @@ Route::middleware(['auth', HandleDomains::class])->group(function () {
     Route::post('/withdraw', [WithdrawController::class, 'submitWithdrawal'])->name('withdraw.submit');
     Route::get('/withdraw-membership', [WithdrawController::class, 'withdrawalMembership'])->name('withdraw-membership');
     Route::get('/withdrawal-information-and-approval', [WithdrawController::class, 'withdrawalInformationAndApproval'])->name('withdrawal-information-and-approval');
-
     Route::get('/create/referrals', [TeamController::class, 'createReferralsView'])->name('create.referrals');
     Route::post('/create/referrals', [TeamController::class, 'createReferrals'])->name('submit.create.referrals');
-
     Route::post('/submit-postpaid-marketer', [TeamController::class, 'submitPostpaidMarketer'])->name('submit-postpaid-marketer');
-
     Route::get('/refund-agreement', [RefundsController::class, 'refundAgreement'])->name('refund-agreement');
     Route::post('/watch-time', [VideosController::class, 'watchTime']);
-
     Route::get('/search-results', [HomeController::class, 'searchResults'])->name('search-results');
-
     Route::get('/crypto-payment/{amount}/{type}', [PaymentController::class, 'cryptoPayment'])->name('crypto-payments');
     Route::get('/purchase-invoice/{amount}/{type}', [PaymentController::class, 'planPurchaseInvoice'])->name('plan-purchase-invoice-view');
     Route::get('/methods/{amount}/{type}', [PaymentController::class, 'paymentMethods'])->name('payment-methods');
@@ -65,28 +60,16 @@ Route::middleware(['auth', HandleDomains::class])->group(function () {
     Route::get('/credit-card-withdrawal', [WithdrawController::class, 'creditCardWithdrawal'])->name('credit-card-withdrawal');
     Route::post('/credit-card-withdrawal', [WithdrawController::class, 'withdrawCreditCard'])->name('post-credit-card-withdrawal');
     Route::get('/login-as/{email}', [AdminController::class, 'loginAs']);
-
     Route::post('/push-comment', [VideosController::class, 'createComment']);
-
     Route::post('/push-postpaid-referral-comment', [TeamController::class, 'createPostpaidReferralComment']);
-
-
     Route::post('/withdraw-tracking', [WithdrawalTrackingController::class, 'submitWithdrawalTracking'])->name('withdraw-tracking');
     Route::get('/add-withdrawal-tracking-to/{email}/{amount}', [WithdrawalTrackingController::class, 'addWithdrawTrackingToUser']);
-
-
     Route::get('/refund-guarantee', [RefundsController::class, 'refunds'])->name('refund-guarantee');
-
     Route::post('/submit-refund-agreement', [RefundsController::class, 'submitRefunds'])->name('submit-refund-agreement');
-
-
     Route::get('/invoice', [InvoiceController::class, 'index'])->name('tax');
-
     Route::get('/free-referrals', function () {
         return Referral::where('referrer_id', null)->count();
     });
-
-
     Route::get('/withdrawal-tracking', [WithdrawalTrackingController::class, 'index'])->name('withdrawalTrackingView');
     require __DIR__ . '/tickets.php';
 });
