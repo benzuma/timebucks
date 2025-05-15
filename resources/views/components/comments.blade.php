@@ -56,7 +56,7 @@
                                             <div class=" font-semibold text-gray-500 first-letter:uppercase"
                                                 x-text="comment.name">
                                             </div>
-                                            <div class=" text-sm" x-text="comment.date">
+                                            <div class=" text-sm text-gray-600" x-text="comment.date">
                                             </div>
                                         </div>
                                         <div class="text-xs text-gray-800" x-text="comment.content">
