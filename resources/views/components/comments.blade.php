@@ -59,7 +59,7 @@
                                             <div class=" text-sm" x-text="comment.date">
                                             </div>
                                         </div>
-                                        <div class="text-xs text-gray-300" x-text="comment.content">
+                                        <div class="text-xs text-gray-800" x-text="comment.content">
                                             {{-- {{ $comment['content'] }} --}}
                                         </div>
                                     </div>
