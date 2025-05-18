@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Request as FacadesRequest;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Str;
 
@@ -16,13 +17,20 @@ class HandleDomains
      */
     public function handle(Request $request, Closure $next): Response
     {
-        session(['activeDomain' => config('app.activeDomain')]);
-        if (session('activeDomain') == request()->getSchemeAndHttpHost() || !auth()->check()) {
+
+        if (FacadesRequest::is('login*') || FacadesRequest::is('register*')) {
+            session(['activeDomain' => config('app.activeDomain')]);
+        } else if (!(FacadesRequest::is('login*') || FacadesRequest::is('register*')) &&  !session()->has('activeDomain')) {
+            session(['activeDomain' => url('/')]);
+        }
+
+        // dd(session('activeDomain'));
+
+        if (session('activeDomain') == request()->getSchemeAndHttpHost() || !auth()->check() || !session()->has('activeDomain')) {
             return $next($request);
         }
 
         $domain = session('activeDomain');
-        // $domain = 'localhost:8000'
 
         if (!$request->has('uuid')) {
             $url = $domain . '/custom-domain';

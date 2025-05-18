@@ -16,6 +16,5 @@ class DomainsController extends Controller
 
         // dd($login);
         return redirect($request->path ?? '/');
-        // dd();
     }
 }
