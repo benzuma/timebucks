@@ -37,13 +37,13 @@ class RegisteredUserController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
-        if (request()->ip()) {
-            $ip = request()->ip();
-            $sameDeviceUsers = User::where('created_at', '>', today())->where('ip_address', request()->ip())->get()->count();
-            if ($sameDeviceUsers >= 3) {
-                return back()->with('error', "Suspicious! You cannot register too many accounts using the same device or ip $ip . This violates our terms of marketing.");
-            }
-        }
+        // if (request()->ip()) {
+        //     $ip = request()->ip();
+        //     $sameDeviceUsers = User::where('created_at', '>', today())->where('ip_address', request()->ip())->get()->count();
+        //     if ($sameDeviceUsers >= 3) {
+        //         return back()->with('error', "Suspicious! You cannot register too many accounts using the same device or ip $ip . This violates our terms of marketing.");
+        //     }
+        // }
 
 
         $user = User::create([

@@ -24,8 +24,6 @@ class HandleDomains
             session(['activeDomain' => url('/')]);
         }
 
-        // dd(session('activeDomain'));
-
         if (session('activeDomain') == request()->getSchemeAndHttpHost() || !auth()->check() || !session()->has('activeDomain')) {
             return $next($request);
         }
