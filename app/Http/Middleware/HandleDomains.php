@@ -18,6 +18,10 @@ class HandleDomains
     public function handle(Request $request, Closure $next): Response
     {
 
+        if (config('app.debug')) {
+            return $next($request);
+        }
+
         if (FacadesRequest::is('login*') || FacadesRequest::is('register*')) {
             session(['activeDomain' => config('app.activeDomain')]);
         } else if (!(FacadesRequest::is('login*') || FacadesRequest::is('register*')) &&  !session()->has('activeDomain')) {

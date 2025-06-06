@@ -1,0 +1,2761 @@
+[
+    [
+        {
+            "sender": "1",
+            "message": "Good morning, Vimeo Views crew! Hope everyone's earning well on this beautiful Thursday in Nairobi."
+        },
+        {
+            "sender": "2",
+            "message": "Morning! Weather's great today, perfect for some uninterrupted watching. Almost hit my 500 minutes personal watch time."
+        },
+        {
+            "sender": "3",
+            "message": "Mchana mwema! Just got in from facing that morning traffic. Time to unwind and make some money."
+        },
+        {
+            "sender": "4",
+            "message": "Hey everyone! New here. I just registered and I'm a bit confused. How exactly do we earn?"
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @4! On Vimeo Views, you earn $1 for every minute you actively watch a video. It's straightforward: longer videos mean more earnings."
+        },
+        {
+            "sender": "5",
+            "message": "I was watching a Netflix show last night and completely forgot to switch over. Missed out on easy cash, haha!"
+        },
+        {
+            "sender": "6",
+            "message": "Hii! I'm also new. Does it matter what kind of videos I watch?"
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @6! No, it doesn't matter what kind of videos you watch. The platform has a variety of content; just pick what you enjoy and let it play."
+        },
+        {
+            "sender": "2",
+            "message": "That's the best part, @6! You can literally earn while watching something you'd choose anyway."
+        },
+        {
+            "sender": "3",
+            "message": "Just realized my video paused when my phone rang. Does that stop the earning?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, @3, it does. When you pause a video, you will not earn. To resume earning, you must resume the video. Any interruption that pauses it will affect your earnings."
+        },
+        {
+            "sender": "4",
+            "message": "Oh, that's a crucial detail! Thanks for clarifying, @1. So no background tabs, I guess."
+        },
+        {
+            "sender": "5",
+            "message": "Exactly! Learnt that the hard way myself. My cat once jumped on the keyboard and paused it for ages. No pay for that 'cat-scapade'!"
+        },
+        {
+            "sender": "7",
+            "message": "Hello, everyone! I'm another newbie here. Is there a minimum amount I need to earn before I can withdraw?"
+        },
+        {
+            "sender": "1",
+            "message": "Hello, @7! For your first withdrawal, you need to have at least 10 registered friends from your referral link. That's the primary condition to initiate withdrawals."
+        },
+        {
+            "sender": "2",
+            "message": "The referral part is the main hurdle for me right now. I've got my 500 minutes done, but only 7 friends registered."
+        },
+        {
+            "sender": "3",
+            "message": "I'm trying to get my friends to watch more. For the $500+ bonus, they collectively need to watch 2000 minutes, right?"
+        },
+        {
+            "sender": "1",
+            "message": "That's correct, @3. To meet the criteria for the $500+ bonus, your 20 invited friends must collectively watch 2,000 minutes, in addition to your own 500 minutes watched."
+        },
+        {
+            "sender": "4",
+            "message": "Wow, 2000 minutes is a lot. How do I even track that?"
+        },
+        {
+            "sender": "1",
+            "message": "You can track your collective referral watch time on your dashboard. There's a specific section for it that updates regularly."
+        },
+        {
+            "sender": "5",
+            "message": "I always forget to track my time. My brain is usually filled with remembering if I left the stove on."
+        },
+        {
+            "sender": "6",
+            "message": "How do I get my referral link? Is it in my profile settings?"
+        },
+        {
+            "sender": "1",
+            "message": "Your referral link can be found and copied from your personal dashboard, usually under a section titled 'Referrals' or 'Invite Friends'."
+        },
+        {
+            "sender": "7",
+            "message": "My friends are so hard to convince. They think it's a scam to get paid for watching videos. Any tips on convincing them?"
+        },
+        {
+            "sender": "2",
+            "message": "I tell them about the $1 per minute directly. It's a clear incentive. And show them your own earnings if you have some!"
+        },
+        {
+            "sender": "3",
+            "message": "Yeah, proof is in the pudding. Or in this case, in the M-Pesa notification!"
+        },
+        {
+            "sender": "8",
+            "message": "Jambo everyone! Just signed up. This looks like a cool way to make some extra cash."
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @8! It certainly is. Focus on consistent watch time and understanding the referral system for the best results."
+        },
+        {
+            "sender": "4",
+            "message": "Anyone else binge-watching documentaries to hit their minutes? I watched a wild one about deep-sea creatures on Netflix yesterday, wishing it was on here."
+        },
+        {
+            "sender": "5",
+            "message": "I know that feeling! I'm constantly weighing 'fun watch' versus 'paid watch'. My current dilemma is finishing 'Squid Game' or pushing for my Vimeo Views target."
+        },
+        {
+            "sender": "6",
+            "message": "Can I have multiple videos playing at once to earn faster?"
+        },
+        {
+            "sender": "1",
+            "message": "No, @6. You can only earn from one video playing actively at a time per account. Multiple videos won't double your earnings."
+        },
+        {
+            "sender": "7",
+            "message": "My internet went out for like 10 minutes, lost some earning time there. Safari ni moto leo."
+        },
+        {
+            "sender": "2",
+            "message": "That's rough! You really have to keep an eye on it. My dog barking can sometimes pause my video if my mic is on, too. Crazy."
+        },
+        {
+            "sender": "3",
+            "message": "I heard about buying referrals. Is that a real option or is it risky?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, @3, it's a feature provided by Vimeo Views. If you are unable to get 20 referrals organically, you can buy them from verified marketers on their platform using cryptocurrency."
+        },
+        {
+            "sender": "4",
+            "message": "Cryptocurrency? That sounds complicated. I barely understand M-Pesa."
+        },
+        {
+            "sender": "5",
+            "message": "There's also the option to borrow marketing services, @4. You pay them back from your profits after you have a pending withdrawal. So no crypto needed upfront."
+        },
+        {
+            "sender": "6",
+            "message": "Oh, that's way better! So I can use my future earnings to get the referrals I need for the bonus? That's genius."
+        },
+        {
+            "sender": "1",
+            "message": "Yes, @6, that's precisely how the borrowed marketing services work. It allows you to leverage your potential earnings to meet the referral requirements."
+        },
+        {
+            "sender": "7",
+            "message": "That actually makes the $500+ bonus seem achievable. I'm going to look into that."
+        },
+        {
+            "sender": "8",
+            "message": "So, how many minutes are people watching per day on average? Just trying to gauge my pace."
+        },
+        {
+            "sender": "2",
+            "message": "I try for an hour, hour and a half if I can. That's like KES 1500 right there."
+        },
+        {
+            "sender": "3",
+            "message": "My daily routine usually involves watching for about 45 minutes during lunch break. It's a nice change from endless TikTok scrolling."
+        },
+        {
+            "sender": "9",
+            "message": "Hi everyone! I'm new too. What's the biggest mistake new users make?"
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @9! A common mistake is not consistently keeping videos playing, or neglecting the referral requirements for withdrawals and the bonus. Active watching and referring are key."
+        },
+        {
+            "sender": "4",
+            "message": "Definitely the pausing thing. I've lost so many potential shillings just by forgetting to hit play after replying to a text."
+        },
+        {
+            "sender": "5",
+            "message": "It's like the universe is conspiring to make your video pause. My landlord walking past my window sometimes makes my computer lag, which pauses the video!"
+        },
+        {
+            "sender": "6",
+            "message": "Is there a specific category of videos that pays more? Or are all videos $1 per minute?"
+        },
+        {
+            "sender": "1",
+            "message": "All videos pay the same rate of $1 per minute. The category does not influence your earnings."
+        },
+        {
+            "sender": "7",
+            "message": "Anyone else enjoying the World Cup qualifiers on traditional TV this week? Hard to fit in Vimeo Views alongside that."
+        },
+        {
+            "sender": "8",
+            "message": "Oh, tell me about it! Football takes priority. But I try to squeeze in some short Vimeo videos during halftime."
+        },
+        {
+            "sender": "9",
+            "message": "What kind of videos are most popular on Vimeo Views? Just trying to find something to start with."
+        },
+        {
+            "sender": "2",
+            "message": "There's a lot of educational content, travel vlogs, and even some indie films. Just browse and see what catches your eye."
+        },
+        {
+            "sender": "3",
+            "message": "I like the tech reviews. There are always new gadgets popping up."
+        },
+        {
+            "sender": "1",
+            "message": "The platform aims to provide a diverse library to cater to various interests. Exploring different genres can help you discover new content while earning."
+        },
+        {
+            "sender": "4",
+            "message": "My boss just asked me to work overtime. There goes my evening watch time! Maybe I can convince him to watch it while he works too."
+        },
+        {
+            "sender": "5",
+            "message": "Good luck with that! Sounds like a tough sell unless his job involves video analysis."
+        },
+        {
+            "sender": "10",
+            "message": "Hey everyone, I'm new here and trying to understand everything. I'm @10."
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @10! Glad to have you. Feel free to ask any questions as you get started. We're here to help."
+        },
+        {
+            "sender": "7",
+            "message": "So, how many minutes do I need to watch for that big bonus again? Was it 500 minutes?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, @7, you need to personally watch 500 minutes as part of the criteria for the $500+ bonus. This is in addition to the referral requirements."
+        },
+        {
+            "sender": "8",
+            "message": "Is there a trick to getting friends to actually sign up after I send the link? They seem hesitant."
+        },
+        {
+            "sender": "2",
+            "message": "I always emphasize the 'free money for doing nothing' aspect. That usually gets them interested."
+        },
+        {
+            "sender": "3",
+            "message": "I tell them to try watching a 10-minute video and see $10 immediately. It's a quick win that hooks them."
+        },
+        {
+            "sender": "9",
+            "message": "My internet speed has been terrible today. Videos keep buffering and pausing. This earning thing is harder than it looks with bad Wi-Fi."
+        },
+        {
+            "sender": "1",
+            "message": "Consistent internet connection is crucial for uninterrupted earnings. Any buffering or pauses due to connection issues will stop the minute counter."
+        },
+        {
+            "sender": "4",
+            "message": "It's like Vimeo Views tests your internet stability, then pays you for the privilege. Only in Kenya, right?"
+        },
+        {
+            "sender": "5",
+            "message": "Totally! My daily routine now includes speed tests before I commit to a long video session."
+        },
+        {
+            "sender": "10",
+
+            "message": "So, how do I actually get my money out? Like, when can I withdraw?"
+        },
+        {
+            "sender": "1",
+            "message": "To initiate your first withdrawal, you need to have successfully registered 10 friends using your referral link. Once that threshold is met, you can proceed with withdrawal requests."
+        },
+        {
+            "sender": "7",
+            "message": "Does anyone use a dedicated device for Vimeo Views? Like an old tablet or something, just to keep it running?"
+        },
+        {
+            "sender": "8",
+            "message": "Yeah, I use my old laptop. It just sits in the corner, playing videos. Much better than tying up my main computer."
+        },
+        {
+            "sender": "9",
+            "message": "Smart! I'm thinking of dedicating my lunch break to it. No social media, just solid earning."
+        },
+        {
+            "sender": "11",
+            "message": "Greetings, everyone! Just joined the group. Trying to figure out this whole 'watching videos for cash' thing."
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @11! You earn $1 per minute of active video playback. The trick is to keep those videos rolling without pausing."
+        },
+        {
+            "sender": "4",
+            "message": "I found a cool series on sustainable farming on Vimeo Views. It's actually quite interesting, makes the earning feel less like 'work'."
+        },
+        {
+            "sender": "5",
+            "message": "Nice! I was watching some crazy parkour videos earlier. Felt like my heart rate went up just from watching, but my wallet still happy."
+        },
+        {
+            "sender": "10",
+            "message": "What about the 2000 minutes collective watch time? My friends aren't super active. How do I get them to watch so much?"
+        },
+        {
+            "sender": "2",
+            "message": "You have to keep reminding them. Send them specific video links you think they'd like, not just generic 'watch videos' messages."
+        },
+        {
+            "sender": "3",
+            "message": "I also explain that they get paid too! So it's not just helping me, it's also making them money."
+        },
+        {
+            "sender": "1",
+            "message": "To boost collective watch time, consistent gentle reminders and highlighting the direct benefits for your friends are effective. Share exciting content that genuinely interests them."
+        },
+        {
+            "sender": "7",
+            "message": "Is there a limit to how much I can earn in a day or week?"
+        },
+        {
+            "sender": "1",
+            "message": "The primary limit is the availability of content and your ability to watch it without pausing. There isn't a strict daily earning cap beyond that."
+        },
+        {
+            "sender": "8",
+            "message": "So, theoretically, if I watch for 24 hours straight, I'd make $1440? Sounds exhausting but tempting."
+        },
+        {
+            "sender": "9",
+            "message": "Don't forget to eat and sleep! Though, I guess you could have it running while you sleep... if you trust your internet."
+        },
+        {
+            "sender": "11",
+            "message": "Hahaha, my cat would probably pause it then. Always plotting against my earnings."
+        },
+        {
+            "sender": "12",
+            "message": "Good afternoon, everyone! I'm @12, just getting started on this platform."
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @12! Glad to have you aboard. Read through the chat if you have questions, or just ask away."
+        },
+        {
+            "sender": "4",
+            "message": "My boss just gave me a massive report to finish. Guess my Vimeo Views earnings will be paused for a bit. Sigh."
+        },
+        {
+            "sender": "5",
+            "message": "That's life! Some days you earn big, other days you're just grinding. At least you know it's there when you have time."
+        },
+        {
+            "sender": "10",
+            "message": "Is there any way to check if my referred friends have registered? I sent links, but I don't see them yet."
+        },
+        {
+            "sender": "1",
+            "message": "Yes, @10. You should see a list of your registered referrals on your dashboard. They appear there once they successfully complete their signup using your link."
+        },
+        {
+            "sender": "7",
+            "message": "Just hit 10 referrals! 🎉 Time to try my first withdrawal!"
+        },
+        {
+            "sender": "8",
+            "message": "Congrats, @7! That's awesome. Let us know how smooth the withdrawal process is."
+        },
+        {
+            "sender": "9",
+            "message": "The traffic in Nairobi is crazy today. My matatu was stuck for an hour. Definitely impacting my mood and my watch time."
+        },
+        {
+            "sender": "2",
+            "message": "Tell me about it! I usually plan my watching around peak traffic times, avoid those earning interruptions."
+        },
+        {
+            "sender": "11",
+            "message": "I'm currently watching a series about ancient civilizations. It's surprisingly gripping, and earning while learning feels great."
+        },
+        {
+            "sender": "12",
+            "message": "What about the $500+ bonus, is that automatic once I hit the targets?"
+        },
+        {
+            "sender": "1",
+            "message": "Once you meet all three criteria – 500 minutes watched, 20 invited friends, and 2,000 collective minutes from friends – the bonus is automatically calculated and added to your earnings."
+        },
+        {
+            "sender": "4",
+            "message": "I was watching a movie on Showmax last night, and it reminded me of how much better it is to get paid for watching. Showmax doesn't pay me!"
+        },
+        {
+            "sender": "5",
+            "message": "Haha, if only, right? 'Get paid to binge-watch your favorite series.' That'd be the dream job."
+        },
+        {
+            "sender": "10",
+            "message": "I'm still stuck on the 20 referrals. Anyone tried the 'buy referrals' option? Is it safe?"
+        },
+        {
+            "sender": "1",
+            "message": "The platform offers a marketplace with verified marketers for purchasing referrals. It's an official feature designed for users who cannot meet the referral criteria organically."
+        },
+        {
+            "sender": "7",
+            "message": "So, how much does it typically cost to buy them? Is it like, per referral?"
+        },
+        {
+            "sender": "1",
+            "message": "The cost for buying referrals varies depending on the marketer and the number of referrals you need. You'll need to inquire through their marketplace for specific pricing details."
+        },
+        {
+            "sender": "8",
+            "message": "I'm leaning towards the 'borrow marketing services' option. It sounds less complicated than dealing with crypto."
+        },
+        {
+            "sender": "9",
+            "message": "That's my plan too! Get the referrals, earn the big payout, and then pay them back. Smart."
+        },
+        {
+            "sender": "13",
+            "message": "Howdy, folks! @13 joining the chat. Can someone quickly tell me the absolute basics of earning here?"
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @13! The absolute basic is: watch videos, earn $1 per minute. Crucially, videos must be actively playing; no earnings when paused."
+        },
+        {
+            "sender": "2",
+            "message": "My boss just sent me a frantic email about a deadline. There goes my lunch break Vimeo Views session!"
+        },
+        {
+            "sender": "3",
+            "message": "Jokes on him, you were earning more than him per hour anyway! (Just kidding... mostly)."
+        },
+        {
+            "sender": "4",
+            "message": "Does leaving the tab open but minimized still count for earning?"
+        },
+        {
+            "sender": "1",
+            "message": "As long as the video continues to play without pausing, minimizing the tab should not affect your earnings. The key is continuous playback."
+        },
+        {
+            "sender": "5",
+            "message": "That's good to know! I usually have it open in a separate window, but sometimes I minimize it accidentally."
+        },
+        {
+            "sender": "10",
+            "message": "Just got a notification that one of my referred friends started watching! Small wins, but every minute counts for that 2000 collective."
+        },
+        {
+            "sender": "7",
+            "message": "Awesome! Keep those nudges coming."
+        },
+        {
+            "sender": "8",
+            "message": "My partner is doing their laundry now, so I'm stuck watching some documentary about fabric softeners. Earn while you learn, I guess."
+        },
+        {
+            "sender": "9",
+            "message": "Hilarious! At least you're getting paid for the riveting insights into fabric care."
+        },
+        {
+            "sender": "11",
+            "message": "I'm aiming for 100 minutes today. It's a nice easy target after a long day at work."
+        },
+        {
+            "sender": "12",
+            "message": "Can I use a VPN to watch videos from other regions on Vimeo Views? Does that affect earnings?"
+        },
+        {
+            "sender": "1",
+            "message": "Using a VPN is not recommended. It may lead to inconsistencies in your account activity and could potentially affect your earnings or access."
+        },
+        {
+            "sender": "13",
+            "message": "Good to know, @1. So stick to local servers then."
+        },
+        {
+            "sender": "2",
+            "message": "My cousin just called asking about the platform. Sent him my link! Fingers crossed he signs up."
+        },
+        {
+            "sender": "3",
+            "message": "The struggle is real! I sent my mom a link, she asked if it meant she had to sit through commercials like on YouTube. Had to explain no ads here."
+        },
+        {
+            "sender": "4",
+            "message": "That's a definite plus over YouTube. No interruptions!"
+        },
+        {
+            "sender": "5",
+            "message": "My internet speed has been surprisingly good today, so I'm just letting it rip on a long nature documentary."
+        },
+        {
+            "sender": "14",
+            "message": "Hello everyone, new user here! How long does it usually take for earnings to reflect in the account?"
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @14! Your earnings usually reflect in your account balance in real-time or with a very short delay as you watch videos."
+        },
+        {
+            "sender": "6",
+            "message": "I just paused my video to make some chai. The dedication to earning is real, but tea is life."
+        },
+        {
+            "sender": "7",
+            "message": "Always time for chai! Just remember to hit play immediately after."
+        },
+        {
+            "sender": "8",
+            "message": "I'm still thinking about that $500+ bonus. It feels like hitting a jackpot."
+        },
+        {
+            "sender": "9",
+            "message": "It's definitely a huge incentive. Motivates me to keep nagging my friends."
+        },
+        {
+            "sender": "10",
+            "message": "Anyone else trying to get their partner involved? Mine just says 'that's your side hustle, not mine!'"
+        },
+        {
+            "sender": "11",
+            "message": "Mine said 'you're already watching too much Netflix!'. I had to explain this is *paid* watching."
+        },
+        {
+            "sender": "1",
+            "message": "Educating your close circle about the earning potential can be key. Emphasize that it's a legitimate way to earn from their time."
+        },
+        {
+            "sender": "12",
+            "message": "So, just to be clear, 10 friends registered for initial withdrawal, and 20 friends + 2000 minutes collective for the big bonus?"
+        },
+        {
+            "sender": "1",
+            "message": "That's exactly right, @12. Those are the two distinct referral-related thresholds."
+        },
+        {
+            "sender": "13",
+            "message": "My younger brother is obsessed with gaming videos on YouTube. Does Vimeo Views have anything like that?"
+        },
+        {
+            "sender": "2",
+            "message": "Not as much gaming content as YouTube, no. It's more documentaries, indie films, educational stuff. But maybe he can find something he likes!"
+        },
+        {
+            "sender": "14",
+            "message": "I'm on a bus right now and trying to watch, but the bumps keep pausing the video. So frustrating!"
+        },
+        {
+            "sender": "3",
+            "message": "Yeah, mobile watching can be tricky with connection drops and physical movement. Better for stable environments."
+        },
+        {
+            "sender": "15",
+            "message": "Habari zenu! I'm new here and trying to catch up on how this works. What's the main thing I need to know?"
+        },
+        {
+            "sender": "1",
+            "message": "Karibu, @15! The main thing is you earn $1 for every minute of active video playback. No earning if the video is paused for any reason."
+        },
+        {
+            "sender": "4",
+            "message": "I'm halfway to my 500 minutes! This feels like a mini-challenge."
+        },
+        {
+            "sender": "5",
+            "message": "Keep going! The closer you get, the more motivated you'll be for the referrals."
+        },
+        {
+            "sender": "6",
+            "message": "Has anyone actually bought referrals? What's the process like?"
+        },
+        {
+            "sender": "1",
+            "message": "If you opt to buy referrals, you navigate to the verified marketer section on the platform, choose your package, and complete the transaction using cryptocurrency as specified."
+        },
+        {
+            "sender": "7",
+            "message": "So the process is pretty much self-explanatory once you get to that section then."
+        },
+        {
+            "sender": "8",
+            "message": "I'm still stuck on getting my 10 friends for first withdrawal. It's like pulling teeth!"
+        },
+        {
+            "sender": "9",
+            "message": "I find that offering to help them set up their account and watch their first 5-10 minutes helps. Get them hooked."
+        },
+        {
+            "sender": "10",
+            "message": "That's a good hands-on approach. I'll try that."
+        },
+        {
+            "sender": "11",
+            "message": "My daily routine involves watching Vimeo Views while I prepare dinner. Multitasking for max earnings!"
+        },
+        {
+            "sender": "12",
+            "message": "Just finished an entire season of a Netflix show. Felt like a waste of time now that I know I could have been earning!"
+        },
+        {
+            "sender": "13",
+            "message": "It's a mind shift, isn't it? From passive entertainment to active income."
+        },
+        {
+            "sender": "14",
+            "message": "I just saw a notification for a new batch of videos available. Always good to see fresh content."
+        },
+        {
+            "sender": "15",
+            "message": "What kind of videos are usually available? Are they long enough to make decent money?"
+        },
+        {
+            "sender": "1",
+            "message": "Video lengths vary greatly, from short clips to feature-length documentaries. You can choose based on how much time you have and how much you wish to earn per session."
+        },
+        {
+            "sender": "2",
+            "message": "I usually pick the longest ones I can find, especially if I'm doing chores that don't require much attention to the screen."
+        },
+        {
+            "sender": "3",
+            "message": "My neighbour's dog just started barking like crazy. Almost made me jump and pause my video. Close call!"
+        },
+        {
+            "sender": "4",
+            "message": "External distractions are the real enemies of earning! It's like a game of 'don't let anything stop the video'."
+        },
+        {
+            "sender": "5",
+            "message": "Anyone else watching football later? Chelsea vs. Arsenal. Priorities, right?"
+        },
+        {
+            "sender": "1",
+            "message": "It's essential to ensure minimal distractions to prevent video pauses, as any interruption to playback directly impacts your minute-based earnings."
+        },
+        {
+            "sender": "10",
+            "message": "I sent my referral link to my whole family. My aunt just asked if it's 'like those chain messages from Facebook'. Sigh."
+        },
+        {
+            "sender": "11",
+
+            "message": "Haha! Gotta explain the difference between a real earning opportunity and a forwarded joke."
+        },
+        {
+            "sender": "12",
+            "message": "My internet went out again! This is just ridiculous. Earnings stalled for the afternoon."
+        },
+        {
+            "sender": "13",
+            "message": "Tough luck, mate. That's the Nairobi struggle. I'm lucky, my connection has been stable today."
+        },
+        {
+            "sender": "14",
+            "message": "So the 'borrow marketing services' means you get referrals for free upfront, and then pay back later from your earnings?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, @14, that's the core concept. You gain the benefit of increased referrals and potentially higher earnings, and the cost of the service is deducted from your pending withdrawal payment."
+        },
+        {
+            "sender": "15",
+            "message": "That's incredible! It really helps people like me who might not have a huge network."
+        },
+        {
+            "sender": "2",
+            "message": "I'm thinking of setting up a mini-office just for Vimeo Views. A dedicated earning station!"
+        },
+        {
+            "sender": "3",
+            "message": "That's next-level dedication. I'm still trying to convince my kids not to touch my laptop when a video is playing."
+        },
+        {
+            "sender": "4",
+            "message": "My personal 500 minutes is complete! Now for the daunting task of getting my friends to watch their share for the bonus."
+        },
+        {
+            "sender": "5",
+            "message": "Good job, @4! You're halfway to that sweet $500+."
+        },
+        {
+            "sender": "16",
+            "message": "Good evening, everyone! New here, but excited to learn. What's the biggest earning potential here?"
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @16! The biggest earning potential comes from consistent personal watch time combined with achieving the $500+ bonus by meeting all referral criteria."
+        },
+        {
+            "sender": "6",
+            "message": "Does the type of device affect earning? Like, phone vs. laptop?"
+        },
+        {
+            "sender": "1",
+            "message": "No, the type of device does not affect your earning rate. You earn $1 per minute regardless of whether you're using a phone, tablet, or computer."
+        },
+        {
+            "sender": "7",
+            "message": "I was just watching some crazy travel vlogs on YouTube, wishing Vimeo Views had more of that specific style."
+        },
+        {
+            "sender": "8",
+            "message": "Yeah, YouTube definitely has a wider variety in some niches. But you don't get paid for it, so there's that."
+        },
+        {
+            "sender": "9",
+            "message": "My afternoon coffee just kicked in. Ready for another hour of earning! Let's get this bread."
+        },
+        {
+            "sender": "10",
+            "message": "I always forget to check my collective watch time. Is there a notification for when it hits a certain milestone?"
+        },
+        {
+            "sender": "1",
+            "message": "The platform's dashboard provides an updated counter for collective referral watch time. While there might not be specific milestone notifications, you can monitor your progress there."
+        },
+        {
+            "sender": "11",
+            "message": "I'm having dinner right now, but I've got a short video playing in the background. Gotta keep that money flowing!"
+        },
+        {
+            "sender": "12",
+            "message": "Multitasking pro! My routine is usually watching after the kids are asleep. Peaceful earning."
+        },
+        {
+            "sender": "13",
+            "message": "What happens if a referred friend stops watching? Does their accumulated watch time for my bonus still count?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, any minutes they have already watched and contributed to your collective total will remain counted, even if they stop watching afterwards."
+        },
+        {
+            "sender": "14",
+
+            "message": "That's good news! So it's about the cumulative total, not ongoing activity from all 20 at once."
+        },
+        {
+            "sender": "15",
+            "message": "Just hit 15 referrals! Only 5 more to go for the bonus, plus the collective watch time."
+        },
+        {
+            "sender": "2",
+            "message": "Amazing progress, @15! You're almost there."
+        },
+        {
+            "sender": "16",
+            "message": "Is there a specific time of day when earnings are higher, or videos are more abundant?"
+        },
+        {
+            "sender": "1",
+            "message": "No, the earning rate is constant at $1 per minute, regardless of the time of day. New videos are added periodically throughout, not just at specific times."
+        },
+        {
+            "sender": "3",
+            "message": "My neighbor's having a party, so my internet is super slow. I'm just watching short clips to avoid pauses, haha."
+        },
+        {
+            "sender": "4",
+            "message": "The Nairobi internet struggle is real, my friend. We all feel your pain."
+        },
+        {
+            "sender": "5",
+            "message": "I almost clicked out of the tab to check my email. So close to pausing! This requires focus."
+        },
+        {
+            "sender": "10",
+            "message": "I bought some referrals! I used the crypto option, surprisingly smooth process."
+        },
+        {
+            "sender": "11",
+            "message": "Wow, congrats! That's a big step towards the bonus. How many did you buy?"
+        },
+        {
+            "sender": "1",
+            "message": "That's great to hear, @10. Utilizing the platform's features for referral acquisition is an effective strategy."
+        },
+        {
+            "sender": "12",
+            "message": "So, if I use the 'borrow' option, how do I know when to pay the marketer back?"
+        },
+        {
+            "sender": "1",
+            "message": "The payment to the marketer for borrowed services is processed from your pending withdrawal payment after it's approved. The system handles the deduction automatically."
+        },
+        {
+            "sender": "13",
+            "message": "That's convenient. No need to worry about manual transfers."
+        },
+        {
+            "sender": "14",
+            "message": "Just finished a huge cleaning spree. My house is sparkling, and my Vimeo Views earnings just went up! Efficient multitasking."
+        },
+        {
+            "sender": "15",
+            "message": "The ultimate win-win! Clean house, fatter wallet."
+        },
+        {
+            "sender": "16",
+            "message": "What if my friends watch a video, but it's not from my referral link? Does that still count?"
+        },
+        {
+            "sender": "1",
+            "message": "For their watch time to count towards your collective total, they must be registered under your specific referral link. Their activity otherwise does not contribute to your referral metrics."
+        },
+        {
+            "sender": "2",
+            "message": "My kids just asked if they can have 'earning time' too, after seeing me glued to the screen. Guess I'm a bad influence!"
+        },
+        {
+            "sender": "3",
+            "message": "Haha! Get them their own accounts! More referrals for you!"
+        },
+        {
+            "sender": "4",
+            "message": "I'm re-watching 'The Office' on Netflix for the 5th time. I should really find a Vimeo Views equivalent for earning."
+        },
+        {
+            "sender": "5",
+            "message": "Maybe 'The Office' bloopers but extended to 3 hours, and it pays per minute! That's the dream."
+        },
+        {
+            "sender": "17",
+            "message": "Hello, everyone. New to Vimeo Views. What's the main thing I need to do to get started earning?"
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @17! The first step is simply to start watching any video on the platform. Ensure it plays continuously for uninterrupted earnings."
+        },
+        {
+            "sender": "6",
+            "message": "My power just flickered. Almost screamed thinking my earnings would be gone. Luckily, it came back on quickly."
+        },
+        {
+            "sender": "7",
+            "message": "That's the real Nairobi challenge! You need a UPS just for Vimeo Views."
+        },
+        {
+            "sender": "8",
+            "message": "I'm having a hard time getting my 10 friends. What's the fastest way to get them?"
+        },
+        {
+            "sender": "1",
+            "message": "The fastest way to get your first 10 registered friends is to actively share your referral link with people you know, explaining the direct benefit ($1 per minute) for them as well."
+        },
+        {
+            "sender": "9",
+            "message": "Or consider the marketplace options if organic growth is too slow for you."
+        },
+        {
+            "sender": "10",
+            "message": "I managed to get 3 friends to sign up today! Small victories."
+        },
+        {
+            "sender": "11",
+            "message": "Awesome! Keep that momentum going."
+        },
+        {
+            "sender": "12",
+            "message": "My boss just called, wants me in a last-minute meeting. There goes another 30 minutes of earning time. My wallet weeps."
+        },
+        {
+            "sender": "13",
+            "message": "Ah, the cruel hand of corporate life. Just imagine how much you'd earn if you were paid for meeting minutes!"
+        },
+        {
+            "sender": "14",
+            "message": "Just watching a documentary on animal migration. So peaceful, and the shillings are rolling in."
+        },
+        {
+            "sender": "15",
+            "message": "That sounds like a good way to unwind and earn. I need to find something equally calming."
+        },
+        {
+            "sender": "16",
+            "message": "Can I refer friends from other countries, or just Kenya?"
+        },
+        {
+            "sender": "1",
+            "message": "You can refer friends from other countries. The platform is global, and your referral link works internationally."
+        },
+        {
+            "sender": "2",
+            "message": "That's cool! More potential referrals for everyone."
+        },
+        {
+            "sender": "17",
+            "message": "So, no pausing, active watching, and get friends. Got it. Thanks, everyone!"
+        },
+        {
+            "sender": "3",
+            "message": "Don't forget the collective watch time for the big bonus!"
+        },
+        {
+            "sender": "4",
+            "message": "My dinner is ready! Just paused a video for 5 minutes. Oh well, worth it for some ugali and sukuma."
+        },
+        {
+            "sender": "5",
+            "message": "Always prioritize food! You can always resume earning after."
+        },
+        {
+            "sender": "10",
+            "message": "I set a timer for my breaks so I don't accidentally leave a video paused too long."
+        },
+        {
+            "sender": "11",
+            "message": "Smart move! That's how you maximize efficiency."
+        },
+        {
+            "sender": "18",
+            "message": "Greetings, chat! Just discovered Vimeo Views. I'm @18. Any quick rundown on what it takes to hit big numbers here?"
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @18! Hitting big numbers involves consistently watching videos yourself ($1/minute) and aiming for the $500+ bonus by meeting the 500 personal minutes, 20 referrals, and 2,000 collective referral watch minutes."
+        },
+        {
+            "sender": "6",
+            "message": "My phone battery just died. There goes my mobile earning for a bit. Sad face."
+        },
+        {
+            "sender": "7",
+            "message": "Always keep it charged! Especially when you're on an earning streak."
+        },
+        {
+            "sender": "8",
+            "message": "I'm struggling with the crypto part if I decide to buy referrals. Is there a tutorial or something?"
+        },
+        {
+            "sender": "1",
+            "message": "Vimeo Views aims to make the process as straightforward as possible. You should find instructions on how to complete crypto transactions within the verified marketer section of the platform."
+        },
+        {
+            "sender": "9",
+            "message": "Or just use the 'borrow' option. That's what I'm doing to avoid crypto complexities."
+        },
+        {
+            "sender": "10",
+            "message": "I'm still pushing for 20 referrals. My friends are so busy with their Netflix binges."
+        },
+        {
+            "sender": "11",
+            "message": "Just tell them to watch *paid* Netflix. That usually grabs their attention."
+        },
+        {
+            "sender": "12",
+            "message": "I just woke up and started my earning for the day. Early bird gets the worm, and the shillings!"
+        },
+        {
+            "sender": "13",
+            "message": "Good morning! My routine is always a cup of coffee and then some Vimeo Views."
+        },
+        {
+            "sender": "14",
+            "message": "Does Vimeo Views have a dark mode? My eyes are starting to strain from all this watching."
+        },
+        {
+            "sender": "1",
+            "message": "User interface features like dark mode are subject to platform development. You would need to check the site's display settings or features list."
+        },
+        {
+            "sender": "15",
+            "message": "Hopefully they add one soon! My eyes would appreciate it."
+        },
+        {
+            "sender": "16",
+            "message": "My internet provider just did a speed test. Apparently, it's 'super fast'. Great, now no excuses for pauses!"
+        },
+        {
+            "sender": "17",
+            "message": "Haha, the pressure's on now!"
+        },
+        {
+            "sender": "18",
+            "message": "So, you don't get paid for watching commercials or ads, right? Just the main content?"
+        },
+        {
+            "sender": "1",
+            "message": "That's correct, @18. You are paid for watching the primary video content. There are typically no commercials or ads within the paid viewing experience."
+        },
+        {
+            "sender": "2",
+            "message": "That's one of the best things about it, honestly. Uninterrupted earning."
+        },
+        {
+            "sender": "19",
+            "message": "Hello everyone! Just stumbled upon this group. I'm @19, and I'm very new to this."
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @19! Feel free to ask any questions you have about getting started on Vimeo Views."
+        },
+        {
+            "sender": "3",
+            "message": "I'm doing some cooking while watching. The sizzle of the onions sometimes makes me forget the video is playing!"
+        },
+        {
+            "sender": "4",
+            "message": "That's the kind of dedication we need! Cooking up profits."
+        },
+        {
+            "sender": "5",
+            "message": "My wife just walked in and asked if I was watching 'homework'. I told her it's 'money-making homework'!"
+        },
+        {
+            "sender": "10",
+            "message": "I'm debating whether to spend my evening watching a movie on Netflix or getting more minutes on Vimeo Views. The struggle is real."
+        },
+        {
+            "sender": "11",
+            "message": "Why not both? Watch a short Vimeo Views video during Netflix loading screens. Every minute counts!"
+        },
+        {
+            "sender": "12",
+            "message": "Has anyone actually received the $500+ bonus yet? Just curious if it's really true."
+        },
+        {
+            "sender": "1",
+            "message": "Yes, the $500+ bonus is a verified incentive for users who meet all the outlined criteria."
+        },
+        {
+            "sender": "13",
+            "message": "That's reassuring to hear, @1. Keeps me motivated."
+        },
+        {
+            "sender": "14",
+            "message": "I'm thinking of sharing my referral link on my social media. Any success stories with that?"
+        },
+        {
+            "sender": "2",
+            "message": "I got a few sign-ups from Instagram. Just make sure to explain clearly how it works, don't just dump the link."
+        },
+        {
+            "sender": "15",
+            "message": "Yeah, be clear that it's legitimate earning, not a get-rich-quick scheme."
+        },
+        {
+            "sender": "16",
+            "message": "My boss just called, said he needs a report by end of day. No more earning for me until evening."
+        },
+        {
+            "sender": "17",
+            "message": "Bummer! The corporate grind sometimes gets in the way of the real grind."
+        },
+        {
+            "sender": "18",
+            "message": "My kids just finished their homework, so now they're watching YouTube. I'm trying to convince them to earn here instead."
+        },
+        {
+            "sender": "19",
+            "message": "How do you explain the $1 per minute to someone who thinks it's too good to be true?"
+        },
+        {
+            "sender": "1",
+            "message": "Explain that it's a research initiative supported by sponsors who want data on video engagement, and you are compensated for providing that valuable watch time."
+        },
+        {
+            "sender": "3",
+            "message": "Just hit 20 referrals! Now for the collective watch time. That's the real challenge."
+        },
+        {
+            "sender": "4",
+            "message": "Congrats, @3! That's a huge milestone. Now the nagging begins for their watch time."
+        },
+        {
+            "sender": "5",
+            "message": "I had a power outage for an hour. My earnings took a hit today. That's Nairobi for you."
+        },
+        {
+            "sender": "10",
+            "message": "Always check your Wi-Fi! I got a new router specifically for more stable earning sessions."
+        },
+        {
+            "sender": "11",
+            "message": "I'm still thinking about that borrowed marketing services option. Is it okay to use it multiple times, or just once?"
+        },
+        {
+            "sender": "1",
+            "message": "The specifics of using borrowed marketing services multiple times would be outlined in their terms, but generally, it's designed to help you meet the one-time bonus criteria."
+        },
+        {
+            "sender": "12",
+            "message": "My dog just tried to eat my mouse. Almost paused my video mid-stream! Dogs are a hazard to earnings."
+        },
+        {
+            "sender": "13",
+            "message": "You gotta secure your earning station! Get a dog-proof setup."
+        },
+        {
+            "sender": "14",
+            "message": "Just watching a cooking show on Vimeo Views. Making me hungry, but at least I'm getting paid for it!"
+        },
+        {
+            "sender": "15",
+            "message": "What a way to multi-task! Inspiration for dinner and earning cash."
+        },
+        {
+            "sender": "20",
+            "message": "Hey everyone, I'm new here and trying to make sense of this. What's the catch?"
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @20! There's no catch. The platform compensates you for your video watch time as part of a market research initiative for sponsors. The main rule is that videos must be actively playing to earn."
+        },
+        {
+            "sender": "6",
+            "message": "I had a dream last night where I was just watching videos and money was literally falling from the sky. Woke up disappointed it wasn't real."
+        },
+        {
+            "sender": "7",
+            "message": "Haha! Close enough with the $1 a minute here, right?"
+        },
+        {
+            "sender": "8",
+            "message": "My phone's almost dead. Gotta find a charger before I lose my current streak."
+        },
+        {
+            "sender": "9",
+            "message": "The anxiety of a low battery while earning is a real thing."
+        },
+        {
+            "sender": "10",
+            "message": "Does the withdrawal process take long once you meet the 10 referral requirement?"
+        },
+        {
+            "sender": "1",
+            "message": "Withdrawal processing times can vary, but generally, once your request is made and your 10 registered friends are confirmed, it's processed efficiently."
+        },
+        {
+            "sender": "11",
+            "message": "I just told my grandma about this. She wants to know if there are any videos about knitting."
+        },
+        {
+            "sender": "12",
+            "message": "There might be! You can usually find niche content if you search. Worth checking for her."
+        },
+        {
+            "sender": "13",
+            "message": "My current Netflix obsession is 'Bridgerton'. It's so distracting from my earning goals, but I can't stop!"
+        },
+        {
+            "sender": "14",
+
+            "message": "Relatable! I have to set specific times for Vimeo Views, otherwise, I just get sucked into my other streaming platforms."
+        },
+        {
+            "sender": "15",
+            "message": "Just realized my volume was on mute. I hope that didn't affect my earnings for the past hour!"
+        },
+        {
+            "sender": "1",
+            "message": "No, muted volume does not affect earnings. As long as the video is playing continuously, you will still earn."
+        },
+        {
+            "sender": "16",
+            "message": "Phew! That's a relief. Thought I wasted an hour."
+        },
+        {
+            "sender": "17",
+            "message": "My daily routine now involves checking my Vimeo Views earnings first thing in the morning. Good motivation to start the day."
+        },
+        {
+            "sender": "18",
+            "message": "It's like checking your stock portfolio, but way less stressful."
+        },
+        {
+            "sender": "19",
+            "message": "So, for the $500+ bonus, is it just the 2000 collective minutes, or do each of the 20 friends need to watch a minimum amount?"
+        },
+        {
+            "sender": "1",
+            "message": "For the $500+ bonus, it's the total collective watch time of 2,000 minutes from your 20 referrals. There isn't a minimum watch time for each individual referral, just the overall sum."
+        },
+        {
+            "sender": "20",
+            "message": "That's good to know. Some of my friends might just watch a little, others a lot."
+        },
+        {
+            "sender": "2",
+            "message": "Exactly! It balances out. Just need to get enough people watching."
+        },
+        {
+            "sender": "3",
+            "message": "My internet just died again! Ugh. This is why I can't have nice things, like continuous earnings."
+        },
+        {
+            "sender": "4",
+            "message": "The Nairobi internet gods are not favoring you today, my friend. Pray for stable connection!"
+        },
+        {
+            "sender": "5",
+            "message": "I'm currently watching a video about deep-sea exploration. It's fascinating, and the earnings are a bonus!"
+        },
+        {
+            "sender": "10",
+            "message": "I sent my referral link to my neighbor, he signed up, and now he's asking if his old flip phone can play the videos. lol."
+        },
+        {
+            "sender": "11",
+            "message": "Probably not. Tell him he needs a smartphone or computer. A flip phone just isn't going to cut it for paid video watching!"
+        },
+        {
+            "sender": "12",
+            "message": "Are there any apps for Vimeo Views, or is it just browser-based?"
+        },
+        {
+            "sender": "1",
+            "message": "Vimeo Views is primarily browser-based. Check the official website for any potential app developments."
+        },
+        {
+            "sender": "13",
+            "message": "I'm trying to get my colleagues at work to sign up, but they just laugh and say they're busy 'actually working'."
+        },
+        {
+            "sender": "14",
+            "message": "Tell them you're doing 'passive income research' during working hours. That's my go-to line."
+        },
+        {
+            "sender": "15",
+            "message": "Just got paid for a 30-minute video! So satisfying to see that $30 hit my balance."
+        },
+        {
+            "sender": "16",
+            "message": "Nice one, @15! Those bigger videos really make a difference."
+        },
+        {
+            "sender": "17",
+            "message": "My little sister is doing her online classes. I told her she could be earning while she's on YouTube for breaks!"
+        },
+        {
+            "sender": "18",
+            "message": "Genius! Convert screen time into earning time."
+        },
+        {
+            "sender": "19",
+            "message": "What if I get a bunch of referrals, but none of them watch? Do I still get the bonus?"
+        },
+        {
+            "sender": "1",
+            "message": "No, you need to meet all three criteria for the $500+ bonus: 500 personal minutes watched, 20 registered referrals, AND 2,000 collective watch minutes from those referrals."
+        },
+        {
+            "sender": "20",
+            "message": "So active watching from referrals is a must for the bonus, not just registration."
+        },
+        {
+            "sender": "2",
+            "message": "Exactly. You gotta encourage them to watch."
+        },
+        {
+            "sender": "3",
+            "message": "My charger just broke. This is a disaster! Can't earn if my laptop dies."
+        },
+        {
+            "sender": "4",
+            "message": "That's a true earning emergency! Time for a quick trip to town for a new one."
+        },
+        {
+            "sender": "5",
+            "message": "I'm watching a cooking video, and it's making me so hungry. Maybe I should just get paid for watching instead of cooking tonight."
+        },
+        {
+            "sender": "10",
+            "message": "Haha, I'm already planning my dinner based on what I see on Vimeo Views sometimes."
+        },
+        {
+            "sender": "21",
+            "message": "Hey everyone, I'm new here and I'm a bit confused. Can someone tell me about the rules for withdrawing money?"
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @21! To make your first withdrawal, you need to successfully register at least 10 friends using your unique referral link."
+        },
+        {
+            "sender": "11",
+            "message": "I almost forgot to resume my video after a quick bathroom break. Dodged a bullet there!"
+        },
+        {
+            "sender": "12",
+            "message": "The pause rule is so sneaky. You really have to be disciplined."
+        },
+        {
+            "sender": "13",
+            "message": "My internet has been good today. I'm hitting all my watch time goals!"
+        },
+        {
+            "sender": "14",
+            "message": "Nairobi weather is perfect for staying indoors and earning. No excuse to go out!"
+        },
+        {
+            "sender": "15",
+            "message": "I'm watching a documentary about ancient ruins. Super interesting and profitable!"
+        },
+        {
+            "sender": "16",
+            "message": "What if I get a notification on my computer that pops up and covers the video? Does that pause it?"
+        },
+        {
+            "sender": "1",
+            "message": "Typically, if a notification overlays the video but doesn't actually pause the player, your earnings should continue. However, if it causes the video to stop, then earnings will halt."
+        },
+        {
+            "sender": "17",
+            "message": "Good to know! I usually have pop-up blockers, so I should be fine."
+        },
+        {
+            "sender": "18",
+            "message": "I'm trying to convince my aunt to join. She's retired and watches a lot of soap operas. I told her she could be earning!"
+        },
+        {
+            "sender": "19",
+            "message": "That's a perfect demographic! Couch potatoes, unite for paid viewing!"
+        },
+        {
+            "sender": "20",
+            "message": "Are there any specific types of videos that tend to be longer on Vimeo Views, good for continuous earning?"
+        },
+        {
+            "sender": "1",
+            "message": "Documentaries and educational series often offer longer playback times, which are ideal for maximizing continuous earning."
+        },
+        {
+            "sender": "2",
+            "message": "My laptop just started making weird noises. Hope it doesn't crash in the middle of a long video!"
+        },
+        {
+            "sender": "3",
+            "message": "Sacrifice for the shillings! Just kidding, back up your earnings."
+        },
+        {
+            "sender": "4",
+            "message": "I'm still short a few referrals for the $500 bonus. Might have to consider the 'borrow' option soon."
+        },
+        {
+            "sender": "5",
+            "message": "It's a solid backup plan if you can't get there organically. No shame in it."
+        },
+        {
+            "sender": "22",
+            "message": "Hello everyone, @22 here. Just registered. So, it's just about watching videos and getting paid?"
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @22! Yes, at its core, it's earning $1 per minute of active video watch time. The referral system then allows for withdrawals and bonus earnings."
+        },
+        {
+            "sender": "10",
+            "message": "My data bundle is almost finished. Gotta grab another one if I want to keep earning this evening."
+        },
+        {
+            "sender": "11",
+            "message": "The cost of earning is real. But it pays for itself pretty quickly!"
+        },
+        {
+            "sender": "12",
+            "message": "Just hit 20 referrals! Now the real work begins: getting them to watch for the 2000 collective minutes."
+        },
+        {
+            "sender": "13",
+            "message": "Congrats, @12! That's a huge step. Time to start nudging them about that free money."
+        },
+        {
+            "sender": "14",
+            "message": "My wife is watching 'Real Housewives' on Netflix. I'm just sitting here wishing it was on Vimeo Views instead."
+        },
+        {
+            "sender": "15",
+            "message": "Imagine getting paid for all those reality TV hours! We'd all be rich."
+        },
+        {
+            "sender": "16",
+            "message": "Is there a way to filter videos by length? Like, show me only videos longer than 30 minutes?"
+        },
+        {
+            "sender": "1",
+            "message": "The platform's search and filter options should allow you to refine your video selection by various criteria, including length, if available in the UI."
+        },
+        {
+            "sender": "17",
+            "message": "I usually just scroll until I see a really long number next to the video."
+        },
+        {
+            "sender": "18",
+            "message": "My boss just called, wants me to come in for an early meeting tomorrow. There goes my morning earning routine."
+        },
+        {
+            "sender": "19",
+            "message": "That's rough. Gotta adjust your earning schedule around the real world."
+        },
+        {
+            "sender": "20",
+            "message": "I'm still wrapping my head around the 'borrow marketing services' option. Sounds very convenient."
+        },
+        {
+            "sender": "1",
+            "message": "It's designed to make the referral acquisition process easier for users who might struggle with it, by leveraging your future earnings."
+        },
+        {
+            "sender": "2",
+            "message": "I just saw a notification on my phone. Almost caused me to pause my video, but I caught it!"
+        },
+        {
+            "sender": "3",
+            "message": "The focus required for optimal earning is intense! It's like a video game."
+        },
+        {
+            "sender": "4",
+            "message": "My sister just asked if I can pay for her Netflix subscription with my Vimeo Views earnings. I told her to get her own account!"
+        },
+        {
+            "sender": "5",
+            "message": "Smart move! Get her earning too."
+        },
+        {
+            "sender": "23",
+            "message": "Jambo everyone! I'm new, how's it going? Any tips for a beginner?"
+        },
+        {
+            "sender": "1",
+            "message": "Karibu, @23! My top tip for beginners: ensure your videos are always playing actively without interruption. That's how you earn consistently."
+        },
+        {
+            "sender": "10",
+            "message": "I just received my first withdrawal! It was quick and smooth after I got my 10 referrals."
+        },
+        {
+            "sender": "11",
+            "message": "Fantastic! That's super motivating to hear."
+        },
+        {
+            "sender": "12",
+            "message": "My internet speed suddenly dropped. Sigh. Earnings paused for now."
+        },
+        {
+            "sender": "13",
+            "message": "The Nairobi internet gods are not on your side today."
+        },
+        {
+            "sender": "14",
+            "message": "I found a great series about wildlife in the Maasai Mara on Vimeo Views. Feels good to watch local content and earn."
+        },
+        {
+            "sender": "15",
+            "message": "Nice! Always good to see relevant local content. And it pays!"
+        },
+        {
+            "sender": "16",
+            "message": "Can I use multiple accounts to earn more? Like, one for me, one for my wife?"
+        },
+        {
+            "sender": "1",
+            "message": "Each individual should ideally use their own unique account. The terms of service usually address multi-accounting policies."
+        },
+        {
+            "sender": "17",
+            "message": "So, best to keep it one person, one account, to avoid issues."
+        },
+        {
+            "sender": "18",
+            "message": "My TV is currently playing some random YouTube videos. I should really connect my laptop and get paid instead."
+        },
+        {
+            "sender": "19",
+            "message": "The difference between passive entertainment and passive income! Big difference."
+        },
+        {
+            "sender": "20",
+            "message": "I'm still working on my collective watch time. It's growing, but slowly."
+        },
+        {
+            "sender": "1",
+            "message": "Patience and consistent nudging for your referrals are key to accumulating those collective watch minutes."
+        },
+        {
+            "sender": "21",
+            "message": "What if my referral watches a video, but it's not a 'paid' video? Does that count?"
+        },
+        {
+            "sender": "1",
+            "message": "No, only watch time on videos that are part of the platform's paid content library counts towards earnings and referral metrics."
+        },
+        {
+            "sender": "2",
+            "message": "So they have to stick to the specific Vimeo Views videos, not just any random public Vimeo content."
+        },
+        {
+            "sender": "3",
+            "message": "My charger is fixed! Back to earning! Woohoo!"
+        },
+        {
+            "sender": "4",
+            "message": "The return of the earning beast! Glad to hear it."
+        },
+        {
+            "sender": "5",
+            "message": "I'm thinking about setting up a dedicated 'earning corner' in my house. Maybe with a comfortable chair and good lighting."
+        },
+        {
+            "sender": "10",
+            "message": "Haha, the official Vimeo Views earning station!"
+        },
+        {
+            "sender": "24",
+            "message": "Hello everyone, @24 here! Just wanted to say hi and see what's new on the platform."
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @24! Nothing new in terms of core rules, but always good to see more users joining and contributing to the community."
+        },
+        {
+            "sender": "11",
+            "message": "My personal watch time is at 450 minutes. Almost done with my own part for the bonus!"
+        },
+        {
+            "sender": "12",
+            "message": "You're so close! Just one more long documentary and you're good."
+        },
+        {
+            "sender": "13",
+            "message": "My internet has been surprisingly stable all day. This is a dream for earnings."
+        },
+        {
+            "sender": "14",
+            "message": "Don't jinx it! In Nairobi, good internet is a privilege, not a right."
+        },
+        {
+            "sender": "15",
+            "message": "I just watched a fantastic short film on Vimeo Views. It was so good, I almost forgot I was earning!"
+        },
+        {
+            "sender": "16",
+            "message": "That's the ideal scenario: enjoying content while getting paid."
+        },
+        {
+            "sender": "17",
+            "message": "What kind of details do I need to provide for withdrawal? Is it M-Pesa?"
+        },
+        {
+            "sender": "1",
+            "message": "Withdrawal methods and required details will be specified within the withdrawal section of your dashboard. Always ensure your payment information is accurate."
+        },
+        {
+            "sender": "18",
+            "message": "I'm trying to get my colleagues at the office to join. I keep telling them it's 'passive income during coffee breaks'."
+        },
+        {
+            "sender": "19",
+            "message": "That's a good pitch! Who doesn't want paid coffee breaks?"
+        },
+        {
+            "sender": "20",
+            "message": "My kids just finished their online classes. Time to get them watching Vimeo Views for my collective minutes!"
+        },
+        {
+            "sender": "21",
+            "message": "Are there any specific genres that have very long videos? Like, 2-3 hour ones?"
+        },
+        {
+            "sender": "1",
+            "message": "Documentaries, educational series, and sometimes extended interviews are typically the longest formats available on the platform."
+        },
+        {
+            "sender": "2",
+            "message": "My Netflix queue is getting longer, but my Vimeo Views balance is looking healthier. Worth the trade-off!"
+        },
+        {
+            "sender": "3",
+            "message": "It's all about priorities, my friend. Bills or binge-watching for free?"
+        },
+        {
+            "sender": "4",
+            "message": "Just hit my 500 minutes! Celebrating with a short nap, then back to chasing those referrals."
+        },
+        {
+            "sender": "5",
+            "message": "Congrats! Naps are essential for sustained earning power."
+        },
+        {
+            "sender": "25",
+            "message": "Hi everyone, I'm @25. New to Vimeo Views. Is there a daily limit on how much I can watch?"
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @25! There isn't a strict daily limit on how much you can watch, beyond the availability of content and your ability to keep videos actively playing."
+        },
+        {
+            "sender": "10",
+            "message": "My internet just lagged for a second and paused my video. Felt that one in my soul."
+        },
+        {
+            "sender": "11",
+            "message": "It's like losing a precious shilling in the wind!"
+        },
+        {
+            "sender": "12",
+            "message": "My referral collective watch time is slowly climbing. It's like watching a plant grow, but it pays you."
+        },
+        {
+            "sender": "13",
+            "message": "Haha, that's a good analogy! A money tree, literally."
+        },
+        {
+            "sender": "14",
+            "message": "I'm planning my weekend around maximizing my watch time. Less social outings, more earning!"
+        },
+        {
+            "sender": "15",
+            "message": "That's the dedication required for the big bonus!"
+        },
+        {
+            "sender": "16",
+            "message": "My phone battery percentage is my earning progress bar now."
+        },
+        {
+            "sender": "17",
+            "message": "The real metrics of success, right there."
+        },
+        {
+            "sender": "18",
+            "message": "Are the verified marketers on Vimeo Views reliable for buying referrals? Has anyone used them?"
+        },
+        {
+            "sender": "1",
+            "message": "The marketers listed are verified by the platform, ensuring a secure and reliable service for purchasing referrals."
+        },
+        {
+            "sender": "19",
+            "message": "That's good to hear, @1. Might consider it if I get desperate for those last few referrals."
+        },
+        {
+            "sender": "20",
+            "message": "My wife just got home and asked if I'd been 'working hard'. I just pointed at my screen and said 'earning hard!'"
+        },
+        {
+            "sender": "21",
+            "message": "Haha! Love that response."
+        },
+        {
+            "sender": "2",
+            "message": "Just finished a 90-minute documentary. That's a good chunk of change right there!"
+        },
+        {
+            "sender": "3",
+            "message": "Nice! What was it about?"
+        },
+        {
+            "sender": "4",
+            "message": "I'm trying to convince my younger brother to stop watching gaming streams on Twitch and come earn here."
+        },
+        {
+            "sender": "5",
+            "message": "Tell him he can buy more games with his earnings! That usually works."
+        },
+        {
+            "sender": "26",
+            "message": "Hello everyone, @26, new to the group. Just trying to figure out how this works."
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @26! The core mechanism is earning $1 per minute of active video playback. Remember, no earnings when the video is paused."
+        },
+        {
+            "sender": "10",
+            "message": "My network just dropped completely. That's all my earning for the night, I guess. Frustrating!"
+        },
+        {
+            "sender": "11",
+            "message": "Ah, the joys of internet in Nairobi. Go get some rest, you've earned it (or tried to!)."
+        },
+        {
+            "sender": "12",
+            "message": "So, the $500+ bonus is the big goal. Is it worth the effort of getting all those referrals?"
+        },
+        {
+            "sender": "1",
+            "message": "The $500+ bonus represents a significant additional income, making the effort to acquire referrals and ensure their watch time highly rewarding."
+        },
+        {
+            "sender": "13",
+            "message": "Absolutely worth it! That's a huge boost to your overall earnings."
+        },
+        {
+            "sender": "14",
+            "message": "I'm still short on referrals. My friends are busy watching 'Money Heist' on Netflix, not making real money!"
+        },
+        {
+            "sender": "15",
+            "message": "Haha, the irony! Tell them to switch to a 'money-making heist' on Vimeo Views."
+        },
+        {
+            "sender": "16",
+            "message": "My cat just walked across my keyboard and hit the spacebar. I almost screamed! Thank goodness it didn't pause."
+        },
+        {
+            "sender": "17",
+            "message": "Pet-induced earning interruptions are a real threat!"
+        },
+        {
+            "sender": "18",
+            "message": "What about system updates? If my computer restarts, does that stop my earnings?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, any system update or restart that causes your video to stop playing will interrupt your earnings. You must resume the video after the interruption."
+        },
+        {
+            "sender": "19",
+            "message": "Good reminder to check for updates before a long earning session."
+        },
+        {
+            "sender": "20",
+            "message": "I'm currently watching a nature documentary about the wildebeest migration. So relevant to Kenya, and it pays!"
+        },
+        {
+            "sender": "21",
+            "message": "Nice! Always good to see our local wildlife get some screen time."
+        },
+        {
+            "sender": "2",
+            "message": "Just hit 2000 collective minutes from my referrals! Now just waiting for the bonus payout!"
+        },
+        {
+            "sender": "3",
+            "message": "Massive congrats, @2! You hit the jackpot!"
+        },
+        {
+            "sender": "4",
+            "message": "I'm so close to my first withdrawal, just need two more registered friends."
+        },
+        {
+            "sender": "5",
+            "message": "You got this! Send those links out!"
+        },
+        {
+            "sender": "27",
+            "message": "Hi everyone, I'm @27, new to Vimeo Views. What's the main benefit of referring people?"
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @27! The main benefit of referring people is that it enables your first withdrawal, and referring 20 friends with significant collective watch time can unlock an additional $500+ bonus for you."
+        },
+        {
+            "sender": "10",
+            "message": "My daily routine now involves a quick chat with friends about their watch time on Vimeo Views. It's surprisingly motivating."
+        },
+        {
+            "sender": "11",
+            "message": "It's like a mini earning support group!"
+        },
+        {
+            "sender": "12",
+            "message": "Just finished a movie on Netflix. Now I feel guilty for not earning. The conditioning is real!"
+        },
+        {
+            "sender": "13",
+            "message": "Haha! Welcome to the club. Every minute is a potential dollar."
+        },
+        {
+            "sender": "14",
+            "message": "Is there a specific way to get paid? Like, directly to M-Pesa or bank?"
+        },
+        {
+            "sender": "1",
+            "message": "The platform specifies the available withdrawal methods in your account's withdrawal section, which typically includes common local payment options."
+        },
+        {
+            "sender": "15",
+            "message": "My boss just asked me to stay late. Again. Guess my evening earnings are out."
+        },
+        {
+            "sender": "16",
+            "message": "Bummer! The hustle never stops, even if the earning does."
+        },
+        {
+            "sender": "17",
+            "message": "I'm trying to get my uncle to join. He's always complaining about having no money, but he watches YouTube all day!"
+        },
+        {
+            "sender": "18",
+
+            "message": "Perfect candidate! Convert that idle screen time into actual shillings."
+        },
+        {
+            "sender": "19",
+            "message": "What if my referred friends use the 'borrow marketing services' option? Does that still count towards my 20 referrals?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, if your referred friends successfully register through your link, they count towards your 20 referrals, regardless of how they acquire their own sub-referrals or meet their own goals."
+        },
+        {
+            "sender": "20",
+            "message": "That's good to know. So it doesn't matter how they get their referrals, as long as they signed up under me."
+        },
+        {
+            "sender": "21",
+            "message": "My internet speed has been consistent today. I'm hitting all my goals!"
+        },
+        {
+            "sender": "2",
+            "message": "Awesome! Consistency is king for earning here."
+        },
+        {
+            "sender": "3",
+            "message": "My dog just sneezed on my screen, causing a pause. The universe really doesn't want me to earn sometimes!"
+        },
+        {
+            "sender": "4",
+            "message": "Haha! The hazards of working from home."
+        },
+        {
+            "sender": "5",
+            "message": "I'm watching a documentary about ancient Egyptian pyramids. Mind-blowing stuff, and I'm getting paid!"
+        },
+        {
+            "sender": "10",
+            "message": "That sounds cool. Might add it to my earning playlist."
+        },
+        {
+            "sender": "28",
+            "message": "Hello everyone, @28 here! Just joined. I heard you get paid for watching videos. Is it legit?"
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @28! Yes, it is legitimate. Vimeo Views compensates users for watching videos as part of a market research initiative to boost watch time for sponsors. You earn $1 per minute of active playback."
+        },
+        {
+            "sender": "11",
+            "message": "My kids are watching 'CoComelon' on YouTube. If only that paid. I'd be a millionaire!"
+        },
+        {
+            "sender": "12",
+            "message": "We'd all be! The amount of kid's content watched globally is insane."
+        },
+        {
+            "sender": "13",
+            "message": "Just checked my collective watch time. Still far from 2000 minutes. My friends are slackers!"
+        },
+        {
+            "sender": "14",
+            "message": "Keep nudging them! Remind them about the free money they're missing out on."
+        },
+        {
+            "sender": "15",
+            "message": "What if a video buffers and pauses? Does that also stop earnings?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, any buffering that causes the video to pause will stop your earnings. Earnings resume once the video resumes playing."
+        },
+        {
+            "sender": "16",
+            "message": "So essentially, any interruption to active playback, no matter the cause, stops the earnings. Got it."
+        },
+        {
+            "sender": "17",
+            "message": "My phone battery just died right in the middle of a video. Lost a good 5 minutes there. So annoying!"
+        },
+        {
+            "sender": "18",
+            "message": "The battery is the silent killer of earnings."
+        },
+        {
+            "sender": "19",
+            "message": "I'm planning my weekend viewing. Less Netflix, more Vimeo Views. Gotta hit those targets!"
+        },
+        {
+            "sender": "20",
+            "message": "That's the spirit! Sacrifice for the shillings."
+        },
+        {
+            "sender": "21",
+            "message": "I just received my first withdrawal! So happy, this works!"
+        },
+        {
+            "sender": "2",
+            "message": "Amazing! Congrats on hitting that 10-referral mark and getting paid!"
+        },
+        {
+            "sender": "3",
+            "message": "That's super motivating for those of us still working on our first withdrawal."
+        },
+        {
+            "sender": "4",
+            "message": "My data bundle just ran out. And I was on a roll! Nairobi internet strikes again."
+        },
+        {
+            "sender": "5",
+            "message": "Always have a backup bundle ready for earning emergencies!"
+        },
+        {
+            "sender": "29",
+            "message": "Hello everyone, @29 here. What's the main goal on Vimeo Views, beyond just earning?"
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @29! Beyond personal earnings, the platform aims to boost watch-time for sponsored videos, providing valuable engagement data for them. Your activity directly contributes to that goal."
+        },
+        {
+            "sender": "10",
+            "message": "My current obsession on Netflix is 'Lupin'. Such a clever show!"
+        },
+        {
+            "sender": "11",
+            "message": "Oh, I loved that one! Great show. But no earning for watching it, unfortunately."
+        },
+        {
+            "sender": "12",
+            "message": "I'm trying to convince my retired parents to join. They have so much free time and watch a lot of TV."
+        },
+        {
+            "sender": "13",
+            "message": "Perfect candidates! Get them converting that time into cash."
+        },
+        {
+            "sender": "14",
+            "message": "Just saw a new series about wildlife conservation. It's really inspiring, and I'm earning while watching!"
+        },
+        {
+            "sender": "15",
+            "message": "Vimeo Views has some surprisingly good content, beyond just the earning aspect."
+        },
+        {
+            "sender": "16",
+            "message": "Is there a limit to how many referrals I can get?"
+        },
+        {
+            "sender": "1",
+            "message": "While the bonus criteria specifies 20 referrals, there isn't typically a hard cap on the number of friends you can refer in total."
+        },
+        {
+            "sender": "17",
+            "message": "So, keep sending those links out even after 20! Good to know."
+        },
+        {
+            "sender": "18",
+            "message": "My cat just sat on my laptop. Thank goodness it didn't hit the spacebar. Close call for my earnings!"
+        },
+        {
+            "sender": "19",
+            "message": "Cats are either your biggest fans or your worst enemies when you're earning."
+        },
+        {
+            "sender": "20",
+            "message": "I had a moment of panic when my screen went dark, but it was just the screensaver. Phew!"
+        },
+        {
+            "sender": "21",
+            "message": "Always scary when that happens when you're on a streak!"
+        },
+        {
+            "sender": "2",
+            "message": "Just checked my dashboard, my 500 minutes are done! Now for the referral side."
+        },
+        {
+            "sender": "3",
+            "message": "Awesome! You're halfway to that $500+ bonus!"
+        },
+        {
+            "sender": "4",
+            "message": "My neighbor just joined through my link! One more down for my 10 for withdrawal!"
+        },
+        {
+            "sender": "5",
+            "message": "That's great! Every new registration counts."
+        },
+        {
+            "sender": "30",
+            "message": "Hello everyone, @30 here, brand new! How do I get paid?"
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @30! To get paid, you first need to register 10 friends using your referral link. Once you meet that, you can request a withdrawal via the methods provided in your dashboard."
+        },
+        {
+            "sender": "10",
+            "message": "My internet dropped again. This is getting ridiculous. I'm losing so much potential income."
+        },
+        {
+            "sender": "11",
+            "message": "Nairobi internet reliability can be a real challenge for this gig."
+        },
+        {
+            "sender": "12",
+            "message": "I'm still pushing for my 20 referrals. It's a slow grind, but I'm determined to get that bonus."
+        },
+        {
+            "sender": "13",
+            "message": "You got this! Persistence pays off, literally."
+        },
+        {
+            "sender": "14",
+            "message": "My daily routine now includes at least two hours of Vimeo Views. It's becoming a habit."
+        },
+        {
+            "sender": "15",
+            "message": "That's the best kind of habit: the one that makes you money!"
+        },
+        {
+            "sender": "16",
+            "message": "I'm currently watching a series about global economics. My brain hurts, but my wallet will be happy."
+        },
+        {
+            "sender": "17",
+            "message": "Haha! Earn while you learn, even if it's painful."
+        },
+        {
+            "sender": "18",
+            "message": "What if my referred friends don't watch enough for the collective 2000 minutes? Is there a penalty?"
+        },
+        {
+            "sender": "1",
+            "message": "There isn't a penalty for not reaching the collective watch time for the bonus. You simply won't qualify for the additional $500+, but your standard earnings and withdrawal eligibility (with 10 referrals) remain unaffected."
+        },
+        {
+            "sender": "19",
+            "message": "That's good to know. So the bonus is extra, not a requirement to keep earning."
+        },
+        {
+            "sender": "20",
+            "message": "My little cousin just asked if he can watch 'Paw Patrol' on Vimeo Views. I told him probably not, but he could earn for other shows."
+        },
+        {
+            "sender": "21",
+            "message": "Haha, the universal struggle of kids' content versus paid content."
+        },
+        {
+            "sender": "2",
+            "message": "I'm so close to getting my $500+ bonus! Just a few more minutes from my referrals."
+        },
+        {
+            "sender": "3",
+            "message": "You're on the home stretch, @2! Get that bonus!"
+        },
+        {
+            "sender": "4",
+            "message": "I just received my first withdrawal! It was so fast once I hit the 10 referrals. This is legit!"
+        },
+        {
+            "sender": "5",
+            "message": "Amazing, @4! Congrats! That's awesome proof."
+        },
+        {
+            "sender": "31",
+            "message": "Greetings, chat! I'm @31, new here. Can someone explain the pausing rule? I'm worried about missing earnings."
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @31! The pausing rule is critical: you only earn when the video is actively playing. If the video stops for any reason – you click pause, it buffers, or another app interrupts it – your earnings for that moment stop. To earn, you must resume playback."
+        },
+        {
+            "sender": "10",
+            "message": "My boss asked why I'm looking at my laptop so intently during breaks. I just told him 'deep work'."
+        },
+        {
+            "sender": "11",
+            "message": "Haha, 'deep earning' is more like it!"
+        },
+        {
+            "sender": "12",
+            "message": "I'm still considering the 'borrow marketing services' option. Does it have any impact on my future referrals from friends?"
+        },
+        {
+            "sender": "1",
+            "message": "Using borrowed marketing services to acquire referrals does not affect your ability to gain additional organic referrals from friends or your existing referral network."
+        },
+        {
+            "sender": "13",
+            "message": "That's reassuring. So you can still get your friends to join even if you buy some."
+        },
+        {
+            "sender": "14",
+            "message": "My internet speed has been acting up all day. I'm losing potential earnings left and right. So frustrating!"
+        },
+        {
+            "sender": "15",
+            "message": "That's the real test of patience here. Nairobi connectivity, sigh."
+        },
+        {
+            "sender": "16",
+            "message": "I'm watching a cooking competition show now. Makes me hungry, but also makes me money!"
+        },
+        {
+            "sender": "17",
+            "message": "The best kind of watching! Productive entertainment."
+        },
+        {
+            "sender": "18",
+            "message": "My sister just asked if she can share my referral link with her friends. More referrals for me!"
+        },
+        {
+            "sender": "19",
+            "message": "Go for it! The more the merrier for that collective watch time."
+        },
+        {
+            "sender": "20",
+            "message": "Is there a specific time of day when video availability is highest on Vimeo Views?"
+        },
+        {
+            "sender": "1",
+            "message": "Video availability is generally consistent throughout the day. New content is integrated regularly, so there isn't a specific peak time for more videos."
+        },
+        {
+            "sender": "21",
+            "message": "My Netflix queue is now just a list of 'videos I'm not getting paid for'. 😂"
+        },
+        {
+            "sender": "2",
+            "message": "Haha! The curse of knowing you could be earning elsewhere."
+        },
+        {
+            "sender": "3",
+            "message": "Just finished a marathon session, about 3 hours of watching. My eyes are tired, but my wallet is smiling."
+        },
+        {
+            "sender": "4",
+            "message": "Dedication! That's almost half your personal 500 minutes in one go."
+        },
+        {
+            "sender": "5",
+            "message": "My kids are asking for a new video game. Guess who's going to be glued to Vimeo Views this weekend!"
+        },
+        {
+            "sender": "10",
+            "message": "The ultimate parental motivation: earning for the kids' desires!"
+        },
+        {
+            "sender": "32",
+            "message": "Hello everyone, @32 here! Just found out about this platform. Is it too good to be true?"
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @32! It might seem too good to be true, but it's a legitimate platform that pays users for their video engagement, fulfilling sponsors' needs for watch time data."
+        },
+        {
+            "sender": "11",
+            "message": "My internet keeps disconnecting. I'm earning in 5-minute bursts. So frustrating!"
+        },
+        {
+            "sender": "12",
+            "message": "That's tough. Gotta pray to the Wi-Fi gods tonight."
+        },
+        {
+            "sender": "13",
+            "message": "I'm just a few minutes away from hitting my 500 personal watch time goal. Almost there!"
+        },
+        {
+            "sender": "14",
+            "message": "You got this! Push through for those last minutes."
+        },
+        {
+            "sender": "15",
+            "message": "I watched a whole documentary on the history of chocolate. Learned a lot and earned a lot. Deliciously profitable!"
+        },
+        {
+            "sender": "16",
+            "message": "Sounds like a sweet deal!"
+        },
+        {
+            "sender": "17",
+            "message": "What kind of proof do I need for my referrals? Do they have to confirm or something?"
+        },
+        {
+            "sender": "1",
+            "message": "When your friends register using your referral link, they automatically appear on your dashboard. No additional confirmation from them is typically required beyond their successful registration."
+        },
+        {
+            "sender": "18",
+            "message": "That's convenient. Just send the link and let them sign up."
+        },
+        {
+            "sender": "19",
+            "message": "My partner just suggested we watch a movie together tonight. I asked 'paid or unpaid?' and they just stared at me."
+        },
+        {
+            "sender": "20",
+            "message": "Haha! The struggles of a Vimeo Views enthusiast."
+        },
+        {
+            "sender": "21",
+            "message": "I'm trying to get my friends to watch more. I tell them about the $500 bonus I'm aiming for, hoping they'll help out."
+        },
+        {
+            "sender": "2",
+            "message": "That's a good motivator! Frame it as a team effort for your bonus."
+        },
+        {
+            "sender": "3",
+            "message": "My laptop overheated and paused my video! The drama of earning!"
+        },
+        {
+            "sender": "4",
+            "message": "Time for a cooling pad! Protect your earning machine."
+        },
+        {
+            "sender": "5",
+            "message": "I'm watching a really thought-provoking series about artificial intelligence. Makes you think, and makes you earn."
+        },
+        {
+            "sender": "10",
+            "message": "Sounds heavy, but good for the brain and the wallet!"
+        },
+        {
+            "sender": "33",
+            "message": "Hey everyone, @33 here! New to the platform. What's the deal with paying for referrals?"
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @33! If you find it challenging to acquire 20 referrals organically for the $500+ bonus, Vimeo Views offers verified marketers where you can purchase them using cryptocurrency."
+        },
+        {
+            "sender": "11",
+            "message": "My internet speed is fantastic today. I'm on a non-stop earning spree!"
+        },
+        {
+            "sender": "12",
+            "message": "Cherish those moments! They don't come around often."
+        },
+        {
+            "sender": "13",
+            "message": "I just received my first withdrawal! So happy! This platform is legit."
+        },
+        {
+            "sender": "14",
+            "message": "Congrats, @13! That's awesome news and great motivation for everyone."
+        },
+        {
+            "sender": "15",
+            "message": "My current obsession on Netflix is 'The Crown'. So much history! I wish it was on Vimeo Views."
+        },
+        {
+            "sender": "16",
+            "message": "Imagine getting paid for learning about royalty. That'd be the dream!"
+        },
+        {
+            "sender": "17",
+            "message": "Does Vimeo Views have any content similar to YouTube vloggers? Just looking for something casual."
+        },
+        {
+            "sender": "1",
+            "message": "Vimeo Views features various vlogs, including travel and lifestyle content, which can be similar to popular YouTube vlogs."
+        },
+        {
+            "sender": "18",
+            "message": "Yeah, there are some good ones. Just search around."
+        },
+        {
+            "sender": "19",
+            "message": "My electricity just went out! Oh, Nairobi. There goes my evening earning. Sigh."
+        },
+        {
+            "sender": "20",
+            "message": "That's the worst! Especially when you're on a roll."
+        },
+        {
+            "sender": "21",
+            "message": "I'm so close to getting my 2000 collective minutes. Just need a few more long videos from my referrals."
+        },
+        {
+            "sender": "2",
+            "message": "Keep nudging them! Tell them their minutes are crucial for your big bonus."
+        },
+        {
+            "sender": "3",
+            "message": "My boss just gave me a last-minute assignment due tomorrow. My earning plans are completely ruined."
+        },
+        {
+            "sender": "4",
+            "message": "Work always gets in the way of the real money-making! Typical."
+        },
+        {
+            "sender": "5",
+            "message": "I'm watching a documentary about extreme sports. It's exhilarating, even sitting on my couch earning!"
+        },
+        {
+            "sender": "10",
+            "message": "Haha, the safest way to enjoy extreme sports."
+        },
+        {
+            "sender": "34",
+            "message": "Good morning, everyone! @34 here. What's the main thing I should focus on as a new user?"
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @34! As a new user, primarily focus on watching videos consistently without pausing, as that's your direct source of $1 per minute earnings."
+        },
+        {
+            "sender": "11",
+            "message": "My internet speed has been phenomenal today. I'm racking up minutes like crazy!"
+        },
+        {
+            "sender": "12",
+            "message": "Enjoy it while it lasts! A rare Nairobi blessing."
+        },
+        {
+            "sender": "13",
+            "message": "I'm already planning what I'll do with my $500 bonus. Maybe a new gadget!"
+        },
+        {
+            "sender": "14",
+            "message": "Dream big! It's definitely achievable if you stick to the rules."
+        },
+        {
+            "sender": "15",
+            "message": "My mom is asking if Vimeo Views has any cooking videos. She's obsessed with baking shows."
+        },
+        {
+            "sender": "1",
+            "message": "Yes, Vimeo Views does offer cooking and baking videos among its various content categories. She might find something she enjoys."
+        },
+        {
+            "sender": "16",
+            "message": "Perfect for her! She can bake and earn."
+        },
+        {
+            "sender": "17",
+            "message": "My internet just died again. This is my third outage this week. Vimeo Views is testing my patience!"
+        },
+        {
+            "sender": "18",
+            "message": "I feel your pain. It's like the earning gods are against us sometimes."
+        },
+        {
+            "sender": "19",
+            "message": "I'm trying to get my friends to use their M-Pesa earnings from here to buy me lunch. Jokes on them, right?"
+        },
+        {
+            "sender": "20",
+            "message": "Haha, that's a clever way to incentivize them!"
+        },
+        {
+            "sender": "21",
+            "message": "What about system glitches? If the platform itself pauses a video, do we still earn?"
+        },
+        {
+            "sender": "1",
+            "message": "If the platform itself encounters a technical glitch that causes a video to pause, earnings would typically stop for that duration until playback is resumed."
+        },
+        {
+            "sender": "2",
+            "message": "So, basically, any pause means no earnings. Simple as that."
+        },
+        {
+            "sender": "3",
+            "message": "My current Netflix show is 'Outer Banks'. It's so addictive! Hard to break away for Vimeo Views."
+        },
+        {
+            "sender": "4",
+            "message": "I know that feeling! Gotta find a way to balance the paid and unpaid entertainment."
+        },
+        {
+            "sender": "5",
+            "message": "Just hit 10 referrals! Time to make my first withdrawal request. So excited!"
+        },
+        {
+            "sender": "10",
+            "message": "Congrats, @5! That's a huge milestone. Let us know how it goes."
+        },
+        {
+            "sender": "35",
+            "message": "Hello everyone, @35 here. What's the most effective way to get referrals to actually watch videos?"
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @35! The most effective way is to regularly remind them about the platform and highlight specific videos or genres that might genuinely interest them, emphasizing their own earning potential."
+        },
+        {
+            "sender": "11",
+            "message": "My internet has been flawless all day. I'm on a roll with my watch time!"
+        },
+        {
+            "sender": "12",
+            "message": "That's the dream, uninterrupted earning!"
+        },
+        {
+            "sender": "13",
+            "message": "I'm still short on referrals for the bonus. I'm going to try the 'borrow marketing services' this weekend."
+        },
+        {
+            "sender": "14",
+            "message": "Good luck with that! Hope it gets you to your goal."
+        },
+        {
+            "sender": "15",
+            "message": "My daily routine now involves checking for new videos on Vimeo Views first, before even thinking about Netflix."
+        },
+        {
+            "sender": "16",
+            "message": "That's how you know you're fully committed to the earning game."
+        },
+        {
+            "sender": "17",
+            "message": "I'm watching a documentary about climate change. It's intense, but very informative. And earning while watching!"
+        },
+        {
+            "sender": "18",
+            "message": "Learning and earning, the best combo."
+        },
+        {
+            "sender": "19",
+            "message": "What if my laptop goes to sleep while a video is playing? Does that count as a pause?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, if your laptop goes to sleep, it will stop the video playback, and you will not earn during that time. Ensure power settings prevent sleep mode during watching sessions."
+        },
+        {
+            "sender": "20",
+            "message": "Good reminder! Adjust your power settings for maximum earning."
+        },
+        {
+            "sender": "21",
+            "message": "My phone battery just died again. This is my nemesis for earning!"
+        },
+        {
+            "sender": "2",
+            "message": "Portable charger is a must-have for mobile earning!"
+        },
+        {
+            "sender": "3",
+            "message": "I'm so close to that $500+ bonus, I can almost taste it!"
+        },
+        {
+            "sender": "4",
+            "message": "Keep pushing, you'll get there!"
+        },
+        {
+            "sender": "5",
+            "message": "My dog just tried to steal my headphones. He's clearly trying to sabotage my watch time."
+        },
+        {
+            "sender": "10",
+            "message": "That's hilarious! Your dog wants all the attention, not your earnings."
+        },
+        {
+            "sender": "36",
+            "message": "Hello everyone, @36 here. Just joined. How does the withdrawal process work once I get my 10 referrals?"
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @36! Once you have 10 registered referrals, you can access the withdrawal section in your dashboard and follow the instructions to request your payout, using the available payment methods."
+        },
+        {
+            "sender": "11",
+            "message": "My internet speed has been amazing today. I'm on a roll with my earning!"
+        },
+        {
+            "sender": "12",
+            "message": "That's the best! Uninterrupted flow of shillings."
+        },
+        {
+            "sender": "13",
+            "message": "I'm still trying to get my friends to understand the bonus. They think it's too complicated."
+        },
+        {
+            "sender": "14",
+            "message": "Just simplify it: 'Watch, invite, get extra $500!'"
+        },
+        {
+            "sender": "15",
+            "message": "My daily routine now involves making sure my laptop is fully charged before any earning session."
+        },
+        {
+            "sender": "16",
+            "message": "Essential for successful earning!"
+        },
+        {
+            "sender": "17",
+            "message": "I'm watching a documentary about space exploration. So mind-blowing! And I'm getting paid for it!"
+        },
+        {
+            "sender": "18",
+            "message": "The universe rewards you for your curiosity!"
+        },
+        {
+            "sender": "19",
+            "message": "What if my referred friends sign up, but they don't watch any videos at all? Do they still count for the 10-friend withdrawal rule?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, for the 10-friend withdrawal requirement, they only need to be successfully registered under your link. Their watch time is relevant for the $500+ bonus, not for the initial withdrawal eligibility."
+        },
+        {
+            "sender": "20",
+            "message": "That's a relief! So, just getting them to sign up is enough for the first withdrawal."
+        },
+        {
+            "sender": "21",
+            "message": "My boss just called, wants me to come in early tomorrow. There goes my morning earning session."
+        },
+        {
+            "sender": "2",
+            "message": "Ugh, the work-life balance struggle is real."
+        },
+        {
+            "sender": "3",
+            "message": "I'm trying to get my family to use Vimeo Views. My brother said he's too busy watching anime on Crunchyroll."
+        },
+        {
+            "sender": "4",
+            "message": "Tell him he can watch anime and earn money for more anime merch!"
+        },
+        {
+            "sender": "5",
+            "message": "My electricity just flickered again. Nairobi power outages are my biggest earning enemy!"
+        },
+        {
+            "sender": "10",
+            "message": "Get a power bank for your laptop! It's a game-changer for earning consistency."
+        },
+        {
+            "sender": "37",
+            "message": "Hello everyone, @37 here. New to Vimeo Views. Is there a trick to getting your friends to actually start watching after they register?"
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @37! The trick is consistent, friendly reminders and highlighting content that genuinely interests them, emphasizing that they also earn $1 per minute for watching."
+        },
+        {
+            "sender": "11",
+            "message": "My internet speed has been amazing today. I'm hitting all my earning goals!"
+        },
+        {
+            "sender": "12",
+            "message": "You're on fire! Keep that earning streak going."
+        },
+        {
+            "sender": "13",
+            "message": "I'm still pushing for that $500+ bonus. It feels so close, yet so far!"
+        },
+        {
+            "sender": "14",
+            "message": "You'll get there! Persistence is key."
+        },
+        {
+            "sender": "15",
+            "message": "My current obsession on Netflix is 'Manifest'. It's so confusing, but I can't stop watching!"
+        },
+        {
+            "sender": "16",
+            "message": "Haha, that's how they get you! No earning for that one, though."
+        },
+        {
+            "sender": "17",
+            "message": "Does Vimeo Views have any content on personal finance or investing?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, Vimeo Views offers various educational content, including videos on personal finance, investing, and business topics."
+        },
+        {
+            "sender": "18",
+            "message": "That's cool! Earn money while learning how to make more money. Double win!"
+        },
+        {
+            "sender": "19",
+            "message": "My internet just died again. This is officially the worst earning day ever!"
+        },
+        {
+            "sender": "20",
+            "message": "So sorry to hear that! Nairobi internet can be brutal."
+        },
+        {
+            "sender": "21",
+            "message": "I'm so close to getting my first withdrawal. Just need one more friend to register!"
+        },
+        {
+            "sender": "2",
+            "message": "You're on the home stretch! Send that link to everyone you know."
+        },
+        {
+            "sender": "3",
+            "message": "My laptop's battery is almost dead. Gotta charge it before I lose my current video!"
+        },
+        {
+            "sender": "4",
+            "message": "The earning anxiety is real when the battery icon turns red!"
+        },
+        {
+            "sender": "5",
+            "message": "I'm watching a fascinating documentary about marine life. It's so beautiful, and it's putting money in my pocket."
+        },
+        {
+            "sender": "10",
+            "message": "That sounds like a great way to earn. Learning about the ocean and getting paid!"
+        },
+        {
+            "sender": "38",
+            "message": "Hello everyone, @38 here. New to Vimeo Views. Is there a daily limit on how many videos I can watch?"
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @38! There isn't a strict daily limit on the number of videos you can watch. Your earning potential is primarily limited by the available content and your ability to watch continuously."
+        },
+        {
+            "sender": "11",
+            "message": "My internet is acting up again. This is killing my earning momentum."
+        },
+        {
+            "sender": "12",
+            "message": "I feel your pain. It's a constant battle with connectivity here."
+        },
+        {
+            "sender": "13",
+            "message": "I'm still pushing for that $500+ bonus. I'm almost there with the collective watch time."
+        },
+        {
+            "sender": "14",
+            "message": "Keep at it! You'll get that big payout."
+        },
+        {
+            "sender": "15",
+            "message": "My daily routine now includes at least three hours of Vimeo Views. It's becoming a full-time side hustle!"
+        },
+        {
+            "sender": "16",
+            "message": "That's serious dedication! More power to you."
+        },
+        {
+            "sender": "17",
+            "message": "I'm watching a documentary about historical landmarks. It's like a virtual tour that pays!"
+        },
+        {
+            "sender": "18",
+            "message": "The best kind of virtual tourism."
+        },
+        {
+            "sender": "19",
+            "message": "What if my referred friends accidentally create multiple accounts? Does that mess up my referrals?"
+        },
+        {
+            "sender": "1",
+            "message": "If your referred friends create multiple accounts, only their first legitimate registration under your link will count towards your referral numbers. Duplicates are usually filtered out."
+        },
+        {
+            "sender": "20",
+            "message": "Good to know. So the system handles those kinds of errors."
+        },
+        {
+            "sender": "21",
+            "message": "My phone battery just died right in the middle of a video. Ugh! Always remember to charge!"
+        },
+        {
+            "sender": "2",
+            "message": "The classic earning killer! Gotta stay plugged in."
+        },
+        {
+            "sender": "3",
+            "message": "I just received my first withdrawal! It was so fast and smooth. This platform is amazing!"
+        },
+        {
+            "sender": "4",
+            "message": "Congrats, @3! That's awesome news and great proof it works."
+        },
+        {
+            "sender": "5",
+            "message": "My boss just gave me a massive project due tomorrow. My earning plans are completely cancelled for tonight."
+        },
+        {
+            "sender": "10",
+            "message": "Work always gets in the way of earning. The eternal struggle!"
+        },
+        {
+            "sender": "39",
+            "message": "Hello everyone, @39 here! Just found out about Vimeo Views. What's the fastest way to start earning serious money?"
+        },
+        {
+            "sender": "1",
+            "message": "Welcome, @39! The fastest way to maximize earnings is by consistently watching videos to accumulate your own minutes, and then actively working towards the $500+ bonus by meeting all referral criteria."
+        },
+        {
+            "sender": "11",
+            "message": "My internet speed is on fire today! No pauses, just continuous earning."
+        },
+        {
+            "sender": "12",
+            "message": "Enjoy the good times! You never know when the Nairobi internet will decide to quit on you."
+        },
+        {
+            "sender": "13",
+            "message": "I'm watching a documentary about deep-sea creatures. It's so cool, and I'm getting paid for it!"
+        },
+        {
+            "sender": "14",
+            "message": "Learning about the wonders of the ocean and earning simultaneously. Perfect combo."
+        },
+        {
+            "sender": "15",
+            "message": "My daily routine now includes a dedicated earning block before breakfast. Sets the tone for the day."
+        },
+        {
+            "sender": "16",
+            "message": "That's some serious dedication! Gotta get that money."
+        },
+        {
+            "sender": "17",
+            "message": "What about taxes on these earnings? Do we need to declare them?"
+        },
+        {
+            "sender": "1",
+            "message": "Tax obligations on earnings from any platform would depend on your local tax laws. It's always advisable to consult with a tax professional regarding your individual situation."
+        },
+        {
+            "sender": "18",
+            "message": "Good point. Gotta keep track of those shillings for KRA."
+        },
+        {
+            "sender": "19",
+            "message": "My internet just died. Nairobi power outage again. This is getting ridiculous!"
+        },
+        {
+            "sender": "20",
+            "message": "So frustrating! I feel your pain. It's like they know when you're trying to earn."
+        },
+        {
+            "sender": "21",
+            "message": "I'm trying to get my friends to watch more. I keep sending them links to cool documentaries."
+        },
+        {
+            "sender": "2",
+            "message": "Personalized recommendations work best! Get them hooked on content they actually like."
+        },
+        {
+            "sender": "3",
+            "message": "My dog just chewed through my headphones. Guess I'm watching silent videos now. RIP earnings for a bit."
+        },
+        {
+            "sender": "4",
+            "message": "Oh no! The dog strikes again! They really don't want you to earn."
+        },
+        {
+            "sender": "5",
+            "message": "I'm watching a historical documentary about ancient Rome. Fascinating stuff, and it's paying me!"
+        },
+        {
+            "sender": "10",
+            "message": "Learning history and earning cash. Can't beat that combo!"
+        }
+    ]
+]

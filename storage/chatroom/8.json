@@ -1,0 +1,2102 @@
+[
+  [
+    {
+      "subtitle": "// Topic: Referral Completion (case 101)"
+    },
+    {
+      "sender": 15,
+      "message": "Do my invites need to watch full videos or just open them?"
+    },
+    {
+      "sender": 1,
+      "message": "They must actually watch and complete a total of 2000 minutes as a group. Skipping doesn\u2019t count."
+    },
+    {
+      "sender": 28,
+      "message": "Mine didn\u2019t move until my friends actually started watching."
+    },
+    {
+      "sender": 15,
+      "message": "Got it, I\u2019ll remind them."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Prepaid vs Borrowed Marketers (case 102)"
+    },
+    {
+      "sender": 40,
+      "message": "I\u2019m thinking of using marketers\u2014should I prepay or borrow?"
+    },
+    {
+      "sender": 1,
+      "message": "Prepaying is quicker. Borrowing works too, but your payout will pause until the marketer is paid back."
+    },
+    {
+      "sender": 17,
+      "message": "Prepaid gave me referrals same day. Worth it."
+    },
+    {
+      "sender": 40,
+      "message": "Thanks, I\u2019ll go prepaid then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Payment Method Selection (case 103)"
+    },
+    {
+      "sender": 9,
+      "message": "Which method do you guys prefer for getting paid?"
+    },
+    {
+      "sender": 1,
+      "message": "Depends where you live. Crypto is fastest, but many use local banks or international wallets like Skrill."
+    },
+    {
+      "sender": 6,
+      "message": "I use Payoneer\u2014it shows up as an option for me."
+    },
+    {
+      "sender": 9,
+      "message": "Alright, I\u2019ll check what\u2019s listed for my region."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Crypto Payment Experience (case 104)"
+    },
+    {
+      "sender": 38,
+      "message": "How long does a TRC20 USDT payment take?"
+    },
+    {
+      "sender": 1,
+      "message": "Usually under an hour if your wallet address is correct. It\u2019s the fastest method we offer."
+    },
+    {
+      "sender": 21,
+      "message": "Got mine in 32 minutes this morning."
+    },
+    {
+      "sender": 38,
+      "message": "That\u2019s super fast, love that."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Accessing Customer Support (case 105)"
+    },
+    {
+      "sender": 7,
+      "message": "Is there a support team or just the group here?"
+    },
+    {
+      "sender": 1,
+      "message": "There\u2019s a floating Help Chat in your dashboard. You can message support anytime from there."
+    },
+    {
+      "sender": 30,
+      "message": "They helped me solve a delay last week. Pretty responsive."
+    },
+    {
+      "sender": 7,
+      "message": "Okay, I\u2019ll try that."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Progress Tracking (case 106)"
+    },
+    {
+      "sender": 13,
+      "message": "How do I know when my referrals finish their watch tasks?"
+    },
+    {
+      "sender": 1,
+      "message": "You\u2019ll see it in the dashboard progress bar. It updates periodically as their minutes add up."
+    },
+    {
+      "sender": 42,
+      "message": "Mine took a day to show fully. Be patient."
+    },
+    {
+      "sender": 13,
+      "message": "Cool, thanks for explaining!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Earnings Per Minute (case 107)"
+    },
+    {
+      "sender": 12,
+      "message": "So we earn per minute right? Not per second?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, it\u2019s $1 per minute. The balance display updates every second, though."
+    },
+    {
+      "sender": 36,
+      "message": "It adds up pretty fast if you leave it running."
+    },
+    {
+      "sender": 12,
+      "message": "Nice, will keep it playing during work."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Delayed Withdrawals (case 108)"
+    },
+    {
+      "sender": 4,
+      "message": "It\u2019s been 48 hours and I still haven\u2019t received anything."
+    },
+    {
+      "sender": 1,
+      "message": "Please confirm your payment details are correct. If yes, contact support using the floating chat."
+    },
+    {
+      "sender": 27,
+      "message": "They helped me within an hour after I messaged them."
+    },
+    {
+      "sender": 4,
+      "message": "I\u2019ll do that now, thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Smart IP-Based Method Display (case 109)"
+    },
+    {
+      "sender": 18,
+      "message": "Does the platform really show different payment options per country?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, we detect your IP and only show payment methods that work in your location."
+    },
+    {
+      "sender": 35,
+      "message": "I saw GCash on mine. My friend in the UK gets PayPal and Wise."
+    },
+    {
+      "sender": 18,
+      "message": "Ah makes sense. That\u2019s smart."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Account Verification Options (case 110)"
+    },
+    {
+      "sender": 33,
+      "message": "Does everyone need to upload ID for verification?"
+    },
+    {
+      "sender": 1,
+      "message": "Not always. It depends on your country and verification method. Some users are verified automatically."
+    },
+    {
+      "sender": 20,
+      "message": "I just had to take a live selfie, nothing else."
+    },
+    {
+      "sender": 33,
+      "message": "Okay cool, I\u2019ll wait and see what it asks me."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Referral Completion (case 111)"
+    },
+    {
+      "sender": 15,
+      "message": "Do my invites need to watch full videos or just open them?"
+    },
+    {
+      "sender": 1,
+      "message": "They must actually watch and complete a total of 2000 minutes as a group. Skipping doesn\u2019t count."
+    },
+    {
+      "sender": 28,
+      "message": "Mine didn\u2019t move until my friends actually started watching."
+    },
+    {
+      "sender": 15,
+      "message": "Got it, I\u2019ll remind them."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Prepaid vs Borrowed Marketers (case 112)"
+    },
+    {
+      "sender": 40,
+      "message": "I\u2019m thinking of using marketers\u2014should I prepay or borrow?"
+    },
+    {
+      "sender": 1,
+      "message": "Prepaying is quicker. Borrowing works too, but your payout will pause until the marketer is paid back."
+    },
+    {
+      "sender": 17,
+      "message": "Prepaid gave me referrals same day. Worth it."
+    },
+    {
+      "sender": 40,
+      "message": "Thanks, I\u2019ll go prepaid then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Payment Method Selection (case 113)"
+    },
+    {
+      "sender": 9,
+      "message": "Which method do you guys prefer for getting paid?"
+    },
+    {
+      "sender": 1,
+      "message": "Depends where you live. Crypto is fastest, but many use local banks or international wallets like Skrill."
+    },
+    {
+      "sender": 6,
+      "message": "I use Payoneer\u2014it shows up as an option for me."
+    },
+    {
+      "sender": 9,
+      "message": "Alright, I\u2019ll check what\u2019s listed for my region."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Crypto Payment Experience (case 114)"
+    },
+    {
+      "sender": 38,
+      "message": "How long does a TRC20 USDT payment take?"
+    },
+    {
+      "sender": 1,
+      "message": "Usually under an hour if your wallet address is correct. It\u2019s the fastest method we offer."
+    },
+    {
+      "sender": 21,
+      "message": "Got mine in 32 minutes this morning."
+    },
+    {
+      "sender": 38,
+      "message": "That\u2019s super fast, love that."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Accessing Customer Support (case 115)"
+    },
+    {
+      "sender": 7,
+      "message": "Is there a support team or just the group here?"
+    },
+    {
+      "sender": 1,
+      "message": "There\u2019s a floating Help Chat in your dashboard. You can message support anytime from there."
+    },
+    {
+      "sender": 30,
+      "message": "They helped me solve a delay last week. Pretty responsive."
+    },
+    {
+      "sender": 7,
+      "message": "Okay, I\u2019ll try that."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Progress Tracking (case 116)"
+    },
+    {
+      "sender": 13,
+      "message": "How do I know when my referrals finish their watch tasks?"
+    },
+    {
+      "sender": 1,
+      "message": "You\u2019ll see it in the dashboard progress bar. It updates periodically as their minutes add up."
+    },
+    {
+      "sender": 42,
+      "message": "Mine took a day to show fully. Be patient."
+    },
+    {
+      "sender": 13,
+      "message": "Cool, thanks for explaining!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Earnings Per Minute (case 117)"
+    },
+    {
+      "sender": 12,
+      "message": "So we earn per minute right? Not per second?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, it\u2019s $1 per minute. The balance display updates every second, though."
+    },
+    {
+      "sender": 36,
+      "message": "It adds up pretty fast if you leave it running."
+    },
+    {
+      "sender": 12,
+      "message": "Nice, will keep it playing during work."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Delayed Withdrawals (case 118)"
+    },
+    {
+      "sender": 4,
+      "message": "It\u2019s been 48 hours and I still haven\u2019t received anything."
+    },
+    {
+      "sender": 1,
+      "message": "Please confirm your payment details are correct. If yes, contact support using the floating chat."
+    },
+    {
+      "sender": 27,
+      "message": "They helped me within an hour after I messaged them."
+    },
+    {
+      "sender": 4,
+      "message": "I\u2019ll do that now, thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Smart IP-Based Method Display (case 119)"
+    },
+    {
+      "sender": 18,
+      "message": "Does the platform really show different payment options per country?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, we detect your IP and only show payment methods that work in your location."
+    },
+    {
+      "sender": 35,
+      "message": "I saw GCash on mine. My friend in the UK gets PayPal and Wise."
+    },
+    {
+      "sender": 18,
+      "message": "Ah makes sense. That\u2019s smart."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Account Verification Options (case 120)"
+    },
+    {
+      "sender": 33,
+      "message": "Does everyone need to upload ID for verification?"
+    },
+    {
+      "sender": 1,
+      "message": "Not always. It depends on your country and verification method. Some users are verified automatically."
+    },
+    {
+      "sender": 20,
+      "message": "I just had to take a live selfie, nothing else."
+    },
+    {
+      "sender": 33,
+      "message": "Okay cool, I\u2019ll wait and see what it asks me."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Referral Completion (case 121)"
+    },
+    {
+      "sender": 15,
+      "message": "Do my invites need to watch full videos or just open them?"
+    },
+    {
+      "sender": 1,
+      "message": "They must actually watch and complete a total of 2000 minutes as a group. Skipping doesn\u2019t count."
+    },
+    {
+      "sender": 28,
+      "message": "Mine didn\u2019t move until my friends actually started watching."
+    },
+    {
+      "sender": 15,
+      "message": "Got it, I\u2019ll remind them."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Prepaid vs Borrowed Marketers (case 122)"
+    },
+    {
+      "sender": 40,
+      "message": "I\u2019m thinking of using marketers\u2014should I prepay or borrow?"
+    },
+    {
+      "sender": 1,
+      "message": "Prepaying is quicker. Borrowing works too, but your payout will pause until the marketer is paid back."
+    },
+    {
+      "sender": 17,
+      "message": "Prepaid gave me referrals same day. Worth it."
+    },
+    {
+      "sender": 40,
+      "message": "Thanks, I\u2019ll go prepaid then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Payment Method Selection (case 123)"
+    },
+    {
+      "sender": 9,
+      "message": "Which method do you guys prefer for getting paid?"
+    },
+    {
+      "sender": 1,
+      "message": "Depends where you live. Crypto is fastest, but many use local banks or international wallets like Skrill."
+    },
+    {
+      "sender": 6,
+      "message": "I use Payoneer\u2014it shows up as an option for me."
+    },
+    {
+      "sender": 9,
+      "message": "Alright, I\u2019ll check what\u2019s listed for my region."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Crypto Payment Experience (case 124)"
+    },
+    {
+      "sender": 38,
+      "message": "How long does a TRC20 USDT payment take?"
+    },
+    {
+      "sender": 1,
+      "message": "Usually under an hour if your wallet address is correct. It\u2019s the fastest method we offer."
+    },
+    {
+      "sender": 21,
+      "message": "Got mine in 32 minutes this morning."
+    },
+    {
+      "sender": 38,
+      "message": "That\u2019s super fast, love that."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Accessing Customer Support (case 125)"
+    },
+    {
+      "sender": 7,
+      "message": "Is there a support team or just the group here?"
+    },
+    {
+      "sender": 1,
+      "message": "There\u2019s a floating Help Chat in your dashboard. You can message support anytime from there."
+    },
+    {
+      "sender": 30,
+      "message": "They helped me solve a delay last week. Pretty responsive."
+    },
+    {
+      "sender": 7,
+      "message": "Okay, I\u2019ll try that."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Progress Tracking (case 126)"
+    },
+    {
+      "sender": 13,
+      "message": "How do I know when my referrals finish their watch tasks?"
+    },
+    {
+      "sender": 1,
+      "message": "You\u2019ll see it in the dashboard progress bar. It updates periodically as their minutes add up."
+    },
+    {
+      "sender": 42,
+      "message": "Mine took a day to show fully. Be patient."
+    },
+    {
+      "sender": 13,
+      "message": "Cool, thanks for explaining!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Earnings Per Minute (case 127)"
+    },
+    {
+      "sender": 12,
+      "message": "So we earn per minute right? Not per second?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, it\u2019s $1 per minute. The balance display updates every second, though."
+    },
+    {
+      "sender": 36,
+      "message": "It adds up pretty fast if you leave it running."
+    },
+    {
+      "sender": 12,
+      "message": "Nice, will keep it playing during work."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Delayed Withdrawals (case 128)"
+    },
+    {
+      "sender": 4,
+      "message": "It\u2019s been 48 hours and I still haven\u2019t received anything."
+    },
+    {
+      "sender": 1,
+      "message": "Please confirm your payment details are correct. If yes, contact support using the floating chat."
+    },
+    {
+      "sender": 27,
+      "message": "They helped me within an hour after I messaged them."
+    },
+    {
+      "sender": 4,
+      "message": "I\u2019ll do that now, thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Smart IP-Based Method Display (case 129)"
+    },
+    {
+      "sender": 18,
+      "message": "Does the platform really show different payment options per country?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, we detect your IP and only show payment methods that work in your location."
+    },
+    {
+      "sender": 35,
+      "message": "I saw GCash on mine. My friend in the UK gets PayPal and Wise."
+    },
+    {
+      "sender": 18,
+      "message": "Ah makes sense. That\u2019s smart."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Account Verification Options (case 130)"
+    },
+    {
+      "sender": 33,
+      "message": "Does everyone need to upload ID for verification?"
+    },
+    {
+      "sender": 1,
+      "message": "Not always. It depends on your country and verification method. Some users are verified automatically."
+    },
+    {
+      "sender": 20,
+      "message": "I just had to take a live selfie, nothing else."
+    },
+    {
+      "sender": 33,
+      "message": "Okay cool, I\u2019ll wait and see what it asks me."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Referral Completion (case 131)"
+    },
+    {
+      "sender": 15,
+      "message": "Do my invites need to watch full videos or just open them?"
+    },
+    {
+      "sender": 1,
+      "message": "They must actually watch and complete a total of 2000 minutes as a group. Skipping doesn\u2019t count."
+    },
+    {
+      "sender": 28,
+      "message": "Mine didn\u2019t move until my friends actually started watching."
+    },
+    {
+      "sender": 15,
+      "message": "Got it, I\u2019ll remind them."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Prepaid vs Borrowed Marketers (case 132)"
+    },
+    {
+      "sender": 40,
+      "message": "I\u2019m thinking of using marketers\u2014should I prepay or borrow?"
+    },
+    {
+      "sender": 1,
+      "message": "Prepaying is quicker. Borrowing works too, but your payout will pause until the marketer is paid back."
+    },
+    {
+      "sender": 17,
+      "message": "Prepaid gave me referrals same day. Worth it."
+    },
+    {
+      "sender": 40,
+      "message": "Thanks, I\u2019ll go prepaid then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Payment Method Selection (case 133)"
+    },
+    {
+      "sender": 9,
+      "message": "Which method do you guys prefer for getting paid?"
+    },
+    {
+      "sender": 1,
+      "message": "Depends where you live. Crypto is fastest, but many use local banks or international wallets like Skrill."
+    },
+    {
+      "sender": 6,
+      "message": "I use Payoneer\u2014it shows up as an option for me."
+    },
+    {
+      "sender": 9,
+      "message": "Alright, I\u2019ll check what\u2019s listed for my region."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Crypto Payment Experience (case 134)"
+    },
+    {
+      "sender": 38,
+      "message": "How long does a TRC20 USDT payment take?"
+    },
+    {
+      "sender": 1,
+      "message": "Usually under an hour if your wallet address is correct. It\u2019s the fastest method we offer."
+    },
+    {
+      "sender": 21,
+      "message": "Got mine in 32 minutes this morning."
+    },
+    {
+      "sender": 38,
+      "message": "That\u2019s super fast, love that."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Accessing Customer Support (case 135)"
+    },
+    {
+      "sender": 7,
+      "message": "Is there a support team or just the group here?"
+    },
+    {
+      "sender": 1,
+      "message": "There\u2019s a floating Help Chat in your dashboard. You can message support anytime from there."
+    },
+    {
+      "sender": 30,
+      "message": "They helped me solve a delay last week. Pretty responsive."
+    },
+    {
+      "sender": 7,
+      "message": "Okay, I\u2019ll try that."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Progress Tracking (case 136)"
+    },
+    {
+      "sender": 13,
+      "message": "How do I know when my referrals finish their watch tasks?"
+    },
+    {
+      "sender": 1,
+      "message": "You\u2019ll see it in the dashboard progress bar. It updates periodically as their minutes add up."
+    },
+    {
+      "sender": 42,
+      "message": "Mine took a day to show fully. Be patient."
+    },
+    {
+      "sender": 13,
+      "message": "Cool, thanks for explaining!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Earnings Per Minute (case 137)"
+    },
+    {
+      "sender": 12,
+      "message": "So we earn per minute right? Not per second?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, it\u2019s $1 per minute. The balance display updates every second, though."
+    },
+    {
+      "sender": 36,
+      "message": "It adds up pretty fast if you leave it running."
+    },
+    {
+      "sender": 12,
+      "message": "Nice, will keep it playing during work."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Delayed Withdrawals (case 138)"
+    },
+    {
+      "sender": 4,
+      "message": "It\u2019s been 48 hours and I still haven\u2019t received anything."
+    },
+    {
+      "sender": 1,
+      "message": "Please confirm your payment details are correct. If yes, contact support using the floating chat."
+    },
+    {
+      "sender": 27,
+      "message": "They helped me within an hour after I messaged them."
+    },
+    {
+      "sender": 4,
+      "message": "I\u2019ll do that now, thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Smart IP-Based Method Display (case 139)"
+    },
+    {
+      "sender": 18,
+      "message": "Does the platform really show different payment options per country?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, we detect your IP and only show payment methods that work in your location."
+    },
+    {
+      "sender": 35,
+      "message": "I saw GCash on mine. My friend in the UK gets PayPal and Wise."
+    },
+    {
+      "sender": 18,
+      "message": "Ah makes sense. That\u2019s smart."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Account Verification Options (case 140)"
+    },
+    {
+      "sender": 33,
+      "message": "Does everyone need to upload ID for verification?"
+    },
+    {
+      "sender": 1,
+      "message": "Not always. It depends on your country and verification method. Some users are verified automatically."
+    },
+    {
+      "sender": 20,
+      "message": "I just had to take a live selfie, nothing else."
+    },
+    {
+      "sender": 33,
+      "message": "Okay cool, I\u2019ll wait and see what it asks me."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Referral Completion (case 141)"
+    },
+    {
+      "sender": 15,
+      "message": "Do my invites need to watch full videos or just open them?"
+    },
+    {
+      "sender": 1,
+      "message": "They must actually watch and complete a total of 2000 minutes as a group. Skipping doesn\u2019t count."
+    },
+    {
+      "sender": 28,
+      "message": "Mine didn\u2019t move until my friends actually started watching."
+    },
+    {
+      "sender": 15,
+      "message": "Got it, I\u2019ll remind them."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Prepaid vs Borrowed Marketers (case 142)"
+    },
+    {
+      "sender": 40,
+      "message": "I\u2019m thinking of using marketers\u2014should I prepay or borrow?"
+    },
+    {
+      "sender": 1,
+      "message": "Prepaying is quicker. Borrowing works too, but your payout will pause until the marketer is paid back."
+    },
+    {
+      "sender": 17,
+      "message": "Prepaid gave me referrals same day. Worth it."
+    },
+    {
+      "sender": 40,
+      "message": "Thanks, I\u2019ll go prepaid then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Payment Method Selection (case 143)"
+    },
+    {
+      "sender": 9,
+      "message": "Which method do you guys prefer for getting paid?"
+    },
+    {
+      "sender": 1,
+      "message": "Depends where you live. Crypto is fastest, but many use local banks or international wallets like Skrill."
+    },
+    {
+      "sender": 6,
+      "message": "I use Payoneer\u2014it shows up as an option for me."
+    },
+    {
+      "sender": 9,
+      "message": "Alright, I\u2019ll check what\u2019s listed for my region."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Crypto Payment Experience (case 144)"
+    },
+    {
+      "sender": 38,
+      "message": "How long does a TRC20 USDT payment take?"
+    },
+    {
+      "sender": 1,
+      "message": "Usually under an hour if your wallet address is correct. It\u2019s the fastest method we offer."
+    },
+    {
+      "sender": 21,
+      "message": "Got mine in 32 minutes this morning."
+    },
+    {
+      "sender": 38,
+      "message": "That\u2019s super fast, love that."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Accessing Customer Support (case 145)"
+    },
+    {
+      "sender": 7,
+      "message": "Is there a support team or just the group here?"
+    },
+    {
+      "sender": 1,
+      "message": "There\u2019s a floating Help Chat in your dashboard. You can message support anytime from there."
+    },
+    {
+      "sender": 30,
+      "message": "They helped me solve a delay last week. Pretty responsive."
+    },
+    {
+      "sender": 7,
+      "message": "Okay, I\u2019ll try that."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Progress Tracking (case 146)"
+    },
+    {
+      "sender": 13,
+      "message": "How do I know when my referrals finish their watch tasks?"
+    },
+    {
+      "sender": 1,
+      "message": "You\u2019ll see it in the dashboard progress bar. It updates periodically as their minutes add up."
+    },
+    {
+      "sender": 42,
+      "message": "Mine took a day to show fully. Be patient."
+    },
+    {
+      "sender": 13,
+      "message": "Cool, thanks for explaining!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Earnings Per Minute (case 147)"
+    },
+    {
+      "sender": 12,
+      "message": "So we earn per minute right? Not per second?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, it\u2019s $1 per minute. The balance display updates every second, though."
+    },
+    {
+      "sender": 36,
+      "message": "It adds up pretty fast if you leave it running."
+    },
+    {
+      "sender": 12,
+      "message": "Nice, will keep it playing during work."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Delayed Withdrawals (case 148)"
+    },
+    {
+      "sender": 4,
+      "message": "It\u2019s been 48 hours and I still haven\u2019t received anything."
+    },
+    {
+      "sender": 1,
+      "message": "Please confirm your payment details are correct. If yes, contact support using the floating chat."
+    },
+    {
+      "sender": 27,
+      "message": "They helped me within an hour after I messaged them."
+    },
+    {
+      "sender": 4,
+      "message": "I\u2019ll do that now, thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Smart IP-Based Method Display (case 149)"
+    },
+    {
+      "sender": 18,
+      "message": "Does the platform really show different payment options per country?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, we detect your IP and only show payment methods that work in your location."
+    },
+    {
+      "sender": 35,
+      "message": "I saw GCash on mine. My friend in the UK gets PayPal and Wise."
+    },
+    {
+      "sender": 18,
+      "message": "Ah makes sense. That\u2019s smart."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Account Verification Options (case 150)"
+    },
+    {
+      "sender": 33,
+      "message": "Does everyone need to upload ID for verification?"
+    },
+    {
+      "sender": 1,
+      "message": "Not always. It depends on your country and verification method. Some users are verified automatically."
+    },
+    {
+      "sender": 20,
+      "message": "I just had to take a live selfie, nothing else."
+    },
+    {
+      "sender": 33,
+      "message": "Okay cool, I\u2019ll wait and see what it asks me."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Referral Completion (case 151)"
+    },
+    {
+      "sender": 15,
+      "message": "Do my invites need to watch full videos or just open them?"
+    },
+    {
+      "sender": 1,
+      "message": "They must actually watch and complete a total of 2000 minutes as a group. Skipping doesn\u2019t count."
+    },
+    {
+      "sender": 28,
+      "message": "Mine didn\u2019t move until my friends actually started watching."
+    },
+    {
+      "sender": 15,
+      "message": "Got it, I\u2019ll remind them."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Prepaid vs Borrowed Marketers (case 152)"
+    },
+    {
+      "sender": 40,
+      "message": "I\u2019m thinking of using marketers\u2014should I prepay or borrow?"
+    },
+    {
+      "sender": 1,
+      "message": "Prepaying is quicker. Borrowing works too, but your payout will pause until the marketer is paid back."
+    },
+    {
+      "sender": 17,
+      "message": "Prepaid gave me referrals same day. Worth it."
+    },
+    {
+      "sender": 40,
+      "message": "Thanks, I\u2019ll go prepaid then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Payment Method Selection (case 153)"
+    },
+    {
+      "sender": 9,
+      "message": "Which method do you guys prefer for getting paid?"
+    },
+    {
+      "sender": 1,
+      "message": "Depends where you live. Crypto is fastest, but many use local banks or international wallets like Skrill."
+    },
+    {
+      "sender": 6,
+      "message": "I use Payoneer\u2014it shows up as an option for me."
+    },
+    {
+      "sender": 9,
+      "message": "Alright, I\u2019ll check what\u2019s listed for my region."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Crypto Payment Experience (case 154)"
+    },
+    {
+      "sender": 38,
+      "message": "How long does a TRC20 USDT payment take?"
+    },
+    {
+      "sender": 1,
+      "message": "Usually under an hour if your wallet address is correct. It\u2019s the fastest method we offer."
+    },
+    {
+      "sender": 21,
+      "message": "Got mine in 32 minutes this morning."
+    },
+    {
+      "sender": 38,
+      "message": "That\u2019s super fast, love that."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Accessing Customer Support (case 155)"
+    },
+    {
+      "sender": 7,
+      "message": "Is there a support team or just the group here?"
+    },
+    {
+      "sender": 1,
+      "message": "There\u2019s a floating Help Chat in your dashboard. You can message support anytime from there."
+    },
+    {
+      "sender": 30,
+      "message": "They helped me solve a delay last week. Pretty responsive."
+    },
+    {
+      "sender": 7,
+      "message": "Okay, I\u2019ll try that."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Progress Tracking (case 156)"
+    },
+    {
+      "sender": 13,
+      "message": "How do I know when my referrals finish their watch tasks?"
+    },
+    {
+      "sender": 1,
+      "message": "You\u2019ll see it in the dashboard progress bar. It updates periodically as their minutes add up."
+    },
+    {
+      "sender": 42,
+      "message": "Mine took a day to show fully. Be patient."
+    },
+    {
+      "sender": 13,
+      "message": "Cool, thanks for explaining!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Earnings Per Minute (case 157)"
+    },
+    {
+      "sender": 12,
+      "message": "So we earn per minute right? Not per second?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, it\u2019s $1 per minute. The balance display updates every second, though."
+    },
+    {
+      "sender": 36,
+      "message": "It adds up pretty fast if you leave it running."
+    },
+    {
+      "sender": 12,
+      "message": "Nice, will keep it playing during work."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Delayed Withdrawals (case 158)"
+    },
+    {
+      "sender": 4,
+      "message": "It\u2019s been 48 hours and I still haven\u2019t received anything."
+    },
+    {
+      "sender": 1,
+      "message": "Please confirm your payment details are correct. If yes, contact support using the floating chat."
+    },
+    {
+      "sender": 27,
+      "message": "They helped me within an hour after I messaged them."
+    },
+    {
+      "sender": 4,
+      "message": "I\u2019ll do that now, thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Smart IP-Based Method Display (case 159)"
+    },
+    {
+      "sender": 18,
+      "message": "Does the platform really show different payment options per country?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, we detect your IP and only show payment methods that work in your location."
+    },
+    {
+      "sender": 35,
+      "message": "I saw GCash on mine. My friend in the UK gets PayPal and Wise."
+    },
+    {
+      "sender": 18,
+      "message": "Ah makes sense. That\u2019s smart."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Account Verification Options (case 160)"
+    },
+    {
+      "sender": 33,
+      "message": "Does everyone need to upload ID for verification?"
+    },
+    {
+      "sender": 1,
+      "message": "Not always. It depends on your country and verification method. Some users are verified automatically."
+    },
+    {
+      "sender": 20,
+      "message": "I just had to take a live selfie, nothing else."
+    },
+    {
+      "sender": 33,
+      "message": "Okay cool, I\u2019ll wait and see what it asks me."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Referral Completion (case 161)"
+    },
+    {
+      "sender": 15,
+      "message": "Do my invites need to watch full videos or just open them?"
+    },
+    {
+      "sender": 1,
+      "message": "They must actually watch and complete a total of 2000 minutes as a group. Skipping doesn\u2019t count."
+    },
+    {
+      "sender": 28,
+      "message": "Mine didn\u2019t move until my friends actually started watching."
+    },
+    {
+      "sender": 15,
+      "message": "Got it, I\u2019ll remind them."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Prepaid vs Borrowed Marketers (case 162)"
+    },
+    {
+      "sender": 40,
+      "message": "I\u2019m thinking of using marketers\u2014should I prepay or borrow?"
+    },
+    {
+      "sender": 1,
+      "message": "Prepaying is quicker. Borrowing works too, but your payout will pause until the marketer is paid back."
+    },
+    {
+      "sender": 17,
+      "message": "Prepaid gave me referrals same day. Worth it."
+    },
+    {
+      "sender": 40,
+      "message": "Thanks, I\u2019ll go prepaid then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Payment Method Selection (case 163)"
+    },
+    {
+      "sender": 9,
+      "message": "Which method do you guys prefer for getting paid?"
+    },
+    {
+      "sender": 1,
+      "message": "Depends where you live. Crypto is fastest, but many use local banks or international wallets like Skrill."
+    },
+    {
+      "sender": 6,
+      "message": "I use Payoneer\u2014it shows up as an option for me."
+    },
+    {
+      "sender": 9,
+      "message": "Alright, I\u2019ll check what\u2019s listed for my region."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Crypto Payment Experience (case 164)"
+    },
+    {
+      "sender": 38,
+      "message": "How long does a TRC20 USDT payment take?"
+    },
+    {
+      "sender": 1,
+      "message": "Usually under an hour if your wallet address is correct. It\u2019s the fastest method we offer."
+    },
+    {
+      "sender": 21,
+      "message": "Got mine in 32 minutes this morning."
+    },
+    {
+      "sender": 38,
+      "message": "That\u2019s super fast, love that."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Accessing Customer Support (case 165)"
+    },
+    {
+      "sender": 7,
+      "message": "Is there a support team or just the group here?"
+    },
+    {
+      "sender": 1,
+      "message": "There\u2019s a floating Help Chat in your dashboard. You can message support anytime from there."
+    },
+    {
+      "sender": 30,
+      "message": "They helped me solve a delay last week. Pretty responsive."
+    },
+    {
+      "sender": 7,
+      "message": "Okay, I\u2019ll try that."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Progress Tracking (case 166)"
+    },
+    {
+      "sender": 13,
+      "message": "How do I know when my referrals finish their watch tasks?"
+    },
+    {
+      "sender": 1,
+      "message": "You\u2019ll see it in the dashboard progress bar. It updates periodically as their minutes add up."
+    },
+    {
+      "sender": 42,
+      "message": "Mine took a day to show fully. Be patient."
+    },
+    {
+      "sender": 13,
+      "message": "Cool, thanks for explaining!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Earnings Per Minute (case 167)"
+    },
+    {
+      "sender": 12,
+      "message": "So we earn per minute right? Not per second?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, it\u2019s $1 per minute. The balance display updates every second, though."
+    },
+    {
+      "sender": 36,
+      "message": "It adds up pretty fast if you leave it running."
+    },
+    {
+      "sender": 12,
+      "message": "Nice, will keep it playing during work."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Delayed Withdrawals (case 168)"
+    },
+    {
+      "sender": 4,
+      "message": "It\u2019s been 48 hours and I still haven\u2019t received anything."
+    },
+    {
+      "sender": 1,
+      "message": "Please confirm your payment details are correct. If yes, contact support using the floating chat."
+    },
+    {
+      "sender": 27,
+      "message": "They helped me within an hour after I messaged them."
+    },
+    {
+      "sender": 4,
+      "message": "I\u2019ll do that now, thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Smart IP-Based Method Display (case 169)"
+    },
+    {
+      "sender": 18,
+      "message": "Does the platform really show different payment options per country?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, we detect your IP and only show payment methods that work in your location."
+    },
+    {
+      "sender": 35,
+      "message": "I saw GCash on mine. My friend in the UK gets PayPal and Wise."
+    },
+    {
+      "sender": 18,
+      "message": "Ah makes sense. That\u2019s smart."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Account Verification Options (case 170)"
+    },
+    {
+      "sender": 33,
+      "message": "Does everyone need to upload ID for verification?"
+    },
+    {
+      "sender": 1,
+      "message": "Not always. It depends on your country and verification method. Some users are verified automatically."
+    },
+    {
+      "sender": 20,
+      "message": "I just had to take a live selfie, nothing else."
+    },
+    {
+      "sender": 33,
+      "message": "Okay cool, I\u2019ll wait and see what it asks me."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Referral Completion (case 171)"
+    },
+    {
+      "sender": 15,
+      "message": "Do my invites need to watch full videos or just open them?"
+    },
+    {
+      "sender": 1,
+      "message": "They must actually watch and complete a total of 2000 minutes as a group. Skipping doesn\u2019t count."
+    },
+    {
+      "sender": 28,
+      "message": "Mine didn\u2019t move until my friends actually started watching."
+    },
+    {
+      "sender": 15,
+      "message": "Got it, I\u2019ll remind them."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Prepaid vs Borrowed Marketers (case 172)"
+    },
+    {
+      "sender": 40,
+      "message": "I\u2019m thinking of using marketers\u2014should I prepay or borrow?"
+    },
+    {
+      "sender": 1,
+      "message": "Prepaying is quicker. Borrowing works too, but your payout will pause until the marketer is paid back."
+    },
+    {
+      "sender": 17,
+      "message": "Prepaid gave me referrals same day. Worth it."
+    },
+    {
+      "sender": 40,
+      "message": "Thanks, I\u2019ll go prepaid then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Payment Method Selection (case 173)"
+    },
+    {
+      "sender": 9,
+      "message": "Which method do you guys prefer for getting paid?"
+    },
+    {
+      "sender": 1,
+      "message": "Depends where you live. Crypto is fastest, but many use local banks or international wallets like Skrill."
+    },
+    {
+      "sender": 6,
+      "message": "I use Payoneer\u2014it shows up as an option for me."
+    },
+    {
+      "sender": 9,
+      "message": "Alright, I\u2019ll check what\u2019s listed for my region."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Crypto Payment Experience (case 174)"
+    },
+    {
+      "sender": 38,
+      "message": "How long does a TRC20 USDT payment take?"
+    },
+    {
+      "sender": 1,
+      "message": "Usually under an hour if your wallet address is correct. It\u2019s the fastest method we offer."
+    },
+    {
+      "sender": 21,
+      "message": "Got mine in 32 minutes this morning."
+    },
+    {
+      "sender": 38,
+      "message": "That\u2019s super fast, love that."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Accessing Customer Support (case 175)"
+    },
+    {
+      "sender": 7,
+      "message": "Is there a support team or just the group here?"
+    },
+    {
+      "sender": 1,
+      "message": "There\u2019s a floating Help Chat in your dashboard. You can message support anytime from there."
+    },
+    {
+      "sender": 30,
+      "message": "They helped me solve a delay last week. Pretty responsive."
+    },
+    {
+      "sender": 7,
+      "message": "Okay, I\u2019ll try that."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Progress Tracking (case 176)"
+    },
+    {
+      "sender": 13,
+      "message": "How do I know when my referrals finish their watch tasks?"
+    },
+    {
+      "sender": 1,
+      "message": "You\u2019ll see it in the dashboard progress bar. It updates periodically as their minutes add up."
+    },
+    {
+      "sender": 42,
+      "message": "Mine took a day to show fully. Be patient."
+    },
+    {
+      "sender": 13,
+      "message": "Cool, thanks for explaining!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Earnings Per Minute (case 177)"
+    },
+    {
+      "sender": 12,
+      "message": "So we earn per minute right? Not per second?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, it\u2019s $1 per minute. The balance display updates every second, though."
+    },
+    {
+      "sender": 36,
+      "message": "It adds up pretty fast if you leave it running."
+    },
+    {
+      "sender": 12,
+      "message": "Nice, will keep it playing during work."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Delayed Withdrawals (case 178)"
+    },
+    {
+      "sender": 4,
+      "message": "It\u2019s been 48 hours and I still haven\u2019t received anything."
+    },
+    {
+      "sender": 1,
+      "message": "Please confirm your payment details are correct. If yes, contact support using the floating chat."
+    },
+    {
+      "sender": 27,
+      "message": "They helped me within an hour after I messaged them."
+    },
+    {
+      "sender": 4,
+      "message": "I\u2019ll do that now, thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Smart IP-Based Method Display (case 179)"
+    },
+    {
+      "sender": 18,
+      "message": "Does the platform really show different payment options per country?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, we detect your IP and only show payment methods that work in your location."
+    },
+    {
+      "sender": 35,
+      "message": "I saw GCash on mine. My friend in the UK gets PayPal and Wise."
+    },
+    {
+      "sender": 18,
+      "message": "Ah makes sense. That\u2019s smart."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Account Verification Options (case 180)"
+    },
+    {
+      "sender": 33,
+      "message": "Does everyone need to upload ID for verification?"
+    },
+    {
+      "sender": 1,
+      "message": "Not always. It depends on your country and verification method. Some users are verified automatically."
+    },
+    {
+      "sender": 20,
+      "message": "I just had to take a live selfie, nothing else."
+    },
+    {
+      "sender": 33,
+      "message": "Okay cool, I\u2019ll wait and see what it asks me."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Referral Completion (case 181)"
+    },
+    {
+      "sender": 15,
+      "message": "Do my invites need to watch full videos or just open them?"
+    },
+    {
+      "sender": 1,
+      "message": "They must actually watch and complete a total of 2000 minutes as a group. Skipping doesn\u2019t count."
+    },
+    {
+      "sender": 28,
+      "message": "Mine didn\u2019t move until my friends actually started watching."
+    },
+    {
+      "sender": 15,
+      "message": "Got it, I\u2019ll remind them."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Prepaid vs Borrowed Marketers (case 182)"
+    },
+    {
+      "sender": 40,
+      "message": "I\u2019m thinking of using marketers\u2014should I prepay or borrow?"
+    },
+    {
+      "sender": 1,
+      "message": "Prepaying is quicker. Borrowing works too, but your payout will pause until the marketer is paid back."
+    },
+    {
+      "sender": 17,
+      "message": "Prepaid gave me referrals same day. Worth it."
+    },
+    {
+      "sender": 40,
+      "message": "Thanks, I\u2019ll go prepaid then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Payment Method Selection (case 183)"
+    },
+    {
+      "sender": 9,
+      "message": "Which method do you guys prefer for getting paid?"
+    },
+    {
+      "sender": 1,
+      "message": "Depends where you live. Crypto is fastest, but many use local banks or international wallets like Skrill."
+    },
+    {
+      "sender": 6,
+      "message": "I use Payoneer\u2014it shows up as an option for me."
+    },
+    {
+      "sender": 9,
+      "message": "Alright, I\u2019ll check what\u2019s listed for my region."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Crypto Payment Experience (case 184)"
+    },
+    {
+      "sender": 38,
+      "message": "How long does a TRC20 USDT payment take?"
+    },
+    {
+      "sender": 1,
+      "message": "Usually under an hour if your wallet address is correct. It\u2019s the fastest method we offer."
+    },
+    {
+      "sender": 21,
+      "message": "Got mine in 32 minutes this morning."
+    },
+    {
+      "sender": 38,
+      "message": "That\u2019s super fast, love that."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Accessing Customer Support (case 185)"
+    },
+    {
+      "sender": 7,
+      "message": "Is there a support team or just the group here?"
+    },
+    {
+      "sender": 1,
+      "message": "There\u2019s a floating Help Chat in your dashboard. You can message support anytime from there."
+    },
+    {
+      "sender": 30,
+      "message": "They helped me solve a delay last week. Pretty responsive."
+    },
+    {
+      "sender": 7,
+      "message": "Okay, I\u2019ll try that."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Progress Tracking (case 186)"
+    },
+    {
+      "sender": 13,
+      "message": "How do I know when my referrals finish their watch tasks?"
+    },
+    {
+      "sender": 1,
+      "message": "You\u2019ll see it in the dashboard progress bar. It updates periodically as their minutes add up."
+    },
+    {
+      "sender": 42,
+      "message": "Mine took a day to show fully. Be patient."
+    },
+    {
+      "sender": 13,
+      "message": "Cool, thanks for explaining!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Earnings Per Minute (case 187)"
+    },
+    {
+      "sender": 12,
+      "message": "So we earn per minute right? Not per second?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, it\u2019s $1 per minute. The balance display updates every second, though."
+    },
+    {
+      "sender": 36,
+      "message": "It adds up pretty fast if you leave it running."
+    },
+    {
+      "sender": 12,
+      "message": "Nice, will keep it playing during work."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Delayed Withdrawals (case 188)"
+    },
+    {
+      "sender": 4,
+      "message": "It\u2019s been 48 hours and I still haven\u2019t received anything."
+    },
+    {
+      "sender": 1,
+      "message": "Please confirm your payment details are correct. If yes, contact support using the floating chat."
+    },
+    {
+      "sender": 27,
+      "message": "They helped me within an hour after I messaged them."
+    },
+    {
+      "sender": 4,
+      "message": "I\u2019ll do that now, thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Smart IP-Based Method Display (case 189)"
+    },
+    {
+      "sender": 18,
+      "message": "Does the platform really show different payment options per country?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, we detect your IP and only show payment methods that work in your location."
+    },
+    {
+      "sender": 35,
+      "message": "I saw GCash on mine. My friend in the UK gets PayPal and Wise."
+    },
+    {
+      "sender": 18,
+      "message": "Ah makes sense. That\u2019s smart."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Account Verification Options (case 190)"
+    },
+    {
+      "sender": 33,
+      "message": "Does everyone need to upload ID for verification?"
+    },
+    {
+      "sender": 1,
+      "message": "Not always. It depends on your country and verification method. Some users are verified automatically."
+    },
+    {
+      "sender": 20,
+      "message": "I just had to take a live selfie, nothing else."
+    },
+    {
+      "sender": 33,
+      "message": "Okay cool, I\u2019ll wait and see what it asks me."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Referral Completion (case 191)"
+    },
+    {
+      "sender": 15,
+      "message": "Do my invites need to watch full videos or just open them?"
+    },
+    {
+      "sender": 1,
+      "message": "They must actually watch and complete a total of 2000 minutes as a group. Skipping doesn\u2019t count."
+    },
+    {
+      "sender": 28,
+      "message": "Mine didn\u2019t move until my friends actually started watching."
+    },
+    {
+      "sender": 15,
+      "message": "Got it, I\u2019ll remind them."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Prepaid vs Borrowed Marketers (case 192)"
+    },
+    {
+      "sender": 40,
+      "message": "I\u2019m thinking of using marketers\u2014should I prepay or borrow?"
+    },
+    {
+      "sender": 1,
+      "message": "Prepaying is quicker. Borrowing works too, but your payout will pause until the marketer is paid back."
+    },
+    {
+      "sender": 17,
+      "message": "Prepaid gave me referrals same day. Worth it."
+    },
+    {
+      "sender": 40,
+      "message": "Thanks, I\u2019ll go prepaid then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Payment Method Selection (case 193)"
+    },
+    {
+      "sender": 9,
+      "message": "Which method do you guys prefer for getting paid?"
+    },
+    {
+      "sender": 1,
+      "message": "Depends where you live. Crypto is fastest, but many use local banks or international wallets like Skrill."
+    },
+    {
+      "sender": 6,
+      "message": "I use Payoneer\u2014it shows up as an option for me."
+    },
+    {
+      "sender": 9,
+      "message": "Alright, I\u2019ll check what\u2019s listed for my region."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Crypto Payment Experience (case 194)"
+    },
+    {
+      "sender": 38,
+      "message": "How long does a TRC20 USDT payment take?"
+    },
+    {
+      "sender": 1,
+      "message": "Usually under an hour if your wallet address is correct. It\u2019s the fastest method we offer."
+    },
+    {
+      "sender": 21,
+      "message": "Got mine in 32 minutes this morning."
+    },
+    {
+      "sender": 38,
+      "message": "That\u2019s super fast, love that."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Accessing Customer Support (case 195)"
+    },
+    {
+      "sender": 7,
+      "message": "Is there a support team or just the group here?"
+    },
+    {
+      "sender": 1,
+      "message": "There\u2019s a floating Help Chat in your dashboard. You can message support anytime from there."
+    },
+    {
+      "sender": 30,
+      "message": "They helped me solve a delay last week. Pretty responsive."
+    },
+    {
+      "sender": 7,
+      "message": "Okay, I\u2019ll try that."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Progress Tracking (case 196)"
+    },
+    {
+      "sender": 13,
+      "message": "How do I know when my referrals finish their watch tasks?"
+    },
+    {
+      "sender": 1,
+      "message": "You\u2019ll see it in the dashboard progress bar. It updates periodically as their minutes add up."
+    },
+    {
+      "sender": 42,
+      "message": "Mine took a day to show fully. Be patient."
+    },
+    {
+      "sender": 13,
+      "message": "Cool, thanks for explaining!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Earnings Per Minute (case 197)"
+    },
+    {
+      "sender": 12,
+      "message": "So we earn per minute right? Not per second?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, it\u2019s $1 per minute. The balance display updates every second, though."
+    },
+    {
+      "sender": 36,
+      "message": "It adds up pretty fast if you leave it running."
+    },
+    {
+      "sender": 12,
+      "message": "Nice, will keep it playing during work."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Delayed Withdrawals (case 198)"
+    },
+    {
+      "sender": 4,
+      "message": "It\u2019s been 48 hours and I still haven\u2019t received anything."
+    },
+    {
+      "sender": 1,
+      "message": "Please confirm your payment details are correct. If yes, contact support using the floating chat."
+    },
+    {
+      "sender": 27,
+      "message": "They helped me within an hour after I messaged them."
+    },
+    {
+      "sender": 4,
+      "message": "I\u2019ll do that now, thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Smart IP-Based Method Display (case 199)"
+    },
+    {
+      "sender": 18,
+      "message": "Does the platform really show different payment options per country?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, we detect your IP and only show payment methods that work in your location."
+    },
+    {
+      "sender": 35,
+      "message": "I saw GCash on mine. My friend in the UK gets PayPal and Wise."
+    },
+    {
+      "sender": 18,
+      "message": "Ah makes sense. That\u2019s smart."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Account Verification Options (case 200)"
+    },
+    {
+      "sender": 33,
+      "message": "Does everyone need to upload ID for verification?"
+    },
+    {
+      "sender": 1,
+      "message": "Not always. It depends on your country and verification method. Some users are verified automatically."
+    },
+    {
+      "sender": 20,
+      "message": "I just had to take a live selfie, nothing else."
+    },
+    {
+      "sender": 33,
+      "message": "Okay cool, I\u2019ll wait and see what it asks me."
+    }
+  ]
+]

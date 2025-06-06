@@ -1,0 +1,2102 @@
+[
+  [
+    {
+      "subtitle": "// Topic: Payment Methods by Country (case 1)"
+    },
+    {
+      "sender": 14,
+      "message": "What payment options do we have here in Kenya?"
+    },
+    {
+      "sender": 1,
+      "message": "The system checks your location and shows options like M-Pesa, bank transfer, and crypto for Kenyan users."
+    },
+    {
+      "sender": 23,
+      "message": "Nice. I saw M-Pesa listed when I opened the withdrawal tab."
+    },
+    {
+      "sender": 14,
+      "message": "Awesome, that\u2019s what I\u2019ll use then!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: PayPal and International Options (case 2)"
+    },
+    {
+      "sender": 31,
+      "message": "Is PayPal available for everyone?"
+    },
+    {
+      "sender": 1,
+      "message": "PayPal is listed under international methods. If it appears for you, it\u2019s supported in your region."
+    },
+    {
+      "sender": 26,
+      "message": "I also have Skrill and Neteller on mine."
+    },
+    {
+      "sender": 31,
+      "message": "Cool. I\u2019ll try PayPal then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Missing Local Payment Options (case 3)"
+    },
+    {
+      "sender": 7,
+      "message": "Why don\u2019t I see my local payment service on the list?"
+    },
+    {
+      "sender": 1,
+      "message": "The system filters options based on your IP. If something\u2019s missing, check your VPN or contact support."
+    },
+    {
+      "sender": 18,
+      "message": "Mine didn\u2019t show anything until I turned off VPN."
+    },
+    {
+      "sender": 7,
+      "message": "Ah, that explains it!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Crypto vs Bank Transfers (case 4)"
+    },
+    {
+      "sender": 40,
+      "message": "Crypto or bank\u2014which one\u2019s safer?"
+    },
+    {
+      "sender": 1,
+      "message": "Both are safe. Crypto is faster. Banks take longer but are reliable for those who prefer fiat."
+    },
+    {
+      "sender": 33,
+      "message": "I\u2019ve used both. No issues so far."
+    },
+    {
+      "sender": 40,
+      "message": "Appreciate the input!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Credit/Debit Card Withdrawals (case 5)"
+    },
+    {
+      "sender": 17,
+      "message": "Can I use my Visa card for withdrawals?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, credit/debit card options appear under international methods if supported in your region."
+    },
+    {
+      "sender": 42,
+      "message": "I got my last payment straight to Mastercard."
+    },
+    {
+      "sender": 17,
+      "message": "Perfect. I\u2019ll use Visa then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Binance and TRC20 Transfers (case 6)"
+    },
+    {
+      "sender": 12,
+      "message": "Does Binance work for withdrawals here?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, Binance wallets are supported under international crypto options. TRC20 is the fastest route."
+    },
+    {
+      "sender": 36,
+      "message": "I use Binance\u2014always gets delivered in under an hour."
+    },
+    {
+      "sender": 12,
+      "message": "Solid, thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Unsupported Country Errors (case 7)"
+    },
+    {
+      "sender": 6,
+      "message": "I\u2019m getting a message that my country isn\u2019t supported. Why?"
+    },
+    {
+      "sender": 1,
+      "message": "Some regions have restrictions. You can try switching methods or contact support for guidance."
+    },
+    {
+      "sender": 39,
+      "message": "Same here\u2014Skrill wasn\u2019t showing but crypto worked."
+    },
+    {
+      "sender": 6,
+      "message": "Will try crypto too then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Multi-Method Support (case 8)"
+    },
+    {
+      "sender": 21,
+      "message": "Can I set up more than one withdrawal method?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, you can store multiple options. Choose one before submitting the withdrawal."
+    },
+    {
+      "sender": 15,
+      "message": "I have PayPal and USDT saved. Pick depending on fees."
+    },
+    {
+      "sender": 21,
+      "message": "Great flexibility!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Withdrawing While Traveling (case 9)"
+    },
+    {
+      "sender": 24,
+      "message": "I\u2019m abroad. Will that affect my payment options?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, your available methods may change based on your IP. Best to set a primary method before traveling."
+    },
+    {
+      "sender": 30,
+      "message": "I noticed mine updated when I landed overseas."
+    },
+    {
+      "sender": 24,
+      "message": "Good to know. I\u2019ll set it before leaving."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Selecting the Right Payment Option (case 10)"
+    },
+    {
+      "sender": 28,
+      "message": "How do I pick the best payment method for me?"
+    },
+    {
+      "sender": 1,
+      "message": "It depends on speed, availability, and fees. Crypto is fastest, local methods are convenient."
+    },
+    {
+      "sender": 41,
+      "message": "I use bank for big amounts, crypto for quick cash."
+    },
+    {
+      "sender": 28,
+      "message": "That helps. Thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Payment Methods by Country (case 11)"
+    },
+    {
+      "sender": 14,
+      "message": "What payment options do we have here in Kenya?"
+    },
+    {
+      "sender": 1,
+      "message": "The system checks your location and shows options like M-Pesa, bank transfer, and crypto for Kenyan users."
+    },
+    {
+      "sender": 23,
+      "message": "Nice. I saw M-Pesa listed when I opened the withdrawal tab."
+    },
+    {
+      "sender": 14,
+      "message": "Awesome, that\u2019s what I\u2019ll use then!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: PayPal and International Options (case 12)"
+    },
+    {
+      "sender": 31,
+      "message": "Is PayPal available for everyone?"
+    },
+    {
+      "sender": 1,
+      "message": "PayPal is listed under international methods. If it appears for you, it\u2019s supported in your region."
+    },
+    {
+      "sender": 26,
+      "message": "I also have Skrill and Neteller on mine."
+    },
+    {
+      "sender": 31,
+      "message": "Cool. I\u2019ll try PayPal then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Missing Local Payment Options (case 13)"
+    },
+    {
+      "sender": 7,
+      "message": "Why don\u2019t I see my local payment service on the list?"
+    },
+    {
+      "sender": 1,
+      "message": "The system filters options based on your IP. If something\u2019s missing, check your VPN or contact support."
+    },
+    {
+      "sender": 18,
+      "message": "Mine didn\u2019t show anything until I turned off VPN."
+    },
+    {
+      "sender": 7,
+      "message": "Ah, that explains it!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Crypto vs Bank Transfers (case 14)"
+    },
+    {
+      "sender": 40,
+      "message": "Crypto or bank\u2014which one\u2019s safer?"
+    },
+    {
+      "sender": 1,
+      "message": "Both are safe. Crypto is faster. Banks take longer but are reliable for those who prefer fiat."
+    },
+    {
+      "sender": 33,
+      "message": "I\u2019ve used both. No issues so far."
+    },
+    {
+      "sender": 40,
+      "message": "Appreciate the input!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Credit/Debit Card Withdrawals (case 15)"
+    },
+    {
+      "sender": 17,
+      "message": "Can I use my Visa card for withdrawals?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, credit/debit card options appear under international methods if supported in your region."
+    },
+    {
+      "sender": 42,
+      "message": "I got my last payment straight to Mastercard."
+    },
+    {
+      "sender": 17,
+      "message": "Perfect. I\u2019ll use Visa then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Binance and TRC20 Transfers (case 16)"
+    },
+    {
+      "sender": 12,
+      "message": "Does Binance work for withdrawals here?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, Binance wallets are supported under international crypto options. TRC20 is the fastest route."
+    },
+    {
+      "sender": 36,
+      "message": "I use Binance\u2014always gets delivered in under an hour."
+    },
+    {
+      "sender": 12,
+      "message": "Solid, thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Unsupported Country Errors (case 17)"
+    },
+    {
+      "sender": 6,
+      "message": "I\u2019m getting a message that my country isn\u2019t supported. Why?"
+    },
+    {
+      "sender": 1,
+      "message": "Some regions have restrictions. You can try switching methods or contact support for guidance."
+    },
+    {
+      "sender": 39,
+      "message": "Same here\u2014Skrill wasn\u2019t showing but crypto worked."
+    },
+    {
+      "sender": 6,
+      "message": "Will try crypto too then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Multi-Method Support (case 18)"
+    },
+    {
+      "sender": 21,
+      "message": "Can I set up more than one withdrawal method?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, you can store multiple options. Choose one before submitting the withdrawal."
+    },
+    {
+      "sender": 15,
+      "message": "I have PayPal and USDT saved. Pick depending on fees."
+    },
+    {
+      "sender": 21,
+      "message": "Great flexibility!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Withdrawing While Traveling (case 19)"
+    },
+    {
+      "sender": 24,
+      "message": "I\u2019m abroad. Will that affect my payment options?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, your available methods may change based on your IP. Best to set a primary method before traveling."
+    },
+    {
+      "sender": 30,
+      "message": "I noticed mine updated when I landed overseas."
+    },
+    {
+      "sender": 24,
+      "message": "Good to know. I\u2019ll set it before leaving."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Selecting the Right Payment Option (case 20)"
+    },
+    {
+      "sender": 28,
+      "message": "How do I pick the best payment method for me?"
+    },
+    {
+      "sender": 1,
+      "message": "It depends on speed, availability, and fees. Crypto is fastest, local methods are convenient."
+    },
+    {
+      "sender": 41,
+      "message": "I use bank for big amounts, crypto for quick cash."
+    },
+    {
+      "sender": 28,
+      "message": "That helps. Thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Payment Methods by Country (case 21)"
+    },
+    {
+      "sender": 14,
+      "message": "What payment options do we have here in Kenya?"
+    },
+    {
+      "sender": 1,
+      "message": "The system checks your location and shows options like M-Pesa, bank transfer, and crypto for Kenyan users."
+    },
+    {
+      "sender": 23,
+      "message": "Nice. I saw M-Pesa listed when I opened the withdrawal tab."
+    },
+    {
+      "sender": 14,
+      "message": "Awesome, that\u2019s what I\u2019ll use then!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: PayPal and International Options (case 22)"
+    },
+    {
+      "sender": 31,
+      "message": "Is PayPal available for everyone?"
+    },
+    {
+      "sender": 1,
+      "message": "PayPal is listed under international methods. If it appears for you, it\u2019s supported in your region."
+    },
+    {
+      "sender": 26,
+      "message": "I also have Skrill and Neteller on mine."
+    },
+    {
+      "sender": 31,
+      "message": "Cool. I\u2019ll try PayPal then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Missing Local Payment Options (case 23)"
+    },
+    {
+      "sender": 7,
+      "message": "Why don\u2019t I see my local payment service on the list?"
+    },
+    {
+      "sender": 1,
+      "message": "The system filters options based on your IP. If something\u2019s missing, check your VPN or contact support."
+    },
+    {
+      "sender": 18,
+      "message": "Mine didn\u2019t show anything until I turned off VPN."
+    },
+    {
+      "sender": 7,
+      "message": "Ah, that explains it!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Crypto vs Bank Transfers (case 24)"
+    },
+    {
+      "sender": 40,
+      "message": "Crypto or bank\u2014which one\u2019s safer?"
+    },
+    {
+      "sender": 1,
+      "message": "Both are safe. Crypto is faster. Banks take longer but are reliable for those who prefer fiat."
+    },
+    {
+      "sender": 33,
+      "message": "I\u2019ve used both. No issues so far."
+    },
+    {
+      "sender": 40,
+      "message": "Appreciate the input!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Credit/Debit Card Withdrawals (case 25)"
+    },
+    {
+      "sender": 17,
+      "message": "Can I use my Visa card for withdrawals?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, credit/debit card options appear under international methods if supported in your region."
+    },
+    {
+      "sender": 42,
+      "message": "I got my last payment straight to Mastercard."
+    },
+    {
+      "sender": 17,
+      "message": "Perfect. I\u2019ll use Visa then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Binance and TRC20 Transfers (case 26)"
+    },
+    {
+      "sender": 12,
+      "message": "Does Binance work for withdrawals here?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, Binance wallets are supported under international crypto options. TRC20 is the fastest route."
+    },
+    {
+      "sender": 36,
+      "message": "I use Binance\u2014always gets delivered in under an hour."
+    },
+    {
+      "sender": 12,
+      "message": "Solid, thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Unsupported Country Errors (case 27)"
+    },
+    {
+      "sender": 6,
+      "message": "I\u2019m getting a message that my country isn\u2019t supported. Why?"
+    },
+    {
+      "sender": 1,
+      "message": "Some regions have restrictions. You can try switching methods or contact support for guidance."
+    },
+    {
+      "sender": 39,
+      "message": "Same here\u2014Skrill wasn\u2019t showing but crypto worked."
+    },
+    {
+      "sender": 6,
+      "message": "Will try crypto too then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Multi-Method Support (case 28)"
+    },
+    {
+      "sender": 21,
+      "message": "Can I set up more than one withdrawal method?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, you can store multiple options. Choose one before submitting the withdrawal."
+    },
+    {
+      "sender": 15,
+      "message": "I have PayPal and USDT saved. Pick depending on fees."
+    },
+    {
+      "sender": 21,
+      "message": "Great flexibility!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Withdrawing While Traveling (case 29)"
+    },
+    {
+      "sender": 24,
+      "message": "I\u2019m abroad. Will that affect my payment options?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, your available methods may change based on your IP. Best to set a primary method before traveling."
+    },
+    {
+      "sender": 30,
+      "message": "I noticed mine updated when I landed overseas."
+    },
+    {
+      "sender": 24,
+      "message": "Good to know. I\u2019ll set it before leaving."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Selecting the Right Payment Option (case 30)"
+    },
+    {
+      "sender": 28,
+      "message": "How do I pick the best payment method for me?"
+    },
+    {
+      "sender": 1,
+      "message": "It depends on speed, availability, and fees. Crypto is fastest, local methods are convenient."
+    },
+    {
+      "sender": 41,
+      "message": "I use bank for big amounts, crypto for quick cash."
+    },
+    {
+      "sender": 28,
+      "message": "That helps. Thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Payment Methods by Country (case 31)"
+    },
+    {
+      "sender": 14,
+      "message": "What payment options do we have here in Kenya?"
+    },
+    {
+      "sender": 1,
+      "message": "The system checks your location and shows options like M-Pesa, bank transfer, and crypto for Kenyan users."
+    },
+    {
+      "sender": 23,
+      "message": "Nice. I saw M-Pesa listed when I opened the withdrawal tab."
+    },
+    {
+      "sender": 14,
+      "message": "Awesome, that\u2019s what I\u2019ll use then!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: PayPal and International Options (case 32)"
+    },
+    {
+      "sender": 31,
+      "message": "Is PayPal available for everyone?"
+    },
+    {
+      "sender": 1,
+      "message": "PayPal is listed under international methods. If it appears for you, it\u2019s supported in your region."
+    },
+    {
+      "sender": 26,
+      "message": "I also have Skrill and Neteller on mine."
+    },
+    {
+      "sender": 31,
+      "message": "Cool. I\u2019ll try PayPal then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Missing Local Payment Options (case 33)"
+    },
+    {
+      "sender": 7,
+      "message": "Why don\u2019t I see my local payment service on the list?"
+    },
+    {
+      "sender": 1,
+      "message": "The system filters options based on your IP. If something\u2019s missing, check your VPN or contact support."
+    },
+    {
+      "sender": 18,
+      "message": "Mine didn\u2019t show anything until I turned off VPN."
+    },
+    {
+      "sender": 7,
+      "message": "Ah, that explains it!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Crypto vs Bank Transfers (case 34)"
+    },
+    {
+      "sender": 40,
+      "message": "Crypto or bank\u2014which one\u2019s safer?"
+    },
+    {
+      "sender": 1,
+      "message": "Both are safe. Crypto is faster. Banks take longer but are reliable for those who prefer fiat."
+    },
+    {
+      "sender": 33,
+      "message": "I\u2019ve used both. No issues so far."
+    },
+    {
+      "sender": 40,
+      "message": "Appreciate the input!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Credit/Debit Card Withdrawals (case 35)"
+    },
+    {
+      "sender": 17,
+      "message": "Can I use my Visa card for withdrawals?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, credit/debit card options appear under international methods if supported in your region."
+    },
+    {
+      "sender": 42,
+      "message": "I got my last payment straight to Mastercard."
+    },
+    {
+      "sender": 17,
+      "message": "Perfect. I\u2019ll use Visa then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Binance and TRC20 Transfers (case 36)"
+    },
+    {
+      "sender": 12,
+      "message": "Does Binance work for withdrawals here?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, Binance wallets are supported under international crypto options. TRC20 is the fastest route."
+    },
+    {
+      "sender": 36,
+      "message": "I use Binance\u2014always gets delivered in under an hour."
+    },
+    {
+      "sender": 12,
+      "message": "Solid, thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Unsupported Country Errors (case 37)"
+    },
+    {
+      "sender": 6,
+      "message": "I\u2019m getting a message that my country isn\u2019t supported. Why?"
+    },
+    {
+      "sender": 1,
+      "message": "Some regions have restrictions. You can try switching methods or contact support for guidance."
+    },
+    {
+      "sender": 39,
+      "message": "Same here\u2014Skrill wasn\u2019t showing but crypto worked."
+    },
+    {
+      "sender": 6,
+      "message": "Will try crypto too then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Multi-Method Support (case 38)"
+    },
+    {
+      "sender": 21,
+      "message": "Can I set up more than one withdrawal method?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, you can store multiple options. Choose one before submitting the withdrawal."
+    },
+    {
+      "sender": 15,
+      "message": "I have PayPal and USDT saved. Pick depending on fees."
+    },
+    {
+      "sender": 21,
+      "message": "Great flexibility!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Withdrawing While Traveling (case 39)"
+    },
+    {
+      "sender": 24,
+      "message": "I\u2019m abroad. Will that affect my payment options?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, your available methods may change based on your IP. Best to set a primary method before traveling."
+    },
+    {
+      "sender": 30,
+      "message": "I noticed mine updated when I landed overseas."
+    },
+    {
+      "sender": 24,
+      "message": "Good to know. I\u2019ll set it before leaving."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Selecting the Right Payment Option (case 40)"
+    },
+    {
+      "sender": 28,
+      "message": "How do I pick the best payment method for me?"
+    },
+    {
+      "sender": 1,
+      "message": "It depends on speed, availability, and fees. Crypto is fastest, local methods are convenient."
+    },
+    {
+      "sender": 41,
+      "message": "I use bank for big amounts, crypto for quick cash."
+    },
+    {
+      "sender": 28,
+      "message": "That helps. Thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Payment Methods by Country (case 41)"
+    },
+    {
+      "sender": 14,
+      "message": "What payment options do we have here in Kenya?"
+    },
+    {
+      "sender": 1,
+      "message": "The system checks your location and shows options like M-Pesa, bank transfer, and crypto for Kenyan users."
+    },
+    {
+      "sender": 23,
+      "message": "Nice. I saw M-Pesa listed when I opened the withdrawal tab."
+    },
+    {
+      "sender": 14,
+      "message": "Awesome, that\u2019s what I\u2019ll use then!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: PayPal and International Options (case 42)"
+    },
+    {
+      "sender": 31,
+      "message": "Is PayPal available for everyone?"
+    },
+    {
+      "sender": 1,
+      "message": "PayPal is listed under international methods. If it appears for you, it\u2019s supported in your region."
+    },
+    {
+      "sender": 26,
+      "message": "I also have Skrill and Neteller on mine."
+    },
+    {
+      "sender": 31,
+      "message": "Cool. I\u2019ll try PayPal then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Missing Local Payment Options (case 43)"
+    },
+    {
+      "sender": 7,
+      "message": "Why don\u2019t I see my local payment service on the list?"
+    },
+    {
+      "sender": 1,
+      "message": "The system filters options based on your IP. If something\u2019s missing, check your VPN or contact support."
+    },
+    {
+      "sender": 18,
+      "message": "Mine didn\u2019t show anything until I turned off VPN."
+    },
+    {
+      "sender": 7,
+      "message": "Ah, that explains it!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Crypto vs Bank Transfers (case 44)"
+    },
+    {
+      "sender": 40,
+      "message": "Crypto or bank\u2014which one\u2019s safer?"
+    },
+    {
+      "sender": 1,
+      "message": "Both are safe. Crypto is faster. Banks take longer but are reliable for those who prefer fiat."
+    },
+    {
+      "sender": 33,
+      "message": "I\u2019ve used both. No issues so far."
+    },
+    {
+      "sender": 40,
+      "message": "Appreciate the input!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Credit/Debit Card Withdrawals (case 45)"
+    },
+    {
+      "sender": 17,
+      "message": "Can I use my Visa card for withdrawals?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, credit/debit card options appear under international methods if supported in your region."
+    },
+    {
+      "sender": 42,
+      "message": "I got my last payment straight to Mastercard."
+    },
+    {
+      "sender": 17,
+      "message": "Perfect. I\u2019ll use Visa then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Binance and TRC20 Transfers (case 46)"
+    },
+    {
+      "sender": 12,
+      "message": "Does Binance work for withdrawals here?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, Binance wallets are supported under international crypto options. TRC20 is the fastest route."
+    },
+    {
+      "sender": 36,
+      "message": "I use Binance\u2014always gets delivered in under an hour."
+    },
+    {
+      "sender": 12,
+      "message": "Solid, thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Unsupported Country Errors (case 47)"
+    },
+    {
+      "sender": 6,
+      "message": "I\u2019m getting a message that my country isn\u2019t supported. Why?"
+    },
+    {
+      "sender": 1,
+      "message": "Some regions have restrictions. You can try switching methods or contact support for guidance."
+    },
+    {
+      "sender": 39,
+      "message": "Same here\u2014Skrill wasn\u2019t showing but crypto worked."
+    },
+    {
+      "sender": 6,
+      "message": "Will try crypto too then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Multi-Method Support (case 48)"
+    },
+    {
+      "sender": 21,
+      "message": "Can I set up more than one withdrawal method?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, you can store multiple options. Choose one before submitting the withdrawal."
+    },
+    {
+      "sender": 15,
+      "message": "I have PayPal and USDT saved. Pick depending on fees."
+    },
+    {
+      "sender": 21,
+      "message": "Great flexibility!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Withdrawing While Traveling (case 49)"
+    },
+    {
+      "sender": 24,
+      "message": "I\u2019m abroad. Will that affect my payment options?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, your available methods may change based on your IP. Best to set a primary method before traveling."
+    },
+    {
+      "sender": 30,
+      "message": "I noticed mine updated when I landed overseas."
+    },
+    {
+      "sender": 24,
+      "message": "Good to know. I\u2019ll set it before leaving."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Selecting the Right Payment Option (case 50)"
+    },
+    {
+      "sender": 28,
+      "message": "How do I pick the best payment method for me?"
+    },
+    {
+      "sender": 1,
+      "message": "It depends on speed, availability, and fees. Crypto is fastest, local methods are convenient."
+    },
+    {
+      "sender": 41,
+      "message": "I use bank for big amounts, crypto for quick cash."
+    },
+    {
+      "sender": 28,
+      "message": "That helps. Thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Payment Methods by Country (case 51)"
+    },
+    {
+      "sender": 14,
+      "message": "What payment options do we have here in Kenya?"
+    },
+    {
+      "sender": 1,
+      "message": "The system checks your location and shows options like M-Pesa, bank transfer, and crypto for Kenyan users."
+    },
+    {
+      "sender": 23,
+      "message": "Nice. I saw M-Pesa listed when I opened the withdrawal tab."
+    },
+    {
+      "sender": 14,
+      "message": "Awesome, that\u2019s what I\u2019ll use then!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: PayPal and International Options (case 52)"
+    },
+    {
+      "sender": 31,
+      "message": "Is PayPal available for everyone?"
+    },
+    {
+      "sender": 1,
+      "message": "PayPal is listed under international methods. If it appears for you, it\u2019s supported in your region."
+    },
+    {
+      "sender": 26,
+      "message": "I also have Skrill and Neteller on mine."
+    },
+    {
+      "sender": 31,
+      "message": "Cool. I\u2019ll try PayPal then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Missing Local Payment Options (case 53)"
+    },
+    {
+      "sender": 7,
+      "message": "Why don\u2019t I see my local payment service on the list?"
+    },
+    {
+      "sender": 1,
+      "message": "The system filters options based on your IP. If something\u2019s missing, check your VPN or contact support."
+    },
+    {
+      "sender": 18,
+      "message": "Mine didn\u2019t show anything until I turned off VPN."
+    },
+    {
+      "sender": 7,
+      "message": "Ah, that explains it!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Crypto vs Bank Transfers (case 54)"
+    },
+    {
+      "sender": 40,
+      "message": "Crypto or bank\u2014which one\u2019s safer?"
+    },
+    {
+      "sender": 1,
+      "message": "Both are safe. Crypto is faster. Banks take longer but are reliable for those who prefer fiat."
+    },
+    {
+      "sender": 33,
+      "message": "I\u2019ve used both. No issues so far."
+    },
+    {
+      "sender": 40,
+      "message": "Appreciate the input!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Credit/Debit Card Withdrawals (case 55)"
+    },
+    {
+      "sender": 17,
+      "message": "Can I use my Visa card for withdrawals?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, credit/debit card options appear under international methods if supported in your region."
+    },
+    {
+      "sender": 42,
+      "message": "I got my last payment straight to Mastercard."
+    },
+    {
+      "sender": 17,
+      "message": "Perfect. I\u2019ll use Visa then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Binance and TRC20 Transfers (case 56)"
+    },
+    {
+      "sender": 12,
+      "message": "Does Binance work for withdrawals here?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, Binance wallets are supported under international crypto options. TRC20 is the fastest route."
+    },
+    {
+      "sender": 36,
+      "message": "I use Binance\u2014always gets delivered in under an hour."
+    },
+    {
+      "sender": 12,
+      "message": "Solid, thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Unsupported Country Errors (case 57)"
+    },
+    {
+      "sender": 6,
+      "message": "I\u2019m getting a message that my country isn\u2019t supported. Why?"
+    },
+    {
+      "sender": 1,
+      "message": "Some regions have restrictions. You can try switching methods or contact support for guidance."
+    },
+    {
+      "sender": 39,
+      "message": "Same here\u2014Skrill wasn\u2019t showing but crypto worked."
+    },
+    {
+      "sender": 6,
+      "message": "Will try crypto too then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Multi-Method Support (case 58)"
+    },
+    {
+      "sender": 21,
+      "message": "Can I set up more than one withdrawal method?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, you can store multiple options. Choose one before submitting the withdrawal."
+    },
+    {
+      "sender": 15,
+      "message": "I have PayPal and USDT saved. Pick depending on fees."
+    },
+    {
+      "sender": 21,
+      "message": "Great flexibility!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Withdrawing While Traveling (case 59)"
+    },
+    {
+      "sender": 24,
+      "message": "I\u2019m abroad. Will that affect my payment options?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, your available methods may change based on your IP. Best to set a primary method before traveling."
+    },
+    {
+      "sender": 30,
+      "message": "I noticed mine updated when I landed overseas."
+    },
+    {
+      "sender": 24,
+      "message": "Good to know. I\u2019ll set it before leaving."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Selecting the Right Payment Option (case 60)"
+    },
+    {
+      "sender": 28,
+      "message": "How do I pick the best payment method for me?"
+    },
+    {
+      "sender": 1,
+      "message": "It depends on speed, availability, and fees. Crypto is fastest, local methods are convenient."
+    },
+    {
+      "sender": 41,
+      "message": "I use bank for big amounts, crypto for quick cash."
+    },
+    {
+      "sender": 28,
+      "message": "That helps. Thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Payment Methods by Country (case 61)"
+    },
+    {
+      "sender": 14,
+      "message": "What payment options do we have here in Kenya?"
+    },
+    {
+      "sender": 1,
+      "message": "The system checks your location and shows options like M-Pesa, bank transfer, and crypto for Kenyan users."
+    },
+    {
+      "sender": 23,
+      "message": "Nice. I saw M-Pesa listed when I opened the withdrawal tab."
+    },
+    {
+      "sender": 14,
+      "message": "Awesome, that\u2019s what I\u2019ll use then!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: PayPal and International Options (case 62)"
+    },
+    {
+      "sender": 31,
+      "message": "Is PayPal available for everyone?"
+    },
+    {
+      "sender": 1,
+      "message": "PayPal is listed under international methods. If it appears for you, it\u2019s supported in your region."
+    },
+    {
+      "sender": 26,
+      "message": "I also have Skrill and Neteller on mine."
+    },
+    {
+      "sender": 31,
+      "message": "Cool. I\u2019ll try PayPal then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Missing Local Payment Options (case 63)"
+    },
+    {
+      "sender": 7,
+      "message": "Why don\u2019t I see my local payment service on the list?"
+    },
+    {
+      "sender": 1,
+      "message": "The system filters options based on your IP. If something\u2019s missing, check your VPN or contact support."
+    },
+    {
+      "sender": 18,
+      "message": "Mine didn\u2019t show anything until I turned off VPN."
+    },
+    {
+      "sender": 7,
+      "message": "Ah, that explains it!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Crypto vs Bank Transfers (case 64)"
+    },
+    {
+      "sender": 40,
+      "message": "Crypto or bank\u2014which one\u2019s safer?"
+    },
+    {
+      "sender": 1,
+      "message": "Both are safe. Crypto is faster. Banks take longer but are reliable for those who prefer fiat."
+    },
+    {
+      "sender": 33,
+      "message": "I\u2019ve used both. No issues so far."
+    },
+    {
+      "sender": 40,
+      "message": "Appreciate the input!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Credit/Debit Card Withdrawals (case 65)"
+    },
+    {
+      "sender": 17,
+      "message": "Can I use my Visa card for withdrawals?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, credit/debit card options appear under international methods if supported in your region."
+    },
+    {
+      "sender": 42,
+      "message": "I got my last payment straight to Mastercard."
+    },
+    {
+      "sender": 17,
+      "message": "Perfect. I\u2019ll use Visa then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Binance and TRC20 Transfers (case 66)"
+    },
+    {
+      "sender": 12,
+      "message": "Does Binance work for withdrawals here?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, Binance wallets are supported under international crypto options. TRC20 is the fastest route."
+    },
+    {
+      "sender": 36,
+      "message": "I use Binance\u2014always gets delivered in under an hour."
+    },
+    {
+      "sender": 12,
+      "message": "Solid, thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Unsupported Country Errors (case 67)"
+    },
+    {
+      "sender": 6,
+      "message": "I\u2019m getting a message that my country isn\u2019t supported. Why?"
+    },
+    {
+      "sender": 1,
+      "message": "Some regions have restrictions. You can try switching methods or contact support for guidance."
+    },
+    {
+      "sender": 39,
+      "message": "Same here\u2014Skrill wasn\u2019t showing but crypto worked."
+    },
+    {
+      "sender": 6,
+      "message": "Will try crypto too then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Multi-Method Support (case 68)"
+    },
+    {
+      "sender": 21,
+      "message": "Can I set up more than one withdrawal method?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, you can store multiple options. Choose one before submitting the withdrawal."
+    },
+    {
+      "sender": 15,
+      "message": "I have PayPal and USDT saved. Pick depending on fees."
+    },
+    {
+      "sender": 21,
+      "message": "Great flexibility!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Withdrawing While Traveling (case 69)"
+    },
+    {
+      "sender": 24,
+      "message": "I\u2019m abroad. Will that affect my payment options?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, your available methods may change based on your IP. Best to set a primary method before traveling."
+    },
+    {
+      "sender": 30,
+      "message": "I noticed mine updated when I landed overseas."
+    },
+    {
+      "sender": 24,
+      "message": "Good to know. I\u2019ll set it before leaving."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Selecting the Right Payment Option (case 70)"
+    },
+    {
+      "sender": 28,
+      "message": "How do I pick the best payment method for me?"
+    },
+    {
+      "sender": 1,
+      "message": "It depends on speed, availability, and fees. Crypto is fastest, local methods are convenient."
+    },
+    {
+      "sender": 41,
+      "message": "I use bank for big amounts, crypto for quick cash."
+    },
+    {
+      "sender": 28,
+      "message": "That helps. Thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Payment Methods by Country (case 71)"
+    },
+    {
+      "sender": 14,
+      "message": "What payment options do we have here in Kenya?"
+    },
+    {
+      "sender": 1,
+      "message": "The system checks your location and shows options like M-Pesa, bank transfer, and crypto for Kenyan users."
+    },
+    {
+      "sender": 23,
+      "message": "Nice. I saw M-Pesa listed when I opened the withdrawal tab."
+    },
+    {
+      "sender": 14,
+      "message": "Awesome, that\u2019s what I\u2019ll use then!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: PayPal and International Options (case 72)"
+    },
+    {
+      "sender": 31,
+      "message": "Is PayPal available for everyone?"
+    },
+    {
+      "sender": 1,
+      "message": "PayPal is listed under international methods. If it appears for you, it\u2019s supported in your region."
+    },
+    {
+      "sender": 26,
+      "message": "I also have Skrill and Neteller on mine."
+    },
+    {
+      "sender": 31,
+      "message": "Cool. I\u2019ll try PayPal then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Missing Local Payment Options (case 73)"
+    },
+    {
+      "sender": 7,
+      "message": "Why don\u2019t I see my local payment service on the list?"
+    },
+    {
+      "sender": 1,
+      "message": "The system filters options based on your IP. If something\u2019s missing, check your VPN or contact support."
+    },
+    {
+      "sender": 18,
+      "message": "Mine didn\u2019t show anything until I turned off VPN."
+    },
+    {
+      "sender": 7,
+      "message": "Ah, that explains it!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Crypto vs Bank Transfers (case 74)"
+    },
+    {
+      "sender": 40,
+      "message": "Crypto or bank\u2014which one\u2019s safer?"
+    },
+    {
+      "sender": 1,
+      "message": "Both are safe. Crypto is faster. Banks take longer but are reliable for those who prefer fiat."
+    },
+    {
+      "sender": 33,
+      "message": "I\u2019ve used both. No issues so far."
+    },
+    {
+      "sender": 40,
+      "message": "Appreciate the input!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Credit/Debit Card Withdrawals (case 75)"
+    },
+    {
+      "sender": 17,
+      "message": "Can I use my Visa card for withdrawals?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, credit/debit card options appear under international methods if supported in your region."
+    },
+    {
+      "sender": 42,
+      "message": "I got my last payment straight to Mastercard."
+    },
+    {
+      "sender": 17,
+      "message": "Perfect. I\u2019ll use Visa then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Binance and TRC20 Transfers (case 76)"
+    },
+    {
+      "sender": 12,
+      "message": "Does Binance work for withdrawals here?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, Binance wallets are supported under international crypto options. TRC20 is the fastest route."
+    },
+    {
+      "sender": 36,
+      "message": "I use Binance\u2014always gets delivered in under an hour."
+    },
+    {
+      "sender": 12,
+      "message": "Solid, thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Unsupported Country Errors (case 77)"
+    },
+    {
+      "sender": 6,
+      "message": "I\u2019m getting a message that my country isn\u2019t supported. Why?"
+    },
+    {
+      "sender": 1,
+      "message": "Some regions have restrictions. You can try switching methods or contact support for guidance."
+    },
+    {
+      "sender": 39,
+      "message": "Same here\u2014Skrill wasn\u2019t showing but crypto worked."
+    },
+    {
+      "sender": 6,
+      "message": "Will try crypto too then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Multi-Method Support (case 78)"
+    },
+    {
+      "sender": 21,
+      "message": "Can I set up more than one withdrawal method?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, you can store multiple options. Choose one before submitting the withdrawal."
+    },
+    {
+      "sender": 15,
+      "message": "I have PayPal and USDT saved. Pick depending on fees."
+    },
+    {
+      "sender": 21,
+      "message": "Great flexibility!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Withdrawing While Traveling (case 79)"
+    },
+    {
+      "sender": 24,
+      "message": "I\u2019m abroad. Will that affect my payment options?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, your available methods may change based on your IP. Best to set a primary method before traveling."
+    },
+    {
+      "sender": 30,
+      "message": "I noticed mine updated when I landed overseas."
+    },
+    {
+      "sender": 24,
+      "message": "Good to know. I\u2019ll set it before leaving."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Selecting the Right Payment Option (case 80)"
+    },
+    {
+      "sender": 28,
+      "message": "How do I pick the best payment method for me?"
+    },
+    {
+      "sender": 1,
+      "message": "It depends on speed, availability, and fees. Crypto is fastest, local methods are convenient."
+    },
+    {
+      "sender": 41,
+      "message": "I use bank for big amounts, crypto for quick cash."
+    },
+    {
+      "sender": 28,
+      "message": "That helps. Thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Payment Methods by Country (case 81)"
+    },
+    {
+      "sender": 14,
+      "message": "What payment options do we have here in Kenya?"
+    },
+    {
+      "sender": 1,
+      "message": "The system checks your location and shows options like M-Pesa, bank transfer, and crypto for Kenyan users."
+    },
+    {
+      "sender": 23,
+      "message": "Nice. I saw M-Pesa listed when I opened the withdrawal tab."
+    },
+    {
+      "sender": 14,
+      "message": "Awesome, that\u2019s what I\u2019ll use then!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: PayPal and International Options (case 82)"
+    },
+    {
+      "sender": 31,
+      "message": "Is PayPal available for everyone?"
+    },
+    {
+      "sender": 1,
+      "message": "PayPal is listed under international methods. If it appears for you, it\u2019s supported in your region."
+    },
+    {
+      "sender": 26,
+      "message": "I also have Skrill and Neteller on mine."
+    },
+    {
+      "sender": 31,
+      "message": "Cool. I\u2019ll try PayPal then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Missing Local Payment Options (case 83)"
+    },
+    {
+      "sender": 7,
+      "message": "Why don\u2019t I see my local payment service on the list?"
+    },
+    {
+      "sender": 1,
+      "message": "The system filters options based on your IP. If something\u2019s missing, check your VPN or contact support."
+    },
+    {
+      "sender": 18,
+      "message": "Mine didn\u2019t show anything until I turned off VPN."
+    },
+    {
+      "sender": 7,
+      "message": "Ah, that explains it!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Crypto vs Bank Transfers (case 84)"
+    },
+    {
+      "sender": 40,
+      "message": "Crypto or bank\u2014which one\u2019s safer?"
+    },
+    {
+      "sender": 1,
+      "message": "Both are safe. Crypto is faster. Banks take longer but are reliable for those who prefer fiat."
+    },
+    {
+      "sender": 33,
+      "message": "I\u2019ve used both. No issues so far."
+    },
+    {
+      "sender": 40,
+      "message": "Appreciate the input!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Credit/Debit Card Withdrawals (case 85)"
+    },
+    {
+      "sender": 17,
+      "message": "Can I use my Visa card for withdrawals?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, credit/debit card options appear under international methods if supported in your region."
+    },
+    {
+      "sender": 42,
+      "message": "I got my last payment straight to Mastercard."
+    },
+    {
+      "sender": 17,
+      "message": "Perfect. I\u2019ll use Visa then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Binance and TRC20 Transfers (case 86)"
+    },
+    {
+      "sender": 12,
+      "message": "Does Binance work for withdrawals here?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, Binance wallets are supported under international crypto options. TRC20 is the fastest route."
+    },
+    {
+      "sender": 36,
+      "message": "I use Binance\u2014always gets delivered in under an hour."
+    },
+    {
+      "sender": 12,
+      "message": "Solid, thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Unsupported Country Errors (case 87)"
+    },
+    {
+      "sender": 6,
+      "message": "I\u2019m getting a message that my country isn\u2019t supported. Why?"
+    },
+    {
+      "sender": 1,
+      "message": "Some regions have restrictions. You can try switching methods or contact support for guidance."
+    },
+    {
+      "sender": 39,
+      "message": "Same here\u2014Skrill wasn\u2019t showing but crypto worked."
+    },
+    {
+      "sender": 6,
+      "message": "Will try crypto too then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Multi-Method Support (case 88)"
+    },
+    {
+      "sender": 21,
+      "message": "Can I set up more than one withdrawal method?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, you can store multiple options. Choose one before submitting the withdrawal."
+    },
+    {
+      "sender": 15,
+      "message": "I have PayPal and USDT saved. Pick depending on fees."
+    },
+    {
+      "sender": 21,
+      "message": "Great flexibility!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Withdrawing While Traveling (case 89)"
+    },
+    {
+      "sender": 24,
+      "message": "I\u2019m abroad. Will that affect my payment options?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, your available methods may change based on your IP. Best to set a primary method before traveling."
+    },
+    {
+      "sender": 30,
+      "message": "I noticed mine updated when I landed overseas."
+    },
+    {
+      "sender": 24,
+      "message": "Good to know. I\u2019ll set it before leaving."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Selecting the Right Payment Option (case 90)"
+    },
+    {
+      "sender": 28,
+      "message": "How do I pick the best payment method for me?"
+    },
+    {
+      "sender": 1,
+      "message": "It depends on speed, availability, and fees. Crypto is fastest, local methods are convenient."
+    },
+    {
+      "sender": 41,
+      "message": "I use bank for big amounts, crypto for quick cash."
+    },
+    {
+      "sender": 28,
+      "message": "That helps. Thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Payment Methods by Country (case 91)"
+    },
+    {
+      "sender": 14,
+      "message": "What payment options do we have here in Kenya?"
+    },
+    {
+      "sender": 1,
+      "message": "The system checks your location and shows options like M-Pesa, bank transfer, and crypto for Kenyan users."
+    },
+    {
+      "sender": 23,
+      "message": "Nice. I saw M-Pesa listed when I opened the withdrawal tab."
+    },
+    {
+      "sender": 14,
+      "message": "Awesome, that\u2019s what I\u2019ll use then!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: PayPal and International Options (case 92)"
+    },
+    {
+      "sender": 31,
+      "message": "Is PayPal available for everyone?"
+    },
+    {
+      "sender": 1,
+      "message": "PayPal is listed under international methods. If it appears for you, it\u2019s supported in your region."
+    },
+    {
+      "sender": 26,
+      "message": "I also have Skrill and Neteller on mine."
+    },
+    {
+      "sender": 31,
+      "message": "Cool. I\u2019ll try PayPal then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Missing Local Payment Options (case 93)"
+    },
+    {
+      "sender": 7,
+      "message": "Why don\u2019t I see my local payment service on the list?"
+    },
+    {
+      "sender": 1,
+      "message": "The system filters options based on your IP. If something\u2019s missing, check your VPN or contact support."
+    },
+    {
+      "sender": 18,
+      "message": "Mine didn\u2019t show anything until I turned off VPN."
+    },
+    {
+      "sender": 7,
+      "message": "Ah, that explains it!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Crypto vs Bank Transfers (case 94)"
+    },
+    {
+      "sender": 40,
+      "message": "Crypto or bank\u2014which one\u2019s safer?"
+    },
+    {
+      "sender": 1,
+      "message": "Both are safe. Crypto is faster. Banks take longer but are reliable for those who prefer fiat."
+    },
+    {
+      "sender": 33,
+      "message": "I\u2019ve used both. No issues so far."
+    },
+    {
+      "sender": 40,
+      "message": "Appreciate the input!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Credit/Debit Card Withdrawals (case 95)"
+    },
+    {
+      "sender": 17,
+      "message": "Can I use my Visa card for withdrawals?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, credit/debit card options appear under international methods if supported in your region."
+    },
+    {
+      "sender": 42,
+      "message": "I got my last payment straight to Mastercard."
+    },
+    {
+      "sender": 17,
+      "message": "Perfect. I\u2019ll use Visa then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Binance and TRC20 Transfers (case 96)"
+    },
+    {
+      "sender": 12,
+      "message": "Does Binance work for withdrawals here?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, Binance wallets are supported under international crypto options. TRC20 is the fastest route."
+    },
+    {
+      "sender": 36,
+      "message": "I use Binance\u2014always gets delivered in under an hour."
+    },
+    {
+      "sender": 12,
+      "message": "Solid, thanks!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Unsupported Country Errors (case 97)"
+    },
+    {
+      "sender": 6,
+      "message": "I\u2019m getting a message that my country isn\u2019t supported. Why?"
+    },
+    {
+      "sender": 1,
+      "message": "Some regions have restrictions. You can try switching methods or contact support for guidance."
+    },
+    {
+      "sender": 39,
+      "message": "Same here\u2014Skrill wasn\u2019t showing but crypto worked."
+    },
+    {
+      "sender": 6,
+      "message": "Will try crypto too then."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Multi-Method Support (case 98)"
+    },
+    {
+      "sender": 21,
+      "message": "Can I set up more than one withdrawal method?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, you can store multiple options. Choose one before submitting the withdrawal."
+    },
+    {
+      "sender": 15,
+      "message": "I have PayPal and USDT saved. Pick depending on fees."
+    },
+    {
+      "sender": 21,
+      "message": "Great flexibility!"
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Withdrawing While Traveling (case 99)"
+    },
+    {
+      "sender": 24,
+      "message": "I\u2019m abroad. Will that affect my payment options?"
+    },
+    {
+      "sender": 1,
+      "message": "Yes, your available methods may change based on your IP. Best to set a primary method before traveling."
+    },
+    {
+      "sender": 30,
+      "message": "I noticed mine updated when I landed overseas."
+    },
+    {
+      "sender": 24,
+      "message": "Good to know. I\u2019ll set it before leaving."
+    }
+  ],
+  [
+    {
+      "subtitle": "// Topic: Selecting the Right Payment Option (case 100)"
+    },
+    {
+      "sender": 28,
+      "message": "How do I pick the best payment method for me?"
+    },
+    {
+      "sender": 1,
+      "message": "It depends on speed, availability, and fees. Crypto is fastest, local methods are convenient."
+    },
+    {
+      "sender": 41,
+      "message": "I use bank for big amounts, crypto for quick cash."
+    },
+    {
+      "sender": 28,
+      "message": "That helps. Thanks!"
+    }
+  ]
+]

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\ChatroomController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DomainsController;
 use App\Http\Controllers\Helpers\CountryHelper;
@@ -71,6 +72,11 @@ Route::middleware(['auth', HandleDomains::class])->group(function () {
         return Referral::where('referrer_id', null)->count();
     });
     Route::get('/withdrawal-tracking', [WithdrawalTrackingController::class, 'index'])->name('withdrawalTrackingView');
+
+
+    Route::get('/chatroom', [ChatroomController::class, 'index'])->name('chatroom');
+    Route::post('/send-chatroom-message', [ChatroomController::class, 'sendMessage'])->name('send.chatroom.message');
+
     require __DIR__ . '/tickets.php';
 });
 
