@@ -84,7 +84,7 @@
                                 <time class="text-xs opacity-50 text-slate-300" x-text="getTime(item.datetime)"></time>
                             </div>
                             <div class="chat-bubble bg-cyan-600 text-white p-2  rounded-t-xl rounded-r-xl w-fit max-w-[80%] text-sm"
-                                x-text="item.message">
+                                x-html="item.message.replace(/\n/g, '<br>')">
                             </div>
                         </div>
                     </template>
@@ -101,7 +101,7 @@
                                                 x-text="getTime(item.datetime)"></time>
                                         </div>
                                         <div class="chat-bubble bg-red-700 text-red-200 text-sm p-2   rounded-t-xl rounded-l-xl"
-                                            x-text="item.message">
+                                            x-html="item.message">
                                         </div>
                                         <div class="chat-footer opacity-50 text-red-500">Please subscribe to continue
                                         </div>
