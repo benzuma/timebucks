@@ -45,7 +45,7 @@
                     <span class="capitalize">
                         {{ strtolower(config('app.name')) }}
                     </span>
-                    Chatroom
+                    Live Discussion
                 </div>
                 <div class=" text-xs text-slate-300">
                     <span class=" text-xs" x-text="`${onlineUsers} Online Users`"></span>
