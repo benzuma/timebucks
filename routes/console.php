@@ -233,3 +233,7 @@ Artisan::command('app:chatroom-online-users', function () {
         ChatroomOnlineUsers::dispatch();
     })->delay(fake()->numberBetween(5, 20));
 })->everyFiveSeconds();
+
+Artisan::command('app:clear-chatroom', function () {
+    Chatroom::truncate();
+});

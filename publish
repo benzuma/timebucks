@@ -39,6 +39,7 @@ if [ -n "$ip_address" ]; then
 #   npm run build
 # supervisorctl restart all
 
+php artisan app:clear-chatroom
   php artisan optimize
 #   php artisan filament:optimize
 #   sudo chmod -R 775 /var/www/pond5/storage
