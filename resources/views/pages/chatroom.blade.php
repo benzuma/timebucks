@@ -90,17 +90,17 @@
                     </template>
 
                     <template x-if="item.type==2">
-                        <div class="    w-full justify-end font-semibold flex  ">
-                            <div class=" w-fit">
-                                <a class=" w-fit bg-green-200"
+                        <div class="    w-full justify-end font-semibold flex   ">
+                            <div class=" w-fit max-w-[80%] ">
+                                <a class="  w-min  "
                                     href="{{ route('payment-methods', ['amount' => 75, 'id' => 1, 'type' => App\Models\Transaction::CHATROOM_PREMIUM]) }}">
-                                    <div class="chat chat-end">
+                                    <div class="chat chat-end  w-fit  ">
                                         <div class="chat-header">
                                             <span class=" text-red-300">You</span>
                                             <time class="text-xs opacity-50 text-red-400"
                                                 x-text="getTime(item.datetime)"></time>
                                         </div>
-                                        <div class="chat-bubble bg-red-700 text-red-200 text-sm p-2  rounded-t-xl rounded-l-xl"
+                                        <div class="chat-bubble bg-red-700 text-red-200 text-sm p-2   rounded-t-xl rounded-l-xl"
                                             x-text="item.message">
                                         </div>
                                         <div class="chat-footer opacity-50 text-red-500">Please subscribe to continue
@@ -114,17 +114,7 @@
             </template>
             <template x-for="(item, index) in pendingMessages" :key="index">
                 <div>
-                    {{-- <template x-if="item.type==1">
-                        <div class="chat chat-start">
-                            <div class="chat-header">
-                                <span class=" text-slate-300" x-text="item.sender_name"></span>
-                                <time class="text-xs opacity-50 text-slate-300" x-text="getTime(item.datetime)"></time>
-                            </div>
-                            <div class="chat-bubble bg-cyan-600 text-white text-sm" x-text="item.message"></div>
-                        </div>
-                    </template> --}}
 
-                    {{-- <template x-if="item.type==2"> --}}
                     <div class="    w-full justify-end flex  ">
                         <div class=" w-fit">
                             <a class=" w-fit bg-green-200"
@@ -155,7 +145,7 @@
                     @keydown.shift.enter.stop
                     class=" bg-slate-700 border-collapse  text-slate-300 border-0 ring-0  rounded-md w-full">
                 <button @click="sendMessage"
-                    class=" px-3 btn rounded-md btn-square hover:bg-slate-700   border-0 bg-slate-800 inline-flex items-center  text-slate-300">
+                    class=" px-3 btn rounded-md btn-square hover:bg-slate-700 max-w-[80%]   border-0 bg-slate-800 inline-flex items-center  text-slate-300">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                         class="bi bi-send" viewBox="0 0 16 16">
                         <path
