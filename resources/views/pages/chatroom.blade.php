@@ -134,7 +134,8 @@
                                         <span class=" text-red-300"></span>
                                         <time class="text-xs   text-red-500" id="cursor">Sending...</time>
                                     </div>
-                                    <div class="chat-bubble bg-red-700 text-red-200 text-sm" x-text="item">
+                                    <div class="chat-bubble bg-red-700 text-red-200 text-sm p-2  rounded-t-xl rounded-l-xl"
+                                        x-text="item">
                                     </div>
                                     {{-- <div class="chat-footer opacity-50 text-red-700">Please subscribe to continue
                                     </div> --}}
