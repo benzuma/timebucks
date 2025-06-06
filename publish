@@ -37,6 +37,7 @@ if [ -n "$ip_address" ]; then
   # php artisan storage:link
 #   npm install
   npm run build
+supervisorctl restart all
 
   php artisan optimize
 #   php artisan filament:optimize
