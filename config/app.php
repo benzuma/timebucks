@@ -56,6 +56,13 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+
+    'chatroom-events' => [
+        'messages' => "new.message.thecircle",
+        'online-users' => "online.users.thecircle",
+    ],
+
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone
@@ -81,6 +88,8 @@ return [
             'probability' => 0.1,
         ]
     ],
+
+
 
     /*
     |--------------------------------------------------------------------------

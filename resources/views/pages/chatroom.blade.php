@@ -83,7 +83,9 @@
                                 <span class=" text-slate-300" x-text="item.sender_name"></span>
                                 <time class="text-xs opacity-50 text-slate-300" x-text="getTime(item.datetime)"></time>
                             </div>
-                            <div class="chat-bubble bg-cyan-600 text-white text-sm" x-text="item.message"></div>
+                            <div class="chat-bubble bg-cyan-600 text-white p-2  rounded-t-xl rounded-r-xl w-fit max-w-[80%] text-sm"
+                                x-text="item.message">
+                            </div>
                         </div>
                     </template>
 
@@ -225,12 +227,12 @@
                     this.handleTyping()
 
                     window.Echo.channel('chatroom')
-                        .listen('.new.message', async (event) => {
+                        .listen(".{{ config('app.chatroom-events.messages') }}", async (event) => {
                             this.messages.push(event.data);
                             await this.$nextTick();
                             this.scrollToBottom();
                         })
-                        .listen('.online-users', (event) => {
+                        .listen(".{{ config('app.chatroom-events.online-users') }}", (event) => {
                             this.onlineUsers = event.data
                         });
                 },

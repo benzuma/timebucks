@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\NewChatroomMessage;
 use App\Models\Chatroom;
+use App\Models\Country;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 
@@ -46,8 +48,6 @@ class ChatroomController extends Controller
 
     public static function handleChats()
     {
-
-
         $chatroomFile = storage_path('chatroom/1.json');
         $chatsJsonData = file_get_contents($chatroomFile);
         $decodedChats = json_decode($chatsJsonData, true);
@@ -64,28 +64,27 @@ class ChatroomController extends Controller
             $lastIndex = count($conversation) - 1;
 
             foreach ($conversation as $index => $item) {
-                dispatch(function () use ($item, $conversationId, $index, $lastIndex, $chatIndex, $lastChat) {
-                    $latestUserChat = Chatroom::where('conversation_id', $conversationId)
-                        ->where('sender_id', $item['sender'])
-                        ->first();
+                // dispatch(function () use ($item, $conversationId, $index, $lastIndex, $chatIndex, $lastChat) {
+                $latestUserChat = Chatroom::where('conversation_id', $conversationId)
+                    ->where('sender_id', $item['sender'])
+                    ->first();
 
-                    $item['sender'] = (int) $item['sender'];
-                    // dd((int) $item['sender']);
+                $item['sender'] = (int) $item['sender'];
 
-                    $chatRoom = Chatroom::create([
-                        'message' => $item['message'],
-                        'sender_id' => $item['sender'],
-                        'type' => Chatroom::SYSTEM,
-                        'sender_name' => $latestUserChat ? $latestUserChat['sender_name'] : self::getRandomName(),
-                        'conversation_id' => $conversationId,
-                    ]);
+                $chatRoom = Chatroom::create([
+                    'message' => $item['message'],
+                    'sender_id' => $item['sender'],
+                    'type' => Chatroom::SYSTEM,
+                    'sender_name' => $latestUserChat ? $latestUserChat['sender_name'] : self::getRandomName(),
+                    'conversation_id' => $conversationId,
+                ]);
 
-                    NewChatroomMessage::dispatch($chatRoom->fresh());
+                NewChatroomMessage::dispatch($chatRoom->fresh());
 
-                    if ($index === $lastIndex && $chatIndex === $lastChat) {
-                        Cache::forever('chatroomIsActive', false);
-                    }
-                })->delay($delay);
+                if ($index === $lastIndex && $chatIndex === $lastChat) {
+                    Cache::forever('chatroomIsActive', false);
+                }
+                // })->delay($delay);
 
                 $delay += fake()->numberBetween(100, 200);
             }

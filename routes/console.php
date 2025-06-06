@@ -1,5 +1,8 @@
 <?php
 
+use App\Events\ChatroomOnlineUsers;
+use App\Events\NewChatroomMessage;
+use App\Http\Controllers\ChatroomController;
 use App\Http\Controllers\Helpers\CountryHelper;
 use App\Http\Controllers\Helpers\NowPaymentHelper;
 use App\Http\Controllers\Helpers\TelegramHelper;
@@ -8,6 +11,7 @@ use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TelegramAdvertsController;
 use App\Http\Controllers\VideosController;
 use App\Http\Controllers\WithdrawalTrackingController;
+use App\Models\Chatroom;
 use App\Models\Comment;
 use App\Models\FacebookAdvert;
 use App\Models\FacebookGroup;
@@ -210,3 +214,22 @@ Artisan::command('app:send-telegram-advert', function () {
         TelegramAdvertsController::deleteMessages();
     })->delay(4 * 60);
 })->everyThirtyMinutes();
+
+
+Artisan::command('app:test-chatroom', function () {
+    $item = Chatroom::inRandomOrder()->first();
+    NewChatroomMessage::dispatch($item);
+});
+
+
+
+Artisan::command('app:test', function () {
+    ChatroomController::handleChats();
+});
+
+
+Artisan::command('app:chatroom-online-users', function () {
+    dispatch(function () {
+        ChatroomOnlineUsers::dispatch();
+    })->delay(fake()->numberBetween(5, 20));
+})->everyFiveSeconds();
