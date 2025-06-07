@@ -232,6 +232,9 @@ Artisan::command('app:chatroom-online-users', function () {
 
 Artisan::command('app:clear-chatroom', function () {
     Chatroom::truncate();
+    Cache::delete('currentChatroomFile');
+    Cache::delete('chatroomIsActive');
+    Cache::delete('chatroomIsEnabled');
 });
 
 
