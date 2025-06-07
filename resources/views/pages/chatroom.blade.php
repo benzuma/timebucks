@@ -29,7 +29,7 @@
 </head>
 
 <body class=" min-h-screen  bg-gradient-to-r  from-[#202020]  via-gray-700 to-[#3329a8]" x-data="chatroom">
-    <div class="navbar drawer w-full flex p-2 items-center  shadow-sm  fixed top-0 z-10 bg-slate-800 text-slate-300">
+    <div class="navbar drawer w-full flex p-2 items-center  shadow-sm  fixed top-0 z-10 bg-[#202020] text-slate-300">
         {{-- <div class="flex-none">
             <button class="btn btn-square btn-ghost">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -139,7 +139,7 @@
         </div>
     </div>
     <div>
-        <div class=" p-2 bg-slate-900 fixed bottom-0 w-full ">
+        <div class=" p-2 bg-[#202020] fixed bottom-0 w-full ">
             <div class="inline-flex w-full gap-x-2">
                 <input type="text" x-model="message" placeholder="Write here" @keydown.enter.prevent="sendMessage"
                     @keydown.shift.enter.stop
