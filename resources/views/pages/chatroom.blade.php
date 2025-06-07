@@ -93,7 +93,7 @@
                         <div class="    w-full justify-end font-semibold flex   ">
                             <div class=" w-fit max-w-[80%] ">
                                 <a class="  w-min  "
-                                    href="{{ route('payment-methods', ['amount' => 75, 'id' => 1, 'type' => App\Models\Transaction::CHATROOM_PREMIUM]) }}">
+                                    href="{{ route('payment-methods', ['amount' => 60, 'id' => 1, 'type' => App\Models\Transaction::CHATROOM_PREMIUM]) }}">
                                     <div class="chat chat-end  w-fit  ">
                                         <div class="chat-header">
                                             <span class=" text-red-300">You</span>
