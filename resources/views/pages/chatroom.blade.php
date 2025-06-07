@@ -28,7 +28,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class=" min-h-screen bg-slate-900" x-data="chatroom">
+<body class=" min-h-screen  bg-gradient-to-r  from-[#202020]  via-gray-700 to-[#3329a8]" x-data="chatroom">
     <div class="navbar drawer w-full flex p-2 items-center  shadow-sm  fixed top-0 z-10 bg-slate-800 text-slate-300">
         {{-- <div class="flex-none">
             <button class="btn btn-square btn-ghost">
