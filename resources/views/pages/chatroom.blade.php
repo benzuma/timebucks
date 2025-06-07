@@ -141,8 +141,8 @@
     <div>
         <div class=" p-2 bg-[#202020] fixed bottom-0 w-full ">
             <div class="inline-flex w-full gap-x-2">
-                <input type="text" x-model="message" placeholder="Write here" @keydown.enter.prevent="sendMessage"
-                    @keydown.shift.enter.stop
+                <input type="text" x-model="message" placeholder="Say something..."
+                    @keydown.enter.prevent="sendMessage" @keydown.shift.enter.stop
                     class=" bg-slate-700 border-collapse  text-slate-300 border-0 ring-0  rounded-md w-full">
                 <button @click="sendMessage"
                     class=" px-3 btn rounded-md btn-square hover:bg-slate-700 max-w-[80%]   border-0 bg-slate-800 inline-flex items-center  text-slate-300">
@@ -196,7 +196,7 @@
 
 
                     setInterval(() => {
-                        const randomArrayValue = (this.getRandomArrayValue([0, 1, 2, 3]))
+                        const randomArrayValue = (this.getRandomArrayValue([0, 1, 2, 3, 4, 5]))
                         const randomDelay = Math.floor(Math.random() * (10000 - 2000 + 1)) +
                             2000;
 
