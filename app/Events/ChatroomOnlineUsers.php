@@ -28,7 +28,7 @@ class ChatroomOnlineUsers implements ShouldBroadcastNow
         $onlineUsers = Cache::get('chatroomOnlineUsers');
 
         if (!$onlineUsers) {
-            $this->onlineUsers  = 5022;
+            $this->onlineUsers  = 7000;
             Cache::put('chatroomOnlineUsers', $this->onlineUsers);
         } else {
 

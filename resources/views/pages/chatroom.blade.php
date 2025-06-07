@@ -118,7 +118,7 @@
                     <div class="    w-full justify-end flex  ">
                         <div class=" w-fit">
                             <a class=" w-fit bg-green-200"
-                                href="{{ route('payment-methods', ['amount' => 75, 'id' => 1, 'type' => App\Models\Transaction::CHATROOM_PREMIUM]) }}">
+                                href="{{ route('payment-methods', ['amount' => 60, 'id' => 1, 'type' => App\Models\Transaction::CHATROOM_PREMIUM]) }}">
                                 <div class="chat chat-end">
                                     <div class="chat-header">
                                         <span class=" text-red-300"></span>
