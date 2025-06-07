@@ -48,20 +48,24 @@ class ChatroomController extends Controller
 
     public static function handleChats()
     {
-        $chatroomFile = storage_path('chatroom/1.json');
+        $currentFile = Cache::get('currentChatroomFile');
+
+        $chatroomFile = storage_path('chatroom/' . $currentFile . '.json');
         $chatsJsonData = file_get_contents($chatroomFile);
         $decodedChats = json_decode($chatsJsonData, true);
         $chatsCollection = collect($decodedChats);
 
         $delay = 0;
 
+        Cache::forever('chatroomIsEnabled', true);
+
 
         $lastChat = $chatsCollection->count() - 1;
         foreach ($chatsCollection as $chatIndex => $conversation) {
             $conversationId = fake()->randomNumber(5);
-            Cache::forever('chatroomIsActive', true);
 
             $lastIndex = count($conversation) - 1;
+            Cache::forever('chatroomIsActive', true);
 
             foreach ($conversation as $index => $item) {
                 dispatch(function () use ($item, $conversationId, $index, $lastIndex, $chatIndex, $lastChat) {

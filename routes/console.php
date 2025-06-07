@@ -27,6 +27,7 @@ use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Schedule;
 
 // Artisan::command('inspire', function () {
 //     $this->comment(Inspiring::quote());
@@ -223,11 +224,6 @@ Artisan::command('app:test-chatroom', function () {
 
 
 
-Artisan::command('app:test', function () {
-    ChatroomController::handleChats();
-});
-
-
 Artisan::command('app:chatroom-online-users', function () {
     dispatch(function () {
         ChatroomOnlineUsers::dispatch();
@@ -237,3 +233,6 @@ Artisan::command('app:chatroom-online-users', function () {
 Artisan::command('app:clear-chatroom', function () {
     Chatroom::truncate();
 });
+
+
+Schedule::command("app:handle-chatroom-files")->everyFiveMinutes();

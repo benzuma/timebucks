@@ -33,6 +33,11 @@ class Chatroom extends Model
         return $this->sender_id === 1 ? 'Customer support' : $value;
     }
 
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
 
     public function getMessageAttribute($message)
     {
@@ -44,7 +49,7 @@ class Chatroom extends Model
                 $latestUserChat = Chatroom::where('conversation_id', $this->conversation_id)
                     ->where('sender_id', (int) $number)
                     ->first();
-                $message =  str_replace('@' . $number, $latestUserChat->sender_name, $message);
+                $message =  str_replace('@' . $number, $latestUserChat->sender_name ?? '', $message);
             }
 
             return $message;

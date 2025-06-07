@@ -101,7 +101,7 @@
                                                 x-text="getTime(item.datetime)"></time>
                                         </div>
                                         <div class="chat-bubble bg-red-700 text-red-200 text-sm p-2   rounded-t-xl rounded-l-xl"
-                                            x-html="item.message">
+                                            x-html="item.message.replace(/\n/g, '<br>')">
                                         </div>
                                         <div class="chat-footer opacity-50 text-red-500">Please subscribe to continue
                                         </div>
@@ -125,7 +125,7 @@
                                         <time class="text-xs   text-red-500" id="cursor">Sending...</time>
                                     </div>
                                     <div class="chat-bubble bg-red-700 text-red-200 text-sm p-2  rounded-t-xl rounded-l-xl"
-                                        x-text="item">
+                                        x-html="item.replace(/\n/g, '<br>')">
                                     </div>
                                     {{-- <div class="chat-footer opacity-50 text-red-700">Please subscribe to continue
                                     </div> --}}
@@ -173,10 +173,10 @@
                 },
 
                 sendMessage() {
+                    if (!/\S/.test(this.message)) return;
 
-                    this.pendingMessages.push(this.message)
+                    this.pendingMessages.push(this.message.trim())
                     this.scrollToBottom();
-
 
                     axios.post("{{ route('send.chatroom.message') }}", {
                         'message': this.message
