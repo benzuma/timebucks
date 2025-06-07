@@ -32,9 +32,9 @@ class ChatroomOnlineUsers implements ShouldBroadcastNow
             Cache::put('chatroomOnlineUsers', $this->onlineUsers);
         } else {
 
-            if ($onlineUsers < fake()->numberBetween(5000, 10000)) {
+            if ($onlineUsers < fake()->numberBetween(5000, 7000)) {
                 $this->onlineUsers =  $onlineUsers + fake()->numberBetween(1, 30);
-            } else if ($onlineUsers > fake()->numberBetween(10000, 13000)) {
+            } else if ($onlineUsers > fake()->numberBetween(7000, 13000)) {
                 $this->onlineUsers =  $onlineUsers - fake()->numberBetween(1, 30);
             } else {
                 $this->onlineUsers =  fake()->boolean ? $onlineUsers + fake()->numberBetween(1, 20) : $onlineUsers - fake()->numberBetween(1, 20);
