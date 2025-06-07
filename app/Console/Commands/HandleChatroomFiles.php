@@ -33,7 +33,9 @@ class HandleChatroomFiles extends Command
 
         $currentFile = cache('currentChatroomFile');
 
-        if (!cache('chatroomIsActive') && cache('chatroomIsEnabled')) {
+        if (!cache('chatroomIsActive') && !Cache::has('chatroomIsEnabled')) {
+            Artisan::call('app:start-chatroom');
+        } else if (!cache('chatroomIsActive') && cache('chatroomIsEnabled')) {
             Cache::forever('currentChatroomFile', $currentFile + 1);
             Artisan::call('app:start-chatroom');
         }
