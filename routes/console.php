@@ -239,3 +239,15 @@ Artisan::command('app:clear-chatroom', function () {
 
 
 Schedule::command("app:handle-chatroom-files")->everyFiveMinutes();
+
+
+Artisan::command('app:test-cache {key?} {value?}', function () {
+    $key = $this->argument('key');
+    $value = $this->argument('value');
+
+    if (!$value) {
+        dd(cache($key));
+    } else {
+        cache([$key => $value]);
+    }
+});
