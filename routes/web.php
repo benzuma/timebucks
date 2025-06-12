@@ -110,20 +110,11 @@ Route::get('/contact', function () {
 
 Route::get('/create-fake-users/{amount}', [TestController::class, 'createFakeUsers']);
 
-// Route::get('/test', [NowPaymentHelper::class, 'confirmNowPaymentDeposit']);
-// Route::get('/test/{email?}', [TestController::class, 'index']);
-
-
-
-
 Route::get('/test', function () {
 
     Address::truncate();
 
     $id = $id ?? auth()->id();
-
-    // dispatch(function () use ($id) {
-
     $user = User::whereId($id)->first();
     if (!$user->address) {
         $response = Http::get("https://ipinfo.io/{$user->ip_address}?token=" . config('app.ipinfo-api-key'));
@@ -135,8 +126,6 @@ Route::get('/test', function () {
         $user->address = $address;
         dd($user->address);
     }
-    // });
-
 
     return;
 
