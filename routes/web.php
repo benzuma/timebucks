@@ -17,6 +17,7 @@ use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\TransactionsController;
 use App\Http\Controllers\VideosController;
+use App\Http\Controllers\WebPushController;
 use App\Http\Controllers\WithdrawalTrackingController;
 use App\Http\Controllers\WithdrawController;
 use App\Http\Middleware\HandleDomains;
@@ -76,6 +77,7 @@ Route::middleware(['auth', HandleDomains::class])->group(function () {
 
     Route::get('/chatroom', [ChatroomController::class, 'index'])->name('chatroom');
     Route::post('/send-chatroom-message', [ChatroomController::class, 'sendMessage'])->name('send.chatroom.message');
+    Route::post('/set-web-push-token', [WebPushController::class, 'setWebPush']);
 
     require __DIR__ . '/tickets.php';
 });
