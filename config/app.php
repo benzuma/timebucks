@@ -13,6 +13,12 @@ return [
     |
     */
 
+    'webPush-vapid' => [
+        'subject' => 'mailto:me@website.com', // can be a mailto: or your website address
+        'publicKey' => 'BIdn6ZCKdj4ITBGmCXwlnuxY-okB1z6nEd4nSVNI7e-rDPQJTzwXmsWJY_WCetlqy5V9Kz8skP1s4Qz0a9pYNVo',
+        'privateKey' => 'rQLbOJkRytZtChGMM_I3c4XoHtzF5cExYmjCXI5AFoE'
+    ],
+
     'name' => env('APP_NAME', 'Laravel'),
 
     /*
