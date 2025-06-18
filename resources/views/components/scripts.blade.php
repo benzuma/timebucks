@@ -58,7 +58,6 @@
 <script src="{{ asset('jquery.countdown.min.js') }}"></script>
 
 
-
 <script>
     navigator.serviceWorker.register("/sw.js");
 
