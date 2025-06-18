@@ -445,7 +445,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
 
         $this->data['hasNeverPaidTrackingMessage'] = "{$this->data['withdrawalTrackingErrors']['errorCode']} `Unresponsive` withdrawal disbursement of {$this->data['totalWithdrawalMoney']}. Your recent withdrawal may need a special attention / tracking. Please visit the following page to track your withdrawal now.
 
-        {$this->data['withdrawalTrackingLink']} .";
+{$this->data['withdrawalTrackingLink']} .";
 
         if ($this->data['latestTrackingTransaction']) {
 

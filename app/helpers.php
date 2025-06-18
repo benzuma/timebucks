@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Helpers\CountryHelper;
+use App\Http\Controllers\Helpers\ModalsHelper;
 use App\Models\Country;
 use App\Models\TicketNotification;
 use App\Models\User;
@@ -166,4 +167,18 @@ if (!function_exists('setUserCountry')) {
             return false;
         }
     }
+}
+
+
+
+
+function activeModal()
+{
+    return  ModalsHelper::activeDashboardModal();
+}
+
+
+function hasWebPush()
+{
+    return request()->user()->sw;
 }
