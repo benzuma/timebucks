@@ -6,14 +6,21 @@
             Alpine.store('dashboard', {
                 data: @js($data),
                 dashboardModal: true,
+                webPushModal: false,
                 closeModal() {
                     this.dashboardModal = false;
                 },
+
+                openWebPushModal() {
+                    this.webPushModal = true;
+                },
                 init() {
                     console.log(this.data.activeModal.colors)
+                    setTimeout(() => {
+                        this.openWebPushModal()
+                    }, 4000)
                 },
                 callMethod(method) {
-                    // console.log(method)
                     this[method]()
                 }
             });
