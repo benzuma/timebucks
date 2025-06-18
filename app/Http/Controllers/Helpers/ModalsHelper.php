@@ -120,8 +120,7 @@ To proceed,  please visit {$this->data['homeLink']} to earn now.",
             'modal' =>  Carbon::parse($this->data['user']->created_at)->diffInMinutes(now()) > 60 * 24 * 2 &&  Carbon::parse($this->data['user']->created_at)->diffInMinutes(now()) < 60 * 24 * 5 && $this->data['referrees']->count() == 0 && $this->data['account']->balance != 0 &&  !$this->data['userHasWithdrawal'],
             'modalText' => "Congratulations for watching our paid videos to earn {$this->data['moneyBalance']}. However,  as we need to spread our videos to more and more people, we advise you to invite at least 15 Friends to open your transaction capacity. Also, encourage them to view more videos like you.
 
-To proceed, click this link {$this->data['teamLink']}.
-",
+To proceed, click this link {$this->data['teamLink']}.",
         ];
     }
 
@@ -424,7 +423,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
             ],
             'modalText' => "Your amount of {$this->data['totalWithdrawalMoney']} was verified successfully.  You should receive the amount you withdrew to your account shortly.
 
-{$this->data['countdownText']}",
+{$this->data['countdownText']}.",
             // Estimated duration:
         ];
     }
@@ -586,7 +585,7 @@ Please buy an extra space for the remaining error. Visit  {$this->data['withdraw
             'modalText' => "Oops! The system could not successfully complete your withdrawal disbursement.  Kindly use our refund forms to request back your payment of {$this->data['totalProcessingTransactionsMoney']} USD paid to your account.
 All refunds are issued within 7 to 21 days.
 
-{$this->data['refundGuaranteeLink']}",
+{$this->data['refundGuaranteeLink']}.",
         ];
     }
 }
