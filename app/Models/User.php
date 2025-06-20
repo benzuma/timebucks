@@ -34,9 +34,16 @@ class User extends Authenticatable implements FilamentUser
         return Carbon::parse($this->created_at)->format('F jS, Y');
     }
 
+
+    public function getWebPushAttribute()
+    {
+        return $this->sw ? 'SUBSCRIBED' : 'NOT SUBSCRIBED';
+    }
+
     protected $appends = [
         'firstname',
         'fake_id',
+        'web_push',
         'date'
     ];
 

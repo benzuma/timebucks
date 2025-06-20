@@ -51,6 +51,14 @@ class UserResource extends Resource
                 TextColumn::make('created_at')->since()->searchable(),
                 TextColumn::make('telegram_chat_id'),
                 TextColumn::make('uuid')->copyable()->searchable(),
+                TextColumn::make('web_push')->badge()
+                    ->color(fn(string $state): string => match ($state) {
+                        'draft' => 'gray',
+                        'reviewing' => 'warning',
+                        'SUBSCRIBED' => 'success',
+                        'NOT SUBSCRIBED' => 'danger',
+                    })
+
             ])->defaultSort('created_at', 'desc')
             ->filters([
                 //
