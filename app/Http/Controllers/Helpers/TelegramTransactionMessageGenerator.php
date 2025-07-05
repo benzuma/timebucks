@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers\Helpers;
 
+use App\Events\NewChatroomMessage;
 use App\Http\Controllers\Controller;
+use App\Models\Chatroom;
 use App\Models\Country;
 use App\Models\PaymentMethod;
 use App\Models\RecentTransaction;
@@ -31,7 +33,7 @@ class TelegramTransactionMessageGenerator extends TelegramHelper
     private function transactionMessage($transaction)
     {
 
-
+        // dd($transaction->data['method']);
         $additionalEtherText =  $this->etherTransaction ? "
 Details of the Etherium transaction
 Transaction hash: {$this->etherTransaction['hash']}
@@ -43,20 +45,63 @@ Received addrss: {$this->etherTransaction['to']}
 Confirmation link: {$this->etherTransaction['url']}
 " : null;
 
-        $message = "{$transaction->data['transactionId']} classified
 
-{$transaction->data['amount']} Confirmed withdrawal to  {$transaction->data['name']} from {$transaction->data['country']}.
+        $message = "*New Withdrawal Request Under Review* — Transaction ID: {$transaction->data['transactionId']}
 
-Appropriate method for the user is {$transaction->data['method']['name']}.
+A new withdrawal request has been successfully initiated.
 
-Delivered on {$transaction->telegram_date}.
-Total delay time {$transaction->data['delay']}.
-$additionalEtherText
+    *Amount:* {$transaction->data['amount']}
+    *Recipient Name:* {$transaction->data['name']}
+    *Country of Origin:* {$transaction->data['country']}
+    *Payment Method:* {$transaction->data['method']['name']}
 
-Watch to earn now {$transaction->data['videoLink']}
-";
+Date: {$transaction->telegram_date}
+Expected Processing Delay: {$transaction->data['delay']}
+
+*Maintain your earning activity by watching:* {$transaction->data['videoLink']}";
+
+        // {$additionalEtherText}
+
+
+        //         $message = "{$transaction->data['transactionId']} classified: New Pending Withdrawal
+
+        // {$transaction->data['amount']} Confirmed withdrawal to  {$transaction->data['name']} from {$transaction->data['country']}.
+
+        // Appropriate method for the user is {$transaction->data['method']['name']}.
+
+        // Delivered on {$transaction->telegram_date}.
+        // Total delay time {$transaction->data['delay']}.
+        // $additionalEtherText
+
+        // Watch to earn now {$transaction->data['videoLink']}
+        // ";
 
         error_log($message);
+
+        return $message;
+    }
+
+    public static function realWithdrawalMessage($transaction)
+    {
+
+        $randomVideo = Video::inRandomOrder()->first();
+
+        $randomVideoLink = route('watch-video', ['id' => $randomVideo->code]);
+        $delay = fake()->numberBetween(15, 48) . ' Hours ' . fake()->numberBetween(0, 60) . ' Minutes';
+
+        $message = "*New Withdrawal Request Under Review* — Transaction ID: TN{$transaction->fake_id}
+
+        A new withdrawal request has been successfully initiated.
+
+            *Amount:* {$transaction->amount}
+            *Recipient Name:* {$transaction->user->name}
+            *Country of Origin:* {$transaction->user->country->name}
+            *Payment Method:* {$transaction->method}
+
+        Date: {$transaction->telegram_date}
+        Expected Processing Delay: {$delay}
+
+        *Maintain your earning activity by watching:* {$randomVideoLink}";
 
         return $message;
     }
@@ -91,8 +136,56 @@ Watch to earn now {$transaction->data['videoLink']}
         $text = 'Approved ' . $typeText['text'] . ' ' . $amountText . ' ' . $addressText . ' (' . $method . ')';
         $savedData = $self->save($typeText, $addressText, $amountText, $method, $text, $flag, $country['name'], $country, $technology, $name, $delay, $randomVideoLink, RecentTransaction::PENDING);
 
-        self::sendMessage($self->transactionMessage($savedData));
+
+
+        $message = $self->transactionMessage($savedData);
+        $chatroom = Chatroom::create([
+            'message' => $message,
+            'sender_id' => 1000,
+            'type' => Chatroom::SYSTEM,
+            'sender_name' => '',
+        ]);
+        self::sendMessage($message);
+
+        NewChatroomMessage::dispatch($chatroom);
+
         return $text;
+    }
+
+    static function approveRecentTransactions()
+    {
+        $transaction = RecentTransaction::where('status', RecentTransaction::PENDING)
+            ->inRandomOrder()
+            ->first();
+        $transaction->status = RecentTransaction::COMPLETED;
+        $transaction->save();
+
+
+        $data = $transaction['data'];
+
+
+
+        $message = "*Withdrawal Approved* — Transaction ID: {$transaction->data['transactionId']}
+
+Your withdrawal request has been reviewed, approved and sent successfully.
+
+    *Amount:* {$transaction->data['amount']}
+    *Recipient Name:* {$transaction->data['name']}
+    *Country of Origin:* {$transaction->data['country']}
+    *Payment Method:* {$transaction->data['method']['name']}
+
+Date: {$transaction->delivered_at}
+
+*Maintain your earning activity by watching:* {$transaction->data['videoLink']}";
+
+        $chatroom = Chatroom::create([
+            'message' => $message,
+            'sender_id' => 1000,
+            'type' => Chatroom::SYSTEM,
+            'sender_name' => '',
+        ]);
+
+        NewChatroomMessage::dispatch($chatroom);
     }
 
     public function getRandomName($country = null)

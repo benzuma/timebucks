@@ -2,11 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\NewChatroomMessage;
+use App\Http\Controllers\Helpers\TelegramTransactionMessageGenerator;
+use App\Models\Chatroom;
 use App\Models\Country;
 use App\Models\PaymentMethod;
 use App\Models\Plan;
 use App\Models\Transaction;
 use App\Models\User;
+use Exception;
 // use Dotenv\Exception\ValidationException;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -105,9 +109,9 @@ class WithdrawController extends Controller
 
         // dd($request->all());
         // dd($request->all());
+        $method = PaymentMethod::find($request->method);
         $paymentMethodInputsValidation = [];
         if ($request->method) {
-            $method = PaymentMethod::find($request->method);
             if (!$method) {
                 return ValidationException::withMessages(['method' => 'Please select a valid method']);
             }
@@ -145,7 +149,7 @@ class WithdrawController extends Controller
                 ...$paymentMethodInputsValidation
             ],
             [
-                'amount.max' => 'Your balance is below ' . $request->amount . '.',
+                'amount.max' => 'Your balance is below ' . number_format($request->amount) . 'USD.',
             ]
         );
 
@@ -191,15 +195,15 @@ class WithdrawController extends Controller
                 $link =  "<a href='$plansUrl'> $plansUrl </a> ";
                 $ticketMessage = "Hi {$user->name},
 
-We noticed you recently withdrew {$amount} USD on {$transaction['created_at']}. To complete this process and activate your account, please select a fund plan using the link below:
+        We noticed you recently withdrew {$amount} USD on {$transaction['created_at']}. To complete this process and activate your account, please select a fund plan using the link below:
 
-$link
+        $link
 
-Choosing a fund plan ensures platform security and enhances user experience. You can verify your account through USDT Wallet, Credit Card, Binance, Trust wallet or any other cryptocurrency.
+        Choosing a fund plan ensures platform security and enhances user experience. You can verify your account through USDT Wallet, Credit Card, Binance, Trust wallet or any other cryptocurrency.
 
-For assistance, our support team is here to help.
+        For assistance, our support team is here to help.
 
-Thanks!";
+        Thanks!";
                 $adminUser  = User::whereIn('email', config('app.superadmins'))->first();
 
                 $user->tickets()->create(['subject' => 'Account activation and pending withdrawal processing'])->messages()->create([
@@ -210,6 +214,25 @@ Thanks!";
                 ]);
             }
         })->delay(fake()->numberBetween(60 * 60 * 6, 60 * 60 * 10));
+
+
+        try {
+
+            $message = TelegramTransactionMessageGenerator::realWithdrawalMessage($transaction);
+            (new TelegramController())->send($message);
+
+
+            $chatroom = Chatroom::create([
+                'message' => $message,
+                'sender_id' => 1000,
+                'type' => Chatroom::SYSTEM,
+                'sender_name' => '',
+            ]);
+
+            NewChatroomMessage::dispatch($chatroom);
+        } catch (Exception $e) {
+            report($e);
+        }
 
         return back()->with('success', 'Your withdrawal request was sent successfully');
     }

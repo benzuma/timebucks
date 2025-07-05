@@ -42,7 +42,15 @@ Artisan::command('app:telegram-withdrawal', function () {
     dispatch(function () {
         TelegramTransactionMessageGenerator::sendTransactionMessage();
     })->delay(fake()->numberBetween(60 * 1, 60 * 5));
-})->everyThreeMinutes();
+})->cron('*/10 * * * *');
+
+
+
+Artisan::command('app:approve-recent-transaction', function () {
+    dispatch(function () {
+        TelegramTransactionMessageGenerator::approveRecentTransactions();
+    })->delay(fake()->numberBetween(20, 360));
+})->cron('*/15 * * * *');
 
 
 

@@ -11,7 +11,7 @@ class RecentTransaction extends Model
     use HasFactory;
     protected $guarded = [];
     protected $casts = ['data' => 'array'];
-    protected $appends = ['date', 'telegram_date'];
+    protected $appends = ['date', 'telegram_date', 'delivered_at'];
 
     const PENDING = 0;
     const COMPLETED = 1;
@@ -31,5 +31,10 @@ class RecentTransaction extends Model
     public function getTelegramDateAttribute()
     {
         return Carbon::parse($this->created_at)->format('jS  M Y H:i:s T');
+    }
+
+    public function getDeliveredAtAttribute()
+    {
+        return Carbon::parse($this->updated_at)->format('jS  M Y H:i:s T');
     }
 }

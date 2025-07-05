@@ -19,8 +19,14 @@ class Transaction extends Model
         'time',
         'fake_id',
         'older_than_three_days',
+        'telegram_date',
 
     ];
+
+    public function getTelegramDateAttribute()
+    {
+        return Carbon::parse($this->created_at)->format('D, jS \of M, Y H:i:s T');
+    }
 
     public function getFakeIdAttribute()
     {

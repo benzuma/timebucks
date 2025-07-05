@@ -21,7 +21,6 @@ class ChatroomController extends Controller
         $data['onlineUsers'] = Cache::get('chatroomOnlineUsers');
         $data['chatroomIsActive'] = Cache::get('chatroomIsActive');
 
-        // dd($data['items']);
 
         if ($request->json) {
             return $data['items'];
