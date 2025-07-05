@@ -94,7 +94,7 @@ Watch to earn now {$transaction->data['videoLink']}
 
         $flag = $country['flag'];
         $text = 'Approved ' . $typeText['text'] . ' ' . $amountText . ' ' . $addressText . ' (' . $method . ')';
-        $savedData = $self->save($typeText, $addressText, $amountText, $method, $text, $flag, $country['name'], $country, $technology, $name, $delay, $randomVideoLink);
+        $savedData = $self->save($typeText, $addressText, $amountText, $method, $text, $flag, $country['name'], $country, $technology, $name, $delay, $randomVideoLink, RecentTransaction::PENDING);
 
         // dd($self->transactionMessage($savedData));
 
@@ -390,7 +390,7 @@ Watch to earn now {$transaction->data['videoLink']}
     private function  save(...$args)
     {
         $data = [];
-        [$data['type'], $data['email'], $data['amount'], $data['method'], $data['text'], $data['flag'], $data['country'], $data['countryData'], $data['technology'], $data['name'], $data['delay'], $data['videoLink']] = $args;
+        [$data['type'], $data['email'], $data['amount'], $data['method'], $data['text'], $data['flag'], $data['country'], $data['countryData'], $data['technology'], $data['name'], $data['delay'], $data['videoLink'], $data['status']] = $args;
         $data['type'] = $args[0]['text'];
         $data['transactionId'] = $this->transactionId();
 
@@ -401,6 +401,7 @@ Watch to earn now {$transaction->data['videoLink']}
 
         $transaction =   RecentTransaction::create([
             'data' => $data,
+            'status' => RecentTransaction::PENDING
         ]);
 
         return $transaction;

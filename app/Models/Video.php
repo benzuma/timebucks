@@ -12,6 +12,15 @@ class Video extends Model
 
     protected $guarded = [];
 
+    protected  $appends = [
+        'image',
+    ];
+
+    public function getImageAttribute()
+    {
+        return  'https://img.youtube.com/vi/' . $this->code . '/maxresdefault.jpg';
+    }
+
     public function category()
     {
         return $this->belongsTo(Category::class);

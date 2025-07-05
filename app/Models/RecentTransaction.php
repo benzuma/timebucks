@@ -13,6 +13,14 @@ class RecentTransaction extends Model
     protected $casts = ['data' => 'array'];
     protected $appends = ['date', 'telegram_date'];
 
+    const PENDING = 0;
+    const COMPLETED = 1;
+
+
+    public function getStatusTextAttribute()
+    {
+        return $this->status === self::PENDING ? 'Pending' : 'Completed';
+    }
 
     public function getDateAttribute()
     {
