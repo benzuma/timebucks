@@ -29,52 +29,45 @@
 </head>
 
 <body class=" min-h-screen  bg-gradient-to-r  from-[#202020]  via-gray-700 to-[#3329a8]" x-data="chatroom">
-    <div class="navbar drawer w-full flex p-2 items-center  shadow-sm  fixed top-0 z-10 bg-[#202020] text-slate-300">
-        {{-- <div class="flex-none">
-            <button class="btn btn-square btn-ghost">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                    class="inline-block h-5 w-5 stroke-current">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
-                    </path>
-                </svg>
-            </button>
-        </div> --}}
-        <div class="flex-1">
-            <div class=" inline-flex  flex-col ">
-                <div class=" font-semibold text-slate-300">
-                    <span class="capitalize">
-                        {{ strtolower(config('app.name')) }}
-                    </span>
-                    Live Discussion
+    <div class=" fixed top-0 z-10 w-full space-y-1">
+
+        <div class="navbar drawer w-full flex p-2 items-center  shadow-sm   bg-[#202020] text-slate-300">
+            <div class="flex-1">
+                <div class=" inline-flex  flex-col ">
+                    <div class=" font-semibold text-slate-300">
+                        <span class="capitalize">
+                            {{ strtolower(config('app.name')) }}
+                        </span>
+                        Live Discussion
+                    </div>
+                    <div class=" text-xs text-slate-300">
+                        <span class=" text-xs" x-text="`${onlineUsers} Online Users`"></span>
+                        <span x-show="typingUsers" id="cursor" x-transition
+                            x-text="`,  ${typingUsers} users typing...`"></span>
+                    </div>
                 </div>
-                <div class=" text-xs text-slate-300">
-                    <span class=" text-xs" x-text="`${onlineUsers} Online Users`"></span>
-                    <span x-show="typingUsers" id="cursor" x-transition
-                        x-text="`,  ${typingUsers} users typing...`"></span>
-                </div>
+            </div>
+
+
+            <div class="flex-none">
+                <label for="my-drawer-3" aria-label="open sidebar" class="btn lg:hidden btn-square btn-ghost">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                        class="inline-block h-6 w-6  stroke-cyan-500">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16">
+                        </path>
+                    </svg>
+                </label>
             </div>
         </div>
 
-
-
-
-
-
-        <div class="flex-none">
-
-            <label for="my-drawer-3" aria-label="open sidebar" class="btn lg:hidden btn-square btn-ghost">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                    class="inline-block h-6 w-6  stroke-cyan-500">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
-                    </path>
-                </svg>
-            </label>
+        <div class=" bg-[#202020] w-fit mx-auto rounded-md text-white text-xs px-2 py-1  shadow"
+            x-text="currentStickyDate" x-show="currentStickyDate">
         </div>
     </div>
 
     <div class="">
-        {{-- <div class="sticky top-0 z-10 bg-slate-900 text-white text-sm p-1 shadow" x-text="currentStickyDate"
-            x-show="currentStickyDate"></div> --}}
+
 
         <div class=" px-2   flex  flex-col py-20 gap-y-2  overflow-y-auto h-screen" x-ref="messagesContainer"
             @scroll.passive="checkScroll">
@@ -159,6 +152,16 @@
 
 <script>
     document.addEventListener('alpine:init', () => {
+        function debounce(func, delay) {
+            let timeout;
+            return function(...args) {
+                clearTimeout(timeout);
+                timeout = setTimeout(() => func.apply(this, args), delay);
+            };
+        }
+
+
+
         Alpine.data('chatroom', function() {
             return {
                 data: @js($data), // this includes `items` with pagination
@@ -226,21 +229,6 @@
                 init() {
 
 
-                    this.messageRefs.forEach((el, i) => {
-                        const rect = el.getBoundingClientRect();
-                        console.log(`📨 Msg[${i}] top=${rect.top}, bottom=${rect.bottom}`);
-                    });
-
-
-
-
-
-
-
-
-
-
-
                     this.scrollToBottom(false)
                     this.handleTyping()
 
@@ -299,48 +287,37 @@
                 },
 
 
-
-                checkScroll() {
+                checkScroll: debounce(function() {
                     const container = this.$refs.messagesContainer;
                     const containerRect = container.getBoundingClientRect();
-                    // console.log('📦 Container top:', containerRect.top, 'bottom:', containerRect
-                    //     .bottom);
 
-                    // Loop through messageRefs to find the first visible message
                     for (let i = 0; i < this.messageRefs.length; i++) {
                         const el = this.messageRefs[i];
-
-                        if (!el) {
-                            // console.log(`⛔️ messageRefs[${i}] is undefined or null`);
-                            continue;
-                        }
+                        if (!el) continue;
 
                         const rect = el.getBoundingClientRect();
-                        // console.log(`📨 Message ${i}: top=${rect.top}, bottom=${rect.bottom}`);
 
-                        // Check if the element is within the visible container
-                        if (rect.top >= containerRect.top + 10 && rect.bottom <= containerRect.bottom) {
+                        if (rect.top >= containerRect.top + 10 && rect.bottom <= containerRect
+                            .bottom) {
                             const datetime = el.dataset.datetime;
-                            const date = new Date(datetime).toDateString();
+                            const rawDate = new Date(datetime);
+                            const options = {
+                                month: 'long',
+                                day: '2-digit'
+                            };
+                            const date = rawDate.toLocaleDateString('en-US', options);
                             this.currentStickyDate = date;
-
-                            console.log(this.currentStickyDate);
-
-                            // console.log(`✅ Visible message ${i} — datetime: ${datetime} → ${date}`);
                             break;
-                        } else {
-                            // console.log(`❌ Message ${i} not visible`);
                         }
                     }
 
-                    // Trigger pagination if scrolled to top
                     if (container.scrollTop <= 50) {
-                        // console.log('📜 Near top of scroll — fetching previous messages');
                         this.fetchPreviousMessages();
-                    } else {
-                        // console.log('⬇️ Scroll position:', container.scrollTop);
                     }
-                },
+                }, 100),
+
+
+
 
                 async scrollToBottom(smooth = true) {
                     await this.$nextTick();

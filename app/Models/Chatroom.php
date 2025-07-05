@@ -13,7 +13,7 @@ class Chatroom extends Model
 
     protected $guarded = [];
 
-    protected $appends = ['date', 'datetime'];
+    protected $appends = ['date', 'datetime',];
 
     protected $casts = [
         'data' => 'array'
