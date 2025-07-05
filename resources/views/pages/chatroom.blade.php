@@ -73,10 +73,13 @@
     </div>
 
     <div class="">
+        {{-- <div class="sticky top-0 z-10 bg-slate-900 text-white text-sm p-1 shadow" x-text="currentStickyDate"
+            x-show="currentStickyDate"></div> --}}
+
         <div class=" px-2   flex  flex-col py-20 gap-y-2  overflow-y-auto h-screen" x-ref="messagesContainer"
             @scroll.passive="checkScroll">
             <template x-for="(item, index) in messages" :key="index">
-                <div>
+                <div :data-datetime="item.datetime" x-ref="el => messageRefs[index] = el" x-init="messageRefs.push($el)">
                     <template x-if="item.type==1">
                         <div class="chat chat-start">
                             <div class="chat-header">
@@ -127,13 +130,10 @@
                                     <div class="chat-bubble bg-red-700 text-red-200 text-sm p-2  rounded-t-xl rounded-l-xl"
                                         x-html="item.replace(/\n/g, '<br>')">
                                     </div>
-                                    {{-- <div class="chat-footer opacity-50 text-red-700">Please subscribe to continue
-                                    </div> --}}
                                 </div>
                             </a>
                         </div>
                     </div>
-                    {{-- </template>s1 --}}
                 </div>
             </template>
         </div>
@@ -165,8 +165,10 @@
                 messages: @js($data).items.data.reverse(), // show newest at bottom
                 isLoading: false,
                 message: '',
+                currentStickyDate: '',
                 onlineUsers: @js($data['onlineUsers']),
                 typingUsers: 0,
+                messageRefs: [],
 
                 parseMessage(msg) {
 
@@ -222,6 +224,23 @@
                 },
 
                 init() {
+
+
+                    this.messageRefs.forEach((el, i) => {
+                        const rect = el.getBoundingClientRect();
+                        console.log(`📨 Msg[${i}] top=${rect.top}, bottom=${rect.bottom}`);
+                    });
+
+
+
+
+
+
+
+
+
+
+
                     this.scrollToBottom(false)
                     this.handleTyping()
 
@@ -283,8 +302,43 @@
 
                 checkScroll() {
                     const container = this.$refs.messagesContainer;
+                    const containerRect = container.getBoundingClientRect();
+                    // console.log('📦 Container top:', containerRect.top, 'bottom:', containerRect
+                    //     .bottom);
+
+                    // Loop through messageRefs to find the first visible message
+                    for (let i = 0; i < this.messageRefs.length; i++) {
+                        const el = this.messageRefs[i];
+
+                        if (!el) {
+                            // console.log(`⛔️ messageRefs[${i}] is undefined or null`);
+                            continue;
+                        }
+
+                        const rect = el.getBoundingClientRect();
+                        // console.log(`📨 Message ${i}: top=${rect.top}, bottom=${rect.bottom}`);
+
+                        // Check if the element is within the visible container
+                        if (rect.top >= containerRect.top + 10 && rect.bottom <= containerRect.bottom) {
+                            const datetime = el.dataset.datetime;
+                            const date = new Date(datetime).toDateString();
+                            this.currentStickyDate = date;
+
+                            console.log(this.currentStickyDate);
+
+                            // console.log(`✅ Visible message ${i} — datetime: ${datetime} → ${date}`);
+                            break;
+                        } else {
+                            // console.log(`❌ Message ${i} not visible`);
+                        }
+                    }
+
+                    // Trigger pagination if scrolled to top
                     if (container.scrollTop <= 50) {
+                        // console.log('📜 Near top of scroll — fetching previous messages');
                         this.fetchPreviousMessages();
+                    } else {
+                        // console.log('⬇️ Scroll position:', container.scrollTop);
                     }
                 },
 
