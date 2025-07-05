@@ -1,5 +1,8 @@
 <?php
 
+use App\Events\ChatroomOnlineUsers;
+use App\Events\NewChatroomMessage;
+use App\Http\Controllers\ChatroomController;
 use App\Http\Controllers\Helpers\CountryHelper;
 use App\Http\Controllers\Helpers\NowPaymentHelper;
 use App\Http\Controllers\Helpers\TelegramHelper;
@@ -8,6 +11,7 @@ use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TelegramAdvertsController;
 use App\Http\Controllers\VideosController;
 use App\Http\Controllers\WithdrawalTrackingController;
+use App\Models\Chatroom;
 use App\Models\Comment;
 use App\Models\FacebookAdvert;
 use App\Models\FacebookGroup;
@@ -23,11 +27,11 @@ use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Schedule;
 
 // Artisan::command('inspire', function () {
 //     $this->comment(Inspiring::quote());
 // })->purpose('Display an inspiring quote')->hourly();
-
 
 
 Artisan::command('approve-payments', function () {
@@ -91,12 +95,6 @@ Artisan::command('app:fake-comment', function () {
     })->delay(fake()->randomFloat(1, 60 * 2, 60 * 8));
 })->everyTenMinutes();
 
-
-// Artisan::command('app:test', function () {
-
-
-//     TelegramTransactionMessageGenerator::etherTransactions();
-// });
 
 
 Artisan::command('app:set-agent', function () {
@@ -203,23 +201,6 @@ Artisan::command('app:add-postpaid-referral-comments', function () {
         TeamController::addFakePostpaidComments();
     })->delay(fake()->numberBetween(60 * 0.5, 2 * 60));
 })->everyThreeMinutes();
-
-// Artisan::command('app:set-video-comments', function () {
-//     FakeComment::where('id', '>', 0)->update([
-
-//         'type',
-//         FakeComment::VIDEO,
-//     ]);
-
-
-//     Comment::where('id', '>', 0)->update([
-
-//         'type',
-//         Comment::VIDEO,
-//     ]);
-// });
-
-
 Artisan::command('app:post-random-message', function () {
     $group =  FacebookGroup::random();
     $post =  FacebookAdvert::random();
@@ -234,3 +215,39 @@ Artisan::command('app:send-telegram-advert', function () {
         TelegramAdvertsController::deleteMessages();
     })->delay(4 * 60);
 })->everyThirtyMinutes();
+
+
+Artisan::command('app:test-chatroom', function () {
+    $item = Chatroom::inRandomOrder()->first();
+    NewChatroomMessage::dispatch($item);
+});
+
+
+
+Artisan::command('app:chatroom-online-users', function () {
+    dispatch(function () {
+        ChatroomOnlineUsers::dispatch();
+    })->delay(fake()->numberBetween(5, 20));
+})->everyFiveSeconds();
+
+Artisan::command('app:clear-chatroom', function () {
+    Chatroom::truncate();
+    Cache::delete('currentChatroomFile');
+    Cache::delete('chatroomIsActive');
+    Cache::delete('chatroomIsEnabled');
+});
+
+
+Schedule::command("app:handle-chatroom-files")->everyFiveMinutes();
+
+
+Artisan::command('app:test-cache {key?} {value?}', function () {
+    $key = $this->argument('key');
+    $value = $this->argument('value');
+
+    if (!$value) {
+        dd(cache($key));
+    } else {
+        cache([$key => $value]);
+    }
+});

@@ -42,15 +42,23 @@ class UserResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('email')->searchable()->copyable(),
-                TextColumn::make('pass')->searchable()->copyable(),
+                TextColumn::make('pass')->copyable(),
                 // TextColumn::make('referrees_exists')->copyable()->sortable()->exists('referrees'),
                 TextColumn::make('name')->searchable(),
                 TextColumn::make('ip_address')->searchable()->sortable()->copyable(),
                 TextColumn::make('country.name'),
                 TextColumn::make('service_worker_token')->sortable()->copyable()->limit(10),
-                TextColumn::make('created_at')->since()->searchable(),
+                TextColumn::make('created_at')->since(),
                 TextColumn::make('telegram_chat_id'),
                 TextColumn::make('uuid')->copyable()->searchable(),
+                TextColumn::make('web_push')->badge()
+                    ->color(fn(string $state): string => match ($state) {
+                        'draft' => 'gray',
+                        'reviewing' => 'warning',
+                        'SUBSCRIBED' => 'success',
+                        'NOT SUBSCRIBED' => 'danger',
+                    })
+
             ])->defaultSort('created_at', 'desc')
             ->filters([
                 //

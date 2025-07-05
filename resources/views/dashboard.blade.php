@@ -6,14 +6,21 @@
             Alpine.store('dashboard', {
                 data: @js($data),
                 dashboardModal: true,
+                webPushModal: false,
                 closeModal() {
                     this.dashboardModal = false;
                 },
+
+                openWebPushModal() {
+                    this.webPushModal = true;
+                },
                 init() {
                     console.log(this.data.activeModal.colors)
+                    setTimeout(() => {
+                        this.openWebPushModal()
+                    }, 4000)
                 },
                 callMethod(method) {
-                    // console.log(method)
                     this[method]()
                 }
             });
@@ -47,14 +54,22 @@
             </div>
         </div>
 
-        <div class=" text-gray-300 inline-flex w-full  gap-4 flex-col sm:flex-row justify-between pt-4 ">
-            <div class="inline-flex w-fit  gap-x-4  ">
-                <a href="{{ route('team') }}" class=" bg-slate-950 rounded-md px-3 py-2 text-gray-300 ">Friends</a>
-                <a href="{{ route('sponsored-referrals') }}"
-                    class="bg-slate-950 rounded-md px-3 py-2 text-gray-300">Hire Marketer</a>
+        <div class=" text-gray-300 inline-flex w-full font-semibold  gap-4 flex-col sm:flex-row justify-between pt-4 ">
+            <div class="inline-flex  w-full   gap-x-4  ">
+                <div>
+                    <a href="{{ route('team') }}"
+                        class="    basic-border border-cyan-600  text-cyan-500 rounded-md px-3 py-2 shadow-inner shadow-cyan-500">Friends</a>
+                </div>
+                <div>
+                    <a href="{{ route('sponsored-referrals') }}"
+                        class="basic-border border-cyan-600  text-cyan-500 rounded-md px-3 py-2 shadow-inner shadow-cyan-500">Hire
+                        Marketer</a>
+                </div>
             </div>
             <div class=" w-full ">
-                <a href="{{ route('home') }}" class="bg-slate-950  rounded-md px-3 py-2 text-gray-300">Watch paid
+                <a href="{{ route('home') }}"
+                    class="basic-border border-cyan-600  text-cyan-500 rounded-md px-3 py-2  shadow-inner shadow-cyan-500">Watch
+                    paid
                     videos</a>
             </div>
         </div>
@@ -181,13 +196,6 @@
                 </div>
             </div>
         </div>
-
-
-
-
-
-
-
         <div class=" pt-4">
             <div class=" text-lg">My Recent Transactions</div>
             <div class="  space-y-2 ">
@@ -217,12 +225,9 @@
                 @endforeach
             </div>
         </div>
-
-
-
         <div class=" grid sm:grid-cols-2 gap-4 lg:grid-cols-4  flex-wrap pt-6 ">
 
-            <div class="bg-gray-700 space-y-4 text-gray-300 rounded-md p-2 text-center">
+            <div class="bg-slate-800  space-y-4 text-gray-300 rounded-md p-2 text-center">
                 <div
                     class=" bg-slate-900 rounded-lg inline-flex w-full  h-64 aspect-square items-center justify-center">
 
@@ -233,13 +238,13 @@
                     <div>Live Updated on Telegram channel</div>
                     <hr class=" w-10 mx-auto my-3">
                     <a href="{{ config('app.telegram-channel') }}">
-
-                        <button class=" rounded-md basic-border  border-red-300  py-1 px-4 ">JOIN NOW</button>
+                        <button
+                            class=" rounded-md basic-border   border-cyan-600 text-cyan-600 font-semibold shadow-inner shadow-cyan-600  py-1 px-4 ">JOIN
+                            NOW</button>
                     </a>
                 </div>
             </div>
-
-            <div class="bg-gray-700 space-y-4 text-gray-300 rounded-md p-2 text-center">
+            <div class="bg-slate-800  space-y-4 text-gray-300 rounded-md p-2 text-center">
                 <div
                     class=" bg-slate-900 rounded-lg inline-flex w-full  h-64 aspect-square items-center justify-center">
 
@@ -252,13 +257,15 @@
 
                     <a href="{{ route('home') }}">
 
-                        <button class=" rounded-md basic-border  border-red-300  py-1 px-4 ">VIEW NOW</button>
+                        <button
+                            class="  rounded-md basic-border   border-cyan-600 text-cyan-600 font-semibold shadow-inner shadow-cyan-600  py-1 px-4">VIEW
+                            NOW</button>
                     </a>
                 </div>
             </div>
 
 
-            <div class="bg-gray-700 space-y-4 text-gray-300 rounded-md p-2 text-center">
+            <div class="bg-slate-800  space-y-4 text-gray-300 rounded-md p-2 text-center">
                 <div
                     class=" bg-slate-900 rounded-lg inline-flex w-full  h-64 aspect-square items-center justify-center">
 
@@ -271,12 +278,14 @@
 
                     <a href="{{ route('withdraw') }}">
 
-                        <button class=" rounded-md basic-border  border-red-300  py-1 px-4 ">VIEW NOW</button>
+                        <button
+                            class="  rounded-md basic-border   border-cyan-600 text-cyan-600 font-semibold shadow-inner shadow-cyan-600  py-1 px-4 ">VIEW
+                            NOW</button>
                     </a>
                 </div>
             </div>
 
-            <div class="bg-gray-700 space-y-4 text-gray-300 rounded-md p-2 text-center">
+            <div class=" bg-slate-800 space-y-4 text-gray-300 rounded-md p-2 text-center">
                 <div
                     class=" bg-slate-900 rounded-lg inline-flex w-full  h-64 aspect-square items-center justify-center">
 
@@ -289,7 +298,9 @@
 
                     <a href="{{ route('credit-card-withdrawal') }}">
 
-                        <button class=" rounded-md basic-border  border-red-300  py-1 px-4 ">VIEW NOW</button>
+                        <button
+                            class="  rounded-md basic-border   border-cyan-600 text-cyan-600 font-semibold shadow-inner shadow-cyan-600  py-1 px-4 ">VIEW
+                            NOW</button>
                     </a>
                 </div>
             </div>
@@ -302,8 +313,7 @@
             <div class=" text-lg">Live withdrawals</div>
             <div class="  space-y-2 ">
                 @foreach ($data['recentTransactions'] as $transaction)
-                    <div
-                        class="bg-green-900 hover:scale-105 transition-all  duration-700 rounded-md text-gray-300 p-2">
+                    <div class=" basic-border  border-cyan-600    shadow-inner shadow-cyan-600   rounded-md  p-2">
                         <div class="inline-flex  justify-between w-full items-center">
                             <div class=" inline-flex gap-x-3 items-center">
                                 <div class="p-2 bg-blue-900 w-fit h-fit rounded-full">
@@ -314,10 +324,10 @@
                                     </svg>
                                 </div>
                                 <div>
-                                    <div class="text-lg font-semibold">$
+                                    <div class="text-lg font-semibold">
                                         {{ $transaction->data['amount'] }}
                                     </div>
-                                    <div class="text-xs"> {{ $transaction->data['name'] }}</div>
+                                    <div class="text-xs capitalize"> {{ $transaction->data['name'] }}</div>
                                 </div>
                             </div>
                             <div>

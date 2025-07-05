@@ -64,6 +64,9 @@ class Transaction extends Model
     const WITHDRAWAL_TRACKING = 13;
     const CARD_WITHDRAWAL = 14;
     const REFERRAL_LOAN = 15;
+    const REFUND_AGREEMENT = 16;
+    const CHATROOM_PREMIUM = 17;
+
 
     const PENDING = 1;
     const CANCELLED = 4;
@@ -93,6 +96,8 @@ class Transaction extends Model
         Transaction::WITHDRAWAL_TRACKING => 'WITHDRAW TRACKING',
         Transaction::CARD_WITHDRAWAL => "CARD WITHDRAWAL",
         Transaction::REFERRAL_LOAN => "REFERRAL LOAN",
+        self::REFUND_AGREEMENT => 'REFUND AGREEMENT',
+        self::CHATROOM_PREMIUM => "CHATROOM PREMIUM",
     ];
 
 

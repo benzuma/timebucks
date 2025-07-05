@@ -3,7 +3,7 @@
         <div class="Container">
             <h2 class="Section-title text-gray-300">{{ $category['name'] }}</h2>
             <div class="Section-subtitle">
-                <p> {{ $category->description }} </p>
+                <p class=" text-gray-200"> {{ $category->description }} </p>
             </div>
             <div class="u-isHidden">
                 <svg id="IconSvg--exclusive-badge-standalone" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 169 38"

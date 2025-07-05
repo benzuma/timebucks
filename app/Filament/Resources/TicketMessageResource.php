@@ -47,7 +47,7 @@ class TicketMessageResource extends Resource
                             ->pluck('email', 'id')->toArray()
                     ),
 
-                Select::make('ticket_id')->label('Sender')
+                Select::make('ticket_id')->label('Ticket')
                     ->relationship(
                         name: 'ticket',
                         titleAttribute: 'subject',
@@ -72,7 +72,7 @@ class TicketMessageResource extends Resource
         return $table
             ->columns([
                 ImageColumn::make('attachments'),
-                TextColumn::make('ticket.user.email'),
+                TextColumn::make('ticket.user.email')->searchable(),
                 TextColumn::make('sentBy.email'),
                 TextColumn::make('ticket.subject')->words(5),
                 TextColumn::make('content')->words(5)->searchable()->copyable(),

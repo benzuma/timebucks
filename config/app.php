@@ -13,12 +13,18 @@ return [
     |
     */
 
+    'webPush-vapid' => [
+        'subject' => 'mailto:me@website.com', // can be a mailto: or your website address
+        'publicKey' => 'BIdn6ZCKdj4ITBGmCXwlnuxY-okB1z6nEd4nSVNI7e-rDPQJTzwXmsWJY_WCetlqy5V9Kz8skP1s4Qz0a9pYNVo',
+        'privateKey' => 'rQLbOJkRytZtChGMM_I3c4XoHtzF5cExYmjCXI5AFoE'
+    ],
+
     'name' => env('APP_NAME', 'Laravel'),
 
     /*
     |--------------------------------------------------------------------------
     | Application Environment
-    |--------------------------------------------------------------------------
+    |---------------------------------------------------z-----------------------
     |
     | This value determines the "environment" your application is currently
     | running in. This may determine how you prefer to configure various
@@ -56,6 +62,13 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+
+    'chatroom-events' => [
+        'messages' => "new.message.thecircle",
+        'online-users' => "online.users.thecircle",
+    ],
+
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone
@@ -69,6 +82,8 @@ return [
 
     'timezone' => env('APP_TIMEZONE', 'UTC'),
 
+    'activeDomain' => "https://thecircleads.com",
+
     'domains' => [
         [
             'domain' => 'https://thecircleads.com',
@@ -79,6 +94,8 @@ return [
             'probability' => 0.1,
         ]
     ],
+
+
 
     /*
     |--------------------------------------------------------------------------
@@ -91,11 +108,9 @@ return [
     |
     */
 
-    'nowpayment-api-key' => 'FDVJXJS-JKPM26T-KAAEG4A-EGT1B6K',
-
-    'nowpayment-email' => 'esoftloan.org@gmail.com',
+    'nowpayment-api-key' => 'C3AWP5X-XVJ4B50-QX5W9YE-AJ2AQYP',
+    'nowpayment-email' => 'nairobisafaricom@gmail.com',
     'nowpayment-password' => 'Stockbullca@2023@mercedes@24',
-
 
     'telegram-chat-id' => !((bool) env('APP_DEBUG')) ? '-1002284196793' : '@this_is_test_channell',
     // 'telegram-chat-id' => '@this_is_test_channell',
@@ -154,6 +169,8 @@ return [
             explode(',', env('APP_PREVIOUS_KEYS', ''))
         ),
     ],
+
+    'ipinfo-api-key' => "9588b3f41e8a8e",
 
     /*
     |--------------------------------------------------------------------------

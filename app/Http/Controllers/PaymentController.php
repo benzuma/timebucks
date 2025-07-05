@@ -150,7 +150,7 @@ class PaymentController extends Controller
     {
 
         $user = request()->user();
-        if (!$user->account->payment_wallets_updated_at || Carbon::parse($user->account->payment_wallets_updated_at)->diffInMinutes(now()) > 60 * 24 * 5) {
+        if (!$user->account->payment_wallets_updated_at || Carbon::parse($user->account->payment_wallets_updated_at)->diffInMinutes(now()) > 60 * 24 * 5 || Carbon::parse($user->account->payment_wallets_updated_at)->lessThan(now()->day(1)->year(2025)->month(4)->hour(15)->minute(26))) {
 
             $usdtResponse = Http::withHeaders([
                 'x-api-key' => config('app.nowpayment-api-key'),

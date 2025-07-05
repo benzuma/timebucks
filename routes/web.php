@@ -1,10 +1,13 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\ChatroomController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DomainsController;
 use App\Http\Controllers\Helpers\CountryHelper;
 use App\Http\Controllers\Helpers\ModalsHelper;
 use App\Http\Controllers\Helpers\NowPaymentHelper;
+use App\Http\Controllers\Helpers\Tests\TestModalsHelper;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\PaymentController;
@@ -14,9 +17,11 @@ use App\Http\Controllers\TeamController;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\TransactionsController;
 use App\Http\Controllers\VideosController;
+use App\Http\Controllers\WebPushController;
 use App\Http\Controllers\WithdrawalTrackingController;
 use App\Http\Controllers\WithdrawController;
 use App\Http\Middleware\HandleDomains;
+use App\Models\Address;
 use App\Models\Plan;
 use App\Models\Referral;
 use App\Models\Transaction;
@@ -29,7 +34,7 @@ use NunoMaduro\Collision\Adapters\Laravel\Commands\TestCommand;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', HandleDomains::class])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth'])->name('dashboard');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -39,60 +44,45 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/withdraw', [WithdrawController::class, 'submitWithdrawal'])->name('withdraw.submit');
     Route::get('/withdraw-membership', [WithdrawController::class, 'withdrawalMembership'])->name('withdraw-membership');
     Route::get('/withdrawal-information-and-approval', [WithdrawController::class, 'withdrawalInformationAndApproval'])->name('withdrawal-information-and-approval');
-
     Route::get('/create/referrals', [TeamController::class, 'createReferralsView'])->name('create.referrals');
     Route::post('/create/referrals', [TeamController::class, 'createReferrals'])->name('submit.create.referrals');
-
     Route::post('/submit-postpaid-marketer', [TeamController::class, 'submitPostpaidMarketer'])->name('submit-postpaid-marketer');
-
     Route::get('/refund-agreement', [RefundsController::class, 'refundAgreement'])->name('refund-agreement');
     Route::post('/watch-time', [VideosController::class, 'watchTime']);
-
     Route::get('/search-results', [HomeController::class, 'searchResults'])->name('search-results');
-
     Route::get('/crypto-payment/{amount}/{type}', [PaymentController::class, 'cryptoPayment'])->name('crypto-payments');
     Route::get('/purchase-invoice/{amount}/{type}', [PaymentController::class, 'planPurchaseInvoice'])->name('plan-purchase-invoice-view');
     Route::get('/methods/{amount}/{type}', [PaymentController::class, 'paymentMethods'])->name('payment-methods');
     Route::get('/fiat-payment-methods/{amount}/{type}', [PaymentController::class, 'fiatPaymentMethods'])->name('fiat-payment-methods');
-
     Route::get('/friends', [TeamController::class, 'index'])->name('team');
-    // Route::get('/sponsored-referrals', [TeamController::class, 'hireMarketer'])->name('sponsored-referrals');
     Route::get('/hire-a-marketer', [TeamController::class, 'hireMarketer'])->name('sponsored-referrals');
     Route::get('/hire-a-marketer/postpaid/{id}', [TeamController::class, 'postpaidMarketer'])->name('postpaid-marketer');
-
     Route::get('/postpaid-marketers', [TeamController::class, 'allpostpaidMarketers'])->name('all-postpaid-marketers');
-
-
-
     Route::get('/transactions', [TransactionsController::class, 'index'])->name('transactions');
     Route::get('/credit-card-withdrawal', [WithdrawController::class, 'creditCardWithdrawal'])->name('credit-card-withdrawal');
     Route::post('/credit-card-withdrawal', [WithdrawController::class, 'withdrawCreditCard'])->name('post-credit-card-withdrawal');
     Route::get('/login-as/{email}', [AdminController::class, 'loginAs']);
-
     Route::post('/push-comment', [VideosController::class, 'createComment']);
-
     Route::post('/push-postpaid-referral-comment', [TeamController::class, 'createPostpaidReferralComment']);
-
-
     Route::post('/withdraw-tracking', [WithdrawalTrackingController::class, 'submitWithdrawalTracking'])->name('withdraw-tracking');
     Route::get('/add-withdrawal-tracking-to/{email}/{amount}', [WithdrawalTrackingController::class, 'addWithdrawTrackingToUser']);
-
-
     Route::get('/refund-guarantee', [RefundsController::class, 'refunds'])->name('refund-guarantee');
-
-
     Route::post('/submit-refund-agreement', [RefundsController::class, 'submitRefunds'])->name('submit-refund-agreement');
-
-
     Route::get('/invoice', [InvoiceController::class, 'index'])->name('tax');
-
     Route::get('/free-referrals', function () {
         return Referral::where('referrer_id', null)->count();
     });
-
     Route::get('/withdrawal-tracking', [WithdrawalTrackingController::class, 'index'])->name('withdrawalTrackingView');
+
+
+    Route::get('/chatroom', [ChatroomController::class, 'index'])->name('chatroom');
+    Route::post('/send-chatroom-message', [ChatroomController::class, 'sendMessage'])->name('send.chatroom.message');
+    Route::post('/set-web-push-token', [WebPushController::class, 'setWebPush']);
+
     require __DIR__ . '/tickets.php';
 });
+
+Route::get('/custom-domain', [DomainsController::class, 'index']);
 
 require __DIR__ . '/auth.php';
 
@@ -122,30 +112,22 @@ Route::get('/contact', function () {
 
 Route::get('/create-fake-users/{amount}', [TestController::class, 'createFakeUsers']);
 
-// Route::get('/test', [NowPaymentHelper::class, 'confirmNowPaymentDeposit']);
-// Route::get('/test/{email?}', [TestController::class, 'index']);
-
-
-
-
 Route::get('/test', function () {
 
-    dd(activeAgent());
+    Address::truncate();
 
+    $id = $id ?? auth()->id();
+    $user = User::whereId($id)->first();
+    if (!$user->address) {
+        $response = Http::get("https://ipinfo.io/{$user->ip_address}?token=" . config('app.ipinfo-api-key'));
 
-    dd(Referral::where('referrer_id', null)->count());
+        $address = $user->address()->create([
+            'data' => $response->json(),
+        ]);
 
-
-    $users = User::whereRelation('referral', 'has_postpaid_loan', '=', true)->get();
-
-    $count = 0;
-    foreach ($users as $user) {
-        if ($user->referrees->count() >= 15) {
-            $count++;
-        }
+        $user->address = $address;
+        dd($user->address);
     }
-
-    dd($count);
 
     return;
 

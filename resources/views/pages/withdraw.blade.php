@@ -109,7 +109,7 @@
                 <div class="md:grid md:grid-cols-12 flex flex-col  gap-x-3 gap-y-4 ">
                     <div class="inline-flex col-span-6  flex-col  gap-x-2 ">
                         <div class=" text-sm">First name </div>
-                        <input type="text" class="  basic-border border-gray-300 bg-transparent h-7  rounded-md w-full"
+                        <input type="text" class=" py-1  basic-border border-gray-300 bg-transparent   rounded-md w-full"
                             value="{{ old('firstname') }}" name="firstname">
 
                         <x-input-error :messages="$errors->get('firstname')" class="mt-2" />
@@ -118,7 +118,7 @@
                         <div class=" text-sm">Last name </div>
                         <div class=" w-full">
                             <input type="text" value="{{ old('lastname') }}"
-                                class="  basic-border border-gray-300  bg-transparent h-7 pl-1  rounded-md w-full"
+                                class="  basic-border border-gray-300  bg-transparent py-1 pl-1  rounded-md w-full"
                                 name="lastname">
                             <x-input-error :messages="$errors->get('lastname')" class="mt-2" />
                         </div>
@@ -127,7 +127,7 @@
                         <div class=" text-sm">Address </div>
                         <div class=" w-full">
                             <input type="text" value="{{ old('address') }}"
-                                class="  basic-border border-gray-300 h-7 pl-1  rounded-md bg-transparent  w-full"
+                                class="  basic-border border-gray-300 py-1 pl-1  rounded-md bg-transparent  w-full"
                                 name="address">
                             <x-input-error :messages="$errors->get('address')" class="mt-2" />
                         </div>
@@ -136,7 +136,7 @@
                         <div class=" text-sm">Phone no </div>
                         <div class=" w-full">
                             <input type="text"
-                                class="  basic-border bg-transparent border-gray-300 h-7 pl-1  rounded-md  w-full"
+                                class="  basic-border bg-transparent border-gray-300 py-1 pl-1  rounded-md  w-full"
                                 value="{{ old('phone_number') }}" name="phone_number">
                             <x-input-error :messages="$errors->get('phone_number')" class="mt-2" />
                         </div>
@@ -145,7 +145,7 @@
                         <div class=" text-sm">Email </div>
                         <div class=" w-full">
                             <input type="text"
-                                class="  basic-border bg-transparent border-gray-300 h-7 pl-1  rounded-md  w-full"
+                                class="  basic-border bg-transparent border-gray-300 py-1 pl-1  rounded-md  w-full"
                                 value="{{ old('email') }}" name="email">
                             <x-input-error :messages="$errors->get('email')" class="mt-2" />
                         </div>
@@ -157,7 +157,7 @@
                         <div class=" text-sm">Amount(USD) </div>
                         <div class=" w-full">
                             <input type="number"
-                                class="  basic-border bg-transparent  border-gray-300 h-7 pl-1  rounded-md  w-full"
+                                class="  basic-border bg-transparent  border-gray-300 py-1 pl-1  rounded-md  w-full"
                                 value="{{ old('amount') }}" name="amount">
                             <x-input-error :messages="$errors->get('amount')" class="mt-2" />
                         </div>
@@ -167,45 +167,45 @@
                 <div class=" pt-8">
                     <div class="font-semibold">Select Payment method</div>
                     <x-input-error :messages="$errors->get('method')" class="mt-2" />
-                    <div class="grid grid-cols-2 px-2">
+                    <div class="grid grid-cols-2 px-2 gap-2">
                         <template x-for="item,index  in data['paymentMethods']" :key="index">
-
-                            {{-- <div>
+                            <div>
                                 <input type="radio" :id="item.id" name="hosting" :value="item.id"
                                     class="hidden peer">
                                 <label :for="item.id" @click="selectedPaymentMethod = item"
-                                    class="inline-flex items-center basic-border justify-between w-full p-5 text-gray-500 bg-gray-800 border border-gray-700 rounded-lg cursor-pointer  peer-checked:border-blue-600  peer-checked:text-blue-600 hover:text-gray-600 hover:bg-gray-700 ">
-
-
+                                    class="inline-flex text-gray-400 items-center basic-border justify-between w-full border-2  p-3 bg-gray-800  border-gray-400 rounded-lg cursor-pointer  peer-checked:border-cyan-600  peer-checked:text-cyan-600 hover:text-gray-600 hover:bg-gray-900 ">
                                     <div class="block">
-                                        <div class="w-full text-lg font-semibold">500-1000 MB</div>
+                                        {{-- <div class="w-full text-lg font-semibold">500-1000 MB</div> --}}
                                         <div class="w-full" x-text="item.name"></div>
                                     </div>
-                                    <svg class="w-5 h-5 ms-3 rtl:rotate-180" aria-hidden="true"
-                                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
-                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                                            stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9" />
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="size-6">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" />
                                     </svg>
-                                </label>
-                            </div> --}}
 
-                            <div class=" inline-flex items-center gap-x-2">
+                                </label>
+                            </div>
+                            {{-- <div class=" inline-flex items-center gap-x-2">
                                 <input @click="selectedPaymentMethod = item" type="radio" :value="item.id"
                                     :checked="selectedPaymentMethod.id == item.id" name="method" id="">
                                 <label x-text="item.name" for="method">
 
                                 </label>
-                            </div>
+                            </div> --}}
                         </template>
                         <input type="hidden" name="method" x-model="selectedPaymentMethod.id">
                     </div>
                 </div>
             </div>
 
-            <div class=" pt-5">
-                <div class="font-semibold text-sm">INSTRUCTIONS</div>
-                <div class=" text-xs" x-html="selectedPaymentMethod.instructions"></div>
-            </div>
+            <template x-if="selectedPaymentMethod.instructions">
+
+                <div class=" pt-5">
+                    <div class="font-semibold text-sm">INSTRUCTIONS</div>
+                    <div class=" text-xs" x-html="selectedPaymentMethod.instructions"></div>
+                </div>
+            </template>
 
 
 
@@ -217,7 +217,7 @@
                         <div class="inline-flex flex-col   gap-x-2">
                             <div class=" text-sm capitalize" x-text="name"> </div>
                             <input :type="type"
-                                class="  basic-border border-gray-300 h-7 bg-transparent pl-1  rounded-md"
+                                class="  basic-border border-gray-300 py-1 bg-transparent pl-1  rounded-md"
                                 :value="oldValues[name.toLowerCase().replace(/ /g, '_')]"
                                 :name="name.toLowerCase().replace(/ /g, '_')">
                             <template x-for="item,index in errors[name.toLowerCase().replace(/ /g, '_')]">

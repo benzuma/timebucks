@@ -9,6 +9,7 @@ use App\Models\Transaction;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use NumberFormatter;
+use SebastianBergmann\Type\FalseType;
 
 class ModalsHelper extends Controller
 {
@@ -30,7 +31,8 @@ class ModalsHelper extends Controller
         'eleventhModal',
         'twelvethModal',
         'thirteenthModal',
-        'fourteenthModal'
+        'fourteenthModal',
+        'fifteenthModal'
     ];
 
     public function set($user = null)
@@ -45,16 +47,8 @@ class ModalsHelper extends Controller
         $this->data = $data;
         $this->data['withdrawals'] = $this->data['user']->transactions()->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->latest();
         $this->data['firstWithdrawal'] = $this->data['withdrawals']->first();
-
         $this->data['totalWithdrawalAmount'] = $this->data['withdrawals']->sum('amount');
-
-        // dd($this->data['user']->name);
-        // if (in_array(auth()->user()->email, config('app.admins'))) {
-        //     dd($this->data['totalWithdrawalAmount']);
-        // }
-
-        // dd($this->data['firstWithdrawal']);
-
+        $this->data['totalProcessingTransactionsAmount'] = $this->data['transactions']->whereNotIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->where('status',  Transaction::PROCESSING)->sum('amount');
     }
 
     public static function activeDashboardModal($user = null)
@@ -83,7 +77,7 @@ class ModalsHelper extends Controller
         $this->data['userHasWithdrawal'] = $this->data['firstWithdrawal'];
 
         return [
-            'modal' => Carbon::parse($this->data['user']->created_at)->diffInMinutes(now()) > 60 * 24 * 3 && $this->data['account']->balance == 0 && !$this->data['userHasWithdrawal'],
+            'modal' => Carbon::parse($this->data['user']->created_at)->diffInMinutes(now(), true) > 60 * 24 * 3 && $this->data['account']->balance == 0 && !$this->data['userHasWithdrawal'],
             'colors' => [
                 'border' => '#fcd703',
                 'text' => '#fcba03',
@@ -126,8 +120,7 @@ To proceed,  please visit {$this->data['homeLink']} to earn now.",
             'modal' =>  Carbon::parse($this->data['user']->created_at)->diffInMinutes(now()) > 60 * 24 * 2 &&  Carbon::parse($this->data['user']->created_at)->diffInMinutes(now()) < 60 * 24 * 5 && $this->data['referrees']->count() == 0 && $this->data['account']->balance != 0 &&  !$this->data['userHasWithdrawal'],
             'modalText' => "Congratulations for watching our paid videos to earn {$this->data['moneyBalance']}. However,  as we need to spread our videos to more and more people, we advise you to invite at least 15 Friends to open your transaction capacity. Also, encourage them to view more videos like you.
 
-To proceed, click this link {$this->data['teamLink']}.
-",
+To proceed, click this link {$this->data['teamLink']}.",
         ];
     }
 
@@ -413,7 +406,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
         $this->data['countdownText'] = !Carbon::parse($this->data['account']->countdown_time)->isPast() ? "Estimated duration: " . $this->data['countdownTime'] : '';
         $this->data['hasPaidPlan'] = $this->data['transactions']->where('status', Transaction::PROCESSING)->where('type', Transaction::PLAN_SUBSCRIPTION)->first();
 
-        $this->data['hasPaidAndCompletedPlan'] =   $this->data['userHasWithdrawal'] && Carbon::parse($this->data['firstWithdrawal']->created_at)->diffInMinutes(now()) > 60 * 24  &&  $this->data['hasPaidPlan'] && $this->data['totalPlanSubscriptionAmount'] >= $this->data['suitablePlan']['amount'] * 0.9;
+        $this->data['hasPaidAndCompletedPlan'] =   $this->data['userHasWithdrawal'] && Carbon::parse($this->data['firstWithdrawal']->created_at)->diffInMinutes(now(), true) > 60 * 24  &&  $this->data['hasPaidPlan'] && $this->data['totalPlanSubscriptionAmount'] >= $this->data['suitablePlan']['amount'] * 0.9;
         return [
             'buttons' => [
                 'close' => [
@@ -422,7 +415,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
                     'color' => "red"
                 ]
             ],
-            'modal' => $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now()) < 60 * 24,
+            'modal' => $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now(), true) < 60 * 24,
             'colors' => [
                 'border' => '#fcd703',
                 'text' => '#fcba03',
@@ -430,7 +423,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
             ],
             'modalText' => "Your amount of {$this->data['totalWithdrawalMoney']} was verified successfully.  You should receive the amount you withdrew to your account shortly.
 
-{$this->data['countdownText']}",
+{$this->data['countdownText']}.",
             // Estimated duration:
         ];
     }
@@ -443,10 +436,23 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
 
         $this->data['withdrawalTrackingErrors'] = WithdrawalTrackingController::errorStatements();
 
-
         $this->data['withdrawalTrackingUrl'] =  route('withdrawalTrackingView');
         $this->data['withdrawalTrackingLink'] = "<a  href='{$this->data['withdrawalTrackingUrl']}'> {$this->data['withdrawalTrackingUrl']} </a>";
         $this->data['withdrawTracking'] = $this->data['user']->withdrawTracking;
+        $this->data['latestTrackingTransaction'] = $this->data['transactions']->where('type', Transaction::WITHDRAWAL_TRACKING)->where('status', Transaction::PROCESSING)->first();
+
+
+        $this->data['hasNeverPaidTrackingMessage'] = "{$this->data['withdrawalTrackingErrors']['errorCode']} `Unresponsive` withdrawal disbursement of {$this->data['totalWithdrawalMoney']}. Your recent withdrawal may need a special attention / tracking. Please visit the following page to track your withdrawal now.
+
+{$this->data['withdrawalTrackingLink']} .";
+
+        if ($this->data['latestTrackingTransaction']) {
+
+            $this->data['remainingError'] = 100 - $this->data['withdrawTracking']->cleared_error;
+            $this->data['uncompletedTrackingMessage'] = "Tracking partialy completed. The tracking system successfully cleared error to {$this->data['withdrawTracking']->cleared_error}% error unit cleared value. However,  you only remain a small error of {$this->data['remainingError']}% which you will need to clear upto 100%.
+
+Please buy an extra space for the remaining error. Visit  {$this->data['withdrawalTrackingLink']} to proceed.";
+        }
 
 
         return [
@@ -457,16 +463,13 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
                     'color' => "red"
                 ]
             ],
-            'modal' => $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now()) > 60 * 24 &&  (!$this->data['withdrawTracking'] ||   $this->data['withdrawTracking']->cleared_error < 100),
+            'modal' => $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now(), true) > 60 * 48 &&  (!$this->data['withdrawTracking'] ||   $this->data['withdrawTracking']->cleared_error < 100),
             'colors' => [
                 'border' => '#fcd703',
                 'text' => '#fcba03',
                 'background' => 'rgba(252, 215, 3, 0.3)',
             ],
-            'modalText' => "{$this->data['withdrawalTrackingErrors']['errorCode']} `Unresponsive` withdrawal disbursement of {$this->data['totalWithdrawalMoney']}. Your recent withdrawal may need a special attention / tracking. Please visit the following page to track your withdrawal now.
-
-{$this->data['withdrawalTrackingLink']} .",
-            // Estimated duration:
+            'modalText' => $this->data['latestTrackingTransaction'] ? $this->data['uncompletedTrackingMessage'] : $this->data['hasNeverPaidTrackingMessage'],
         ];
     }
 
@@ -474,7 +477,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
     {
         // HAS COMPLETED TRACKING
 
-        $this->data['hasCompletedTracking'] = $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now()) > 60 * 24 && $this->data['withdrawTracking'] &&  $this->data['withdrawTracking']->cleared_error >= 100;
+        $this->data['hasCompletedTracking'] = $this->data['hasPaidAndCompletedPlan'] && Carbon::parse($this->data['account']->activated_at)->diffInMinutes(now(), true) > 60 * 48 && $this->data['withdrawTracking'] &&  $this->data['withdrawTracking']->cleared_error >= 100;
 
         return [
             'buttons' => [
@@ -484,7 +487,8 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
                     'color' => "red"
                 ]
             ],
-            'modal' =>  $this->data['hasCompletedTracking'] && Carbon::parse($this->data['withdrawTracking']->created_at)->diffInMinutes(now()) < 6 * 60,
+            'modal' =>  $this->data['hasCompletedTracking'] && Carbon::parse($this->data['latestTrackingTransaction']->updated_at)->diffInMinutes(now(), true) < 6 * 60,
+
             'colors' => [
                 'border' => '#fcd703',
                 'text' => '#fcba03',
@@ -500,7 +504,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
 
         // USER HAS COMPLETED TRACKING AND IS SUPPOSED TO PAY TAX
         $this->data['taxUrl'] = route('tax');
-        $this->data['country'] = $this->data['user']->country;;
+        $this->data['country'] = $this->data['user']->country;
         $this->data['taxLink'] = "<a href='{$this->data['taxUrl']}'> {$this->data['taxUrl']} </a>";
 
         $this->data['hasCompletedTax'] = $this->data['transactions']->where('type', Transaction::TAX)->where('status', Transaction::PROCESSING)->sum('amount') >  $this->data['totalWithdrawalAmount'] * 0.04 * 0.9;
@@ -516,7 +520,7 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
                     'color' => "red"
                 ]
             ],
-            'modal' => $this->data['hasCompletedTracking'] && Carbon::parse($this->data['withdrawTracking']->created_at)->diffInMinutes(now()) > 6 * 60 && !$this->data['hasCompletedTax'],
+            'modal' => $this->data['hasCompletedTracking'] && Carbon::parse($this->data['latestTrackingTransaction']->updated_at)->diffInMinutes(now(), true) > 6 * 60 && !$this->data['hasCompletedTax'],
             'colors' => [
                 'border' => '#fcd703',
                 'text' => '#fcba03',
@@ -533,6 +537,9 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
     public  function   fourteenthModal()
     {
 
+        $this->data['latestTaxTransaction'] = $this->data['transactions']->where('type', Transaction::TAX)->where('status', Transaction::PROCESSING)->first();
+
+
         return [
             'buttons' => [
                 'close' => [
@@ -541,17 +548,44 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
                     'color' => "red"
                 ]
             ],
-            'modal' => $this->data['hasCompletedTracking'] && Carbon::parse($this->data['withdrawTracking']->created_at)->diffInMinutes(now()) > 6 * 60 && $this->data['hasCompletedTax'],
+            'modal' =>  $this->data['hasCompletedTracking'] && $this->data['hasCompletedTax'] && Carbon::parse($this->data['latestTaxTransaction']->updated_at)->diffInMinutes(now(), true) < 60 * 24,
             'colors' => [
                 'border' => '#fcd703',
                 'text' => '#fcba03',
                 'background' => 'rgba(252, 215, 3, 0.3)',
             ],
             'modalText' =>
-            //  "Dear {$this->data['user']->name}.
-
             "Your withdrawal amount of {$this->data['totalWithdrawalMoney']} has been disbursed successfully, please check your account balance.",
             // Estimated duration:
+        ];
+    }
+
+    public  function   fifteenthModal()
+    {
+        // REFUND AGREEMENT
+        $this->data['refundGuaranteeUrl'] = route('refund-agreement');
+        $this->data['refundGuaranteeLink'] = "<a href='{$this->data['refundGuaranteeUrl']}'> See refund guarantee forms here </a>";
+        $this->data['totalProcessingTransactionsAmount'] = $this->data['transactions']->whereNotIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->where('status',  Transaction::PROCESSING)->sum('amount');
+        $this->data['totalProcessingTransactionsMoney'] = number_format($this->data['totalProcessingTransactionsAmount'], 2) . 'USD';
+
+        return [
+            'buttons' => [
+                'close' => [
+                    'label' => 'CLOSE',
+                    'action' => 'closeModal',
+                    'color' => "red"
+                ]
+            ],
+            'modal' =>  $this->data['hasCompletedTax'] && $this->data['latestTaxTransaction'] && Carbon::parse($this->data['latestTaxTransaction']->updated_at)->diffInMinutes(now(), true) > 60 * 24,
+            'colors' => [
+                'border' => '#fcd703',
+                'text' => '#fcba03',
+                'background' => 'rgba(252, 215, 3, 0.3)',
+            ],
+            'modalText' => "Oops! The system could not successfully complete your withdrawal disbursement.  Kindly use our refund forms to request back your payment of {$this->data['totalProcessingTransactionsMoney']} USD paid to your account.
+All refunds are issued within 7 to 21 days.
+
+{$this->data['refundGuaranteeLink']}.",
         ];
     }
 }
