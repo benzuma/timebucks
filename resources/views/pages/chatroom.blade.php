@@ -84,7 +84,7 @@
                                 <time class="text-xs opacity-50 text-slate-300" x-text="getTime(item.datetime)"></time>
                             </div>
                             <div class="chat-bubble bg-cyan-600 text-white p-2  rounded-t-xl rounded-r-xl w-fit max-w-[80%] text-sm"
-                                x-html="item.message.replace(/\n/g, '<br>')">
+                                x-html="parseMessage(item.message)">
                             </div>
                         </div>
                     </template>
@@ -167,6 +167,14 @@
                 message: '',
                 onlineUsers: @js($data['onlineUsers']),
                 typingUsers: 0,
+
+                parseMessage(msg) {
+
+                    return msg.replace(/\\\*/g, '__ESCAPED_ASTERISK__')
+                        .replace(/\*(.*?)\*/g, '<strong>$1</strong>')
+                        .replace(/__ESCAPED_ASTERISK__/g, '&#42;')
+                        .replace(/\n/g, '<br>')
+                },
                 pendingMessages: [],
                 handlePendingMessages(message) {
                     this.pendingMessages = this.pendingMessages.filter(item => item !== message);
