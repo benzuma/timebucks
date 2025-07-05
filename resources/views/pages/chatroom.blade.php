@@ -174,11 +174,14 @@
                 messageRefs: [],
 
                 parseMessage(msg) {
-
-                    return msg.replace(/\\\*/g, '__ESCAPED_ASTERISK__')
-                        .replace(/\*(.*?)\*/g, '<strong>$1</strong>')
-                        .replace(/__ESCAPED_ASTERISK__/g, '&#42;')
-                        .replace(/\n/g, '<br>')
+                    return msg
+                        .replace(/\\\*/g, '__ESCAPED_ASTERISK__') // Escape literal *
+                        .replace(/\*(.*?)\*/g, '<strong>$1</strong>') // *bold* → <strong>
+                        .replace(/__ESCAPED_ASTERISK__/g, '&#42;') // Restore *
+                        .replace(/\n/g, '<br>') // \n → <br>
+                        .replace(/(https?:\/\/[^\s.,:;!?")\]}]+)/g, (match) => {
+                            return `<a href="${match}" class="text-lime-300 underline  hover:text-lime-500" target="_blank" rel="noopener noreferrer">${match}</a>`;
+                        });
                 },
                 pendingMessages: [],
                 handlePendingMessages(message) {
