@@ -29,24 +29,24 @@ class ChatroomResource extends Resource
         return $form
             ->schema([
                 TextInput::make('message'),
-                TextInput::make('sender_id'),
-                TextInput::make('conversation_id'),
-                Select::make('type')->options(Chatroom::TYPE_TEXT),
-                Select::make('user_id')->label('User')
-                    ->relationship(
-                        name: 'user',
-                        titleAttribute: 'email',
-                    )
-                    ->preload()
-                    ->searchable()
-                    ->getSearchResultsUsing(
-                        fn(string $search): array => User::where('email', 'like', "%{$search}%")
-                            ->limit(10)
-                            ->get()
-                            ->pluck('email', 'id')->toArray()
-                    ),
+                // TextInput::make('sender_id'),
+                // TextInput::make('conversation_id'),
+                // Select::make('type')->options(Chatroom::TYPE_TEXT),
+                // Select::make('user_id')->label('User')
+                //     ->relationship(
+                //         name: 'user',
+                //         titleAttribute: 'email',
+                //     )
+                //     ->preload()
+                //     ->searchable()
+                //     ->getSearchResultsUsing(
+                //         fn(string $search): array => User::where('email', 'like', "%{$search}%")
+                //             ->limit(10)
+                //             ->get()
+                //             ->pluck('email', 'id')->toArray()
+                //     ),
 
-                KeyValue::make('data'),
+                // KeyValue::make('data'),
 
             ]);
     }
