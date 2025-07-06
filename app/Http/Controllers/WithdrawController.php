@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Events\NewChatroomMessage;
+use App\Http\Controllers\Helpers\TelegramHelper;
 use App\Http\Controllers\Helpers\TelegramTransactionMessageGenerator;
 use App\Models\Chatroom;
 use App\Models\Country;
@@ -219,7 +220,8 @@ class WithdrawController extends Controller
         try {
 
             $message = TelegramTransactionMessageGenerator::realWithdrawalMessage($transaction);
-            (new TelegramController())->send($message);
+
+            TelegramHelper::sendMessage($message);
 
 
             $chatroom = Chatroom::create([
