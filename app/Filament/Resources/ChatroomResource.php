@@ -9,6 +9,7 @@ use App\Models\User;
 use Filament\Forms;
 use Filament\Forms\Components\KeyValue;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -28,7 +29,7 @@ class ChatroomResource extends Resource
     {
         return $form
             ->schema([
-                TextInput::make('message'),
+                Textarea::make('message'),
                 // TextInput::make('sender_id'),
                 // TextInput::make('conversation_id'),
                 // Select::make('type')->options(Chatroom::TYPE_TEXT),
