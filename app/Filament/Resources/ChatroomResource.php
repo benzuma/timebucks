@@ -56,6 +56,7 @@ class ChatroomResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('message')->words(2)->searchable(),
+                TextColumn::make('created_at')->date(null, 'Africa/Nairobi'),
             ])
             ->filters([
                 //
