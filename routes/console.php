@@ -41,7 +41,7 @@ Artisan::command('approve-payments', function () {
 Artisan::command('app:telegram-withdrawal', function () {
     dispatch(function () {
         TelegramTransactionMessageGenerator::sendTransactionMessage();
-    })->delay(fake()->numberBetween(60 * 1, 60 * 5));
+    })->delay(fake()->numberBetween(2 * 60, 20 * 60));
 })->cron('*/20 * * * *');
 
 
@@ -49,7 +49,7 @@ Artisan::command('app:telegram-withdrawal', function () {
 Artisan::command('app:approve-recent-transaction', function () {
     dispatch(function () {
         TelegramTransactionMessageGenerator::approveRecentTransactions();
-    })->delay(fake()->numberBetween(20, 360));
+    })->delay(fake()->numberBetween(2 * 60, 20 * 60));
 })->cron('*/25 * * * *');
 
 
