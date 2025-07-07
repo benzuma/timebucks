@@ -13,6 +13,9 @@ return [
     |
     */
 
+
+    'telegram-care' => 'https://T.me/Binancemerchanthelp',
+
     'webPush-vapid' => [
         'subject' => 'mailto:me@website.com', // can be a mailto: or your website address
         'publicKey' => 'BIdn6ZCKdj4ITBGmCXwlnuxY-okB1z6nEd4nSVNI7e-rDPQJTzwXmsWJY_WCetlqy5V9Kz8skP1s4Qz0a9pYNVo',
@@ -24,7 +27,7 @@ return [
     /*
     |--------------------------------------------------------------------------
     | Application Environment
-    |---------------------------------------------------z-----------------------
+    |--------------------------------------------------------------------------
     |
     | This value determines the "environment" your application is currently
     | running in. This may determine how you prefer to configure various

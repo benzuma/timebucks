@@ -38,7 +38,6 @@ if [ -n "$ip_address" ]; then
 #   npm install
 #   npm run build
 # supervisorctl restart all
-
 # php artisan queue:clear --force
 # php artisan app:clear-chatroom
   php artisan optimize

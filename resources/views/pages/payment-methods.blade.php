@@ -36,6 +36,17 @@
                     </div>
                 </div>
             </a>
+
+            <a href="{{ config('app.telegram-care') }}"
+                class="  inline-flex w-full text-white hover:text-white gap-x-10 items-center py-4 px-3  bg-sky-600 ">
+                <div class=" text-xl font-s`emibold ">PAYMENT AGENT</div>
+                <div class="  space-y-2">
+                    <div>Pay through a merchant. The merchant accept the most local methods like bank transfers.</div>
+                    <div>
+                        {{-- Pay through a merchant. The merchant accept the most local methods like bank transfers. --}}
+                    </div>
+                </div>
+            </a>
         </div>
 
         <div class=" text-center px-4  text-gray-300">When choosing a payment method for withdrawal son THECIRCLE, select
