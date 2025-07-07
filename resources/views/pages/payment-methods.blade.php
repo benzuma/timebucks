@@ -2,7 +2,7 @@
     <div class="pt-20 pb-10  space-y-10 text-gray-300">
         <div class=" text-2xl font-bold text-center pt-8">Select your most appropriate payment method</div>
 
-        <div>
+        <div class=" space-y-2">
 
             <a href="{{ route('crypto-payments', ['amount' => $data['amount'], 'type' => $data['type']]) }}"
                 class="  inline-flex w-full text-white   hover:text-white items-center py-4 px-3 gap-x-10  bg-[#af6ba1]">
