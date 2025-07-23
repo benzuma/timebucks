@@ -5,7 +5,7 @@
             <a class="Header-logo" href="{{ route('home') }}" data-track-nav-click="{{ config('app.name') }}Home Link">
                 <svg width='100' height='1px'>
                 </svg>
-                <img src="{{ asset('logo.png') }}" width='100px' height='19' alt="">
+                <img src="{{ asset('logo.png') }}" class=" h-10 w-10" alt="">
             </a>
         </div>
         <div class="Header-mediaTypesSection js-navAnimateElement">
