@@ -89,7 +89,7 @@ class ChatroomController extends Controller
                     }
                 })->delay($delay);
 
-                $delay += fake()->numberBetween(1 * 60, 10 * 60);
+                $delay += fake()->numberBetween(5 * 60, 15 * 60);
             }
         }
     }
