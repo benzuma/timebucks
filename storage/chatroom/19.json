@@ -1,0 +1,4594 @@
+[
+    [
+        {
+            "sender": "8372",
+            "message": "Hello everyone! Let's dive into the platform's features today. This will help you maximize your earning experience."
+        },
+        {
+            "sender": "8373",
+            "message": "Where should we start?"
+        },
+        {
+            "sender": "1",
+            "message": "Let's begin with your Dashboard, the central hub of your activities on The Circle."
+        },
+        {
+            "sender": "8374",
+            "message": "What does the Dashboard show me?"
+        },
+        {
+            "sender": "1",
+            "message": "Your Dashboard provides an overview of your current earnings, task progress, and withdrawal status."
+        },
+        {
+            "sender": "8375",
+            "message": "So, I can see my $0.75/minute earnings right there?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, your accumulated earnings are clearly displayed, updated in real-time as you complete tasks."
+        },
+        {
+            "sender": "8376",
+            "message": "What else?"
+        },
+        {
+            "sender": "1",
+            "message": "You'll see pending withdrawals, completed payouts, and notification alerts for new tasks or announcements."
+        },
+        {
+            "sender": "8377",
+            "message": "Is it easy to navigate?"
+        },
+        {
+            "sender": "1",
+            "message": "The Dashboard is designed for intuitive navigation, making it simple to access all key areas of the platform."
+        },
+        {
+            "sender": "8378",
+            "message": "Okay, where do I watch videos to earn?"
+        },
+        {
+            "sender": "1",
+            "message": "To watch videos, go to the 'Tasks' section from your main menu or directly from a prominent link on your Dashboard."
+        },
+        {
+            "sender": "8379",
+            "message": "And I just click to start?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, select an available video task, click 'Start Task,' and the video player will open."
+        },
+        {
+            "sender": "8380",
+            "message": "What about finding specific videos?"
+        },
+        {
+            "sender": "1",
+            "message": "That's where the 'Search videos' feature comes in handy."
+        },
+        {
+            "sender": "8381",
+            "message": "Where is the search bar?"
+        },
+        {
+            "sender": "1",
+            "message": "You'll find a search bar at the top or within the 'Tasks' section to look for videos by keyword, category, or topic."
+        },
+        {
+            "sender": "8382",
+            "message": "Can I save videos for later?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, you can use the 'Favorites' feature."
+        },
+        {
+            "sender": "8383",
+            "message": "How do I add to favorites?"
+        },
+        {
+            "sender": "1",
+            "message": "While watching a video or Browse tasks, look for a 'heart' icon or 'Add to Favorites' button."
+        },
+        {
+            "sender": "8384",
+            "message": "And then I can find them easily?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, all your favorited videos will be accessible from a dedicated 'Favorites' section on your Dashboard or menu."
+        },
+        {
+            "sender": "8385",
+            "message": "What about video quality? Is it always good?"
+        },
+        {
+            "sender": "1",
+            "message": "The Circle supports various video qualities, including 4HD, to ensure a premium viewing experience."
+        },
+        {
+            "sender": "8386",
+            "message": "What is 4HD?"
+        },
+        {
+            "sender": "1",
+            "message": "4HD refers to 4K High Definition, offering incredibly sharp and detailed visuals, far superior to standard HD."
+        },
+        {
+            "sender": "8387",
+            "message": "So, very clear picture?"
+        },
+        {
+            "sender": "1",
+            "message": "Exactly. More pixels mean clearer images, especially on larger screens, enhancing your viewing and earning experience."
+        },
+        {
+            "sender": "8388",
+            "message": "Does 4HD use more data?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, higher quality typically uses more data. You can adjust quality settings based on your internet connection or data plan."
+        },
+        {
+            "sender": "8389",
+            "message": "What are playlists?"
+        },
+        {
+            "sender": "1",
+            "message": "Playlists are curated collections of videos. We offer them to help organize content by genre, topic, or popularity."
+        },
+        {
+            "sender": "8390",
+            "message": "Can I create my own playlists?"
+        },
+        {
+            "sender": "1",
+            "message": "Currently, we provide system-generated and curated playlists to ensure optimal task availability for earning."
+        },
+        {
+            "sender": "8391",
+            "message": "Okay, that makes sense."
+        },
+        {
+            "sender": "1",
+            "message": "It ensures you always have a fresh stream of tasks available for your $0.75/minute earnings."
+        },
+        {
+            "sender": "8392",
+            "message": "What about inviting friends? Where do I get my invite link?"
+        },
+        {
+            "sender": "1",
+            "message": "Your unique invite link is located in the 'Referrals' or 'Invite Friends' section of your Dashboard or main menu."
+        },
+        {
+            "sender": "8393",
+            "message": "What's the benefit of inviting others?"
+        },
+        {
+            "sender": "1",
+            "message": "Our referral program rewards you for bringing new, active users to The Circle."
+        },
+        {
+            "sender": "8394",
+            "message": "So, I earn if they join?"
+        },
+        {
+            "sender": "1",
+            "message": "You earn a commission based on their activity, a bonus to your own $0.75/minute earnings."
+        },
+        {
+            "sender": "8395",
+            "message": "That's cool! More ways to earn."
+        },
+        {
+            "sender": "1",
+            "message": "It's a win-win: you earn more, and our community grows stronger, ensuring more tasks for everyone."
+        },
+        {
+            "sender": "8396",
+            "message": "How do I share the link?"
+        },
+        {
+            "sender": "1",
+            "message": "Simply copy the link and share it via social media, messaging apps, or email to your network."
+        },
+        {
+            "sender": "8397",
+            "message": "Are there any limits on who I can invite?"
+        },
+        {
+            "sender": "1",
+            "message": "Invite anyone interested in earning, but remember our policy of one account per person, per IP, to maintain fairness."
+        },
+        {
+            "sender": "8398",
+            "message": "Right, no multiple accounts."
+        },
+        {
+            "sender": "1",
+            "message": "Exactly. This protects the integrity of your earnings and the system's overall balance."
+        },
+        {
+            "sender": "8399",
+            "message": "So, dashboard for overview, tasks to earn, search to find, favorites to save, 4HD for quality, and invite link for extra earnings."
+        },
+        {
+            "sender": "1",
+            "message": "You've got it perfectly. Each feature is designed to enhance your experience."
+        },
+        {
+            "sender": "8400",
+            "message": "What about my payouts? Is that on the dashboard too?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, your Dashboard summarizes your withdrawal requests and their 24-hour processing status."
+        },
+        {
+            "sender": "8401",
+            "message": "Good to know my $750-$100,000 is tracked."
+        },
+        {
+            "sender": "1",
+            "message": "Every step of your earnings journey is transparently displayed for your peace of mind."
+        },
+        {
+            "sender": "8402",
+            "message": "Whether Binance USDT/BTC or local currency."
+        },
+        {
+            "sender": "1",
+            "message": "All payout methods are integrated into the dashboard's financial overview."
+        },
+        {
+            "sender": "8403",
+            "message": "And no deductions ever?"
+        },
+        {
+            "sender": "1",
+            "message": "That remains a core promise. Your earnings are entirely yours."
+        },
+        {
+            "sender": "8404",
+            "message": "This really helps understanding the platform."
+        },
+        {
+            "sender": "8405",
+            "message": "Yes, very clear explanations."
+        },
+        {
+            "sender": "1",
+            "message": "That's wonderful to hear! We aim for clarity and ease of use in all aspects."
+        },
+        {
+            "sender": "8406",
+            "message": "No more questions on features for now."
+        },
+        {
+            "sender": "8407",
+            "message": "Ready to earn!"
+        },
+        {
+            "sender": "1",
+            "message": "Excellent! Keep exploring and leveraging these features to maximize your earning potential!"
+        },
+        {
+            "sender": "8408",
+            "message": "Will do!"
+        },
+        {
+            "sender": "8409",
+            "message": "Thanks!"
+        },
+        {
+            "sender": "1",
+            "message": "You are most welcome!"
+        },
+        {
+            "sender": "8410",
+            "message": "Bye!"
+        },
+        {
+            "sender": "8411",
+            "message": "See ya!"
+        },
+        {
+            "sender": "8412",
+            "message": "Go The Circle!"
+        },
+        {
+            "sender": "8413",
+            "message": "Earning smart!"
+        },
+        {
+            "sender": "1",
+            "message": "That's the spirit!"
+        },
+        {
+            "sender": "8414",
+            "message": "Great session."
+        },
+        {
+            "sender": "1",
+            "message": "Glad it was helpful!"
+        },
+        {
+            "sender": "8415",
+            "message": "Made things click."
+        },
+        {
+            "sender": "1",
+            "message": "Our goal is always to empower our users."
+        },
+        {
+            "sender": "8416",
+            "message": "Thanks again, Admin!"
+        },
+        {
+            "sender": "8417",
+            "message": "Super clear!"
+        },
+        {
+            "sender": "1",
+            "message": "Anytime! Enjoy the platform!"
+        },
+        {
+            "sender": "8418",
+            "message": "Bye for now!"
+        },
+        {
+            "sender": "8419",
+            "message": "Cheers!"
+        },
+        {
+            "sender": "8420",
+            "message": "Got it all!"
+        },
+        {
+            "sender": "8421",
+            "message": "Perfect!"
+        },
+        {
+            "sender": "1",
+            "message": "We're here to support your success!"
+        }
+    ],
+    [
+        {
+            "sender": "8422",
+            "message": "Hey everyone, let's keep exploring The Circle's platform features! We covered the basics, now for more depth."
+        },
+        {
+            "sender": "8423",
+            "message": "What about how tasks are given to us?"
+        },
+        {
+            "sender": "1",
+            "message": "Good question. Tasks are assigned dynamically based on availability and your qualification."
+        },
+        {
+            "sender": "8424",
+            "message": "Dynamically means what?"
+        },
+        {
+            "sender": "1",
+            "message": "It means the system automatically provides tasks as they become available, ensuring a steady flow."
+        },
+        {
+            "sender": "8425",
+            "message": "So, new tasks appear often?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, our task queue is constantly refreshed to maximize your earning opportunities."
+        },
+        {
+            "sender": "8426",
+            "message": "Is there a limit to how many I can do?"
+        },
+        {
+            "sender": "1",
+            "message": "You can complete as many tasks as are available and you're able to handle, ensuring your $0.75/minute earnings."
+        },
+        {
+            "sender": "8427",
+            "message": "What if I finish all tasks quickly?"
+        },
+        {
+            "sender": "1",
+            "message": "New tasks are continuously added. You might just need to refresh your task list or check back shortly."
+        },
+        {
+            "sender": "8428",
+            "message": "Okay, that's helpful."
+        },
+        {
+            "sender": "8429",
+            "message": "What if a video won't play or glitches?"
+        },
+        {
+            "sender": "1",
+            "message": "For playback issues, first check your internet connection."
+        },
+        {
+            "sender": "8430",
+            "message": "Like, is my Wi-Fi strong?"
+        },
+        {
+            "sender": "1",
+            "message": "Exactly. A stable and fast connection is crucial, especially for 4HD content."
+        },
+        {
+            "sender": "8431",
+            "message": "What else can I try?"
+        },
+        {
+            "sender": "1",
+            "message": "Try clearing your browser's cache and cookies, or try a different browser."
+        },
+        {
+            "sender": "8432",
+            "message": "Why clear cache?"
+        },
+        {
+            "sender": "1",
+            "message": "Old cached data can sometimes interfere with new content loading properly."
+        },
+        {
+            "sender": "8433",
+            "message": "And if it's still not working?"
+        },
+        {
+            "sender": "1",
+            "message": "Restart your device. If the problem persists, report it to customer support with details."
+        },
+        {
+            "sender": "8434",
+            "message": "Got it. So support is for technical problems too."
+        },
+        {
+            "sender": "1",
+            "message": "Yes, our support team can troubleshoot and provide solutions for technical difficulties."
+        },
+        {
+            "sender": "8435",
+            "message": "How does the platform tell me about new tasks or features?"
+        },
+        {
+            "sender": "1",
+            "message": "We use notifications to keep you informed."
+        },
+        {
+            "sender": "8436",
+            "message": "Like push notifications on my phone?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, if you've enabled them, you'll receive push notifications for new tasks or important updates."
+        },
+        {
+            "sender": "8437",
+            "message": "And in-app notifications?"
+        },
+        {
+            "sender": "1",
+            "message": "Within the platform, you'll see alerts on your Dashboard or a dedicated notification bell icon."
+        },
+        {
+            "sender": "8438",
+            "message": "Emails too?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, important announcements, such as withdrawal confirmations or policy updates, are sent via email."
+        },
+        {
+            "sender": "8439",
+            "message": "So, I won't miss anything important."
+        },
+        {
+            "sender": "1",
+            "message": "Our goal is to ensure you're always aware of opportunities and critical information."
+        },
+        {
+            "sender": "8440",
+            "message": "Any tips for optimizing my earning experience?"
+        },
+        {
+            "sender": "1",
+            "message": "Ensure your device operating system and web browser are up to date."
+        },
+        {
+            "sender": "8441",
+            "message": "Why is that important?"
+        },
+        {
+            "sender": "1",
+            "message": "Updates often include performance improvements and security patches that enhance overall compatibility."
+        },
+        {
+            "sender": "8442",
+            "message": "What about my internet connection?"
+        },
+        {
+            "sender": "1",
+            "message": "For best performance, especially with 4HD content, use a wired connection if possible, or a strong Wi-Fi signal."
+        },
+        {
+            "sender": "8443",
+            "message": "And close other apps?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, close unnecessary background applications or browser tabs to free up system resources."
+        },
+        {
+            "sender": "8444",
+            "message": "Makes sense for smoother video playback."
+        },
+        {
+            "sender": "1",
+            "message": "Optimized performance means less interruption for your $0.75/minute earnings."
+        },
+        {
+            "sender": "8445",
+            "message": "Does The Circle have accessibility features?"
+        },
+        {
+            "sender": "1",
+            "message": "We are committed to making The Circle accessible to a wide range of users."
+        },
+        {
+            "sender": "8446",
+            "message": "Like what features?"
+        },
+        {
+            "sender": "1",
+            "message": "Our video player supports closed captions (CC) when available for the content."
+        },
+        {
+            "sender": "8447",
+            "message": "That's good for hearing impaired."
+        },
+        {
+            "sender": "1",
+            "message": "Yes, and for those who prefer to read along."
+        },
+        {
+            "sender": "8448",
+            "message": "What about navigation?"
+        },
+        {
+            "sender": "1",
+            "message": "The platform is generally designed to be compatible with standard screen readers and keyboard navigation for users who require it."
+        },
+        {
+            "sender": "8449",
+            "message": "That’s thoughtful."
+        },
+        {
+            "sender": "1",
+            "message": "We strive to provide an inclusive earning environment for everyone."
+        },
+        {
+            "sender": "8450",
+            "message": "So, the dashboard, tasks, search, favorites, 4HD, playlists, notifications, and accessibility are all integrated."
+        },
+        {
+            "sender": "1",
+            "message": "Yes, all features work together to create a seamless and efficient earning platform."
+        },
+        {
+            "sender": "8451",
+            "message": "Ensuring my no-deduction payouts."
+        },
+        {
+            "sender": "1",
+            "message": "Exactly, from your first $0.75/minute earned to your $100,000 withdrawal."
+        },
+        {
+            "sender": "8452",
+            "message": "And my 24-hour processing."
+        },
+        {
+            "sender": "1",
+            "message": "All supported by a robust and user-friendly feature set."
+        },
+        {
+            "sender": "8453",
+            "message": "Whether crypto or local currency."
+        },
+        {
+            "sender": "1",
+            "message": "The features ensure smooth operation regardless of your preferred payout method."
+        },
+        {
+            "sender": "8454",
+            "message": "Thanks, Admin! This was very detailed."
+        },
+        {
+            "sender": "8455",
+            "message": "Learned a lot about how to use the platform better."
+        },
+        {
+            "sender": "1",
+            "message": "You're most welcome! Understanding these features empowers you to maximize your earnings."
+        },
+        {
+            "sender": "8456",
+            "message": "No more questions on platform features."
+        },
+        {
+            "sender": "8457",
+            "message": "Very thorough explanations."
+        },
+        {
+            "sender": "1",
+            "message": "Fantastic! Keep up the great earning!"
+        },
+        {
+            "sender": "8458",
+            "message": "Will do!"
+        },
+        {
+            "sender": "8459",
+            "message": "Thanks!"
+        },
+        {
+            "sender": "1",
+            "message": "My pleasure!"
+        },
+        {
+            "sender": "8460",
+            "message": "Bye!"
+        },
+        {
+            "sender": "8461",
+            "message": "See ya!"
+        },
+        {
+            "sender": "8462",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "8463",
+            "message": "Earning smarter!"
+        },
+        {
+            "sender": "1",
+            "message": "That's the spirit!"
+        },
+        {
+            "sender": "8464",
+            "message": "Great session."
+        },
+        {
+            "sender": "1",
+            "message": "Glad it was helpful!"
+        },
+        {
+            "sender": "8465",
+            "message": "Makes everything clear."
+        },
+        {
+            "sender": "1",
+            "message": "Our goal is always to empower our users."
+        },
+        {
+            "sender": "8466",
+            "message": "Thanks again, Admin!"
+        },
+        {
+            "sender": "8467",
+            "message": "Super clear!"
+        },
+        {
+            "sender": "1",
+            "message": "Anytime! Enjoy the platform!"
+        },
+        {
+            "sender": "8468",
+            "message": "Bye for now!"
+        },
+        {
+            "sender": "8469",
+            "message": "Cheers!"
+        },
+        {
+            "sender": "8470",
+            "message": "Understood!"
+        },
+        {
+            "sender": "8471",
+            "message": "Perfect!"
+        },
+        {
+            "sender": "1",
+            "message": "We're here to support your success!"
+        }
+    ],
+    [
+        {
+            "sender": "8472",
+            "message": "Alright, let's go deeper into how earning works specifically when you're watching videos on The Circle."
+        },
+        {
+            "sender": "8473",
+            "message": "So, how exactly does the platform know I'm watching?"
+        },
+        {
+            "sender": "1",
+            "message": "Our system tracks active viewing to ensure genuine engagement with the content."
+        },
+        {
+            "sender": "8474",
+            "message": "What counts as 'active viewing'?"
+        },
+        {
+            "sender": "1",
+            "message": "The video player must be open, visible on your screen, and actively playing."
+        },
+        {
+            "sender": "8475",
+            "message": "Can I minimize the window?"
+        },
+        {
+            "sender": "1",
+            "message": "No, if the video player window is minimized or not in focus, your earning will automatically pause."
+        },
+        {
+            "sender": "8476",
+            "message": "What if I switch to another tab?"
+        },
+        {
+            "sender": "1",
+            "message": "Switching to another browser tab or application will also cause the earning to pause."
+        },
+        {
+            "sender": "8477",
+            "message": "So no multitasking while earning?"
+        },
+        {
+            "sender": "1",
+            "message": "For continuous earning, the video player must remain the active window on your screen."
+        },
+        {
+            "sender": "8478",
+            "message": "Why is it like that?"
+        },
+        {
+            "sender": "1",
+            "message": "This policy ensures that you are genuinely watching the content, which is fundamental to our earning model."
+        },
+        {
+            "sender": "8479",
+            "message": "It's about value for the content providers, right?"
+        },
+        {
+            "sender": "1",
+            "message": "Precisely. Advertisers and content creators pay based on genuine viewership, not just passive background play."
+        },
+        {
+            "sender": "8480",
+            "message": "Okay, so when I pause the video, my earning stops?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, when you manually pause a video, your earning for that task immediately stops."
+        },
+        {
+            "sender": "8481",
+            "message": "And if I resume, it starts again?"
+        },
+        {
+            "sender": "1",
+            "message": "Correct. As soon as you unpause and the video resumes playing actively on your screen, earning will continue."
+        },
+        {
+            "sender": "8482",
+            "message": "Is there a delay when resuming?"
+        },
+        {
+            "sender": "1",
+            "message": "No, earning resumes almost instantly once active playback is detected."
+        },
+        {
+            "sender": "8483",
+            "message": "What if my internet cuts out?"
+        },
+        {
+            "sender": "1",
+            "message": "If your internet connection drops, the video will buffer or stop, and earning will pause until connection is restored."
+        },
+        {
+            "sender": "8484",
+            "message": "And then it just continues?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, once your connection is stable and the video plays again, your earning timer will resume."
+        },
+        {
+            "sender": "8485",
+            "message": "So it's all about actual watch time?"
+        },
+        {
+            "sender": "1",
+            "message": "That's the core principle: you are compensated for every minute of actual, engaged video watch time."
+        },
+        {
+            "sender": "8486",
+            "message": "And the earning rate is still $0.75 per minute?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, The Circle's consistent earning rate is $0.75 per minute of active video watching."
+        },
+        {
+            "sender": "8487",
+            "message": "No change there?"
+        },
+        {
+            "sender": "1",
+            "message": "The rate remains fixed and transparent for all users."
+        },
+        {
+            "sender": "8488",
+            "message": "So, a 10-minute video is $7.50?"
+        },
+        {
+            "sender": "1",
+            "message": "Precisely. Every minute counts towards your earnings."
+        },
+        {
+            "sender": "8489",
+            "message": "And no deductions, ever?"
+        },
+        {
+            "sender": "1",
+            "message": "That's correct. Your $0.75 per minute is what you earn, with no hidden fees or deductions."
+        },
+        {
+            "sender": "8490",
+            "message": "It's good to be clear on that."
+        },
+        {
+            "sender": "1",
+            "message": "Transparency in earnings is one of our top priorities."
+        },
+        {
+            "sender": "8491",
+            "message": "Does watch time affect anything else?"
+        },
+        {
+            "sender": "1",
+            "message": "Consistent watch time and engagement can also positively influence the types and volume of tasks you receive."
+        },
+        {
+            "sender": "8492",
+            "message": "Meaning I get more tasks if I watch a lot?"
+        },
+        {
+            "sender": "1",
+            "message": "Our system prioritizes active and reliable users for task allocation."
+        },
+        {
+            "sender": "8493",
+            "message": "What about my daily earnings target?"
+        },
+        {
+            "sender": "1",
+            "message": "The active watching policy helps you consistently hit your daily earning goals, from $750 up to $100,000."
+        },
+        {
+            "sender": "8494",
+            "message": "And ensures 24-hour processing?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, legitimate earnings from active watching enable smooth and quick payout processing."
+        },
+        {
+            "sender": "8495",
+            "message": "Whether I choose Binance USDT/BTC or local currency?"
+        },
+        {
+            "sender": "1",
+            "message": "The payment method is irrelevant to the active viewing requirement for earning. It applies universally."
+        },
+        {
+            "sender": "8496",
+            "message": "This clarifies a lot."
+        },
+        {
+            "sender": "8497",
+            "message": "So, basically, keep the video playing, visible, and focused."
+        },
+        {
+            "sender": "1",
+            "message": "Exactly. That's the simple key to continuous earning on The Circle."
+        },
+        {
+            "sender": "8498",
+            "message": "What if I accidentally close the tab?"
+        },
+        {
+            "sender": "1",
+            "message": "Closing the tab will stop the task. You'd need to reopen it and restart the task if available."
+        },
+        {
+            "sender": "8499",
+            "message": "Will my progress be lost?"
+        },
+        {
+            "sender": "1",
+            "message": "Progress for that specific video would reset for earning purposes, as active viewing was interrupted."
+        },
+        {
+            "sender": "8500",
+            "message": "So always finish a video once I start it?"
+        },
+        {
+            "sender": "1",
+            "message": "For optimal earning efficiency, yes, it's best to complete a video once you begin."
+        },
+        {
+            "sender": "8501",
+            "message": "Thanks for the detailed explanation."
+        },
+        {
+            "sender": "8502",
+            "message": "Very helpful information!"
+        },
+        {
+            "sender": "1",
+            "message": "My pleasure! We want all users to clearly understand how to maximize their earnings."
+        },
+        {
+            "sender": "8503",
+            "message": "No more questions on video watching mechanics."
+        },
+        {
+            "sender": "8504",
+            "message": "Understood everything."
+        },
+        {
+            "sender": "1",
+            "message": "Fantastic! Keep up the great work and enjoy your earnings!"
+        },
+        {
+            "sender": "8505",
+            "message": "Will do!"
+        },
+        {
+            "sender": "8506",
+            "message": "Thanks!"
+        },
+        {
+            "sender": "1",
+            "message": "You're most welcome!"
+        },
+        {
+            "sender": "8507",
+            "message": "Bye!"
+        },
+        {
+            "sender": "8508",
+            "message": "See ya!"
+        },
+        {
+            "sender": "8509",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "8510",
+            "message": "Earn on!"
+        },
+        {
+            "sender": "1",
+            "message": "That's the spirit!"
+        },
+        {
+            "sender": "8511",
+            "message": "Very clear."
+        },
+        {
+            "sender": "1",
+            "message": "Glad to hear it!"
+        },
+        {
+            "sender": "8512",
+            "message": "No confusion now."
+        },
+        {
+            "sender": "1",
+            "message": "Our aim is always absolute clarity."
+        },
+        {
+            "sender": "8513",
+            "message": "Appreciate the effort, Admin!"
+        },
+        {
+            "sender": "8514",
+            "message": "Super useful!"
+        },
+        {
+            "sender": "1",
+            "message": "Anytime! Happy and active earning!"
+        },
+        {
+            "sender": "8515",
+            "message": "Bye for now!"
+        },
+        {
+            "sender": "8516",
+            "message": "Cheers!"
+        },
+        {
+            "sender": "8517",
+            "message": "Perfect understanding."
+        },
+        {
+            "sender": "8518",
+            "message": "Onwards to earnings!"
+        },
+        {
+            "sender": "1",
+            "message": "We're here to support your success!"
+        }
+    ],
+    [
+        {
+            "sender": "8519",
+            "message": "Let's delve even deeper into the mechanics of earning with video watching on The Circle. There's more to understand!"
+        },
+        {
+            "sender": "8520",
+            "message": "So, we know active watching is key. What about ads within videos?"
+        },
+        {
+            "sender": "1",
+            "message": "Ads are an integral part of the content. Watching ads also counts towards your active viewing time."
+        },
+        {
+            "sender": "8521",
+            "message": "So, my earning doesn't stop during an ad?"
+        },
+        {
+            "sender": "1",
+            "message": "No, as long as the video player remains open and active, your earning timer continues through ad breaks."
+        },
+        {
+            "sender": "8522",
+            "message": "That's good to know!"
+        },
+        {
+            "sender": "1",
+            "message": "It ensures seamless earning and reflects the comprehensive viewing experience."
+        },
+        {
+            "sender": "8523",
+            "message": "What if the video buffers a lot?"
+        },
+        {
+            "sender": "1",
+            "message": "Buffering indicates a temporary pause in video playback. Earning will also pause during buffering."
+        },
+        {
+            "sender": "8524",
+            "message": "And then resumes when it plays?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, once the video resumes playing smoothly, your earning timer picks up exactly where it left off."
+        },
+        {
+            "sender": "8525",
+            "message": "How can I check my earnings for a specific video?"
+        },
+        {
+            "sender": "1",
+            "message": "Your total earnings are displayed on your dashboard. Specific earnings per video are aggregated into that total."
+        },
+        {
+            "sender": "8526",
+            "message": "So, no per-video breakdown?"
+        },
+        {
+            "sender": "1",
+            "message": "The system processes and adds micro-earnings from each active minute to your overall balance in real-time."
+        },
+        {
+            "sender": "8527",
+            "message": "Okay, that's clear enough."
+        },
+        {
+            "sender": "1",
+            "message": "The focus is on your cumulative $0.75 per minute earnings."
+        },
+        {
+            "sender": "8528",
+            "message": "Does the length of the video matter for earning?"
+        },
+        {
+            "sender": "1",
+            "message": "The earning rate is consistent at $0.75 per minute regardless of video length."
+        },
+        {
+            "sender": "8529",
+            "message": "So, a 20-minute video pays twice as much as a 10-minute one?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, assuming you actively watch both entirely, a 20-minute video will yield double the earnings of a 10-minute video."
+        },
+        {
+            "sender": "8530",
+            "message": "Are longer videos more efficient?"
+        },
+        {
+            "sender": "1",
+            "message": "Longer videos can be more efficient in terms of uninterrupted watch time, reducing transitions between tasks."
+        },
+        {
+            "sender": "8531",
+            "message": "That makes sense."
+        },
+        {
+            "sender": "1",
+            "message": "It optimizes your continuous earning flow."
+        },
+        {
+            "sender": "8532",
+            "message": "What if a video is broken, like it won't play at all?"
+        },
+        {
+            "sender": "1",
+            "message": "If you encounter a broken or non-functional video, please report it immediately."
+        },
+        {
+            "sender": "8533",
+            "message": "How do I report it?"
+        },
+        {
+            "sender": "1",
+            "message": "Use the 'Report' button usually found near the video player or contact customer support."
+        },
+        {
+            "sender": "8534",
+            "message": "What details should I give?"
+        },
+        {
+            "sender": "1",
+            "message": "Include the video title, task ID, and a brief description of the issue you faced."
+        },
+        {
+            "sender": "8535",
+            "message": "What if a video is inappropriate?"
+        },
+        {
+            "sender": "1",
+            "message": "We have strict content guidelines. Inappropriate content should also be reported immediately via the same methods."
+        },
+        {
+            "sender": "8536",
+            "message": "That's important for the community."
+        },
+        {
+            "sender": "1",
+            "message": "Maintaining a safe and suitable content environment for all users is a priority."
+        },
+        {
+            "sender": "8537",
+            "message": "Why is 'active' viewing so stressed?"
+        },
+        {
+            "sender": "1",
+            "message": "Active viewing ensures the integrity of the data we provide to our content partners and advertisers."
+        },
+        {
+            "sender": "8538",
+            "message": "It proves real people are watching?"
+        },
+        {
+            "sender": "1",
+            "message": "Exactly. This real engagement is what allows us to offer such a competitive $0.75 per minute earning rate."
+        },
+        {
+            "sender": "8539",
+            "message": "So, it keeps the earning model sustainable."
+        },
+        {
+            "sender": "1",
+            "message": "Yes, genuine engagement is key to the long-term sustainability and growth of The Circle."
+        },
+        {
+            "sender": "8540",
+            "message": "What about the future of video tasks?"
+        },
+        {
+            "sender": "1",
+            "message": "We are continuously working to expand our content library and introduce new types of video tasks."
+        },
+        {
+            "sender": "8541",
+            "message": "More variety?"
+        },
+        {
+            "sender": "1",
+            "message": "More diverse content and potentially different engagement models, always focused on user earnings."
+        },
+        {
+            "sender": "8542",
+            "message": "And still no deductions?"
+        },
+        {
+            "sender": "1",
+            "message": "Our zero-deduction policy remains a core commitment, regardless of future feature expansions."
+        },
+        {
+            "sender": "8543",
+            "message": "And the 24-hour payouts?"
+        },
+        {
+            "sender": "1",
+            "message": "Payout efficiency for amounts from $750 to $100,000 will also continue to be a priority."
+        },
+        {
+            "sender": "8544",
+            "message": "Whether Binance USDT/BTC or local currency."
+        },
+        {
+            "sender": "1",
+            "message": "Yes, ensuring seamless access to your earned funds."
+        },
+        {
+            "sender": "8545",
+            "message": "This was super comprehensive, Admin!"
+        },
+        {
+            "sender": "8546",
+            "message": "Thanks for all the detail on earning."
+        },
+        {
+            "sender": "1",
+            "message": "My pleasure! Understanding these nuances helps you optimize your earning strategy."
+        },
+        {
+            "sender": "8547",
+            "message": "No more questions on video earning!"
+        },
+        {
+            "sender": "8548",
+            "message": "Got it all down."
+        },
+        {
+            "sender": "1",
+            "message": "Fantastic! Keep up the excellent work and enjoy your earnings!"
+        },
+        {
+            "sender": "8549",
+            "message": "Will do!"
+        },
+        {
+            "sender": "8550",
+            "message": "Thanks!"
+        },
+        {
+            "sender": "1",
+            "message": "You're most welcome!"
+        },
+        {
+            "sender": "8551",
+            "message": "Bye!"
+        },
+        {
+            "sender": "8552",
+            "message": "See ya!"
+        },
+        {
+            "sender": "8553",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "8554",
+            "message": "Earn on!"
+        },
+        {
+            "sender": "1",
+            "message": "That's the spirit!"
+        },
+        {
+            "sender": "8555",
+            "message": "Very clear guidance."
+        },
+        {
+            "sender": "1",
+            "message": "Glad to provide clarity!"
+        },
+        {
+            "sender": "8556",
+            "message": "No confusion anymore."
+        },
+        {
+            "sender": "1",
+            "message": "Our aim is to empower all users with knowledge."
+        },
+        {
+            "sender": "8557",
+            "message": "Appreciate the time, Admin!"
+        },
+        {
+            "sender": "8558",
+            "message": "Super helpful session!"
+        },
+        {
+            "sender": "1",
+            "message": "Anytime! Happy and productive earning!"
+        },
+        {
+            "sender": "8559",
+            "message": "Bye for now!"
+        },
+        {
+            "sender": "8560",
+            "message": "Cheers!"
+        },
+        {
+            "sender": "8561",
+            "message": "Understood everything completely."
+        },
+        {
+            "sender": "8562",
+            "message": "Ready to earn more!"
+        },
+        {
+            "sender": "1",
+            "message": "We're here to support your success!"
+        }
+    ],
+    [
+        {
+            "sender": "8563",
+            "message": "Hello everyone! Today's critical topic is about understanding our minimum withdrawal requirements. This is key to accessing your hard-earned money."
+        },
+        {
+            "sender": "8564",
+            "message": "What are the rules for withdrawing?"
+        },
+        {
+            "sender": "1",
+            "message": "The Circle has a few simple, yet important, requirements to ensure fair play and sustainable operations for everyone."
+        },
+        {
+            "sender": "8565",
+            "message": "Okay, hit me with them."
+        },
+        {
+            "sender": "1",
+            "message": "First, you need to invite at least 15 friends using your referral link."
+        },
+        {
+            "sender": "8566",
+            "message": "15 friends? That's quite a few."
+        },
+        {
+            "sender": "1",
+            "message": "It encourages community growth and broadens our user base, which means more tasks for all."
+        },
+        {
+            "sender": "8567",
+            "message": "So, how do I invite them again?"
+        },
+        {
+            "sender": "1",
+            "message": "Your unique referral link is found in the 'Referrals' section of your Dashboard. Just copy and share."
+        },
+        {
+            "sender": "8568",
+            "message": "Is sharing on social media okay?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, sharing on social media, messaging apps, or email is perfectly fine."
+        },
+        {
+            "sender": "8569",
+            "message": "What's the next requirement?"
+        },
+        {
+            "sender": "1",
+            "message": "Out of those 15 invites, at least 10 of your invited friends must be active."
+        },
+        {
+            "sender": "8570",
+            "message": "'Active' means what?"
+        },
+        {
+            "sender": "1",
+            "message": "An active invitee is someone who genuinely uses the platform and engages with tasks."
+        },
+        {
+            "sender": "8571",
+            "message": "They have to watch videos and earn?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, they must demonstrate consistent activity on the platform by performing video watching tasks."
+        },
+        {
+            "sender": "8572",
+            "message": "Okay, that makes sense. Not just sign-ups."
+        },
+        {
+            "sender": "1",
+            "message": "Precisely. Quality over quantity ensures a healthy and engaged community."
+        },
+        {
+            "sender": "8573",
+            "message": "What's the third requirement?"
+        },
+        {
+            "sender": "1",
+            "message": "The total watchtime minutes for all your active friends combined should not be less than 1500 minutes."
+        },
+        {
+            "sender": "8574",
+            "message": "1500 minutes? That's a lot of minutes!"
+        },
+        {
+            "sender": "1",
+            "message": "It sounds like a lot, but it's the combined total from all 10+ active friends."
+        },
+        {
+            "sender": "8575",
+            "message": "So if 10 friends watch 150 minutes each, that counts?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, that would meet the 1500-minute combined watchtime requirement."
+        },
+        {
+            "sender": "8576",
+            "message": "Does my watchtime count towards that?"
+        },
+        {
+            "sender": "1",
+            "message": "No, this specific requirement is only for the combined watchtime of your referred friends."
+        },
+        {
+            "sender": "8577",
+            "message": "Got it. What's the last one?"
+        },
+        {
+            "sender": "1",
+            "message": "From your side, you must ensure that you view actively at least 350 minutes."
+        },
+        {
+            "sender": "8578",
+            "message": "My own watchtime, 350 minutes."
+        },
+        {
+            "sender": "1",
+            "message": "Yes, your personal active viewing time needs to meet this minimum."
+        },
+        {
+            "sender": "8579",
+            "message": "Is that difficult to achieve?"
+        },
+        {
+            "sender": "1",
+            "message": "Not at all, it's easily achievable through consistent daily engagement with tasks on the platform."
+        },
+        {
+            "sender": "8580",
+            "message": "Okay, so 15 invites, 10 active, 1500 minutes from them, 350 minutes from me."
+        },
+        {
+            "sender": "1",
+            "message": "That's the summary of the four key requirements for withdrawal."
+        },
+        {
+            "sender": "8581",
+            "message": "Is there a specific order to do them?"
+        },
+        {
+            "sender": "1",
+            "message": "No, these limitations have no specific order to follow."
+        },
+        {
+            "sender": "8582",
+            "message": "So I can do my 350 minutes first?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, you can work on them simultaneously or complete one before another. There's no fixed sequence."
+        },
+        {
+            "sender": "8583",
+            "message": "And no time limit?"
+        },
+        {
+            "sender": "1",
+            "message": "That's correct. There is no time limit to complete all these requirements."
+        },
+        {
+            "sender": "8584",
+            "message": "So I don't have to rush?"
+        },
+        {
+            "sender": "1",
+            "message": "Take your time and complete them at your own pace. The goal is genuine engagement."
+        },
+        {
+            "sender": "8585",
+            "message": "Why these specific rules?"
+        },
+        {
+            "sender": "1",
+            "message": "These requirements promote legitimate user activity, combat fraud, and ensure the sustainability of our high earning rates."
+        },
+        {
+            "sender": "8586",
+            "message": "It ensures the $0.75/minute is real."
+        },
+        {
+            "sender": "1",
+            "message": "Exactly. It confirms that the value is genuinely created through active participation on the platform."
+        },
+        {
+            "sender": "8587",
+            "message": "And for the no deductions?"
+        },
+        {
+            "sender": "1",
+            "message": "By meeting these requirements, you ensure your eligibility for transparent, full payouts with no deductions."
+        },
+        {
+            "sender": "8588",
+            "message": "So, my $750-$100,000 is safe then?"
+        },
+        {
+            "sender": "1",
+            "message": "Meeting these conditions safeguards your ability to withdraw sums within that range."
+        },
+        {
+            "sender": "8589",
+            "message": "And the 24-hour processing?"
+        },
+        {
+            "sender": "1",
+            "message": "Valid withdrawals from users who meet requirements are processed efficiently within 24 hours."
+        },
+        {
+            "sender": "8590",
+            "message": "Whether Binance USDT/BTC or local currency?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, the payment method doesn't change the requirement fulfillment or payout speed."
+        },
+        {
+            "sender": "8591",
+            "message": "Can I track my progress on these requirements?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, your Dashboard or a dedicated 'Withdrawal Status' section will show your progress."
+        },
+        {
+            "sender": "8592",
+            "message": "So I can see how many invites are active and the watchtimes?"
+        },
+        {
+            "sender": "1",
+            "message": "Correct. You'll have real-time updates on your referral count, active friends, and cumulative watch times."
+        },
+        {
+            "sender": "8593",
+            "message": "This is very clear. Thanks!"
+        },
+        {
+            "sender": "8594",
+            "message": "No more confusion about withdrawals."
+        },
+        {
+            "sender": "1",
+            "message": "You're most welcome! Transparency is key to a trusted platform."
+        },
+        {
+            "sender": "8595",
+            "message": "So, what if I already have my own earnings, like $1000, but haven't met these yet?"
+        },
+        {
+            "sender": "1",
+            "message": "Your earnings accumulate regardless. The requirements are for the act of withdrawing them."
+        },
+        {
+            "sender": "8596",
+            "message": "Okay, so my money isn't lost if I don't meet them immediately?"
+        },
+        {
+            "sender": "1",
+            "message": "Absolutely not. Your earned balance is secure until you meet the withdrawal criteria."
+        },
+        {
+            "sender": "8597",
+            "message": "That's a relief."
+        },
+        {
+            "sender": "1",
+            "message": "Your hard work is always valued and recorded."
+        },
+        {
+            "sender": "8598",
+            "message": "What if one of my active friends stops watching?"
+        },
+        {
+            "sender": "1",
+            "message": "The system continually assesses activity. You'd need 10 currently active friends for withdrawal eligibility."
+        },
+        {
+            "sender": "8599",
+            "message": "So I might need to invite more than 15 total?"
+        },
+        {
+            "sender": "1",
+            "message": "It's advisable to invite a few more than the minimum to ensure you consistently meet the '10 active' requirement."
+        },
+        {
+            "sender": "8600",
+            "message": "Smart strategy."
+        },
+        {
+            "sender": "1",
+            "message": "It gives you a buffer and promotes greater community engagement."
+        },
+        {
+            "sender": "8601",
+            "message": "What counts as 'active' for my invited friends' watchtime?"
+        },
+        {
+            "sender": "1",
+            "message": "Similar to your own, it's genuine, non-paused, in-focus video viewing within the platform."
+        },
+        {
+            "sender": "8602",
+            "message": "So they can't just leave a video running in the background?"
+        },
+        {
+            "sender": "1",
+            "message": "Correct. The system validates their active engagement for their watchtime to count towards the 1500 minutes."
+        },
+        {
+            "sender": "8603",
+            "message": "That keeps it fair."
+        },
+        {
+            "sender": "1",
+            "message": "Fairness and authenticity are at the heart of all our requirements."
+        },
+        {
+            "sender": "8604",
+            "message": "This was super clear, Admin!"
+        },
+        {
+            "sender": "8605",
+            "message": "Thanks for breaking it down."
+        },
+        {
+            "sender": "1",
+            "message": "My pleasure! Understanding these points makes your earning journey smoother."
+        },
+        {
+            "sender": "8606",
+            "message": "No more questions on withdrawal requirements."
+        },
+        {
+            "sender": "8607",
+            "message": "Got it all perfectly."
+        },
+        {
+            "sender": "1",
+            "message": "Excellent! Keep up the great work earning on The Circle!"
+        },
+        {
+            "sender": "8608",
+            "message": "Will do!"
+        },
+        {
+            "sender": "8609",
+            "message": "Thanks!"
+        },
+        {
+            "sender": "1",
+            "message": "You're most welcome!"
+        },
+        {
+            "sender": "8610",
+            "message": "Bye!"
+        },
+        {
+            "sender": "8611",
+            "message": "See ya!"
+        },
+        {
+            "sender": "8612",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "8613",
+            "message": "Earning and withdrawing!"
+        },
+        {
+            "sender": "1",
+            "message": "That's the spirit!"
+        },
+        {
+            "sender": "8614",
+            "message": "Very detailed explanation."
+        },
+        {
+            "sender": "1",
+            "message": "Glad to provide such clarity!"
+        },
+        {
+            "sender": "8615",
+            "message": "No more confusion."
+        },
+        {
+            "sender": "1",
+            "message": "Our aim is always to empower users with full knowledge."
+        },
+        {
+            "sender": "8616",
+            "message": "Appreciate the session, Admin!"
+        },
+        {
+            "sender": "8617",
+            "message": "Super helpful!"
+        },
+        {
+            "sender": "1",
+            "message": "Anytime! Happy and successful earning!"
+        },
+        {
+            "sender": "8618",
+            "message": "Bye for now!"
+        },
+        {
+            "sender": "8619",
+            "message": "Cheers!"
+        },
+        {
+            "sender": "8620",
+            "message": "Understood completely."
+        },
+        {
+            "sender": "8621",
+            "message": "Onwards to withdrawals!"
+        },
+        {
+            "sender": "1",
+            "message": "We're here to support your success!"
+        }
+    ],
+    [
+        {
+            "sender": "8622",
+            "message": "Alright, let's keep discussing our withdrawal requirements. We'll go into more depth on how to actually meet them and answer more of your questions."
+        },
+        {
+            "sender": "8623",
+            "message": "Admin, can you clarify 'active' friend even more? What exactly defines an active invited friend?"
+        },
+        {
+            "sender": "1",
+            "message": "An active invited friend is someone who logs in regularly and meaningfully engages with the platform's core tasks, specifically video watching."
+        },
+        {
+            "sender": "8624",
+            "message": "Is there a minimum daily watchtime for them?"
+        },
+        {
+            "sender": "1",
+            "message": "While there isn't a strict daily minimum for individual active status, consistent engagement over days or weeks is what the system tracks."
+        },
+        {
+            "sender": "8625",
+            "message": "So, they just can't sign up and do nothing?"
+        },
+        {
+            "sender": "1",
+            "message": "Correct. They need to genuinely perform video watching tasks and accumulate personal watchtime to be counted as active."
+        },
+        {
+            "sender": "8626",
+            "message": "What about tracking my own progress on these requirements?"
+        },
+        {
+            "sender": "1",
+            "message": "You can monitor your progress directly on your personal dashboard within The Circle platform."
+        },
+        {
+            "sender": "8627",
+            "message": "Where on the dashboard exactly?"
+        },
+        {
+            "sender": "1",
+            "message": "Look for a dedicated section, often labeled 'Withdrawal Progress' or 'Referral Status'."
+        },
+        {
+            "sender": "8628",
+            "message": "It shows how many invited friends I have?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, it displays your total number of invited friends."
+        },
+        {
+            "sender": "8629",
+            "message": "And how many are active?"
+        },
+        {
+            "sender": "1",
+            "message": "It also tracks and shows the count of your actively engaged referrals towards the '10 active' requirement."
+        },
+        {
+            "sender": "8630",
+            "message": "What about the watchtime totals?"
+        },
+        {
+            "sender": "1",
+            "message": "The dashboard provides real-time updates on both your personal 350 minutes and your friends' combined 1500 minutes of watchtime."
+        },
+        {
+            "sender": "8631",
+            "message": "That's super helpful!"
+        },
+        {
+            "sender": "1",
+            "message": "We aim for full transparency so you always know where you stand."
+        },
+        {
+            "sender": "8632",
+            "message": "Any tips for inviting 15 friends?"
+        },
+        {
+            "sender": "1",
+            "message": "Share your link with people you know are looking for flexible online earning opportunities."
+        },
+        {
+            "sender": "8633",
+            "message": "So, target audience."
+        },
+        {
+            "sender": "1",
+            "message": "Yes, friends, family, or social media groups interested in supplementary income."
+        },
+        {
+            "sender": "8634",
+            "message": "What should I tell them?"
+        },
+        {
+            "sender": "1",
+            "message": "Highlight the $0.75/minute earning rate, the no deductions, and the fast 24-hour payouts."
+        },
+        {
+            "sender": "8635",
+            "message": "Mention the $750-$100,000 potential too?"
+        },
+        {
+            "sender": "1",
+            "message": "Definitely! Emphasize the potential for significant earnings that are accessible via Binance USDT/BTC or local currency."
+        },
+        {
+            "sender": "8636",
+            "message": "How do I make sure they stay active?"
+        },
+        {
+            "sender": "1",
+            "message": "Encourage them to explore the platform, complete their onboarding, and try out a few videos to see how easy it is."
+        },
+        {
+            "sender": "8637",
+            "message": "Remind them about the consistent tasks?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, remind them about the steady flow of tasks and the flexibility of the work."
+        },
+        {
+            "sender": "8638",
+            "message": "Maybe tell them my own success story?"
+        },
+        {
+            "sender": "1",
+            "message": "Personal testimonials are very effective! Share your positive experience with them."
+        },
+        {
+            "sender": "8639",
+            "message": "What if my friend says they're active, but my dashboard doesn't show it?"
+        },
+        {
+            "sender": "1",
+            "message": "Ensure they are meeting the 'active viewing' criteria we discussed previously: video player open, visible, and in focus."
+        },
+        {
+            "sender": "8640",
+            "message": "So no background playing?"
+        },
+        {
+            "sender": "1",
+            "message": "Exactly. Passive viewing does not count as active engagement for earning or fulfilling requirements."
+        },
+        {
+            "sender": "8641",
+            "message": "What if they're having technical issues?"
+        },
+        {
+            "sender": "1",
+            "message": "Advise them to troubleshoot as we discussed (internet, browser, cache) or contact support if problems persist."
+        },
+        {
+            "sender": "8642",
+            "message": "And if they're still not counting as active?"
+        },
+        {
+            "sender": "1",
+            "message": "You can reach out to support with their username so we can investigate specific cases."
+        },
+        {
+            "sender": "8643",
+            "message": "Okay, so support can check it."
+        },
+        {
+            "sender": "1",
+            "message": "Yes, we can verify if their activity is being correctly registered."
+        },
+        {
+            "sender": "8644",
+            "message": "Does meeting these requirements faster give me any benefits?"
+        },
+        {
+            "sender": "1",
+            "message": "Meeting them faster means you gain access to your accumulated earnings sooner."
+        },
+        {
+            "sender": "8645",
+            "message": "So, faster payouts."
+        },
+        {
+            "sender": "1",
+            "message": "Yes, it unlocks your ability to request withdrawals, with our standard 24-hour processing."
+        },
+        {
+            "sender": "8646",
+            "message": "And no time limit to complete them, right?"
+        },
+        {
+            "sender": "1",
+            "message": "Correct, no time limit. Work at your own pace, but meeting them sooner unlocks your funds."
+        },
+        {
+            "sender": "8647",
+            "message": "This really helps tie everything together."
+        },
+        {
+            "sender": "8648",
+            "message": "Makes sense why these requirements are in place now."
+        },
+        {
+            "sender": "1",
+            "message": "They are designed to ensure the integrity of the platform and the value of your earnings."
+        },
+        {
+            "sender": "8649",
+            "message": "For my $0.75 per minute earnings."
+        },
+        {
+            "sender": "1",
+            "message": "Precisely. And for the no deductions on your payouts."
+        },
+        {
+            "sender": "8650",
+            "message": "And the $750 to $100,000 amounts."
+        },
+        {
+            "sender": "1",
+            "message": "All securely accessible once the straightforward requirements are met."
+        },
+        {
+            "sender": "8651",
+            "message": "Thanks, Admin. This was very thorough."
+        },
+        {
+            "sender": "8652",
+            "message": "Got a clear path to withdrawal now!"
+        },
+        {
+            "sender": "1",
+            "message": "Excellent! We're here to help you succeed every step of the way."
+        },
+        {
+            "sender": "8653",
+            "message": "No more questions on withdrawal requirements for now."
+        },
+        {
+            "sender": "8654",
+            "message": "Understood everything perfectly."
+        },
+        {
+            "sender": "1",
+            "message": "Fantastic! Keep up the great earning and invite those friends!"
+        },
+        {
+            "sender": "8655",
+            "message": "Will do!"
+        },
+        {
+            "sender": "8656",
+            "message": "Thanks again!"
+        },
+        {
+            "sender": "1",
+            "message": "My pleasure, as always!"
+        },
+        {
+            "sender": "8657",
+            "message": "Bye!"
+        },
+        {
+            "sender": "8658",
+            "message": "See ya!"
+        },
+        {
+            "sender": "8659",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "8660",
+            "message": "Onwards to withdrawals!"
+        },
+        {
+            "sender": "1",
+            "message": "That's the spirit!"
+        },
+        {
+            "sender": "8661",
+            "message": "Very helpful session."
+        },
+        {
+            "sender": "1",
+            "message": "Glad to provide the insights you need!"
+        },
+        {
+            "sender": "8662",
+            "message": "No more confusion on this at all."
+        },
+        {
+            "sender": "1",
+            "message": "Our goal is complete clarity for our valued users."
+        },
+        {
+            "sender": "8663",
+            "message": "Appreciate the detailed breakdown, Admin!"
+        },
+        {
+            "sender": "8664",
+            "message": "Super clear explanations."
+        },
+        {
+            "sender": "1",
+            "message": "Anytime! Happy and successful earning on The Circle!"
+        },
+        {
+            "sender": "8665",
+            "message": "Bye for now!"
+        },
+        {
+            "sender": "8666",
+            "message": "Cheers!"
+        },
+        {
+            "sender": "8667",
+            "message": "Understood it all now."
+        },
+        {
+            "sender": "8668",
+            "message": "Ready to hit those targets!"
+        },
+        {
+            "sender": "1",
+            "message": "We're always here to support your earning success!"
+        }
+    ],
+    [
+        {
+            "sender": "8669",
+            "message": "Alright, everyone, let's talk about getting your earnings out of The Circle. We're focusing on withdrawals today!"
+        },
+        {
+            "sender": "8670",
+            "message": "What are the main withdrawal methods available?"
+        },
+        {
+            "sender": "1",
+            "message": "The Circle supports both cryptocurrency and various local withdrawal methods for your convenience."
+        },
+        {
+            "sender": "8671",
+            "message": "What local methods are common in Kenya?"
+        },
+        {
+            "sender": "1",
+            "message": "For local withdrawals in Kenya, commonly supported methods include M-Pesa and direct bank transfers."
+        },
+        {
+            "sender": "8672",
+            "message": "M-Pesa is good, very popular here."
+        },
+        {
+            "sender": "1",
+            "message": "Yes, we prioritize widely used and accessible local options for our Kenyan users."
+        },
+        {
+            "sender": "8673",
+            "message": "What about cryptocurrency?"
+        },
+        {
+            "sender": "1",
+            "message": "You can withdraw your earnings in popular cryptocurrencies like Binance USDT/BTC."
+        },
+        {
+            "sender": "8674",
+            "message": "Is one faster than the other?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, cryptocurrency withdrawals are generally the fastest option."
+        },
+        {
+            "sender": "8675",
+            "message": "How fast is crypto?"
+        },
+        {
+            "sender": "1",
+            "message": "Once processed by our system (within 24 hours), crypto transfers typically complete in minutes to a few hours, depending on network congestion."
+        },
+        {
+            "sender": "8676",
+            "message": "And banks are slower?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, traditional bank transfers are usually the slowest method."
+        },
+        {
+            "sender": "8677",
+            "message": "Why is that?"
+        },
+        {
+            "sender": "1",
+            "message": "Bank transfers involve multiple intermediaries and can take 1-5 business days due to bank processing times and public holidays."
+        },
+        {
+            "sender": "8678",
+            "message": "So, local banks take longer."
+        },
+        {
+            "sender": "1",
+            "message": "Correct. Local bank transfers, while reliable, are subject to traditional banking schedules."
+        },
+        {
+            "sender": "8679",
+            "message": "When I withdraw via local methods, what should I check?"
+        },
+        {
+            "sender": "1",
+            "message": "It's crucial to ensure your chosen local withdrawal method can support the total amount you intend to withdraw."
+        },
+        {
+            "sender": "8680",
+            "message": "Like, M-Pesa limits?"
+        },
+        {
+            "sender": "1",
+            "message": "Exactly. M-Pesa and other mobile money services have daily transaction limits and maximum account balances."
+        },
+        {
+            "sender": "8681",
+            "message": "So if I withdraw a lot, I need to check my limit?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, ensure your account's receiving limits can accommodate your payout amount, especially for larger sums like $750 or more."
+        },
+        {
+            "sender": "8682",
+            "message": "What if it exceeds the limit?"
+        },
+        {
+            "sender": "1",
+            "message": "The transaction might fail, be delayed, or even split into multiple smaller transactions, incurring extra fees."
+        },
+        {
+            "sender": "8683",
+            "message": "Okay, always check my local service limits."
+        },
+        {
+            "sender": "1",
+            "message": "A critical step for a smooth local withdrawal."
+        },
+        {
+            "sender": "8684",
+            "message": "What's the most important thing when entering account details?"
+        },
+        {
+            "sender": "1",
+            "message": "Always, always ensure you enter the right withdrawal account details."
+        },
+        {
+            "sender": "8685",
+            "message": "Like my correct M-Pesa number?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, your exact M-Pesa number, or the correct bank account number and bank name for transfers."
+        },
+        {
+            "sender": "8686",
+            "message": "Why is it so important?"
+        },
+        {
+            "sender": "1",
+            "message": "Withdrawals are often irreversible once initiated."
+        },
+        {
+            "sender": "8687",
+            "message": "Irreversible means what?"
+        },
+        {
+            "sender": "1",
+            "message": "If funds are sent to an incorrect account, they are usually lost, and we cannot recover them."
+        },
+        {
+            "sender": "8688",
+            "message": "So, double-check everything."
+        },
+        {
+            "sender": "1",
+            "message": "Yes, make it a habit to meticulously double-check the account number, recipient name, and bank details."
+        },
+        {
+            "sender": "8689",
+            "message": "Even for crypto wallets?"
+        },
+        {
+            "sender": "1",
+            "message": "Especially for crypto wallets. A single wrong character in a wallet address means lost funds."
+        },
+        {
+            "sender": "8690",
+            "message": "What if I accidentally enter wrong details?"
+        },
+        {
+            "sender": "1",
+            "message": "If you realize you've made a wrong entry, you must contact support immediately."
+        },
+        {
+            "sender": "8691",
+            "message": "Immediately, like, right away?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, as soon as you notice the error. Time is critical before the transaction is processed."
+        },
+        {
+            "sender": "8692",
+            "message": "Can support fix it?"
+        },
+        {
+            "sender": "1",
+            "message": "We will do our best. If the transaction hasn't left our system, we might be able to halt or correct it."
+        },
+        {
+            "sender": "8693",
+            "message": "But if it's already sent?"
+        },
+        {
+            "sender": "1",
+            "message": "If the funds have already left our system and been sent to the incorrect address, recovery is often not possible."
+        },
+        {
+            "sender": "8694",
+            "message": "So, it's on me to be careful."
+        },
+        {
+            "sender": "1",
+            "message": "Your responsibility in entering correct details is paramount for successful withdrawals."
+        },
+        {
+            "sender": "8695",
+            "message": "What about the 24-hour processing? Does that apply to all methods?"
+        },
+        {
+            "sender": "1",
+            "message": "The 24-hour processing window is for our internal approval and release of funds. External network times vary."
+        },
+        {
+            "sender": "8696",
+            "message": "So, 24 hours from The Circle side."
+        },
+        {
+            "sender": "1",
+            "message": "Yes, we aim to approve and dispatch your withdrawal within 24 hours."
+        },
+        {
+            "sender": "8697",
+            "message": "No deductions either way?"
+        },
+        {
+            "sender": "1",
+            "message": "That remains consistent. Your earnings are always paid out in full, with no deductions from our side."
+        },
+        {
+            "sender": "8698",
+            "message": "Even for $100,000?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, whether $750 or $100,000, the full amount is dispatched."
+        },
+        {
+            "sender": "8699",
+            "message": "Thanks, Admin. This was crucial info."
+        },
+        {
+            "sender": "8700",
+            "message": "Very clear on what to check."
+        },
+        {
+            "sender": "1",
+            "message": "My pleasure. Ensuring secure and successful withdrawals is our priority for your earnings."
+        },
+        {
+            "sender": "8701",
+            "message": "No more questions on withdrawals for now."
+        },
+        {
+            "sender": "8702",
+            "message": "Got it all perfectly."
+        },
+        {
+            "sender": "1",
+            "message": "Fantastic! Keep up the great earning and safe withdrawals!"
+        },
+        {
+            "sender": "8703",
+            "message": "Will do!"
+        },
+        {
+            "sender": "8704",
+            "message": "Thanks!"
+        },
+        {
+            "sender": "1",
+            "message": "You're most welcome!"
+        },
+        {
+            "sender": "8705",
+            "message": "Bye!"
+        },
+        {
+            "sender": "8706",
+            "message": "See ya!"
+        },
+        {
+            "sender": "8707",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "8708",
+            "message": "Withdraw safely!"
+        },
+        {
+            "sender": "1",
+            "message": "That's the spirit!"
+        },
+        {
+            "sender": "8709",
+            "message": "Very detailed."
+        },
+        {
+            "sender": "1",
+            "message": "Glad to provide such clarity!"
+        },
+        {
+            "sender": "8710",
+            "message": "No confusion on this anymore."
+        },
+        {
+            "sender": "1",
+            "message": "Our aim is always to empower users with full knowledge."
+        },
+        {
+            "sender": "8711",
+            "message": "Appreciate the breakdown, Admin!"
+        },
+        {
+            "sender": "8712",
+            "message": "Super clear explanations."
+        },
+        {
+            "sender": "1",
+            "message": "Anytime! Happy and successful earning on The Circle!"
+        },
+        {
+            "sender": "8713",
+            "message": "Bye for now!"
+        },
+        {
+            "sender": "8714",
+            "message": "Cheers!"
+        },
+        {
+            "sender": "8715",
+            "message": "Understood it all now."
+        },
+        {
+            "sender": "8716",
+            "message": "Ready to withdraw smart!"
+        },
+        {
+            "sender": "1",
+            "message": "We're here to support your earning success!"
+        }
+    ],
+    [
+        {
+            "sender": "8717",
+            "message": "Let's continue our deep dive into withdrawals. Beyond just selecting a method, understanding the process is crucial for smooth transactions."
+        },
+        {
+            "sender": "8718",
+            "message": "How do I know the status of my withdrawal request after I've made it?"
+        },
+        {
+            "sender": "1",
+            "message": "Once you initiate a withdrawal, its status will be visible on your dashboard within The Circle platform."
+        },
+        {
+            "sender": "8719",
+            "message": "Is there a specific section for that?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, usually under a 'Withdrawal History' or 'Transaction Status' tab."
+        },
+        {
+            "sender": "8720",
+            "message": "What kinds of statuses will I see?"
+        },
+        {
+            "sender": "1",
+            "message": "Common statuses include 'Pending', 'Processing', 'Approved', 'Sent', and 'Completed'."
+        },
+        {
+            "sender": "8721",
+            "message": "'Pending' means what?"
+        },
+        {
+            "sender": "1",
+            "message": "Pending means your request has been received and is awaiting initial review."
+        },
+        {
+            "sender": "8722",
+            "message": "'Processing'?"
+        },
+        {
+            "sender": "1",
+            "message": "Processing means the system is actively working on preparing your funds for dispatch."
+        },
+        {
+            "sender": "8723",
+            "message": "'Sent' means it's left The Circle?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, 'Sent' indicates the funds have been dispatched from our system to your chosen receiving account or wallet."
+        },
+        {
+            "sender": "8724",
+            "message": "And 'Completed'?"
+        },
+        {
+            "sender": "1",
+            "message": "'Completed' means the transaction has successfully arrived in your external account or wallet."
+        },
+        {
+            "sender": "8725",
+            "message": "Do you charge any withdrawal fees?"
+        },
+        {
+            "sender": "1",
+            "message": "As previously stated, The Circle itself does not impose any deductions on your earnings or withdrawal amounts."
+        },
+        {
+            "sender": "8726",
+            "message": "So, no fees from The Circle?"
+        },
+        {
+            "sender": "1",
+            "message": "Correct. We pay out the full amount you requested, provided you meet the requirements."
+        },
+        {
+            "sender": "8727",
+            "message": "What about fees from my bank or crypto wallet?"
+        },
+        {
+            "sender": "1",
+            "message": "External receiving institutions or blockchain networks might levy their own transaction fees. These are outside our control."
+        },
+        {
+            "sender": "8728",
+            "message": "So, my bank might charge me to receive money?"
+        },
+        {
+            "sender": "1",
+            "message": "Some banks do, especially for international transfers or certain types of deposits. Always check with your bank."
+        },
+        {
+            "sender": "8729",
+            "message": "And crypto networks have fees?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, blockchain networks require 'network fees' or 'gas fees' for transactions to be processed by miners/validators."
+        },
+        {
+            "sender": "8730",
+            "message": "Are those small?"
+        },
+        {
+            "sender": "1",
+            "message": "They can vary based on network congestion, but are typically a small fraction of the transaction for common cryptocurrencies."
+        },
+        {
+            "sender": "8731",
+            "message": "What are the minimum and maximum withdrawal amounts again?"
+        },
+        {
+            "sender": "1",
+            "message": "The minimum withdrawal is $750, and the maximum per transaction is $100,000."
+        },
+        {
+            "sender": "8732",
+            "message": "So I can withdraw up to $100,000 in one go."
+        },
+        {
+            "sender": "1",
+            "message": "Yes, if your earned balance is within that range and you've met all eligibility requirements."
+        },
+        {
+            "sender": "8733",
+            "message": "Are there limits on receiving funds from my end?"
+        },
+        {
+            "sender": "1",
+            "message": "Your receiving bank or financial service provider may have their own daily or per-transaction limits."
+        },
+        {
+            "sender": "8734",
+            "message": "So, I need to check my bank's limits."
+        },
+        {
+            "sender": "1",
+            "message": "Absolutely. It's essential to confirm these limits with your chosen financial institution before initiating a large withdrawal."
+        },
+        {
+            "sender": "8735",
+            "message": "What security measures are in place for withdrawals?"
+        },
+        {
+            "sender": "1",
+            "message": "We employ robust security measures, including encryption and multi-factor authentication for withdrawals, to protect your funds."
+        },
+        {
+            "sender": "8736",
+            "message": "Like a code to my phone?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, a one-time password or confirmation via email/SMS for withdrawal requests is a standard security layer."
+        },
+        {
+            "sender": "8737",
+            "message": "What else?"
+        },
+        {
+            "sender": "1",
+            "message": "Our systems also feature fraud detection and continuous monitoring to identify and prevent suspicious activities."
+        },
+        {
+            "sender": "8738",
+            "message": "Why do withdrawals sometimes get delayed even if I do everything right?"
+        },
+        {
+            "sender": "1",
+            "message": "Beyond our 24-hour processing, delays can occur due to bank holidays, weekend processing schedules, or varying time zones."
+        },
+        {
+            "sender": "8739",
+            "message": "So if I withdraw on a Friday evening, it might not move till Monday?"
+        },
+        {
+            "sender": "1",
+            "message": "That's a common scenario for traditional bank transfers, as banks don't process over weekends or public holidays."
+        },
+        {
+            "sender": "8740",
+            "message": "What about crypto delays?"
+        },
+        {
+            "sender": "1",
+            "message": "Cryptocurrency network congestion can occasionally cause delays, leading to slower confirmation times on the blockchain."
+        },
+        {
+            "sender": "8741",
+            "message": "Any other reasons for delays?"
+        },
+        {
+            "sender": "1",
+            "message": "Occasionally, your receiving bank might conduct additional security checks on incoming large transfers, causing temporary hold-ups."
+        },
+        {
+            "sender": "8742",
+            "message": "Best practices for smooth withdrawals then?"
+        },
+        {
+            "sender": "1",
+            "message": "Always double-check your account details before confirming the withdrawal request."
+        },
+        {
+            "sender": "8743",
+            "message": "Check the limits of my receiving account?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, understand the receiving limits of your chosen method to avoid rejections or delays."
+        },
+        {
+            "sender": "8744",
+            "message": "And contact support fast if there's an error?"
+        },
+        {
+            "sender": "1",
+            "message": "Crucially, contact support immediately for any incorrect entries or issues detected post-submission."
+        },
+        {
+            "sender": "8745",
+            "message": "And use crypto for speed?"
+        },
+        {
+            "sender": "1",
+            "message": "For the fastest transfer times, cryptocurrency remains the recommended option, especially Binance USDT/BTC."
+        },
+        {
+            "sender": "8746",
+            "message": "This covers everything about withdrawals, thank you!"
+        },
+        {
+            "sender": "8747",
+            "message": "Very helpful information."
+        },
+        {
+            "sender": "1",
+            "message": "My pleasure. We want all users to confidently and successfully access their earnings."
+        },
+        {
+            "sender": "8748",
+            "message": "No more questions on withdrawals."
+        },
+        {
+            "sender": "8749",
+            "message": "Got it all perfectly clear now."
+        },
+        {
+            "sender": "1",
+            "message": "Fantastic! Keep up the great earning and safe withdrawal practices!"
+        },
+        {
+            "sender": "8750",
+            "message": "Will do!"
+        },
+        {
+            "sender": "8751",
+            "message": "Thanks!"
+        },
+        {
+            "sender": "1",
+            "message": "You're most welcome!"
+        },
+        {
+            "sender": "8752",
+            "message": "Bye!"
+        },
+        {
+            "sender": "8753",
+            "message": "See ya!"
+        },
+        {
+            "sender": "8754",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "8755",
+            "message": "Smart withdrawals for sure!"
+        },
+        {
+            "sender": "1",
+            "message": "That's the spirit!"
+        },
+        {
+            "sender": "8756",
+            "message": "Very thorough details."
+        },
+        {
+            "sender": "1",
+            "message": "Glad to provide such clarity on these vital processes!"
+        },
+        {
+            "sender": "8757",
+            "message": "No more doubts at all."
+        },
+        {
+            "sender": "1",
+            "message": "Our goal is complete user empowerment through information."
+        },
+        {
+            "sender": "8758",
+            "message": "Appreciate the time, Admin!"
+        },
+        {
+            "sender": "8759",
+            "message": "Super clear and concise."
+        },
+        {
+            "sender": "1",
+            "message": "Anytime! Happy and successful earning on The Circle!"
+        },
+        {
+            "sender": "8760",
+            "message": "Bye for now!"
+        },
+        {
+            "sender": "8761",
+            "message": "Cheers!"
+        },
+        {
+            "sender": "8762",
+            "message": "Understood it all now."
+        },
+        {
+            "sender": "8763",
+            "message": "Ready to cash out!"
+        },
+        {
+            "sender": "1",
+            "message": "We're always here to support your earning journey and payouts!"
+        }
+    ],
+    [
+        {
+            "sender": "8764",
+            "message": "Hello everyone! Let's shift our focus to an exciting option for expanding your network and reaching those withdrawal goals: working with marketers."
+        },
+        {
+            "sender": "8765",
+            "message": "Marketers? How do they help with referrals?"
+        },
+        {
+            "sender": "1",
+            "message": "If you're finding it challenging to gather at least 15 referrals on your own, we offer access to verified marketers who can assist you."
+        },
+        {
+            "sender": "8766",
+            "message": "So they bring me friends?"
+        },
+        {
+            "sender": "1",
+            "message": "They help you expand your network and boost your earnings by generating referrals for you."
+        },
+        {
+            "sender": "8767",
+            "message": "What are the ways to work with them?"
+        },
+        {
+            "sender": "1",
+            "message": "We have two primary methods: Prepaid and Postpaid marketers."
+        },
+        {
+            "sender": "8768",
+            "message": "What's Prepaid?"
+        },
+        {
+            "sender": "1",
+            "message": "With Prepaid, you pay upfront so that the marketer receives the funds before they begin their work for you."
+        },
+        {
+            "sender": "8769",
+            "message": "So, I pay them, then they find referrals?"
+        },
+        {
+            "sender": "1",
+            "message": "Exactly. The payment secures their services in advance."
+        },
+        {
+            "sender": "8770",
+            "message": "And Postpaid?"
+        },
+        {
+            "sender": "1",
+            "message": "Postpaid means you pay after the marketer has completed their work and delivered the agreed-upon results."
+        },
+        {
+            "sender": "8771",
+            "message": "So, they work first, then I pay?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, it's essentially a 'pay-after-delivery' model."
+        },
+        {
+            "sender": "8772",
+            "message": "Do both methods actually work?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, both Prepaid and Postpaid methods are effective and currently working well for our users."
+        },
+        {
+            "sender": "8773",
+            "message": "Is there a difference in cost?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, Postpaid is generally more expensive than Prepaid."
+        },
+        {
+            "sender": "8774",
+            "message": "Why is it more expensive?"
+        },
+        {
+            "sender": "1",
+            "message": "Because Postpaid essentially functions as a loan for the marketer's services, carrying a higher fee."
+        },
+        {
+            "sender": "8775",
+            "message": "What's the cost for Postpaid typically?"
+        },
+        {
+            "sender": "1",
+            "message": "In most cases, the fee for Postpaid marketer services is fixed at 140 USD."
+        },
+        {
+            "sender": "8776",
+            "message": "So $140 USD for postpaid services?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, that's the common fixed price for Postpaid assistance."
+        },
+        {
+            "sender": "8777",
+            "message": "And Prepaid is cheaper than that?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, Prepaid options are typically more cost-effective as you're paying in advance."
+        },
+        {
+            "sender": "8778",
+            "message": "Where can I find these marketers?"
+        },
+        {
+            "sender": "1",
+            "message": "You can visit the dedicated page: https://thecircleviews.com/hire-a-marketer"
+        },
+        {
+            "sender": "8779",
+            "message": "Or is there a link on the platform menu?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, you can also navigate directly to the 'Postpaid link' from the main menu within The Circle platform."
+        },
+        {
+            "sender": "8780",
+            "message": "Are there only a few listed?"
+        },
+        {
+            "sender": "1",
+            "message": "No, in addition to the marketers listed on that page, we have many others available for you to choose from."
+        },
+        {
+            "sender": "8781",
+            "message": "What should I consider when choosing a marketer?"
+        },
+        {
+            "sender": "1",
+            "message": "It is advisable to choose one within your own continent or region."
+        },
+        {
+            "sender": "8782",
+            "message": "Why a marketer from my continent?"
+        },
+        {
+            "sender": "1",
+            "message": "This can help promote views among your own region, making it easier to reach your targeted audience and friends."
+        },
+        {
+            "sender": "8783",
+            "message": "So, better local connections?"
+        },
+        {
+            "sender": "1",
+            "message": "Precisely. Marketers often have better networks and understanding of audiences within their geographical area."
+        },
+        {
+            "sender": "8784",
+            "message": "Is this geographical thing mandatory?"
+        },
+        {
+            "sender": "1",
+            "message": "No, this geographical consideration is entirely optional and based on your personal preference."
+        },
+        {
+            "sender": "8785",
+            "message": "Okay, so I can choose freely."
+        },
+        {
+            "sender": "1",
+            "message": "Yes, the choice is yours, but the recommendation is for optimized results."
+        },
+        {
+            "sender": "8786",
+            "message": "How does hiring them help me meet withdrawal requirements?"
+        },
+        {
+            "sender": "1",
+            "message": "Hiring these marketers can significantly increase your chances of meeting the requirements for successful withdrawals, especially the 15 referrals."
+        },
+        {
+            "sender": "8787",
+            "message": "So they help me get to 15 referrals and 10 active?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, by leveraging their skills and networks, they can effectively enhance your visibility and engagement on the platform, leading to active referrals."
+        },
+        {
+            "sender": "8788",
+            "message": "This sounds like a good solution for people struggling."
+        },
+        {
+            "sender": "1",
+            "message": "It's designed exactly for that purpose: to provide a pathway to withdrawal for all users."
+        },
+        {
+            "sender": "8789",
+            "message": "Ensuring my $0.75/minute earnings can be withdrawn?"
+        },
+        {
+            "sender": "1",
+            "message": "Exactly. They help you fulfill the criteria to access your no-deduction payouts."
+        },
+        {
+            "sender": "8790",
+            "message": "And the 24-hour processing time will still apply once I meet them?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, our commitment to 24-hour processing for withdrawals from $750 to $100,000 remains."
+        },
+        {
+            "sender": "8791",
+            "message": "Whether crypto or local currency."
+        },
+        {
+            "sender": "1",
+            "message": "The payment method is separate from the referral requirements, which marketers help you achieve."
+        },
+        {
+            "sender": "8792",
+            "message": "Thanks, Admin! This is very clear."
+        },
+        {
+            "sender": "8793",
+            "message": "Good to know these options exist."
+        },
+        {
+            "sender": "1",
+            "message": "My pleasure. We want every user to have the tools to succeed."
+        },
+        {
+            "sender": "8794",
+            "message": "No more questions on marketers for now."
+        },
+        {
+            "sender": "8795",
+            "message": "Understood the prepaid/postpaid difference."
+        },
+        {
+            "sender": "1",
+            "message": "Excellent! Keep up the great earning and explore these options if needed!"
+        },
+        {
+            "sender": "8796",
+            "message": "Will do!"
+        },
+        {
+            "sender": "8797",
+            "message": "Thanks!"
+        },
+        {
+            "sender": "1",
+            "message": "You're most welcome!"
+        },
+        {
+            "sender": "8798",
+            "message": "Bye!"
+        },
+        {
+            "sender": "8799",
+            "message": "See ya!"
+        },
+        {
+            "sender": "8800",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "8801",
+            "message": "Referrals on the way!"
+        },
+        {
+            "sender": "1",
+            "message": "That's the spirit!"
+        },
+        {
+            "sender": "8802",
+            "message": "Very detailed explanation."
+        },
+        {
+            "sender": "1",
+            "message": "Glad to provide such clarity!"
+        },
+        {
+            "sender": "8803",
+            "message": "No confusion on this anymore."
+        },
+        {
+            "sender": "1",
+            "message": "Our aim is always to empower users with full knowledge."
+        },
+        {
+            "sender": "8804",
+            "message": "Appreciate the breakdown, Admin!"
+        },
+        {
+            "sender": "8805",
+            "message": "Super clear explanations."
+        },
+        {
+            "sender": "1",
+            "message": "Anytime! Happy and successful earning on The Circle!"
+        },
+        {
+            "sender": "8806",
+            "message": "Bye for now!"
+        },
+        {
+            "sender": "8807",
+            "message": "Cheers!"
+        },
+        {
+            "sender": "8808",
+            "message": "Understood it all now."
+        },
+        {
+            "sender": "8809",
+            "message": "Ready to get more referrals!"
+        },
+        {
+            "sender": "1",
+            "message": "We're here to support your earning success!"
+        }
+    ],
+    [
+        {
+            "sender": "8810",
+            "message": "Alright, let's continue our discussion on marketers. Now that we understand Prepaid and Postpaid, let's talk about the practical side of hiring one."
+        },
+        {
+            "sender": "8811",
+            "message": "What's the process for actually hiring a marketer from the platform?"
+        },
+        {
+            "sender": "1",
+            "message": "First, you visit the 'Hire a Marketer' page we mentioned earlier on the website, or access it via the menu."
+        },
+        {
+            "sender": "8812",
+            "message": "Then what?"
+        },
+        {
+            "sender": "1",
+            "message": "You'll find a list of available marketers, often with details about their services and pricing for both Prepaid and Postpaid options."
+        },
+        {
+            "sender": "8813",
+            "message": "How do I choose one?"
+        },
+        {
+            "sender": "1",
+            "message": "Review their profiles, consider their experience, and remember our optional advice about choosing someone from your continent."
+        },
+        {
+            "sender": "8814",
+            "message": "And then I select 'Prepaid' or 'Postpaid'?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, you select your preferred service type based on your budget and preference."
+        },
+        {
+            "sender": "8815",
+            "message": "How do I make the payment to them?"
+        },
+        {
+            "sender": "1",
+            "message": "The payment process will be detailed on the marketer's specific profile or during the checkout process on the 'Hire a Marketer' page."
+        },
+        {
+            "sender": "8816",
+            "message": "Is it through The Circle platform directly?"
+        },
+        {
+            "sender": "1",
+            "message": "Follow the instructions on the specific marketer's page for their accepted payment methods. It's often facilitated externally for direct service arrangements."
+        },
+        {
+            "sender": "8817",
+            "message": "Okay, so read the instructions carefully for payment."
+        },
+        {
+            "sender": "1",
+            "message": "Absolutely. Ensuring correct payment to the marketer is your responsibility as per their listed terms."
+        },
+        {
+            "sender": "8818",
+            "message": "What kind of results can I realistically expect?"
+        },
+        {
+            "sender": "1",
+            "message": "You can expect them to work towards fulfilling your referral requirements, specifically aiming for the 15 invited and 10 active friends."
+        },
+        {
+            "sender": "8819",
+            "message": "How quickly do they deliver?"
+        },
+        {
+            "sender": "1",
+            "message": "While there's no fixed time guarantee due to the nature of marketing, marketers aim for efficient and timely delivery of referrals."
+        },
+        {
+            "sender": "8820",
+            "message": "So, it's not instant?"
+        },
+        {
+            "sender": "1",
+            "message": "No, it's a marketing process, which takes some time. They are bringing in genuine users, not just numbers."
+        },
+        {
+            "sender": "8821",
+            "message": "How are these marketers 'verified'?"
+        },
+        {
+            "sender": "1",
+            "message": "Marketers listed on our platform undergo a vetting process based on their track record and ability to deliver genuine, active referrals."
+        },
+        {
+            "sender": "8822",
+            "message": "So they've proven themselves?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, their inclusion on the list indicates a demonstrated capability in generating relevant user engagement."
+        },
+        {
+            "sender": "8823",
+            "message": "How do I communicate with the marketer once hired?"
+        },
+        {
+            "sender": "1",
+            "message": "Their profile page typically includes contact information or a designated communication channel for coordination."
+        },
+        {
+            "sender": "8824",
+            "message": "Like an email or messaging system?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, follow the instructions on their profile for direct communication."
+        },
+        {
+            "sender": "8825",
+            "message": "How do I monitor their performance?"
+        },
+        {
+            "sender": "1",
+            "message": "You can track the increase in your invited and active friends directly on your The Circle dashboard."
+        },
+        {
+            "sender": "8826",
+            "message": "So, The Circle's system tracks the referrals they bring in?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, our system will automatically count any new referrals linked to your account, regardless of how they were acquired."
+        },
+        {
+            "sender": "8827",
+            "message": "Are there any risks I should be aware of?"
+        },
+        {
+            "sender": "1",
+            "message": "Always ensure clear communication regarding expectations and deliverables with the marketer."
+        },
+        {
+            "sender": "8828",
+            "message": "What if a marketer doesn't deliver?"
+        },
+        {
+            "sender": "1",
+            "message": "While highly vetted, if you encounter issues, gather all communication and evidence, then contact our support team immediately for assistance."
+        },
+        {
+            "sender": "8829",
+            "message": "So support can step in if there's a problem?"
+        },
+        {
+            "sender": "1",
+            "message": "We will investigate and mediate to the best of our ability to ensure fairness."
+        },
+        {
+            "sender": "8830",
+            "message": "Is there a guarantee they will get me the 15 referrals and 10 active?"
+        },
+        {
+            "sender": "1",
+            "message": "While we provide access to verified marketers, success ultimately depends on various factors including market conditions and the marketer's specific strategy."
+        },
+        {
+            "sender": "8831",
+            "message": "But they significantly increase my chances, right?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, hiring a marketer significantly increases your probability of meeting those requirements efficiently."
+        },
+        {
+            "sender": "8832",
+            "message": "This is optional, though, correct?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, it's an optional service designed to support users who may find organic referral generation challenging."
+        },
+        {
+            "sender": "8833",
+            "message": "It still helps me access my $0.75/minute earnings?"
+        },
+        {
+            "sender": "1",
+            "message": "Absolutely. The goal is to help you fulfill the prerequisites for withdrawing your full, no-deduction earnings."
+        },
+        {
+            "sender": "8834",
+            "message": "And the $750-$100,000 withdrawal range?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, meeting the referral requirements, however achieved, unlocks your ability to withdraw within that range."
+        },
+        {
+            "sender": "8835",
+            "message": "And 24-hour payouts remain the target?"
+        },
+        {
+            "sender": "1",
+            "message": "Our internal processing time of 24 hours for approved withdrawals remains consistent."
+        },
+        {
+            "sender": "8836",
+            "message": "Thanks, Admin. This was very detailed."
+        },
+        {
+            "sender": "8837",
+            "message": "Feels more manageable now."
+        },
+        {
+            "sender": "1",
+            "message": "My pleasure. We aim for complete clarity for all our earning pathways."
+        },
+        {
+            "sender": "8838",
+            "message": "No more questions on marketers."
+        },
+        {
+            "sender": "8839",
+            "message": "Got all the details now."
+        },
+        {
+            "sender": "1",
+            "message": "Fantastic! Keep up the great work on The Circle!"
+        },
+        {
+            "sender": "8840",
+            "message": "Will do!"
+        },
+        {
+            "sender": "8841",
+            "message": "Thanks again!"
+        },
+        {
+            "sender": "1",
+            "message": "You're most welcome!"
+        },
+        {
+            "sender": "8842",
+            "message": "Bye!"
+        },
+        {
+            "sender": "8843",
+            "message": "See ya!"
+        },
+        {
+            "sender": "8844",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "8845",
+            "message": "Exploring the marketer option!"
+        },
+        {
+            "sender": "1",
+            "message": "That's the spirit!"
+        },
+        {
+            "sender": "8846",
+            "message": "Very useful session."
+        },
+        {
+            "sender": "1",
+            "message": "Glad to provide the insights you need!"
+        },
+        {
+            "sender": "8847",
+            "message": "No more confusion about this."
+        },
+        {
+            "sender": "1",
+            "message": "Our goal is complete transparency and support for your journey."
+        },
+        {
+            "sender": "8848",
+            "message": "Appreciate the detailed breakdown, Admin!"
+        },
+        {
+            "sender": "8849",
+            "message": "Super clear explanations."
+        },
+        {
+            "sender": "1",
+            "message": "Anytime! Happy and successful earning on The Circle!"
+        },
+        {
+            "sender": "8850",
+            "message": "Bye for now!"
+        },
+        {
+            "sender": "8851",
+            "message": "Cheers!"
+        },
+        {
+            "sender": "8852",
+            "message": "Understood it all now."
+        },
+        {
+            "sender": "8853",
+            "message": "Feeling confident about reaching goals!"
+        },
+        {
+            "sender": "1",
+            "message": "We're here to support your earning success!"
+        }
+    ],
+    [
+        {
+            "sender": "8854",
+            "message": "Alright, everyone, let's hear some real experiences! Today's topic is all about your withdrawal testimonials."
+        },
+        {
+            "sender": "8855",
+            "message": "Who here has successfully withdrawn their earnings?"
+        },
+        {
+            "sender": "8856",
+            "message": "I did! Just got my first payout yesterday."
+        },
+        {
+            "sender": "8857",
+            "message": "How was the process for you?"
+        },
+        {
+            "sender": "8858",
+            "message": "Received mine right on time, within 24 hours!"
+        },
+        {
+            "sender": "8859",
+            "message": "That's fantastic to hear!"
+        },
+        {
+            "sender": "8860",
+            "message": "Mine was slightly delayed, but I received it within 72 hours."
+        },
+        {
+            "sender": "8861",
+            "message": "So, still within the expected timeframe if there's a minor hiccup?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, our processing aims for 24 hours, but external factors can sometimes extend it, though rarely beyond 72 hours for completion."
+        },
+        {
+            "sender": "8862",
+            "message": "I just withdrew a few hours ago, and I'm waiting now."
+        },
+        {
+            "sender": "8863",
+            "message": "Exciting! Hope it comes through quickly for you."
+        },
+        {
+            "sender": "8864",
+            "message": "I just initiated my withdrawal minutes ago. Fresh request!"
+        },
+        {
+            "sender": "8865",
+            "message": "Great to see new requests coming in!"
+        },
+        {
+            "sender": "8866",
+            "message": "Has anyone withdrawn using cryptocurrency?"
+        },
+        {
+            "sender": "8867",
+            "message": "Me! I used Binance USDT. It was super fast."
+        },
+        {
+            "sender": "8868",
+            "message": "How fast was 'super fast'?"
+        },
+        {
+            "sender": "8869",
+            "message": "Once it left The Circle system, it was in my wallet in less than an hour."
+        },
+        {
+            "sender": "8870",
+            "message": "That's the efficiency of crypto!"
+        },
+        {
+            "sender": "8871",
+            "message": "I used BTC for my withdrawal. Also very smooth."
+        },
+        {
+            "sender": "8872",
+            "message": "Good to know the crypto options are reliable."
+        },
+        {
+            "sender": "8873",
+            "message": "What did everyone use their earnings for?"
+        },
+        {
+            "sender": "8874",
+            "message": "I used part of my withdrawal to expand my small online business!"
+        },
+        {
+            "sender": "8875",
+            "message": "That's amazing! Investing in yourself."
+        },
+        {
+            "sender": "8876",
+            "message": "I paid for my child's school fees with the money from The Circle. Such a relief!"
+        },
+        {
+            "sender": "8877",
+            "message": "That's truly impactful. Congratulations!"
+        },
+        {
+            "sender": "8878",
+            "message": "I'm saving up for a new laptop for my studies. The earnings are really helping."
+        },
+        {
+            "sender": "8879",
+            "message": "Excellent use of your hard-earned money!"
+        },
+        {
+            "sender": "8880",
+            "message": "I just needed some extra cash for daily expenses, and it's been perfect for that."
+        },
+        {
+            "sender": "8881",
+            "message": "Flexibility for everyday needs is key."
+        },
+        {
+            "sender": "8882",
+            "message": "It's comforting to see how many people are actually getting their money."
+        },
+        {
+            "sender": "8883",
+            "message": "Yes, these testimonials reinforce the legitimacy."
+        },
+        {
+            "sender": "1",
+            "message": "We are thrilled to see our users achieving their financial goals through The Circle."
+        },
+        {
+            "sender": "8884",
+            "message": "The $0.75 per minute earnings are real!"
+        },
+        {
+            "sender": "1",
+            "message": "Absolutely. Your dedication translates directly into tangible earnings."
+        },
+        {
+            "sender": "8885",
+            "message": "And no deductions makes a huge difference."
+        },
+        {
+            "sender": "1",
+            "message": "That's a core principle of our platform – transparency and full payout."
+        },
+        {
+            "sender": "8886",
+            "message": "Knowing it's within 24 hours (mostly) or 72 at max is reassuring."
+        },
+        {
+            "sender": "1",
+            "message": "We strive for consistent and prompt processing for all approved withdrawals."
+        },
+        {
+            "sender": "8887",
+            "message": "The $750 minimum is achievable, and the $100,000 maximum shows potential!"
+        },
+        {
+            "sender": "1",
+            "message": "Indeed. We cater to a wide range of earning potentials for our users."
+        },
+        {
+            "sender": "8888",
+            "message": "Binance USDT/BTC being so fast is a game-changer."
+        },
+        {
+            "sender": "1",
+            "message": "Cryptocurrency offers unparalleled speed and efficiency for withdrawals."
+        },
+        {
+            "sender": "8889",
+            "message": "I'm looking forward to my first withdrawal!"
+        },
+        {
+            "sender": "8890",
+            "message": "Me too, almost there with my minutes and referrals!"
+        },
+        {
+            "sender": "1",
+            "message": "Keep up the excellent work, and you'll be joining these success stories soon!"
+        },
+        {
+            "sender": "8891",
+            "message": "Thanks for sharing everyone!"
+        },
+        {
+            "sender": "8892",
+            "message": "This chat really motivated me."
+        },
+        {
+            "sender": "1",
+            "message": "That's what this community is all about: sharing success and encouraging each other."
+        },
+        {
+            "sender": "8893",
+            "message": "No more questions on testimonials."
+        },
+        {
+            "sender": "8894",
+            "message": "Clear and inspiring."
+        },
+        {
+            "sender": "1",
+            "message": "Fantastic! We're always here to support your earning journey."
+        },
+        {
+            "sender": "8895",
+            "message": "Will focus on my viewing minutes now!"
+        },
+        {
+            "sender": "8896",
+            "message": "And my referrals!"
+        },
+        {
+            "sender": "1",
+            "message": "That's the spirit! Consistency pays off."
+        },
+        {
+            "sender": "8897",
+            "message": "Bye for now!"
+        },
+        {
+            "sender": "8898",
+            "message": "See ya!"
+        },
+        {
+            "sender": "8899",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "8900",
+            "message": "Feeling positive!"
+        },
+        {
+            "sender": "1",
+            "message": "Excellent to hear!"
+        },
+        {
+            "sender": "8901",
+            "message": "Great session, Admin."
+        },
+        {
+            "sender": "1",
+            "message": "My pleasure, always here to help."
+        },
+        {
+            "sender": "8902",
+            "message": "No more doubts about payouts."
+        },
+        {
+            "sender": "1",
+            "message": "Transparency and user success are our top priorities."
+        },
+        {
+            "sender": "8903",
+            "message": "Really appreciated these real-life stories."
+        },
+        {
+            "sender": "8904",
+            "message": "Motivating to see everyone's progress."
+        },
+        {
+            "sender": "1",
+            "message": "Keep sharing your own successes as you achieve them!"
+        },
+        {
+            "sender": "8905",
+            "message": "Definitely will!"
+        },
+        {
+            "sender": "8906",
+            "message": "Thanks!"
+        },
+        {
+            "sender": "1",
+            "message": "You're most welcome!"
+        }
+    ],
+    [
+        {
+            "sender": "8907",
+            "message": "Building on our last chat about withdrawal testimonials, let's dive deeper into the feelings and impacts of these successful payouts."
+        },
+        {
+            "sender": "8908",
+            "message": "It's not just about the money, right? It's about what it means."
+        },
+        {
+            "sender": "1",
+            "message": "Exactly. Your earnings on The Circle represent tangible rewards for your effort and time."
+        },
+        {
+            "sender": "8909",
+            "message": "For me, my first withdrawal brought such a sense of relief."
+        },
+        {
+            "sender": "8910",
+            "message": "I felt so accomplished when I saw the funds in my account."
+        },
+        {
+            "sender": "8911",
+            "message": "That feeling of financial independence is empowering."
+        },
+        {
+            "sender": "1",
+            "message": "These feelings of accomplishment and empowerment are what we strive for our users to experience."
+        },
+        {
+            "sender": "8912",
+            "message": "Anyone here still waiting on a withdrawal and feeling a bit anxious?"
+        },
+        {
+            "sender": "8913",
+            "message": "I submitted mine yesterday afternoon, and it's still processing."
+        },
+        {
+            "sender": "8914",
+            "message": "Hang in there! Mine came through within 28 hours just last week."
+        },
+        {
+            "sender": "8915",
+            "message": "Mine took closer to 48 hours, but it arrived perfectly."
+        },
+        {
+            "sender": "1",
+            "message": "For those waiting, remember that the 24-hour target is often met, but slight variations, especially with external financial institutions, are normal."
+        },
+        {
+            "sender": "8916",
+            "message": "So, even if it's over 24 hours, it's usually fine?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, as shared before, most withdrawals are completed well within 72 hours, even with minor external delays."
+        },
+        {
+            "sender": "8917",
+            "message": "That's reassuring to hear from others."
+        },
+        {
+            "sender": "8918",
+            "message": "Definitely calms the nerves a bit."
+        },
+        {
+            "sender": "8919",
+            "message": "I'm new here, hoping to make my first withdrawal soon. Any tips from the veterans?"
+        },
+        {
+            "sender": "8920",
+            "message": "Focus on getting your viewing minutes up consistently."
+        },
+        {
+            "sender": "8921",
+            "message": "And don't forget those referrals! They unlock everything."
+        },
+        {
+            "sender": "8922",
+            "message": "Make sure your payment details are triple-checked before you hit submit."
+        },
+        {
+            "sender": "8923",
+            "message": "Especially for crypto addresses, copy-paste is your friend."
+        },
+        {
+            "sender": "1",
+            "message": "Excellent advice from experienced users! Accuracy in details is paramount for smooth transactions."
+        },
+        {
+            "sender": "8924",
+            "message": "I'm so happy I chose the crypto withdrawal. The speed is unmatched."
+        },
+        {
+            "sender": "8925",
+            "message": "Which crypto did you use?"
+        },
+        {
+            "sender": "8926",
+            "message": "Binance USDT, worked like a charm."
+        },
+        {
+            "sender": "8927",
+            "message": "Yeah, I'm a big fan of BTC withdrawals myself."
+        },
+        {
+            "sender": "1",
+            "message": "We highly recommend Binance USDT/BTC for their proven efficiency in processing."
+        },
+        {
+            "sender": "8928",
+            "message": "The ability to choose local currency is also great for those who prefer it."
+        },
+        {
+            "sender": "1",
+            "message": "Absolutely, providing diverse and accessible withdrawal methods is a priority for us."
+        },
+        {
+            "sender": "8929",
+            "message": "My earnings paid for a much-needed home repair."
+        },
+        {
+            "sender": "8930",
+            "message": "That's practical and impactful!"
+        },
+        {
+            "sender": "8931",
+            "message": "I bought some new equipment for my freelancing work, expanding my capacity."
+        },
+        {
+            "sender": "8932",
+            "message": "Investing in your future, smart move!"
+        },
+        {
+            "sender": "1",
+            "message": "It's truly inspiring to see how The Circle's earnings are making a real difference in your lives, from essential needs to business growth."
+        },
+        {
+            "sender": "8933",
+            "message": "This platform really is reliable for earning."
+        },
+        {
+            "sender": "8934",
+            "message": "And the payouts prove it."
+        },
+        {
+            "sender": "1",
+            "message": "Our commitment is to provide a legitimate and sustainable earning opportunity."
+        },
+        {
+            "sender": "8935",
+            "message": "So the $0.75 per minute is real and accessible."
+        },
+        {
+            "sender": "1",
+            "message": "Yes, those earnings, with no deductions, are yours to withdraw once the requirements are met."
+        },
+        {
+            "sender": "8936",
+            "message": "And the $750 minimum, not too high."
+        },
+        {
+            "sender": "1",
+            "message": "Designed to be achievable for active users."
+        },
+        {
+            "sender": "8937",
+            "message": "The maximum $100,000 gives us big goals!"
+        },
+        {
+            "sender": "1",
+            "message": "The potential for significant earnings is genuinely there for consistent engagement."
+        },
+        {
+            "sender": "8938",
+            "message": "This community is so supportive."
+        },
+        {
+            "sender": "8939",
+            "message": "Learning a lot from everyone's experiences."
+        },
+        {
+            "sender": "1",
+            "message": "That's the power of The Circle community – mutual support and shared knowledge."
+        },
+        {
+            "sender": "8940",
+            "message": "Anyone else waiting right now for their payout?"
+        },
+        {
+            "sender": "8941",
+            "message": "Me! It's been about 10 hours since I requested."
+        },
+        {
+            "sender": "8942",
+            "message": "You're still well within the typical processing time."
+        },
+        {
+            "sender": "8943",
+            "message": "Just keep an eye on your dashboard status."
+        },
+        {
+            "sender": "1",
+            "message": "Monitor your transaction history, and feel free to reach out to support if it exceeds 72 hours."
+        },
+        {
+            "sender": "8944",
+            "message": "Good to know the support is there if needed."
+        },
+        {
+            "sender": "1",
+            "message": "Always. We're here to assist you throughout your entire journey on The Circle."
+        },
+        {
+            "sender": "8945",
+            "message": "Thanks for all these insights, Admin and everyone!"
+        },
+        {
+            "sender": "8946",
+            "message": "Feeling much more confident now."
+        },
+        {
+            "sender": "1",
+            "message": "Our pleasure. Confidence in our process is key."
+        },
+        {
+            "sender": "8947",
+            "message": "No more questions on withdrawal experiences."
+        },
+        {
+            "sender": "8948",
+            "message": "Clear and inspiring stories."
+        },
+        {
+            "sender": "1",
+            "message": "Fantastic! Keep up the great work, and we look forward to more success stories!"
+        },
+        {
+            "sender": "8949",
+            "message": "Will do!"
+        },
+        {
+            "sender": "8950",
+            "message": "Thanks!"
+        },
+        {
+            "sender": "1",
+            "message": "You're most welcome!"
+        },
+        {
+            "sender": "8951",
+            "message": "Bye!"
+        },
+        {
+            "sender": "8952",
+            "message": "See ya!"
+        },
+        {
+            "sender": "8953",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "8954",
+            "message": "Motivated to earn even more!"
+        },
+        {
+            "sender": "1",
+            "message": "That's what we love to hear!"
+        },
+        {
+            "sender": "8955",
+            "message": "This chat truly helps new users."
+        },
+        {
+            "sender": "1",
+            "message": "Community knowledge is incredibly valuable."
+        },
+        {
+            "sender": "8956",
+            "message": "I'm going to tell my friends to join!"
+        },
+        {
+            "sender": "1",
+            "message": "Sharing your positive experiences is the best way to grow your network!"
+        },
+        {
+            "sender": "8957",
+            "message": "My viewing is active now."
+        },
+        {
+            "sender": "8958",
+            "message": "Good, good!"
+        },
+        {
+            "sender": "1",
+            "message": "Consistency is key to reaching those payout milestones!"
+        }
+    ],
+    [
+        {
+            "sender": "8959",
+            "message": "Alright, everyone, let's talk about something incredibly important: protecting yourselves from phishing attempts."
+        },
+        {
+            "sender": "8960",
+            "message": "What exactly is 'phishing' in this context?"
+        },
+        {
+            "sender": "1",
+            "message": "Phishing is when fraudsters try to trick you into giving away your personal information, like login details or passwords, by pretending to be a trustworthy source."
+        },
+        {
+            "sender": "8961",
+            "message": "Has anyone here encountered such attempts?"
+        },
+        {
+            "sender": "8962",
+            "message": "Yes, I almost fell for one that looked like an official email."
+        },
+        {
+            "sender": "8963",
+            "message": "Some people were caught completely unaware."
+        },
+        {
+            "sender": "1",
+            "message": "It's easy to be caught unaware because these attempts are often very sophisticated and designed to look legitimate."
+        },
+        {
+            "sender": "8964",
+            "message": "How do they usually contact us?"
+        },
+        {
+            "sender": "1",
+            "message": "Commonly, you might be tracked by suspicious SMS messages or emails."
+        },
+        {
+            "sender": "8965",
+            "message": "So, text messages and emails are the main ways?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, these are frequent vectors for phishing attacks, trying to mimic official communications."
+        },
+        {
+            "sender": "8966",
+            "message": "What's the biggest red flag?"
+        },
+        {
+            "sender": "1",
+            "message": "A major red flag is when they pretend to be The Circle or another trusted company you interact with, asking for sensitive information."
+        },
+        {
+            "sender": "8967",
+            "message": "So, they impersonate the company?"
+        },
+        {
+            "sender": "1",
+            "message": "Precisely. They create messages, websites, or profiles that look almost identical to the real ones."
+        },
+        {
+            "sender": "8968",
+            "message": "How can I tell if an email is fake?"
+        },
+        {
+            "sender": "1",
+            "message": "Look for generic greetings like 'Dear User' instead of your name. Legitimate companies usually personalize their emails."
+        },
+        {
+            "sender": "8969",
+            "message": "What else?"
+        },
+        {
+            "sender": "1",
+            "message": "Check for spelling and grammatical errors. Professional communications from official companies are usually error-free."
+        },
+        {
+            "sender": "8970",
+            "message": "And the sender's email address?"
+        },
+        {
+            "sender": "1",
+            "message": "Always scrutinize the sender's email address. It might look similar but have subtle misspellings or a different domain."
+        },
+        {
+            "sender": "8971",
+            "message": "What about links?"
+        },
+        {
+            "sender": "1",
+            "message": "Never click on suspicious links. Hover your mouse over them (without clicking) to see the actual URL. If it looks strange, do not click."
+        },
+        {
+            "sender": "8972",
+            "message": "So the text might say 'The Circle' but the link goes somewhere else?"
+        },
+        {
+            "sender": "1",
+            "message": "Exactly. That's a classic phishing tactic. The displayed text may hide a malicious link."
+        },
+        {
+            "sender": "8973",
+            "message": "What if it's an SMS?"
+        },
+        {
+            "sender": "1",
+            "message": "Similar principles apply to SMS. Be wary of links in unexpected texts, especially if they create a sense of urgency."
+        },
+        {
+            "sender": "8974",
+            "message": "Like 'Your account will be suspended!'?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, urgent or threatening language designed to panic you into immediate action is a common phishing sign."
+        },
+        {
+            "sender": "8975",
+            "message": "The Circle would never ask for my password via email or SMS, right?"
+        },
+        {
+            "sender": "1",
+            "message": "Correct. We will never ask for your password, private keys, or sensitive account information through email, SMS, or unsolicited calls."
+        },
+        {
+            "sender": "8976",
+            "message": "What if I get a message like that?"
+        },
+        {
+            "sender": "1",
+            "message": "If you receive such a message, do not respond, do not click any links, and do not open any attachments."
+        },
+        {
+            "sender": "8977",
+            "message": "Then what should I do?"
+        },
+        {
+            "sender": "1",
+            "message": "Delete the suspicious message immediately. You can also report it to our support team so we can investigate."
+        },
+        {
+            "sender": "8978",
+            "message": "How do I report it to you?"
+        },
+        {
+            "sender": "1",
+            "message": "Forward the suspicious email or provide details of the SMS to our official support channel. Find the correct contact on our official website."
+        },
+        {
+            "sender": "8979",
+            "message": "So, always go to the official website for contact info?"
+        },
+        {
+            "sender": "1",
+            "message": "Always. Never trust contact information provided in a suspicious message itself."
+        },
+        {
+            "sender": "8980",
+            "message": "What if I accidentally clicked on something?"
+        },
+        {
+            "sender": "1",
+            "message": "If you suspect you've clicked a malicious link or entered details, immediately change your The Circle password and any other accounts using the same password."
+        },
+        {
+            "sender": "8981",
+            "message": "And enable two-factor authentication (2FA) if I haven't already?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, 2FA adds a critical layer of security and is highly recommended for all your online accounts, including The Circle."
+        },
+        {
+            "sender": "8982",
+            "message": "This is really important information."
+        },
+        {
+            "sender": "8983",
+            "message": "Glad we're discussing this."
+        },
+        {
+            "sender": "1",
+            "message": "Your security is paramount. We want all users to be vigilant and informed."
+        },
+        {
+            "sender": "8984",
+            "message": "Does The Circle have dedicated SMS numbers or email addresses for official communication?"
+        },
+        {
+            "sender": "1",
+            "message": "Official communications will come from our verified domains. Always check the full sender address, not just the display name."
+        },
+        {
+            "sender": "8985",
+            "message": "And what about local currency withdrawals?"
+        },
+        {
+            "sender": "1",
+            "message": "The method of withdrawal, whether crypto or local currency, does not change our security protocols for protecting your account."
+        },
+        {
+            "sender": "8986",
+            "message": "So phishing attempts target login, not the withdrawal itself?"
+        },
+        {
+            "sender": "1",
+            "message": "They aim to gain unauthorized access to your account to steal earnings or personal data, which could then impact withdrawals."
+        },
+        {
+            "sender": "8987",
+            "message": "Makes sense."
+        },
+        {
+            "sender": "8988",
+            "message": "Thanks for the warnings!"
+        },
+        {
+            "sender": "1",
+            "message": "You're most welcome. Stay safe online!"
+        },
+        {
+            "sender": "8989",
+            "message": "No more questions on phishing."
+        },
+        {
+            "sender": "8990",
+            "message": "Got it. Be cautious."
+        },
+        {
+            "sender": "1",
+            "message": "Excellent! Vigilance is your best defense."
+        },
+        {
+            "sender": "8991",
+            "message": "Will definitely be checking every link now."
+        },
+        {
+            "sender": "8992",
+            "message": "And every sender email address."
+        },
+        {
+            "sender": "1",
+            "message": "That's the proactive approach we encourage!"
+        },
+        {
+            "sender": "8993",
+            "message": "Bye for now!"
+        },
+        {
+            "sender": "8994",
+            "message": "See ya!"
+        },
+        {
+            "sender": "8995",
+            "message": "Go Circle and stay secure!"
+        },
+        {
+            "sender": "8996",
+            "message": "Feeling safer with this info!"
+        },
+        {
+            "sender": "1",
+            "message": "That's our goal!"
+        },
+        {
+            "sender": "8997",
+            "message": "Very practical advice, Admin."
+        },
+        {
+            "sender": "1",
+            "message": "We aim to provide actionable steps for your protection."
+        },
+        {
+            "sender": "8998",
+            "message": "No more worries about scams, just awareness."
+        },
+        {
+            "sender": "1",
+            "message": "Empowering you to identify and avoid potential threats."
+        },
+        {
+            "sender": "8999",
+            "message": "Thanks for reminding us!"
+        },
+        {
+            "sender": "9000",
+            "message": "Crucial info for everyone."
+        },
+        {
+            "sender": "1",
+            "message": "We'll continue to provide updates if new threats emerge."
+        },
+        {
+            "sender": "9001",
+            "message": "Good to know."
+        },
+        {
+            "sender": "9002",
+            "message": "Stay vigilant, everyone!"
+        }
+    ],
+    [
+        {
+            "sender": "9003",
+            "message": "Following up on our phishing discussion, let's broaden our view to overall online security."
+        },
+        {
+            "sender": "9004",
+            "message": "What are other crucial steps beyond just spotting phishing emails?"
+        },
+        {
+            "sender": "1",
+            "message": "One of the absolute foundational steps is ensuring you use strong and unique passwords for all your online accounts."
+        },
+        {
+            "sender": "9005",
+            "message": "What makes a password 'strong'?"
+        },
+        {
+            "sender": "1",
+            "message": "A strong password is long, ideally 12-16 characters or more, and combines uppercase and lowercase letters, numbers, and symbols."
+        },
+        {
+            "sender": "9006",
+            "message": "So, not just 'password123'?"
+        },
+        {
+            "sender": "1",
+            "message": "Exactly. Avoid common words, personal information, or easy-to-guess patterns like '123456' or 'qwerty'."
+        },
+        {
+            "sender": "9007",
+            "message": "And 'unique' means a different one for every site?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, using a unique password for each service prevents a breach on one site from compromising all your other accounts."
+        },
+        {
+            "sender": "9008",
+            "message": "That sounds hard to remember."
+        },
+        {
+            "sender": "1",
+            "message": "Many users find password managers very helpful for securely generating and storing complex, unique passwords."
+        },
+        {
+            "sender": "9009",
+            "message": "What about two-factor authentication (2FA)?"
+        },
+        {
+            "sender": "1",
+            "message": "2FA is an essential second layer of security. It requires a second verification step beyond just your password to log in."
+        },
+        {
+            "sender": "9010",
+            "message": "Like a code sent to my phone?"
+        },
+        {
+            "sender": "1",
+            "message": "That's one common method. Other types include codes from authenticator apps or biometric verification like fingerprints."
+        },
+        {
+            "sender": "9011",
+            "message": "Why is it so crucial?"
+        },
+        {
+            "sender": "1",
+            "message": "Even if someone somehow gets your password, they can't access your account without that second factor."
+        },
+        {
+            "sender": "9012",
+            "message": "So it's a double lock?"
+        },
+        {
+            "sender": "1",
+            "message": "Think of it as two separate keys required to open the door to your account."
+        },
+        {
+            "sender": "9013",
+            "message": "What other kinds of tricks do scammers use?"
+        },
+        {
+            "sender": "1",
+            "message": "Beyond phishing, they often use social engineering tactics. These manipulate your emotions or trust."
+        },
+        {
+            "sender": "9014",
+            "message": "Can you give examples?"
+        },
+        {
+            "sender": "1",
+            "message": "They might create a false sense of urgency, impersonate someone you know or trust, or offer something too good to be true (baiting)."
+        },
+        {
+            "sender": "9015",
+            "message": "Like a sudden 'prize' notification?"
+        },
+        {
+            "sender": "1",
+            "message": "Exactly. Any unexpected offer that demands immediate action should raise a red flag."
+        },
+        {
+            "sender": "9016",
+            "message": "What if they contact me through social media?"
+        },
+        {
+            "sender": "1",
+            "message": "Scammers also operate on social media platforms. Always verify the source. Official information from The Circle will only be on our verified channels."
+        },
+        {
+            "sender": "9017",
+            "message": "So, always go to the official website directly for any important info?"
+        },
+        {
+            "sender": "1",
+            "message": "Absolutely. Bookmark our official website and always access your account or information through that bookmark."
+        },
+        {
+            "sender": "9018",
+            "message": "What about keeping my devices safe?"
+        },
+        {
+            "sender": "1",
+            "message": "Regularly update your operating system, web browser, and any antivirus software you use. These updates often include critical security patches."
+        },
+        {
+            "sender": "9019",
+            "message": "Automatic updates are good then?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, enabling automatic updates helps ensure you have the latest protections without manual effort."
+        },
+        {
+            "sender": "9020",
+            "message": "If I see something suspicious, I should report it, right?"
+        },
+        {
+            "sender": "1",
+            "message": "Definitely. Reporting suspicious emails, texts, or social media messages helps us protect the entire community."
+        },
+        {
+            "sender": "9021",
+            "message": "How does reporting help?"
+        },
+        {
+            "sender": "1",
+            "message": "It allows us to identify new scam tactics and issue warnings or take action against those attempting to defraud our users."
+        },
+        {
+            "sender": "9022",
+            "message": "So, it's a shared responsibility."
+        },
+        {
+            "sender": "1",
+            "message": "Precisely. Your vigilance contributes to the overall safety of The Circle community."
+        },
+        {
+            "sender": "9023",
+            "message": "This is a lot to remember."
+        },
+        {
+            "sender": "9024",
+            "message": "It just takes practice to be more aware."
+        },
+        {
+            "sender": "1",
+            "message": "Start with strong, unique passwords and 2FA. Those are two of the most impactful steps you can take."
+        },
+        {
+            "sender": "9025",
+            "message": "And always verify the source of any communication."
+        },
+        {
+            "sender": "1",
+            "message": "That's a golden rule for online safety."
+        },
+        {
+            "sender": "9026",
+            "message": "It's good to know The Circle is committed to our security."
+        },
+        {
+            "sender": "1",
+            "message": "Your security is our priority. We employ robust measures to protect your data and earnings."
+        },
+        {
+            "sender": "9027",
+            "message": "This applies to all earnings, whether $0.75 a minute or more?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, all earnings, from the base rate to larger amounts, are protected by our security protocols."
+        },
+        {
+            "sender": "9028",
+            "message": "And the no deductions part still applies?"
+        },
+        {
+            "sender": "1",
+            "message": "Absolutely. Your net earnings, without deductions, are what you're entitled to withdraw securely."
+        },
+        {
+            "sender": "9029",
+            "message": "Makes withdrawing with crypto (Binance USDT/BTC) or local currency safe too?"
+        },
+        {
+            "sender": "1",
+            "message": "Our security measures cover all withdrawal methods, ensuring your funds reach you safely."
+        },
+        {
+            "sender": "9030",
+            "message": "No more questions on general security."
+        },
+        {
+            "sender": "9031",
+            "message": "Feeling much more secure now."
+        },
+        {
+            "sender": "1",
+            "message": "That's excellent to hear. Stay vigilant, everyone!"
+        },
+        {
+            "sender": "9032",
+            "message": "Will be implementing 2FA right after this."
+        },
+        {
+            "sender": "9033",
+            "message": "Time to update my passwords!"
+        },
+        {
+            "sender": "1",
+            "message": "Proactive steps are the best defense!"
+        },
+        {
+            "sender": "9034",
+            "message": "Bye for now!"
+        },
+        {
+            "sender": "9035",
+            "message": "See ya!"
+        },
+        {
+            "sender": "9036",
+            "message": "Go Circle and stay secure!"
+        },
+        {
+            "sender": "9037",
+            "message": "This was super helpful."
+        },
+        {
+            "sender": "1",
+            "message": "Glad we could provide clarity and practical advice."
+        },
+        {
+            "sender": "9038",
+            "message": "No more doubts about staying safe."
+        },
+        {
+            "sender": "1",
+            "message": "Empowering our users with knowledge is key to a secure environment."
+        },
+        {
+            "sender": "9039",
+            "message": "Thanks, Admin!"
+        },
+        {
+            "sender": "9040",
+            "message": "Appreciate all the tips."
+        },
+        {
+            "sender": "1",
+            "message": "You're most welcome! Continue to enjoy your earning journey safely."
+        },
+        {
+            "sender": "9041",
+            "message": "I will!"
+        },
+        {
+            "sender": "9042",
+            "message": "Cheers!"
+        },
+        {
+            "sender": "1",
+            "message": "Wishing you all continued success!"
+        },
+        {
+            "sender": "9043",
+            "message": "Bye!"
+        },
+        {
+            "sender": "9044",
+            "message": "Signing off!"
+        }
+    ]
+]
