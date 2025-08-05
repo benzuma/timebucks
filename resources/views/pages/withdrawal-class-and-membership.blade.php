@@ -169,8 +169,9 @@
                     <div class="mt-2 space-y-3">
                         @foreach ($data['plans'] as $item)
                             <a href="{{ route('payment-methods', ['amount' => $item->discount_amount, 'type' => \App\Models\Transaction::PLAN_SUBSCRIPTION]) }}"
-                                class="block rounded-lg border border-gray-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-                                <div class="prose prose-sm max-w-none text-gray-700">
+                                class=" text-black">
+                                <div
+                                    class=" prose  prose-p:m-0 prose-p:text-gray-700   prose-strong:bg-green-400 prose-strong:rounded-md prose-strong:px-2 prose-strong:mr-2 prose-strong:py-1 prose-p:text-sm prose-strong:text-white ">
                                     {!! str_replace('[amount]', $item->discount_amount, $item->specs) !!}
                                 </div>
                             </a>
