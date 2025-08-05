@@ -36,7 +36,7 @@ if [ -n "$ip_address" ]; then
 #   php artisan migrate --force
   # php artisan storage:link
 #   npm install
-#   npm run build
+  npm run build
 # supervisorctl restart all
 # php artisan queue:clear --force
 # php artisan app:clear-chatroom
@@ -44,7 +44,6 @@ if [ -n "$ip_address" ]; then
 # php artisan app:test-cache currentChatroomFile 19
 #   php artisan app:handle-chatroom-files
 #   php artisan filament:optimize
-php artisan app:delete-fake-comments
   sudo chmod -R 775 /var/www/pond5/storage
   sudo chown -R www-data:www-data /var/www/pond5/storage
 #   php artisan app:corrections-command
