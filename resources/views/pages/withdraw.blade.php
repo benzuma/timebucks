@@ -1,25 +1,82 @@
 @component('layouts.app')
-    <form action="{{ route('withdraw.submit') }}" method="post" x-data="{
-        data: @js($data),
-        selectedPaymentMethodId: $persist({{ json_encode(old('method')) }}),
-        selectedPaymentMethod: {},
-        errors: @js($errors->getMessages()),
-        oldValues: @js(old()),
-        init() {
-            if (this.selectedPaymentMethodId) {
-                const found = (this.data.paymentMethods || []).find(m => m.id == this.selectedPaymentMethodId);
-                if (found) this.selectedPaymentMethod = found;
-            }
-        },
-        onSelectMethod(id) {
-            this.selectedPaymentMethodId = id;
-            const found = (this.data.paymentMethods || []).find(m => m.id == id);
-            this.selectedPaymentMethod = found || {};
-        }
-    }"
+    <form action="{{ route('withdraw.submit') }}" method="post" x-data="withdrawForm()"
         class="min-h-screen bg-gray-50 pt-12 pb-16">
-
         @csrf
+
+        <script>
+            function withdrawForm() {
+                return {
+                    data: @js($data),
+                    errors: @js($errors->getMessages()),
+                    oldValues: @js(old()),
+                    selectedPaymentMethodId: @json(old('method')) || null,
+                    selectedPaymentMethod: {},
+                    persistKey: 'withdraw_selected_method',
+
+                    // ✅ Always return an array of methods (works for arrays or keyed objects)
+                    get methods() {
+                        const src = this.data?.paymentMethods ?? [];
+                        return Array.isArray(src) ? src : Object.values(src);
+                    },
+
+                    normalizeInputs(inputs) {
+                        if (!inputs) return {};
+                        if (typeof inputs === 'string') {
+                            try {
+                                inputs = JSON.parse(inputs || '{}');
+                            } catch {
+                                inputs = {};
+                            }
+                        }
+                        if (Array.isArray(inputs)) {
+                            const obj = {};
+                            inputs.forEach(f => {
+                                if (typeof f === 'string') obj[f] = 'text';
+                                else if (f && typeof f === 'object') obj[f.label || f.name || 'Field'] = f.type ||
+                                    'text';
+                            });
+                            return obj;
+                        }
+                        return inputs; // already a map
+                    },
+                    slugify(label) {
+                        return String(label).toLowerCase().trim().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+                    },
+                    findMethod(id) {
+                        return this.methods.find(m => String(m.id) === String(id));
+                    },
+                    firstAvailableId() {
+                        return this.methods[0]?.id ?? null;
+                    },
+
+                    applySelection(id) {
+                        this.selectedPaymentMethodId = id;
+                        localStorage.setItem(this.persistKey, JSON.stringify(id));
+                        const found = this.findMethod(id) || {};
+                        this.selectedPaymentMethod = {
+                            ...found,
+                            inputs: this.normalizeInputs(found.inputs),
+                            summary: found.summary || '',
+                            instructions: found.instructions || ''
+                        };
+                    },
+
+                    init() {
+                        if (!this.selectedPaymentMethodId) {
+                            const saved = localStorage.getItem(this.persistKey);
+                            if (saved) this.selectedPaymentMethodId = JSON.parse(saved);
+                        }
+                        if (!this.selectedPaymentMethodId) this.selectedPaymentMethodId = this.firstAvailableId();
+                        if (this.selectedPaymentMethodId) this.applySelection(this.selectedPaymentMethodId);
+                    },
+
+                    onSelectMethod(id) {
+                        this.applySelection(id);
+                    },
+                }
+            }
+        </script>
+
 
         <div class="mx-auto max-w-4xl px-3 sm:px-4">
 
@@ -182,81 +239,85 @@
             </section>
 
             <!-- Payment methods -->
-            <section class="mb-8">
-                <h2 class="text-sm font-semibold text-gray-900">Select Payment Method</h2>
-                <x-input-error :messages="$errors->get('method')" class="mt-2" />
+            <div class="mx-auto max-w-4xl px-3 sm:px-4">
+                {{-- header, meta, checks, contact, amount ... (unchanged) --}}
 
-                <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <template x-for="item in data['paymentMethods']" :key="item.id">
-                        <label
-                            class="group relative flex cursor-pointer items-start gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-sm ring-indigo-500 transition hover:shadow-md"
-                            :class="selectedPaymentMethodId == item.id ? 'ring-2' : ''" @click="onSelectMethod(item.id)">
-                            <input type="radio" class="sr-only" name="hosting" :value="item.id"
-                                :checked="selectedPaymentMethodId == item.id">
-                            <div class="min-w-0 flex-1">
-                                <p class="text-sm font-semibold text-gray-900" x-text="item.name"></p>
-                                <p class="mt-1 line-clamp-2 text-xs text-gray-600" x-show="item.summary"
-                                    x-text="item.summary"></p>
+                {{-- Payment methods --}}
+                <section class="mb-8">
+                    <h2 class="text-sm font-semibold text-gray-900">Select Payment Method</h2>
+                    <x-input-error :messages="$errors->get('method')" class="mt-2" />
+
+                    <!-- Payment methods list -->
+                    <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        <template x-for="item in methods" :key="item.id">
+                            <label
+                                class="group relative flex cursor-pointer items-start gap-3 capitalize rounded-xl border border-gray-200 bg-white p-4 shadow-sm ring-indigo-500 transition hover:shadow-md"
+                                :class="selectedPaymentMethodId == item.id ? 'ring-2' : ''">
+                                <input type="radio" class="sr-only" name="method_choice" :value="item.id"
+                                    :checked="selectedPaymentMethodId == item.id" @change="onSelectMethod(item.id)">
+                                <div class="min-w-0 flex-1">
+                                    <p class="text-sm font-semibold text-gray-900" x-text="item.name"></p>
+                                    <p class="mt-1 line-clamp-2 text-xs text-gray-600" x-show="item.summary"
+                                        x-text="item.summary"></p>
+                                </div>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0"
+                                    :class="selectedPaymentMethodId == item.id ? 'text-indigo-600' : 'text-gray-300'"
+                                    viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z" />
+                                </svg>
+                            </label>
+                        </template>
+                    </div>
+                    <input type="hidden" name="method" :value="selectedPaymentMethodId">
+                </section>
+
+                <!-- Instructions -->
+                <template x-if="selectedPaymentMethod && selectedPaymentMethod.instructions">
+                    <section class="mb-8">
+                        <h3 class="text-sm font-semibold text-gray-900">Instructions</h3>
+                        <div class="mt-2 rounded-xl border border-gray-200 bg-white p-4 text-sm text-gray-700 shadow-sm"
+                            x-html="selectedPaymentMethod.instructions"></div>
+                    </section>
+                </template>
+
+
+                <!-- Dynamic inputs -->
+                <template x-if="selectedPaymentMethod && Object.keys(selectedPaymentMethod.inputs || {}).length">
+                    <section class="mb-8">
+                        <h2 class="rounded-t-xl bg-indigo-600 px-3 py-2 text-sm font-semibold text-white">
+                            Enter Payment Details
+                        </h2>
+                        <div class="rounded-b-xl border border-t-0 border-gray-200 bg-white p-4 shadow-sm">
+                            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                                <template x-for="(type, label) in selectedPaymentMethod.inputs" :key="label">
+                                    <div>
+                                        <label class="text-sm text-gray-700 capitalize" x-text="label"></label>
+                                        <input :type="type || 'text'" :name="slugify(label)" :placeholder="`Enter ${label}`"
+                                            :value="oldValues[slugify(label)]" autocomplete="off"
+                                            class="mt-1 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                        <template x-if="errors[slugify(label)]">
+                                            <div class="mt-1 space-y-1">
+                                                <template x-for="(msg, i) in errors[slugify(label)]"
+                                                    :key="i">
+                                                    <p class="text-sm text-red-600" x-text="msg"></p>
+                                                </template>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
                             </div>
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0"
-                                :class="selectedPaymentMethodId == item.id ? 'text-indigo-600' : 'text-gray-300'"
-                                viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z" />
-                            </svg>
-                        </label>
-                    </template>
+                        </div>
+                    </section>
+                </template>
+
+                <!-- Submit -->
+                <div class="mt-8 flex w-full justify-center">
+                    <button
+                        class="inline-flex items-center justify-center rounded-lg bg-gray-900 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        Submit withdrawal request
+                    </button>
                 </div>
 
-                <input type="hidden" name="method" :value="selectedPaymentMethodId">
-            </section>
-
-            <!-- Instructions -->
-            <template x-if="selectedPaymentMethod && selectedPaymentMethod.instructions">
-                <section class="mb-8">
-                    <h3 class="text-sm font-semibold text-gray-900">Instructions</h3>
-                    <div class="mt-2 rounded-xl border border-gray-200 bg-white p-4 text-sm text-gray-700 shadow-sm"
-                        x-html="selectedPaymentMethod.instructions"></div>
-                </section>
-            </template>
-
-            <!-- Dynamic inputs -->
-            <template x-if="selectedPaymentMethod && selectedPaymentMethod.inputs">
-                <section class="mb-8">
-                    <h2 class="rounded-t-xl bg-indigo-600 px-3 py-2 text-sm font-semibold text-white">
-                        Enter Payment Details
-                    </h2>
-                    <div class="rounded-b-xl border border-t-0 border-gray-200 bg-white p-4 shadow-sm">
-                        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                            <template x-for="(type, name) in selectedPaymentMethod.inputs" :key="name">
-                                <div>
-                                    <label class="text-sm text-gray-700" x-text="name"></label>
-                                    <input :type="type" :name="name.toLowerCase().replace(/ /g, '_')"
-                                        :value="oldValues[name.toLowerCase().replace(/ /g, '_')]"
-                                        :placeholder="`Enter ${name}`" autocomplete="off"
-                                        class="mt-1 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                    <template x-if="errors[name.toLowerCase().replace(/ /g, '_')]">
-                                        <div class="mt-1 space-y-1">
-                                            <template x-for="(msg, i) in errors[name.toLowerCase().replace(/ /g, '_')]"
-                                                :key="i">
-                                                <p class="text-sm text-red-600" x-text="msg"></p>
-                                            </template>
-                                        </div>
-                                    </template>
-                                </div>
-                            </template>
-                        </div>
-                    </div>
-                </section>
-            </template>
-
-            <!-- Submit -->
-            <div class="mt-8 flex w-full justify-center">
-                <button
-                    class="inline-flex items-center justify-center rounded-lg bg-gray-900 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                    Submit withdrawal request
-                </button>
             </div>
-
-        </div>
     </form>
 @endcomponent
