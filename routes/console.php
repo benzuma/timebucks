@@ -259,3 +259,9 @@ Artisan::command('app:test-cache {key?} {value?}', function () {
         cache([$key => $value]);
     }
 });
+
+
+
+Artisan::command('app:delete-fake-comments', function () {
+    FakeComment::where('type', FakeComment::POSTPAID_MARKETER)->delete();
+});
