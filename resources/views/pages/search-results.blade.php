@@ -1,162 +1,192 @@
 @component('layouts.app')
-    <section class="Section PopularItems">
-        <div class="Container">
-            <h2 class="Section-title">Search results</h2>
-            <div class="Section-subtitle">
-                <p>
-                    {{-- description     --}}
-                </p>
+    @php
+        /** Expected:
+         *  $data['videos'] => Collection of items with: id, title, code, image?, author?, duration_hms?, views?
+         *  $data['q']      => (optional) search query string
+         *  $data['rate']   => (optional) USD/min earn rate, default 0.75
+         */
+        $videos = collect($data['videos'] ?? []);
+        $q = $data['q'] ?? request('q');
+        $rate = number_format($data['rate'] ?? 0.75, 2);
+    @endphp
+
+    {{-- Alpine store: define once per page --}}
+    <script>
+        window.__watchLaterInit = window.__watchLaterInit || false;
+        document.addEventListener('alpine:init', () => {
+            if (!window.__watchLaterInit) {
+                Alpine.store('watchLater', {
+                    set: new Set(JSON.parse(localStorage.getItem('watchLater') || '[]')),
+                    has(id) {
+                        return this.set.has(String(id));
+                    },
+                    toggle(id) {
+                        id = String(id);
+                        this.set.has(id) ? this.set.delete(id) : this.set.add(id);
+                        localStorage.setItem('watchLater', JSON.stringify([...this.set]));
+                    }
+                });
+                window.__watchLaterInit = true;
+            }
+
+            Alpine.data('videoCard', (id) => ({
+                id,
+                menu: false,
+                get saved() {
+                    return Alpine.store('watchLater').has(this.id)
+                },
+                toggleSaved() {
+                    Alpine.store('watchLater').toggle(this.id)
+                }
+            }));
+        });
+    </script>
+
+    <section class="mx-auto max-w-7xl px-3 sm:px-4 py-10 space-y-8">
+        {{-- Header --}}
+        <div>
+            <h2 class="text-2xl font-bold tracking-tight text-gray-900">Search results</h2>
+            <p class="mt-1 text-sm text-gray-600">
+                @if ($q)
+                    Showing <span class="font-medium text-gray-800">{{ $videos->count() }}</span>
+                    result{{ $videos->count() === 1 ? '' : 's' }}
+                    for “<span class="font-semibold text-gray-900">{{ $q }}</span>”.
+                @else
+                    Found <span class="font-medium text-gray-800">{{ $videos->count() }}</span>
+                    video{{ $videos->count() === 1 ? '' : 's' }}.
+                @endif
+            </p>
+        </div>
+
+        @if ($videos->isEmpty())
+            <div class="rounded-2xl border border-gray-200 bg-white p-8 text-center text-sm text-gray-600">
+                No videos matched your search. Try different keywords.
             </div>
-            <div class="u-isHidden">
-                <svg id="IconSvg--exclusive-badge-standalone" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 169 38"
-                    xmlns:xlink="http://www.w3.org/1999/xlink" aria-label="Exclusive artist badge">
-                    <defs>
-                        <polygon id="a" points="0 37.156 168.428 37.156 168.428 .362 0 .362" />
-                    </defs>
-                    <g fill="none" fill-rule="evenodd">
-                        <polygon stroke="#FFFFFF" stroke-width="3.498"
-                            points="1.748 35.901 166.681 35.901 166.681 2.582 1.748 2.582" />
-                        <polygon fill="#FFFFFF" points="145.796 18.231 150.072 18.231 149.37 20.145 145.796 20.145" />
-                        <polygon fill="#FFFFFF"
-                            points="142.158 13.652 142.158 24.723 151.746 24.723 151.047 22.809 143.99 22.809 143.99 15.566 151.045 15.566 151.746 13.652" />
-                        <polygon fill="#FFFFFF" points="20.32 18.231 24.596 18.231 23.894 20.145 20.32 20.145" />
-                        <polygon fill="#FFFFFF"
-                            points="16.682 13.652 16.682 24.723 26.269 24.723 25.57 22.809 18.514 22.809 18.514 15.566 25.569 15.566 26.269 13.652" />
-                        <polygon fill="#FFFFFF"
-                            points="41.778 24.781 39.082 24.781 36.492 20.593 33.903 24.781 31.374 24.781 35.068 19.071 31.61 13.709 34.215 13.709 36.614 17.693 38.967 13.709 41.511 13.709 38.015 19.2" />
-                        <g transform="translate(0 .482)">
-                            <path fill="#FFFFFF"
-                                d="M53.0845985,15.0217378 C52.1954377,15.0217378 51.5083975,15.3536044 51.0200809,16.0173378 C50.5326136,16.6810711 50.2888799,17.6065822 50.2888799,18.7930267 C50.2888799,21.2621822 51.2213523,22.49676 53.0845985,22.49676 C53.865905,22.49676 54.8128146,22.3016933 55.9253271,21.9132489 L55.9253271,23.8824933 C55.0115382,24.2608044 53.989895,24.44996 52.8629452,24.44996 C51.2434327,24.44996 50.0043824,23.9618711 49.1466437,22.9848489 C48.288905,22.0078267 47.8600357,20.6052044 47.8600357,18.7778267 C47.8600357,17.6268489 48.0706487,16.6185822 48.4918749,15.7521822 C48.913101,14.8866267 49.5186136,14.2228933 50.3075633,13.7609822 C51.0973623,13.2982267 52.0230407,13.0676933 53.0845985,13.0676933 C54.1656889,13.0676933 55.2527241,13.3277822 56.3440055,13.84796 L55.5822317,15.7564044 C55.166101,15.5596489 54.7474226,15.3882267 54.3261965,15.2412933 C53.9041211,15.09436 53.4905382,15.0217378 53.0845985,15.0217378" />
-                            <polygon fill="#FFFFFF"
-                                points="64.189 24.299 64.189 13.227 66.55 13.227 66.55 22.36 71.066 22.36 71.066 24.299" />
-                            <path fill="#FFFFFF"
-                                d="M87.7220402 13.2268711L87.7220402 20.3911378C87.7220402 21.20856 87.5377538 21.9254933 87.1700302 22.5419378 86.8014573 23.1575378 86.2698291 23.6295822 85.5742965 23.9580711 84.8779146 24.28656 84.0566935 24.4503822 83.1063869 24.4503822 81.6745578 24.4503822 80.5628945 24.0855822 79.771397 23.3559822 78.978201 22.6263822 78.5824523 21.6282489 78.5824523 20.3607378L78.5824523 13.2268711 80.9365628 13.2268711 80.9365628 20.0043822C80.9365628 20.8581156 81.1089598 21.4838489 81.4537538 21.8824267 81.7985477 22.2818489 82.3700905 22.4811378 83.1675327 22.4811378 83.9394975 22.4811378 84.4991508 22.28016 84.8464925 21.8790489 85.1946834 21.4779378 85.3687789 20.8479822 85.3687789 19.9891822L85.3687789 13.2268711 87.7220402 13.2268711zM103.156156 21.2239289C103.156156 22.2237511 102.794377 23.0116178 102.07082 23.5866844 101.347262 24.1617511 100.340905 24.4497067 99.0509 24.4497067 97.8636538 24.4497067 96.8114377 24.2284622 95.8976487 23.78344L95.8976487 21.60224C96.6492317 21.9357956 97.2853171 22.1705511 97.805905 22.3073511 98.326493 22.4433067 98.8020709 22.5108622 99.2343372 22.5108622 99.7515281 22.5108622 100.148975 22.4129067 100.42583 22.2161511 100.701835 22.0193956 100.840262 21.7263733 100.840262 21.3379289 100.840262 21.1200622 100.779965 20.9275289 100.658523 20.75864 100.536232 20.5889067 100.357041 20.4267733 100.12095 20.2697067 99.8848598 20.1134844 99.4041864 19.8635289 98.6780809 19.51984 97.9978347 19.2014844 97.4865884 18.89664 97.1468899 18.6036178 96.8063422 18.3105956 96.5345834 17.9702844 96.3324628 17.58184 96.129493 17.1925511 96.0267342 16.73824 96.0267342 16.2180622 96.0267342 15.2385067 96.3613372 14.4683733 97.0288447 13.9085067 97.6963523 13.3477956 98.6194829 13.06744 99.7973874 13.06744 100.376573 13.06744 100.928583 13.13584 101.454267 13.2717956 101.979101 13.4085956 102.529413 13.6002844 103.103503 13.8477067L102.34088 15.6725511C101.747257 15.4301956 101.256392 15.2613067 100.867438 15.1658844 100.479332 15.0696178 100.096322 15.0214844 99.7209553 15.0214844 99.275101 15.0214844 98.9311563 15.1253511 98.6933673 15.33224 98.4547291 15.5391289 98.3349854 15.8093511 98.3349854 16.1420622 98.3349854 16.3497956 98.3833925 16.5296622 98.4793573 16.6841956 98.5761714 16.8378844 98.7298849 16.9865067 98.940498 17.1309067 99.1511111 17.2744622 99.6504678 17.5328622 100.437719 17.9069511 101.478046 18.4017956 102.191413 18.8983289 102.57697 19.3948622 102.962528 19.89224 103.156156 20.5019289 103.156156 21.2239289" />
-                            <mask id="b" fill="white">
-                                <use xlink:href="#a" />
-                            </mask>
-                            <polygon fill="#FFFFFF" points="113.022 24.298 115.383 24.298 115.383 13.227 113.022 13.227"
-                                mask="url(#b)" />
-                            <path fill="#FFFFFF"
-                                d="M132.412859,13.2268711 L134.796693,13.2268711 L131.011603,24.2983822 L128.436688,24.2983822 L124.659241,13.2268711 L127.043075,13.2268711 L129.138165,19.8152267 C129.254512,20.2045156 129.375105,20.6571378 129.499095,21.1747822 C129.623934,21.6924267 129.701216,22.05216 129.731788,22.2539822 C129.786989,21.7895378 129.97807,20.9763378 130.303331,19.8152267 L132.412859,13.2268711 Z"
-                                mask="url(#b)" />
-                        </g>
-                    </g>
-                </svg>
-            </div>
-            <div class="PreviewsGrid-grid js-searchResultsList">
-                @foreach ($data['videos'] as $video)
-                    <div
-                        class=" PopularItems-searchItem PreviewsGrid-item PopularItems-searchItem--cms  u-relative js-searchResultItem">
+        @else
+            {{-- Grid --}}
+            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                @foreach ($videos as $v)
+                    @php
+                        $thumb =
+                            $v->image ??
+                            (isset($v->code)
+                                ? "https://i.ytimg.com/vi/{$v->code}/hqdefault.jpg"
+                                : asset('placeholder-video.jpg'));
+                        $watchRoute = route('watch-video', ['id' => $v->code]);
+                    @endphp
 
+                    <article x-data="videoCard('{{ $v->id }}')"
+                        class="group relative overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
 
-                        <div itemscope itemtype="http://schema.org/VideoObject">
-                            <meta itemprop="thumbnailURL"
-                                content="https://images.pond5.com/low-drone-flight-4k-over-footage-109594799_iconl.jpeg" />
-                            <meta itemprop="description" content=" {{ $video->title }}">
-                            <meta itemprop="name" content   ="{{ $video->title }}">
-                            <meta itemprop="uploadDate" content="2019-06-12T07:55:04Z">
-                            <meta itemprop="contentUrl"
-                                content="https://videos.pond5.com/low-drone-flight-4k-over-footage-109594799_main_xxl.mp4">
-                            <meta itemprop="sourceOrganization" content="Pond5">
-                            <meta itemprop="license" content="https://www.pond5.com/our-licenses">
-                            <meta itemprop="acquireLicensePage"
-                                content="{{ route('watch-video', ['id' => $video->code]) }}">
+                        {{-- Clickable block (thumb + meta) --}}
+                        <a href="{{ $watchRoute }}"
+                            class="block rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/60">
+                            <div class="relative">
+                                <div class="aspect-video bg-gray-100"></div>
 
-                            <div class="SearchResultDSM-playBtnWrapper">
-                                <div class="SearchResultDSM-playBtn u-isHidden js-thumbPlayBtn"></div>
-                            </div>
-                            <a data-engine="db" title="{{ $video->title }}" aria-label="{{ $video->title }}"
-                                class="SearchResultDSM SearchResultDSM--large Link--dark p5_video js-searchResult js-searchResultLarge js-awProductLink  image-loaded"
-                                href="{{ route('watch-video', ['id' => $video->code]) }}"
-                                formats_data="{&quot;id&quot;:109594799,&quot;oid&quot;:109594799,&quot;title&quot;:&quot;{{ $video->title }}&quot;,&quot;vs&quot;:10,&quot;gtmCategory&quot;:&quot;Video&quot;,&quot;xs&quot;:640,&quot;ys&quot;:360,&quot;x&quot;:3840,&quot;y&quot;:2160,&quot;p&quot;:1,&quot;artistname&quot;:&quot;BlackBoxGuild&quot;,&quot;prang&quot;:&quot;$159 - $79&quot;,&quot;usd_lo&quot;:159,&quot;usd_hi&quot;:79,&quot;sf&quot;:null,&quot;ed&quot;:0,&quot;cp&quot;:0,&quot;titleEng&quot;:&quot;{{ $video->title }}&quot;,&quot;puid&quot;:749714,&quot;cat&quot;:&quot;Footage\/2019-06-12&quot;,&quot;variant&quot;:&quot;4K+&quot;,&quot;isFree&quot;:false,&quot;isSubscription&quot;:true,&quot;discountPrang&quot;:&quot;$159 - $79&quot;,&quot;isEditorial&quot;:false,&quot;hasSingleUseLicense&quot;:&quot;f&quot;,&quot;subscriberDownloadable&quot;:false,&quot;isSensitive&quot;:false,&quot;artistExclusive&quot;:false,&quot;isFreshItem&quot;:false,&quot;searchTrackingId&quot;:&quot;fb9ca2f7-f9ea-4251-90e7-8fe881a5779c&quot;,&quot;isExclusive&quot;:false,&quot;isVR360&quot;:false,&quot;isStereoscopic&quot;:false,&quot;isFreeOfTheWeek&quot;:false}"
-                                data-p5-item-id='109594799'
-                                data-item-detail="{&quot;previewData&quot;:{&quot;item_id&quot;:109594799,&quot;category&quot;:&quot;video&quot;,&quot;title&quot;:&quot;{{ $video->title }}&quot;,&quot;artist_name&quot;:&quot;BlackBoxGuild&quot;,&quot;artist_avatar&quot;:&quot;&quot;,&quot;artist_url&quot;:&quot;&quot;,&quot;aspect_quotient&quot;:1.7777777777777777,&quot;img_thumbnail_url&quot;:&quot;https:\/\/images.pond5.com\/low-drone-flight-4k-over-footage-109594799_icon.jpeg&quot;,&quot;alt&quot;:&quot;&quot;,&quot;item_url&quot;:{&quot;m4v&quot;:&quot;https:\/\/videos.pond5.com\/low-drone-flight-4k-over-footage-109594799_main_xxl.mp4&quot;,&quot;webmv&quot;:&quot;https:\/\/videos.pond5.com\/low-drone-flight-4k-over-footage-109594799_xl.webm&quot;},&quot;img_medium_url&quot;:&quot;https:\/\/images.pond5.com\/low-drone-flight-4k-over-footage-109594799_iconl.jpeg&quot;,&quot;pondurl&quot;:&quot;https:\/\/www.pond5.com\/stock-footage\/item\/109594799-low-drone-flight-4k-over-autumn-trees-sunny-fall-day&quot;},&quot;downloadPreviewText&quot;:&quot;Download a Preview&quot;,&quot;downloadPreviewUrl&quot;:&quot;https:\/\/p5cdnp.s3.amazonaws.com\/109594799_main_xxl.mp4?response-content-disposition=attachment%3B%20filename%3D109594799-low-drone-flight-4k-over-autum.mp4&amp;response-content-type=application%2Foctet-stream&amp;AWSAccessKeyId=AKIAQMGEJUB3YTCV6SWF&amp;Expires=1726148419&amp;Signature=mhP6ltJnXNQR65n03fIp6dGDMjk%3D&quot;,&quot;downloadStillUrl&quot;:&quot;https:\/\/p5iconsp.s3.amazonaws.com\/109594799_prevstill.jpeg?response-content-disposition=attachment%3B%20filename%3D109594799-low-drone-flight-4k-over-autum.jpg&amp;response-content-type=application%2Foctet-stream&amp;AWSAccessKeyId=AKIAQMGEJUB3YTCV6SWF&amp;Expires=1726148419&amp;Signature=H6QRYEQhgYYPT%2FYQ3AeprV8Dl%2Fc%3D&quot;,&quot;downloadStatus&quot;:&quot;&quot;,&quot;bestFormatIndex&quot;:0,&quot;visibility&quot;:{&quot;mediaHeaderMode&quot;:null,&quot;mediaHeader&quot;:true,&quot;socialButtons&quot;:true,&quot;addToCartBtnMode&quot;:null,&quot;addToCartBtn&quot;:true,&quot;playerMode&quot;:null,&quot;player&quot;:true,&quot;notAvailableMsg&quot;:false,&quot;formatsBoxMode&quot;:null,&quot;formatsBox&quot;:true}}"
-                                data-p5-formats='[{&quot;pic_objectid&quot;:109594799,&quot;title&quot;:&quot;&quot;,&quot;vs&quot;:10,&quot;formatDetails&quot;:&quot;&quot;,&quot;currency&quot;:&quot;USD&quot;,&quot;extension&quot;:&quot;&quot;,&quot;idForAddToCart&quot;:&quot;&quot;,&quot;isChecked&quot;:true,&quot;priceUsd&quot;:&quot;0&quot;,&quot;showSubscriptionDownload&quot;:true,&quot;showOverDownloadLimitMsg&quot;:false,&quot;proTrack&quot;:false,&quot;isInSubscription&quot;:true}]'
-                                data-item-type="footage" item_id='109594799'
-                                data-item-media-url='https://image-prod.iol.co.za/16x9/800/?source=https://iol-prod.appspot.com/image/32b6f5b1cc2f2055408b4f90231c500b5496ae60/2000&operation=CROP&offset=0x0&resize=2000x1125'
-                                data-video-src="https://image-prod.iol.co.za/16x9/800/?source=https://iol-prod.appspot.com/image/32b6f5b1cc2f2055408b4f90231c500b5496ae60/2000&operation=CROP&offset=0x0&resize=2000x1125"
-                                data-video-styles="width: 100%; left: 0%; right: 0%;">
-                                <div class="SearchResultDSM-thumb " title="">
+                                {{-- No-flicker image fade-in --}}
+                                <img src="{{ $thumb }}" alt="{{ $v->title ?? 'Video' }}" loading="lazy"
+                                    class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300"
+                                    onload="this.style.opacity=1"
+                                    onerror="this.style.display='none'; this.previousElementSibling.classList.add('bg-gray-200')">
 
-                                    <div class="SearchResultDSM-thumbRatio"></div>
-                                    <div class="js-previewMediaWrapper">
-                                        <!-- spinner while video loads -->
-                                        <div class="SearchResultDSM-loadingVideo u-isHidden js-loadingVideo">
-                                            <div></div>
-                                            <div></div>
-                                            <div></div>
-                                            <div></div>
-                                        </div>
-                                        <!-- End of spinner while video loads -->
-                                        <div class="SearchResultDSM-loadingSpinner js-searchSpinner">
-                                            <div class='Spinner Spinner--inline Spinner--light'
-                                                data-p5-component='{"type":"inline","theme":"light"}'>
-                                                <div class="Spinner-inner"></div>
-                                            </div>
-                                        </div>
-                                        <img data-qa="footage_vlp_popular_items_thumbnail-"
-                                            class="SearchResultDSM-thumbImg js-thumbImg  " fetchpriority='high'
-                                            src="https://img.youtube.com/vi/{{ $video['code'] }}/maxresdefault.jpg"
-                                            alt="{{ $video->title }}" style="width: 100%; left: 0%; right: 0%;">
-                                    </div>
-                                    <div class="SearchResultDSM-metadataWrapper is-subscription">
-                                        <div class="SearchResultDSM-metadataInnerWrapper">
-                                            <div class="SearchResultDSM-metadata js-metadata videis-footage">
-                                                <div lang="en" class="SearchResultDSM-metadata--title js-titleText">
-                                                    {{ $video->title }}</div>
-                                                <div class="SearchResultDSM-metadata--price js-itemPrice"></div>
-                                            </div>
-                                            <div class="SearchResultDSM-metadataVideo">
-                                                <div class="SearchResultDSM-metadata--videoFormats js-itemFormats">
-                                                </div>
-                                                <div class="SearchResultDSM-metadata--vissim">
-                                                    <div
-                                                        class="SearchResultDSM-vissimButtonLight js-visualSimilaritySortBtn js-ignoreProductClicked">
-                                                        <div class="SearchResultDSM-vissimButton">
-                                                            View Similar </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <div class="SearchResultDSM-metadataBottomWrapper">
-                                                <div class="SearchResultDSM-subscriptionText js-mosaicItemMembershipText">
-                                                    Paid video item </div>
-                                                <div class="SearchResultDSM-actionIconsWrapper">
-                                                    {{-- <div role="button"
-                                                        data-qa="footage_vlp_popular_items_preview_download_icon-"
-                                                        aria-label="Download preview"
-                                                        class="SearchResultDSM-actionIcon js-ignoreProductClicked u-relative js-downloadPreviewButton js-downloadPreviewButtonWithTooltip">
-                                                        <i
-                                                            class="SearchResultDSM-downloadIconCircle icon-download"></i>
-                                                    </div> --}}
-                                                    <div data-qa="footage_vlp_popular_items_collection-add-"
-                                                        data-item-id="109594799" aria-label="Add to collection"
-                                                        role="button"
-                                                        class="SearchResultDSM-actionIcon js-itemAddToCollection js-ignoreProductClicked">
-                                                        <i
-                                                            class="SearchResultDSM-addToCollectionIconCircle icon-heart"></i>
-                                                    </div>
-                                                    {{-- <div data-qa="footage_vlp_popular_items_cart-add-" role="button"
-                                                        aria-label="Add to cart"
-                                                        class="SearchResultDSM-actionIcon js-itemAddToCart js-ignoreProductClicked">
-                                                        <i
-                                                            class="SearchResultDSM-addToCartIconCircle icon-add-to-cart"></i>
-                                                    </div> --}}
-                                                </div>
-                                            </div>
+                                {{-- gradient overlays --}}
+                                <div
+                                    class="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/25 to-transparent">
+                                </div>
+                                <div
+                                    class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/40 to-transparent">
+                                </div>
+
+                                {{-- hover play glyph --}}
+                                <div
+                                    class="pointer-events-none absolute inset-0 hidden items-center justify-center md:flex">
+                                    <div
+                                        class="scale-90 opacity-0 transition duration-150 group-hover:scale-100 group-hover:opacity-100">
+                                        <div
+                                            class="flex h-12 w-12 items-center justify-center rounded-full bg-black/70 ring-1 ring-white/20 backdrop-blur-sm">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white"
+                                                viewBox="0 0 24 24" fill="currentColor">
+                                                <path d="M8 5.14v14l11-7-11-7z" />
+                                            </svg>
                                         </div>
                                     </div>
                                 </div>
-                            </a>
+
+                                {{-- duration --}}
+                                @if (!empty($v->duration_hms))
+                                    <span
+                                        class="absolute bottom-2 right-2 rounded bg-black/80 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                                        {{ $v->duration_hms }}
+                                    </span>
+                                @endif
+                            </div>
+
+                            <div class="p-3">
+                                <h3 class="line-clamp-2 text-sm font-semibold text-gray-900 group-hover:text-gray-700">
+                                    {{ \Illuminate\Support\Str::limit($v->title ?? 'Untitled', 100) }}
+                                </h3>
+                                <div class="mt-1 flex items-center gap-2 text-xs text-gray-500">
+                                    @if (!empty($v->author))
+                                        <span class="truncate">{{ $v->author }}</span>
+                                        <span class="h-1 w-1 rounded-full bg-gray-300"></span>
+                                    @endif
+                                    @if (isset($v->views))
+                                        <span>{{ number_format($v->views) }} views</span>
+                                    @endif
+                                </div>
+                            </div>
+                        </a>
+
+                        {{-- actions --}}
+                        <div class="flex items-center justify-between px-3 pb-3">
+                            <button type="button" @click.stop.prevent="toggleSaved()"
+                                :class="saved ? 'bg-emerald-50 text-emerald-700 ring-emerald-200' :
+                                    'bg-gray-50 text-gray-700 ring-gray-200'"
+                                class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium ring-1 transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5"
+                                    :class="saved ? 'fill-current' : 'fill-transparent stroke-current'" viewBox="0 0 24 24"
+                                    stroke-width="1.6">
+                                    <path d="M6 2h12a2 2 0 0 1 2 2v18l-8-4-8 4V4a2 2 0 0 1 2-2z" />
+                                </svg>
+                                <span x-text="saved ? 'Saved' : 'Watch later'"></span>
+                            </button>
+
+                            <div class="relative" @keydown.escape.window="menu=false">
+                                <button type="button" @click.stop="menu = !menu"
+                                    class="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100 hover:text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/60">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24"
+                                        fill="currentColor">
+                                        <circle cx="5" cy="12" r="2" />
+                                        <circle cx="12" cy="12" r="2" />
+                                        <circle cx="19" cy="12" r="2" />
+                                    </svg>
+                                </button>
+
+                                <div x-show="menu" x-transition @click.outside="menu=false" x-cloak
+                                    class="absolute right-0 z-10 mt-2 w-44 overflow-hidden rounded-xl border border-gray-200 bg-white p-1 text-sm shadow-lg">
+                                    <a href="{{ $watchRoute }}"
+                                        class="flex items-center gap-2 rounded-lg px-2.5 py-2 text-gray-700 hover:bg-gray-50">▶️
+                                        <span>Play now</span></a>
+                                    <button type="button" @click.stop="toggleSaved(); menu=false"
+                                        class="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-gray-700 hover:bg-gray-50">
+                                        ⭐ <span>Save to list</span>
+                                    </button>
+                                    <a href="{{ route('home') }}"
+                                        class="flex items-center gap-2 rounded-lg px-2.5 py-2 text-gray-700 hover:bg-gray-50">↗️
+                                        <span>Share</span></a>
+                                </div>
+                            </div>
                         </div>
 
-                    </div>
+                        {{-- earn chip --}}
+                        <div
+                            class="pointer-events-none absolute left-2 top-2 hidden rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200 md:block">
+                            Earn ${{ $rate }} / min
+                        </div>
+                    </article>
                 @endforeach
-
             </div>
-            {{-- <div class="PopularItems-btnWrapper">
-                <a data-qa="footage_vlp_popular_view_more" href="https://www.pond5.com/search?kw=&media=footage"
-                    class="Button Button--secondary Button--round Button--small">Explore All Footage</a>
-            </div> --}}
-        </div>
+        @endif
     </section>
 @endcomponent

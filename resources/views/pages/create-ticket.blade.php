@@ -1,57 +1,71 @@
 @component('layouts.app')
-    <div class="px-2">
-
-        <form action="{{ route('support.ticket.user.create') }}" method="post" enctype="multipart/form-data">
+    <div class="mx-auto max-w-3xl px-4 py-10">
+        <form action="{{ route('support.ticket.user.create') }}" method="post" enctype="multipart/form-data"
+            class="rounded-2xl border border-gray-200 bg-white shadow-sm">
             @csrf
-            <div class=" w-full  bg-transparent text-gray-300 p-4  space-y-3">
-                <div class="font-semibold  uppercase">contact support now</div>
-                <div class=" text-sm">
 
-                    You can communicate with our support about any issue that you have. Note* For better understanding,
-                    please upload a proof in the upload proof section. Also, for faster service, only write one message at a
-                    time. Do not write multiple messages
-                </div>
+            {{-- Header --}}
+            <div class="border-b border-gray-200 px-5 py-4">
+                <h1 class="text-lg font-semibold text-gray-900">Contact support</h1>
+                <p class="mt-1 text-sm text-gray-600">
+                    Tell us what’s going on. For faster resolution, keep your message focused on a single issue and
+                    (if possible) include proof or screenshots in the upload area below.
+                </p>
+            </div>
 
+            {{-- Alerts --}}
+            <div class="px-5 pt-4">
                 @session('fail')
-                    <div class="text-red-600 text-xs">
+                    <div class="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700 ring-1 ring-red-200">
                         {{ session()->get('fail') }}
                     </div>
                 @endsession
+            </div>
 
+            {{-- Form body --}}
+            <div class="space-y-5 px-5 pb-6">
+                {{-- Subject --}}
                 <div>
-                    <label for="">Title</label>
-                    <input type="text" name="subject" placeholder="Enter title" class="bg-transparent rounded-md  w-full"
-                        value="{{ old('subject') }}">
+                    <label for="subject" class="block text-sm font-medium text-gray-900">Title</label>
+                    <input id="subject" type="text" name="subject" placeholder="e.g., Problem withdrawing funds"
+                        value="{{ old('subject') }}"
+                        class="mt-1 block w-full rounded-lg border-gray-300 text-gray-900 placeholder:text-gray-400 focus:border-indigo-500 focus:ring-indigo-500">
                     <x-input-error :messages="$errors->get('subject')" class="mt-2" />
                 </div>
 
+                {{-- Message --}}
                 <div>
-                    <label for="">Message body</label>
-                    <textarea name="content" placeholder="Enter message body here" id="" class=" bg-transparent  rounded-md w-full"
-                        rows="5">{{ old('content') }}</textarea>
-
+                    <label for="content" class="block text-sm font-medium text-gray-900">Message</label>
+                    <textarea id="content" name="content" rows="6"
+                        placeholder="Describe the issue, what you expected to happen, and any steps to reproduce it…"
+                        class="mt-1 block w-full rounded-lg border-gray-300 text-gray-900 placeholder:text-gray-400 focus:border-indigo-500 focus:ring-indigo-500">{{ old('content') }}</textarea>
                     <x-input-error :messages="$errors->get('content')" class="mt-2" />
                 </div>
 
+                {{-- Attachments --}}
                 <div>
-                    <input type="file" value="{{ old('attachments[]') }}" name="attachments[]" multiple
-                        placeholder="Enter amount"
-                        class="bg-transparent rounded-md placeholder:rounded-md w-full border p-2 border-gray-400"
-                        value="">
-
-                    <x-input-error :messages="$errors->get('attachments[]')" class="mt-2" />
-
-                </div>
-                <div class="inline-flex w-full justify-end">
-
-                    <div class="iq-button  ">
-                        <button href="#" type="submit"
-                            class="btn text-uppercase  bg-[#7d71f7] rounded-md text-white font-semibold px-3 py-1 position-relative">
-                            <span class="button-text">SUBMIT</span>
-                            </a>
-                        </button>
+                    <label for="attachments" class="block text-sm font-medium text-gray-900">
+                        Upload proof (optional)
+                    </label>
+                    <div class="mt-1">
+                        <input id="attachments" type="file" name="attachments[]" multiple
+                            class="block w-full cursor-pointer rounded-lg border border-dashed border-gray-300 bg-white p-3 text-sm text-gray-700 file:mr-4 file:rounded-md file:border-0 file:bg-indigo-600 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-indigo-500 focus:border-indigo-500 focus:ring-indigo-500">
                     </div>
+                    <p class="mt-1 text-xs text-gray-500">You can attach screenshots, PDFs, or other relevant files.</p>
+                    <x-input-error :messages="$errors->get('attachments[]')" class="mt-2" />
                 </div>
+            </div>
+
+            {{-- Footer --}}
+            <div class="flex items-center justify-end gap-3 border-t border-gray-200 px-5 py-4">
+                <a href="{{ url()->previous() }}"
+                    class="inline-flex items-center rounded-full px-4 py-2 text-sm font-semibold text-gray-700 ring-1 ring-gray-300 hover:bg-gray-50">
+                    Cancel
+                </a>
+                <button type="submit"
+                    class="inline-flex items-center rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+                    Submit ticket
+                </button>
             </div>
         </form>
     </div>

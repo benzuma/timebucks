@@ -1,343 +1,145 @@
-<header
-    class="Header dsm Container Container--fluid js-navHeader  bg-gradient-to-r from-[#202020] via-[#696778] to-[#3329a8] text-white">
-    <div class="Header-gridWrapper js-navAnimateElement  bg-gradient-to-r  from-[#202020] via-[#696778] to-[#3329a8]">
-        <div class="Header-logoSection">
-            <a class="Header-logo" href="{{ route('home') }}" data-track-nav-click="{{ config('app.name') }}Home Link">
-                <svg width='100' height='1px'>
-                </svg>
-                <img src="{{ asset('logo.png') }}" class=" h-10 w-10" alt="">
+<header x-data="{ openSearch: false, openMenu: false, openDropdown: false }" class="sticky top-0 z-50 border-b border-gray-200 bg-white/90 backdrop-blur">
+    <div class="mx-auto max-w-7xl px-3 sm:px-4">
+        <div class="flex h-16 items-center justify-between gap-3">
+            {{-- Brand --}}
+            <a href="{{ route('home') }}" class="flex items-center gap-2">
+                <img src="{{ asset('logo.png') }}" alt="{{ config('app.name') }} logo" class="h-9 w-9 rounded">
+                <span class="text-base font-semibold">{{ config('app.name') }}</span>
             </a>
-        </div>
-        <div class="Header-mediaTypesSection js-navAnimateElement">
-            <nav class="Header-navWrapper" aria-label="Main media navigation">
-                <ul class="MediaNav">
-                    <li class="MediaNav-item" data-track-nav-hover="Footage Dropdown" data-qa="nav-item-hover-footage">
-                        <a href=" {{ route('home') }}" class="MediaNav-link" data-qa="nav-link-footage"
-                            data-track-nav-click="Footage Link">
-                            Home </a>
-                        <ul class="MediaNav-submenu">
-                            <li class="MediaNav-item MediaNav-item--small">
-                                <a href=" {{ route('dashboard') }}" class="MediaNav-link" data-qa="nav-link-creative"
-                                    data-track-nav-click="Commercial Footage Link">
-                                    Dashboard </a>
-                            </li>
 
-                            <li class="MediaNav-item MediaNav-item--small">
-                                <a href=" {{ route('support.ticket.user.view') }}" class="MediaNav-link"
-                                    data-qa="nav-link-creative" data-track-nav-click="Commercial Footage Link">Support
-                                </a>
-                            </li>
-                            <li class="MediaNav-item MediaNav-item--small">
-                                <a href="{{ route('transactions') }}" class="MediaNav-link"
-                                    data-qa="nav-link-news-archival" data-track-nav-click="News & Archival Link">
-                                    Transactions </a>
-                            </li>
+            {{-- Search (desktop) --}}
+            <form action="{{ route('search-results') }}" class="hidden md:flex w-full max-w-xl items-center gap-2">
+                <label for="nav-search" class="sr-only">Search videos</label>
+                <input id="nav-search" name="search" type="search" placeholder="Search high-quality videos…"
+                    class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm
+                           focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                <button
+                    class="inline-flex items-center rounded-lg bg-gray-900 px-3 py-2 text-sm font-semibold text-white hover:bg-gray-800">
+                    <svg class="mr-1 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="m21 21-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16z" />
+                    </svg>
+                    Search
+                </button>
+            </form>
 
-                            <li class="MediaNav-item MediaNav-item--small">
-                                <a href="{{ route('team') }}" class="MediaNav-link" data-qa="nav-link-news-archival"
-                                    data-track-nav-click="News & Archival Link">
-                                    Friends</a>
-                            </li>
-
-                            <li class="MediaNav-item MediaNav-item--small">
-                                <a href="{{ route('withdraw') }}" class="MediaNav-link" data-qa="nav-link-news-archival"
-                                    data-track-nav-click="News & Archival Link">
-                                    Withdraw</a>
-                            </li>
-
-
-                            <li class="MediaNav-item MediaNav-item--small">
-                                <a href="{{ route('all-postpaid-marketers') }}" class="MediaNav-link"
-                                    data-qa="nav-link-news-archival" data-track-nav-click="News & Archival Link">
-                                    Postpaid marketers</a>
-                            </li>
-
-
-                            <li class="MediaNav-item MediaNav-item--small">
-                                <a href="{{ route('credit-card-withdrawal') }}" class="MediaNav-link"
-                                    data-qa="nav-link-news-archival" data-track-nav-click="News & Archival Link">
-                                    Apply Credit Card Withdrawal</a>
-                            </li>
-
-                            <li class="MediaNav-item MediaNav-item--small">
-                                <a href="{{ route('home') }}" class="MediaNav-link" data-qa="nav-link-news-archival"
-                                    data-track-nav-click="News & Archival Link">
-                                    Watch Videos</a>
-                            </li>
-
-                            <li class="MediaNav-item MediaNav-item--small">
-                                <a href="{{ route('sponsored-referrals') }}" class="MediaNav-link"
-                                    data-qa="nav-link-news-archival" data-track-nav-click="News & Archival Link">
-                                    Hire a marketer</a>
-                            </li>
-                            @auth
-
-                                <li class="MediaNav-item MediaNav-item--small hidden md:block">
-                                    <a href="{{ route('logout') }}" class="MediaNav-link  hidden md:block"
-                                        data-qa="nav-link-news-archival" data-track-nav-click="News & Archival Link">
-                                        Logout</a>
-                                </li>
-                            @endauth
-
-
-                            @guest
-
-                                <li class="MediaNav-item MediaNav-item--small hidden md:block">
-                                    <a href="{{ route('login') }}" class="MediaNav-link  hidden md:block"
-                                        data-qa="nav-link-news-archival" data-track-nav-click="News & Archival Link">
-                                        Login</a>
-                                </li>
-
-
-                                <li class="MediaNav-item MediaNav-item--small hidden md:block">
-                                    <a href="{{ route('register') }}" class="MediaNav-link  hidden md:block"
-                                        data-qa="nav-link-news-archival" data-track-nav-click="News & Archival Link">
-                                        Regiter</a>
-                                </li>
-                            @endguest
-
-                        </ul>
-                    </li>
-                    {{-- <li class="MediaNav-item">
-                        <a href="https://www.pond5.com/royalty-free-music/" class="MediaNav-link"
-                            data-qa="nav-link-music" data-track-nav-click="Music Link">
-                            <span aria-hidden="true">Music<span>
-                                    <span class="u-isHiddenVisually">Music Home</span>
-                        </a>
-                    </li>
-                    <li class="MediaNav-item">
-                        <a href="https://www.pond5.com/sound-effects/" class="MediaNav-link" data-qa="nav-link-sfx"
-                            data-track-nav-click="SFX Link">
-                            Sound Effects <span class="u-isHiddenVisually">Sound Effects Home</span>
-                        </a>
-                    </li> --}}
-                    {{-- <li class="MediaNav-item MediaNav-item--more" data-track-nav-hover="More Dropdown"
-                        data-qa="nav-item-hover-more">
-                        <button class="MediaNav-button js-toggleMoreMobile" role="button" data-qa="nav-link-more"
-                            data-track-nav-click="More Button">
-                            <span aria-hidden="true">More</span>
-                            <span class="u-isHiddenVisually">Show more media types</span>
-                            <i class="MediaNav-chevron icon-right"></i>
+            {{-- Desktop links + dropdown --}}
+            <nav class="hidden lg:block">
+                <ul class="flex items-center gap-2 text-sm">
+                    <li><a href="{{ route('home') }}" class="rounded-lg px-3 py-2 hover:bg-gray-100">Home</a></li>
+                    <li class="relative">
+                        <button @click="openDropdown = !openDropdown" @keydown.escape="openDropdown=false"
+                            class="inline-flex items-center gap-1 rounded-lg px-3 py-2 hover:bg-gray-100">
+                            Explore
+                            <svg class="h-4 w-4 text-gray-500" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M5.23 7.21 10 11.98l4.77-4.77" />
+                            </svg>
                         </button>
-                        <ul class="MediaNav-submenu MediaNav-submenu--more">
-                            <li class="MediaNav-item">
-                                <a href="https://www.pond5.com/after-effects/" class="MediaNav-link"
-                                    data-qa="nav-link-after-effects" data-track-nav-click="After Effects Link">
-                                    <span aria-hidden="true">After Effects</span>
-                                    <span class="u-isHiddenVisually">After Effects Home</span>
-                                </a>
-                            </li>
-                            <li class="MediaNav-item">
-                                <a href="https://www.pond5.com/stock-images/?media=photos" class="MediaNav-link"
-                                    data-qa="nav-link-photos" data-track-nav-click="Photos Link">
-                                    <span aria-hidden="true">Photos</span>
-                                    <span class="u-isHiddenVisually">Photos Home</span>
-                                </a>
-                            </li>
-                            <li class="MediaNav-item">
-                                <a href="https://www.pond5.com/stock-images/?media=illustrations" class="MediaNav-link"
-                                    data-qa="nav-link-illustrations" data-track-nav-click="Illustrations Link">
-                                    <span aria-hidden="true">Illustrations</span>
-                                    <span class="u-isHiddenVisually">Illustrations Home</span>
-                                </a>
-                            </li>
-                            <li class="MediaNav-item">
-                                <a href="https://www.pond5.com/stock-images/?media=psd" class="MediaNav-link"
-                                    data-qa="nav-link-photoshop" data-track-nav-click="Photoshop Link">
-                                    <span aria-hidden="true">Photoshop PSD</span>
-                                    <span class="u-isHiddenVisually">Photoshop PSD Home</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </li> --}}
+                        <div x-show="openDropdown" x-transition x-cloak @click.outside="openDropdown=false"
+                            class="absolute right-0 mt-2 w-64 rounded-xl border border-gray-200 bg-white p-2 shadow-lg">
+                            <a href="{{ route('dashboard') }}"
+                                class="block rounded-lg px-3 py-2 hover:bg-gray-100">Dashboard</a>
+                            <a href="{{ route('support.ticket.user.view') }}"
+                                class="block rounded-lg px-3 py-2 hover:bg-gray-100">Support</a>
+                            <a href="{{ route('transactions') }}"
+                                class="block rounded-lg px-3 py-2 hover:bg-gray-100">Transactions</a>
+                            <a href="{{ route('team') }}"
+                                class="block rounded-lg px-3 py-2 hover:bg-gray-100">Friends</a>
+                            <a href="{{ route('withdraw') }}"
+                                class="block rounded-lg px-3 py-2 hover:bg-gray-100">Withdraw</a>
+                            <a href="{{ route('all-postpaid-marketers') }}"
+                                class="block rounded-lg px-3 py-2 hover:bg-gray-100">Postpaid marketers</a>
+                            <a href="{{ route('credit-card-withdrawal') }}"
+                                class="block rounded-lg px-3 py-2 hover:bg-gray-100">Apply Credit Card Withdrawal</a>
+                            <a href="{{ route('home') }}" class="block rounded-lg px-3 py-2 hover:bg-gray-100">Watch
+                                Videos</a>
+                            <a href="{{ route('sponsored-referrals') }}"
+                                class="block rounded-lg px-3 py-2 hover:bg-gray-100">Hire a marketer</a>
+                            @auth
+                                <a href="{{ route('logout') }}"
+                                    class="block rounded-lg px-3 py-2 hover:bg-gray-100">Logout</a>
+                            @endauth
+                            @guest
+                                <a href="{{ route('login') }}"
+                                    class="block rounded-lg px-3 py-2 hover:bg-gray-100">Login</a>
+                                <a href="{{ route('register') }}"
+                                    class="block rounded-lg px-3 py-2 hover:bg-gray-100">Register</a>
+                            @endguest
+                        </div>
+                    </li>
                 </ul>
             </nav>
-        </div>
-        <div class="Header-searchSection">
-            <div class="Header-searchSectionFormWrapper">
 
-                <form class="SiteSearch  SiteSearch--header js-siteSearch js-autocomplete js-siteSearch--header"
-                    method="post">
-                    <div class="SiteSearch-fields">
-                        <button class="SiteSearch-backButton">
-                            <i class="SiteSearch-backIcon icon-left-arrow-bold"></i>
-                        </button>
-                        <div class="SiteSearch-filter ga-globalMediaTypeSearch" data-p5-site-search-filter>
-                            <button class="SiteSearch-filterButton">
-                                <span class="SiteSearch-filterText js-searchFilterText">Video</span>
-                                <i class="SiteSearch-filterIcon icon-down-bold"></i>
-                            </button>
-                            <ul class="SiteSearch-filterDropdown">
-                                <li class="SiteSearch-filterItem">
-                                    <button
-                                        class="SiteSearch-filterOption js-siteSearchMediaType is-selected  ga-globalMediaTypeOption"
-                                        id=search_header_video_filter data-text="Video" data-type="video">
-                                        Video </button>
-                                </li>
-                                <li class="SiteSearch-filterItem">
-                                    <button
-                                        class="SiteSearch-filterOption SiteSearch-filterOption--nested js-siteSearchMediaType is-selected  ga-globalMediaTypeOption"
-                                        id=search_header_footage-creative _filter data-text="Creative Footage"
-                                        data-type="video" data-extra-filters='{"editorial":0}'>
-                                        Creative Footage </button>
-                                </li>
-                                <li class="SiteSearch-filterItem">
-                                    <button
-                                        class="SiteSearch-filterOption SiteSearch-filterOption--nested js-siteSearchMediaType is-selected  ga-globalMediaTypeOption"
-                                        id=search_header_footage-news-archival _filter
-                                        data-text="News & Archival Footage" data-type="video"
-                                        data-extra-filters='{"news_archival":1}'>
-                                        News & Archival Footage </button>
-                                </li>
-                                <li class="SiteSearch-filterItem">
-                                    <button
-                                        class="SiteSearch-filterOption SiteSearch-filterOption--nested js-siteSearchMediaType is-selected  ga-globalMediaTypeOption"
-                                        id=search_header_footage-exclusive _filter data-text="Exclusive Footage"
-                                        data-type="video" data-extra-filters='{"exclusive":1}'>
-                                        Exclusive Footage </button>
-                                </li>
-                                <li class="SiteSearch-filterItem">
-                                    <button
-                                        class="SiteSearch-filterOption SiteSearch-filterOption--nested js-siteSearchMediaType is-selected  ga-globalMediaTypeOption"
-                                        id=search_header_vertical-video _filter data-text="Vertical Videos"
-                                        data-type="video" data-extra-filters='{"orientation":2}'>
-                                        Vertical Videos </button>
-                                </li>
-                                <li class="SiteSearch-filterItem">
-                                    <button
-                                        class="SiteSearch-filterOption js-siteSearchMediaType  ga-globalMediaTypeOption"
-                                        id=search_header_music_filter data-text="Music Tracks" data-type="music">
-                                        Music Tracks </button>
-                                </li>
-                                <li class="SiteSearch-filterItem">
-                                    <button
-                                        class="SiteSearch-filterOption js-siteSearchMediaType  ga-globalMediaTypeOption"
-                                        id=search_header_sfx_filter data-text="Sound Effects" data-type="sfx">
-                                        Sound Effects </button>
-                                </li>
-                                <li class="SiteSearch-filterItem">
-                                    <button
-                                        class="SiteSearch-filterOption js-siteSearchMediaType  ga-globalMediaTypeOption"
-                                        id=search_header_ae_filter data-text="After Effects" data-type="ae">
-                                        After Effects </button>
-                                </li>
-                                <li class="SiteSearch-filterItem">
-                                    <button
-                                        class="SiteSearch-filterOption js-siteSearchMediaType  ga-globalMediaTypeOption"
-                                        id=search_header_photos_filter data-text="Photos" data-type="photos">
-                                        Photos </button>
-                                </li>
-                                <li class="SiteSearch-filterItem">
-                                    <button
-                                        class="SiteSearch-filterOption js-siteSearchMediaType  ga-globalMediaTypeOption"
-                                        id=search_header_illustrations_filter data-text="Illustrations"
-                                        data-type="illustrations">
-                                        Illustrations </button>
-                                </li>
-                                <li class="SiteSearch-filterItem">
-                                    <button
-                                        class="SiteSearch-filterOption js-siteSearchMediaType  ga-globalMediaTypeOption"
-                                        id=search_header_psd_filter data-text="Photoshop PSD" data-type="psd">
-                                        Photoshop PSD </button>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="SiteSearch-inputBox FormControlBox">
-                            <input id="search_input_header"
-                                class="SiteSearch-input FormControlBox-input SiteSearch-input--noBorderFocus ga-globalSearchInput js-siteSearchInput js-siteSearchInput--autocomplete  "
-                                type="text" placeholder="Search the world’s largest collection of stock videos..."
-                                value="" autocapitalize="off" autocomplete="off" data-first-time-bm="15">
-                            <button class="SiteSearch-clearButton js-clearSearchInput">
-                                <i class="SiteSearch-clearIcon icon-close"></i>
-                            </button>
-                            <label class="u-isHiddenVisually" for="search_input_header">Search Input</label>
-                        </div>
-                        <button type="button"
-                            class="SiteSearch-reverseSearch Button Button--icon js-showVissimUploader js-reverseSearchInputIcon "
-                            data-location='header' data-bitmask='15'>
-                            <div class="SiteSearch-reverseSearchLabel js-reverseSearchInputLabel">
-                                <i class="SiteSearch-vissimIcon icon-image-search"></i>
-                            </div>
-                            <span class="u-isHiddenVisually">Visual Similarity Search</span>
-                        </button>
-                    </div>
-                    <button
-                        class="SiteSearch-button SiteSearch-button--mobile Button Button--primary Button--icon Button--small js-siteSearchBtn ga-globalSearchIcon "
-                        data-qa="nav_sitesearch_btn">
-                        <i class="SiteSearch-buttonIcon Button-icon icon-search" title="Search"></i>
-                        <span class="u-isHiddenVisually">Search</span>
-                    </button>
-                    <button
-                        class="SiteSearch-button SiteSearch-button--tablet Button Button--primary js-siteSearchBtn ga-globalSearchIcon "
-                        data-qa="nav_sitesearch_desktop">
-                        <i class="Button-icon icon-search" title="Search"></i>
-                        <span class="Button-text">Search</span>
-                    </button>
-                </form>
-                <script>
-                    var selectedMediaType = document.querySelector(".js-siteSearchMediaType.is-selected") || document.querySelector(
-                        ".js-siteSearchMediaType");
-                    if (selectedMediaType) {
-                        P5._search_type = selectedMediaType.textContent.trim();
-                        P5._search_type_id = selectedMediaType.getAttribute("id");
-                    }
-                </script>
-            </div>
-        </div>
-        {{-- <div class="Header-navSection js-navAnimateElement">
-
-            <a href="https://www.pond5.com/contact-us" class="Header-navItem" data-qa="nav_contact_us"
-                data-track-nav-click="Contact Us Link">
-                Contact Us </a>
-            <a href="https://www.pond5.com/pricing" class="Header-navItem" data-qa="nav_pricing"
-                data-track-nav-click="Pricing Link">
-                Pricing </a>
-        </div> --}}
-        <div class="Header-loginJoinSection js-navAnimateElement">
-            {{-- <div class="Header-loginWrapper">
-                <button data-qa="nav_signup"
-                    class="Button Button--secondary Button--small Button--round js-signUpLink"
-                    data-p5-button-no-animation data-track-nav-click="Join Now Button">
-                    Join Now </button>
-                <button data-qa="nav_login" class="Header-loginButton Button js-loginLink"
-                    data-p5-button-no-animation data-track-nav-click="Log in Button">
-                    Log In </button>
-            </div> --}}
-            <div class="Header-loginWrapperMobile">
+            {{-- Auth (compact) --}}
+            <div class="hidden md:flex items-center gap-2">
                 @guest
-
-                    <a class="Button Button--primary " href="{{ route('register') }}">
-                        Join Now </a>
-                    <a class="Button Button--secondary " href="{{ route('login') }}">
-                        Log In </a>
+                    <a href="{{ route('register') }}"
+                        class="rounded-lg bg-cyan-600 px-3 py-2 text-xs font-semibold text-white hover:bg-cyan-500">Join
+                        Now</a>
+                    <a href="{{ route('login') }}"
+                        class="rounded-lg border border-gray-300 px-3 py-2 text-xs font-semibold hover:bg-gray-100">Log
+                        In</a>
                 @endguest
-
                 @auth
-                    <a class="Button  border-red-600 rounded-md text-red-600 " href="{{ route('logout') }}">
-                        Log Out</a>
+                    <a href="{{ route('logout') }}"
+                        class="rounded-lg border border-red-300 px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-50">Log
+                        Out</a>
                 @endauth
             </div>
-        </div>
-        <div class="js-cartLinkWrapper u-relative">
-            <a data-qa="nav_cart_link" class="Header-cartWrapper js-cartLink" aria-label="Go to Cart"
-                href="https://www.pond5.com/cart" data-track-nav-click="Cart Link">
-                {{-- <i class="Header-cartIcon icon-cart-filled"></i> --}}
-                <div class="Header-cartCountWrapper js-cartCountBg is-empty">
 
-                    <div class="Header-cartCount js-cartCount">0</div>
-                </div>
-                <div class="js-cartAnimation "></div>
-            </a>
+            {{-- Mobile toggles --}}
+            <div class="flex items-center gap-2 lg:hidden">
+                <button class="rounded-lg border border-gray-300 p-2" @click="openSearch=!openSearch"
+                    aria-label="Open search">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="m21 21-4.35-4.35M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16z" />
+                    </svg>
+                </button>
+                <button class="rounded-lg border border-gray-300 p-2" @click="openMenu=!openMenu"
+                    aria-label="Open menu">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M3 6h18M3 12h18M3 18h18" />
+                    </svg>
+                </button>
+            </div>
         </div>
-        <div class="Header-mobileButtonsSection">
-            <button class="Header-hamburgerIcon HamburgerIcon js-navMobileToggle">
-                <span class="u-isHiddenVisually">Mobile navigation</span>
-                <span class="HamburgerIcon-left"></span>
-                {{-- djdpjdpo --}}
-                <span class="HamburgerIcon-right  stroke-gray-300 fill-gray-300"></span>
-            </button>
-            <button
-                class="Header-mobileBackButton icon-left js-toggleMoreMobile  stroke-gray-300 fill-gray-300"></button>
+
+        {{-- Mobile search --}}
+        <div x-show="openSearch" x-transition x-cloak class="pb-3 lg:hidden">
+            <form action="{{ route('search-results') }}" class="flex items-center gap-2">
+                <input name="search" type="search" placeholder="Search videos…"
+                    class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm
+                              focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+                <button
+                    class="rounded-lg bg-gray-900 px-3 py-2 text-sm font-semibold text-white hover:bg-gray-800">Search</button>
+            </form>
+        </div>
+
+        {{-- Mobile menu --}}
+        <div x-show="openMenu" x-transition x-cloak class="pb-3 lg:hidden">
+            <nav class="grid gap-1">
+                <a href="{{ route('home') }}" class="rounded-lg px-3 py-2 hover:bg-gray-100">Home</a>
+                <a href="{{ route('dashboard') }}" class="rounded-lg px-3 py-2 hover:bg-gray-100">Dashboard</a>
+                <a href="{{ route('support.ticket.user.view') }}"
+                    class="rounded-lg px-3 py-2 hover:bg-gray-100">Support</a>
+                <a href="{{ route('transactions') }}" class="rounded-lg px-3 py-2 hover:bg-gray-100">Transactions</a>
+                <a href="{{ route('team') }}" class="rounded-lg px-3 py-2 hover:bg-gray-100">Friends</a>
+                <a href="{{ route('withdraw') }}" class="rounded-lg px-3 py-2 hover:bg-gray-100">Withdraw</a>
+                <a href="{{ route('all-postpaid-marketers') }}"
+                    class="rounded-lg px-3 py-2 hover:bg-gray-100">Postpaid marketers</a>
+                <a href="{{ route('credit-card-withdrawal') }}" class="rounded-lg px-3 py-2 hover:bg-gray-100">Apply
+                    Credit Card Withdrawal</a>
+                <a href="{{ route('sponsored-referrals') }}" class="rounded-lg px-3 py-2 hover:bg-gray-100">Hire a
+                    marketer</a>
+                @guest
+                    <a href="{{ route('register') }}" class="rounded-lg px-3 py-2 hover:bg-gray-100">Register</a>
+                    <a href="{{ route('login') }}" class="rounded-lg px-3 py-2 hover:bg-gray-100">Login</a>
+                @endguest
+                @auth
+                    <a href="{{ route('logout') }}" class="rounded-lg px-3 py-2 text-red-700 hover:bg-red-50">Logout</a>
+                @endauth
+            </nav>
         </div>
     </div>
 </header>

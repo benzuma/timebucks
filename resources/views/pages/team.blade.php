@@ -1,134 +1,117 @@
 @component('layouts.app')
-    <div class="pt-20 pb-10 px-2  text-black w-full h-screen space-y-6">
+    @php
+        $joined = $data['referrees']->count();
+        $totalWatchSeconds = $data['referrees']->sum('user.account.watch_time'); // seconds
+        $ratePerMinute = 0.75; // $/minute
+        $referralShare = 0.3; // 30% of watcher earnings
+        $totalEarnings = ($totalWatchSeconds / 60) * $ratePerMinute * $referralShare;
+    @endphp
 
-        <div class=" text-gray-300">
+    <div x-data="{
+        copied: false,
+        copy(txt) { navigator.clipboard.writeText(txt).then(() => { this.copied = true;
+                setTimeout(() => this.copied = false, 1500) }) }
+    }" class="px-3 sm:px-4 pt-0 pb-12 w-full max-w-5xl mx-auto text-gray-900">
+        <!-- Header -->
+        <header class="space-y-2">
+            <h1 class="text-2xl font-bold tracking-tight">Refer &amp; Earn</h1>
+            <p class="text-sm text-gray-600">
+                Invite new customers to {{ config('app.name') }}. Your friends receive <span class="font-medium">20%
+                    off</span> their first order,
+                and you earn <span class="font-medium">20% of their first purchase</span> as a reward.
+                <a href="{{ route('home') }}" class="text-indigo-600 hover:text-indigo-500 font-medium">Learn more</a>
+            </p>
+        </header>
 
-            <div class="font-bold uppercase text-2xl">
-                Refer & earn
+        <!-- Share link -->
+        <section class="mt-6">
+            <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+                <h2 class="text-sm font-semibold text-gray-900">Share your unique link</h2>
+                <div class="mt-3 flex items-stretch gap-2">
+                    <input type="text" readonly value="{{ auth()->user()->referral->link ?? url('/') }}"
+                        class="w-full rounded-lg border border-gray-300 bg-gray-50 px-3 py-2 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                    <button type="button" @click="copy(`{{ auth()->user()->referral->link ?? url('/') }}`)"
+                        class="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <span x-show="!copied">Copy</span>
+                        <span x-show="copied" class="inline-flex items-center gap-1">
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z" />
+                            </svg>
+                            Copied
+                        </span>
+                    </button>
+                </div>
+                <p class="mt-2 text-xs text-gray-500">Share this link anywhere—social, email, or direct message—to get
+                    credit for referrals.</p>
             </div>
-            <div>Refer new customers! They’ll get 20% off their first order and you’ll take home 20% of their first purchase
-                too.
-                Learn More
-            </div>
+        </section>
 
-        </div>
+        <!-- Referees list -->
+        <section class="mt-8 space-y-4">
+            @forelse ($data['referrees'] as $item)
+                <article class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <h3 class="text-sm font-semibold text-gray-900 truncate">
+                                    {{ optional($item->user)->name ?? 'User' }}
+                                </h3>
+                                @if (optional(optional($item->user)->country)->name)
+                                    <span
+                                        class="rounded-full bg-gray-100 px-2 py-0.5 text-[11px] font-medium text-gray-700">
+                                        {{ optional(optional($item->user)->country)->name }}
+                                    </span>
+                                @endif
+                            </div>
 
-        <div class="bg-slate-800 text-gray-300 space-y-3 py-4 px-3">
-            <div class="font-semibold">Share Your Unique Link
-            </div>
-
-            <div class="inline-flex w-full items-center justify-between border p-2  basic-border">
-                <div> {{ auth()->user()->referral->link }} </div>
-                <div class=" cursor-pointer" onclick="copy('{{ auth()->user()->referral->link }}')"
-                    class=" text-sm text-blue-500">Copy</div>
-            </div>
-        </div>
-
-
-
-
-        @foreach ($data['referrees'] as $item)
-            <div class=" space-y-3 bg-slate-800 text-gray-300">
-                <div class=" inline-flex  flex-col w-full">
-                    <div class="inline-flex w-full  justify-between font-semibold">
-                        <div>Type</div>
-                        <div class=" capitalize "> {{ $item->user->name }} </div>
+                            <dl class="mt-2 grid grid-cols-2 gap-x-6 gap-y-1 text-sm">
+                                <div class="col-span-1">
+                                    <dt class="text-gray-500">Watch time</dt>
+                                    <dd class="font-medium text-gray-900">
+                                        {{ number_format((optional(optional($item->user)->account)->watch_time ?? 0) / 60) }}
+                                        minutes
+                                    </dd>
+                                </div>
+                                <div class="col-span-1">
+                                    <dt class="text-gray-500">Referral link used</dt>
+                                    <dd class="font-medium text-gray-900 truncate">
+                                        {{ str($item->link ?? (auth()->user()->referral->link ?? url('/')))->limit(36) }}
+                                    </dd>
+                                </div>
+                            </dl>
+                        </div>
                     </div>
-                    <div class="inline-flex w-full  justify-between  text-gray-600 text-xs">
-                        <div>Country</div>
-                        <div>{{ $item->user->country->name ?? '' }} </div>
-                    </div>
+                </article>
+            @empty
+                <div class="rounded-xl border border-dashed border-gray-300 bg-white p-6 text-center text-sm text-gray-500">
+                    No referrals yet — share your link to start earning.
                 </div>
-                {{-- <div class="inline-flex w-full  justify-between ">
-                    <div>account</div>
-                    <div>00775555</div>
-                </div> --}}
-                <div class="inline-flex w-full  justify-between ">
-                    <div>Watch time</div>
-                    <div>{{ number_format($item->user->account->watch_time / 60) }} Minutes</div>
-                </div>
-                {{-- <div class=" inline-flex  flex-col w-full">
-                    <div class="inline-flex w-full  justify-between font-semibold">
-                        <div>Dates</div>
-                        <div> {{ $transaction->date }} </div>
-                    </div>
-                    <div class="inline-flex w-full  justify-between  text-gray-600 text-xs">
-                        <div>Method</div>
-                        <div> {{ $transaction->method }} </div>
-                    </div>
-                </div>
-                <div class="inline-flex w-full  justify-between ">
-                    <div>Status</div>
-                    <div>{{ $transaction->status_text }}</div>
-                </div> --}}
+            @endforelse
+        </section>
 
-                <div class="">
+        <!-- Summary -->
+        <section class="mt-10">
+            <div class="grid gap-4 sm:grid-cols-3">
+                <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+                    <p class="text-xs font-medium text-gray-500">Total Referrals Joined</p>
+                    <p class="mt-1 text-2xl font-bold text-gray-900">{{ $joined }}</p>
+                </div>
 
-                    <hr>
+                <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+                    <p class="text-xs font-medium text-gray-500">Total Referral Earnings</p>
+                    <p class="mt-1 text-2xl font-bold text-gray-900">
+                        ${{ number_format($totalEarnings, 2) }}
+                    </p>
+                    <p class="mt-1 text-xs text-gray-500">Calculated at $0.75 per minute × 30% referral share.</p>
+                </div>
+
+                <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+                    <p class="text-xs font-medium text-gray-500">Total Referral Watch Time</p>
+                    <p class="mt-1 text-2xl font-bold text-gray-900">
+                        {{ number_format($totalWatchSeconds / 60) }} minutes
+                    </p>
                 </div>
             </div>
-        @endforeach
-
-
-        <script>
-            function copy($text) {
-                navigator.clipboard.writeText($text);
-            }
-        </script>
-
-        {{-- <div class="bg-white space-y-3 py-4 px-3">
-            <div class="font-semibold">Generate A Custom Link
-
-            </div>
-            <div>Visit any {{config('app.name')}}page, copy the URL in your browser bar, and paste it in the box below to create a
-                personalized referral link. Get ideas for <a href="">
-
-                    where to share.
-                </a>
-
-            </div>
-
-            <div class="inline-flex w-full items-center justify-between border p-2  basic-border">
-                <div> {{ auth()->user()->referral->link }} </div>
-                <div class=" text-sm text-blue-500">Copy</div>
-            </div>
-
-            <div class="inline-flex w-full">
-                <input type="text" placeholder=" Enter any {{config('app.name')}}URL here" class=" w-full">
-                <button class=" bg-black text-white px-5">Submit</button>
-            </div>
-        </div> --}}
-
-        <hr>
-        <div class=" space-y-4  pb-10">
-            <div class="space-y-2  text-center py-2 bg-slate-800 text-gray-300">
-                <div class=" font-semibold ">TOTAL REFERRALS JOINED</div>
-                <div class="font-bold"> {{ $data['referrees']->count() }} </div>
-            </div>
-
-            {{-- <div class="space-y-2 basic-border text-center py-2 bg-white  border-gray-200">
-                <div class=" font-semibold text-gray-500">TOTAL REFERRAL TRANSACTIONS
-
-                </div>
-                <div class="font-bold">0</div>
-            </div> --}}
-            <div class="space-y-2  text-center py-2 bg-slate-800 text-gray-300">
-                <div class=" font-semibold ">TOTAL REFERRAL EARNINGS
-
-                </div>
-                <div class="font-bold">
-                    ${{ number_format(($data['referrees']->sum('user.account.watch_time') / 60) * 0.75 * 0.3, 2) }}
-                </div>
-            </div>
-
-            <div class="space-y-2  text-center py-2 bg-slate-800 text-gray-300">
-                <div class=" font-semibold ">TOTAL REFERRAL WATCH TIME
-
-                </div>
-                <div class="font-bold">
-                    {{ number_format(($data['referrees']->sum('user.account.watch_time') * 0.75) / 60, 2) }} Minutes
-                </div>
-            </div>
-        </div>
+        </section>
     </div>
 @endcomponent

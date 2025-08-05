@@ -14,6 +14,8 @@ class HomeController extends Controller
         CountryHelper::handleUserAddress();
         $search = $request->search;
         $data['categories'] = Category::inRandomOrder()->with('videos')->get();
+
+
         return view('welcome', compact('data'));
     }
 

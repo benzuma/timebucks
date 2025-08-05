@@ -1,194 +1,206 @@
 @component('layouts.app')
+    <div class="mx-auto max-w-4xl px-4 py-10">
 
+        {{-- Page header --}}
+        <div class="mb-6 flex items-center justify-between">
+            <div>
+                <h1 class="text-xl font-semibold text-gray-900">
+                    Ticket: {{ $data['ticket']['subject'] }}
+                </h1>
+                <p class="mt-1 text-sm text-gray-600">
+                    Opened {{ $data['ticket']['date'] }} • ID: {{ $data['ticket']['id'] }}
+                </p>
+            </div>
 
-    <div class="px-2 space-y-4 pb-28">
+            <a href="{{ route('support.ticket.user.create.view') }}"
+                class="inline-flex items-center rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+                New message
+            </a>
+        </div>
 
-        {{--
-        <div> Customer support: Margret </div>
-        <div> Status: Online </div> --}}
-
+        {{-- Admin / Support panel: ticket owner details --}}
         @if (in_array(auth()->user()->email, config('app.superadmins')) ||
                 in_array(auth()->user()->email, config('app.customer-cares')))
-            <div class=" w-full text-white bg-[#7d71f7] rounded-xl p-4  space-y-3">
-                <div class="  space-y-2 ">
-                    <div class="font-semibold">DETAILS</div>
-                    <div class=" inline-flex gap-x-2 items-center">
-                        <div>
-                            Email:
-                        </div>
-                        <div>
+            <div class="mb-6 rounded-2xl border border-indigo-200 bg-indigo-50 p-4">
+                <div class="mb-3 text-sm font-semibold text-indigo-900">Requester details</div>
+                <dl class="grid gap-4 text-sm sm:grid-cols-2">
+                    <div class="flex items-center gap-2">
+                        <dt class="text-gray-600">Email:</dt>
+                        <dd class="text-gray-900">
                             {{ $data['ticket']['user']['email'] }}
-                        </div>
-
-                        <div>
-                            <button class=" bg-slate-900 p-1 rounded-md hover:scale-125 transition-all"
-                                onclick="copy('{{ $data['ticket']['user']['email'] }}')">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class=" h-5">
-                                    <path fill-rule="evenodd"
-                                        d="M7.502 6h7.128A3.375 3.375 0 0 1 18 9.375v9.375a3 3 0 0 0 3-3V6.108c0-1.505-1.125-2.811-2.664-2.94a48.972 48.972 0 0 0-.673-.05A3 3 0 0 0 15 1.5h-1.5a3 3 0 0 0-2.663 1.618c-.225.015-.45.032-.673.05C8.662 3.295 7.554 4.542 7.502 6ZM13.5 3A1.5 1.5 0 0 0 12 4.5h4.5A1.5 1.5 0 0 0 15 3h-1.5Z"
-                                        clip-rule="evenodd" />
-                                    <path fill-rule="evenodd"
-                                        d="M3 9.375C3 8.339 3.84 7.5 4.875 7.5h9.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-9.75A1.875 1.875 0 0 1 3 20.625V9.375ZM6 12a.75.75 0 0 1 .75-.75h.008a.75.75 0 0 1 .75.75v.008a.75.75 0 0 1-.75.75H6.75a.75.75 0 0 1-.75-.75V12Zm2.25 0a.75.75 0 0 1 .75-.75h3.75a.75.75 0 0 1 0 1.5H9a.75.75 0 0 1-.75-.75ZM6 15a.75.75 0 0 1 .75-.75h.008a.75.75 0 0 1 .75.75v.008a.75.75 0 0 1-.75.75H6.75a.75.75 0 0 1-.75-.75V15Zm2.25 0a.75.75 0 0 1 .75-.75h3.75a.75.75 0 0 1 0 1.5H9a.75.75 0 0 1-.75-.75ZM6 18a.75.75 0 0 1 .75-.75h.008a.75.75 0 0 1 .75.75v.008a.75.75 0 0 1-.75.75H6.75a.75.75 0 0 1-.75-.75V18Zm2.25 0a.75.75 0 0 1 .75-.75h3.75a.75.75 0 0 1 0 1.5H9a.75.75 0 0 1-.75-.75Z"
-                                        clip-rule="evenodd" />
-                                </svg>
-                            </button>
-                        </div>
-
+                        </dd>
+                        <button type="button" class="ml-2 rounded-md p-1 text-indigo-700 hover:bg-indigo-100"
+                            onclick="copy('{{ $data['ticket']['user']['email'] }}')" title="Copy email">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                                <path fill-rule="evenodd"
+                                    d="M7.502 6h7.128A3.375 3.375 0 0 1 18 9.375v9.375a3 3 0 0 0 3-3V6.108c0-1.505-1.125-2.811-2.664-2.94a48.972 48.972 0 0 0-.673-.05A3 3 0 0 0 15 1.5h-1.5a3 3 0 0 0-2.663 1.618c-.225.015-.45.032-.673.05C8.662 3.295 7.554 4.542 7.502 6ZM13.5 3A1.5 1.5 0 0 0 12 4.5h4.5A1.5 1.5 0 0 0 15 3h-1.5Z"
+                                    clip-rule="evenodd" />
+                                <path fill-rule="evenodd"
+                                    d="M3 9.375C3 8.339 3.84 7.5 4.875 7.5h9.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-9.75A1.875 1.875 0 0 1 3 20.625V9.375Z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </button>
                     </div>
-
-                    <div>Country: {{ $data['ticket']->user->country->name ?? '' }} </div>
-                    <div>Subject: {{ $data['ticket']['subject'] }} </div>
-                    <div>Date: {{ $data['ticket']['created_at'] }} <span class="text-xs">
-                            ({{ $data['ticket']['date'] }})
-                        </span>
+                    <div class="flex items-center gap-2">
+                        <dt class="text-gray-600">Country:</dt>
+                        <dd class="text-gray-900">{{ $data['ticket']->user->country->name ?? '' }}</dd>
                     </div>
-
-
-                </div>
+                    <div class="flex items-center gap-2">
+                        <dt class="text-gray-600">Created:</dt>
+                        <dd class="text-gray-900">
+                            {{ $data['ticket']['created_at'] }}
+                            <span class="text-xs text-gray-500">({{ $data['ticket']['date'] }})</span>
+                        </dd>
+                    </div>
+                </dl>
             </div>
         @endif
 
-
-
-        <form action="{{ route('support.ticket.user.edit') }}" method="post" class=" text-gray-300"
-            enctype="multipart/form-data">
+        {{-- Reply form --}}
+        <form action="{{ route('support.ticket.user.edit') }}" method="post" enctype="multipart/form-data"
+            class="mb-8 rounded-2xl border border-gray-200 bg-white shadow-sm">
             @csrf
-            <div class=" w-full   p-4  space-y-3 text-gray-300">
-                <div class="font-semibold ">ADD NEW MESSAGE</div>
+            <input type="hidden" name="ticket" value="{{ $data['ticket']['id'] }}">
 
-                <input type="hidden" name="ticket" value="{{ $data['ticket']['id'] }}">
+            <div class="border-b border-gray-200 px-5 py-4">
+                <h2 class="text-base font-semibold text-gray-900">Add new message</h2>
 
                 @session('fail')
-                    <div class="text-red-600 text-xs">
+                    <div class="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-700 ring-1 ring-red-200">
                         {{ session()->get('fail') }}
                     </div>
                 @endsession
+            </div>
 
+            <div class="space-y-5 px-5 py-5">
                 <div>
-                    <label for="">Message body</label>
-                    <textarea name="content" placeholder="Enter message body" id=""
-                        class=" bg-transparent text-gray-300  rounded-md  w-full" rows="5">{{ old('content') }}</textarea>
-
+                    <label for="content" class="block text-sm font-medium text-gray-900">Message</label>
+                    <textarea id="content" name="content" rows="5" placeholder="Describe your update or add extra details…"
+                        class="mt-1 block w-full rounded-lg border-gray-300 text-gray-900 placeholder:text-gray-400 focus:border-indigo-500 focus:ring-indigo-500">{{ old('content') }}</textarea>
                     <x-input-error :messages="$errors->get('content')" class="mt-2" />
                 </div>
 
                 <div>
-                    <label for="">Inclusions (optional) </label>
-                    <input type="file" value="{{ old('attachments[]') }}" name="attachments[]" multiple
-                        class="bg-transparent  rounded-md w-full border p-2 border-gray-400" value="">
+                    <label for="attachments" class="block text-sm font-medium text-gray-900">
+                        Attachments (optional)
+                    </label>
+                    <input id="attachments" type="file" name="attachments[]" multiple
+                        class="mt-1 block w-full cursor-pointer rounded-lg border border-dashed border-gray-300 bg-white p-3 text-sm text-gray-700 file:mr-4 file:rounded-md file:border-0 file:bg-indigo-600 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-indigo-500 focus:border-indigo-500 focus:ring-indigo-500">
                     <x-input-error :messages="$errors->get('attachments[]')" class="mt-2" />
                 </div>
-                <div class="inline-flex w-full justify-end">
+            </div>
 
-                    <div class="iq-button  ">
-                        <button href="#" type="submit"
-                            class="btn text-uppercase bg-[#7d71f7] text-white  font-semibold px-3 py-1 rounded-full position-relative">
-                            <span class="button-text">SUBMIT NEW MESSAGE</span>
-                            </a>
-                        </button>
-                    </div>
-                </div>
+            <div class="flex items-center justify-end gap-3 border-t border-gray-200 px-5 py-4">
+                <a href="{{ url()->previous() }}"
+                    class="inline-flex items-center rounded-full px-4 py-2 text-sm font-semibold text-gray-700 ring-1 ring-gray-300 hover:bg-gray-50">
+                    Cancel
+                </a>
+                <button type="submit"
+                    class="inline-flex items-center rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+                    Submit new message
+                </button>
             </div>
         </form>
 
+        {{-- View tracking for first message (unchanged logic) --}}
         @if (in_array(auth()->user()->email, config('app.superadmins')) ||
                 in_array(auth()->user()->email, config('app.customer-cares')))
             @if (
                 $data['ticket']->messages->first()['sent_by'] == $data['ticket']['user_id'] &&
                     !$data['ticket']->messages->first()['viewed']
             )
-                <div x-init="axios.post('{{ route('support.ticket.user.message.viewed', ['id' => $data['ticket']->messages->first()['id']]) }}');">
-                </div>
+                <div x-init="axios.post('{{ route('support.ticket.user.message.viewed', ['id' => $data['ticket']->messages->first()['id']]) }}')"></div>
             @endif
         @elseif (!in_array(auth()->user()->email, config('app.superadmins')))
             @if (
                 $data['ticket']->messages->first()['sent_by'] != $data['ticket']['user_id'] &&
                     !$data['ticket']->messages->first()['viewed']
             )
-                <div x-init="axios.post('{{ route('support.ticket.user.message.viewed', ['id' => $data['ticket']->messages->first()['id']]) }}');">
-                </div>
+                <div x-init="axios.post('{{ route('support.ticket.user.message.viewed', ['id' => $data['ticket']->messages->first()['id']]) }}')"></div>
             @endif
         @endif
 
+        {{-- Message thread --}}
+        <div class="space-y-4">
+            @foreach ($data['ticket']->messages as $message)
+                @php
+                    $isUser = $message->sent_by == $data['ticket']['user_id'];
+                    $senderName = $isUser
+                        ? $data['ticket']['user']['name'] ?? 'User'
+                        : config('app.ticket-support-name') ?? 'Support';
+                @endphp
 
-        <script>
-            const copy = (value) => {
-                navigator.clipboard.writeText(value)
-                    .then(function() {
-                        // toastify().success('COPIED!');
-                    })
-                    .catch(function(error) {
-                        console.error('Copy failed', error);
-                        // toastify().error('Failed to copy');
-                    });
-            }
-        </script>
+                <div class="flex w-full  {{ $isUser ? 'justify-start' : 'justify-end' }}">
+                    <div class="max-w-[90%] w-full sm:max-w-[70%]">
+                        <div
+                            class="{{ $isUser
+                                ? 'rounded-2xl border border-gray-200 bg-white'
+                                : 'rounded-2xl border border-indigo-200 bg-indigo-50' }} p-4 shadow-sm">
+                            <div class="mb-2 flex items-center justify-between">
+                                <span class="text-sm font-semibold {{ $isUser ? 'text-gray-900' : 'text-indigo-900' }}">
+                                    {{ strtolower($senderName) }}
+                                </span>
 
-
-        @foreach ($data['ticket']->messages as $message)
-            <div class=" w-full text-white bg-[#7d71f7] rounded-xl p-4  space-y-3">
-                <div class=" ">
-
-                    <div class="inline-flex w-full justify-between">
-
-                        <label class="  capitalize" for="">
-                            {{ strtolower($message->sent_by == $data['ticket']['user_id'] ? $data['ticket']['user']['name'] : config('app.ticket-support-name')) }}
-                        </label>
-                        @if (in_array(auth()->user()->email, config('app.superadmins')))
-                            <button class=" bg-slate-900  p-1 rounded-md hover:scale-125 transition-all"
-                                onclick="copy('{{ $message['content'] }}')">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
-                                    class="size-6">
-                                    <path fill-rule="evenodd"
-                                        d="M7.502 6h7.128A3.375 3.375 0 0 1 18 9.375v9.375a3 3 0 0 0 3-3V6.108c0-1.505-1.125-2.811-2.664-2.94a48.972 48.972 0 0 0-.673-.05A3 3 0 0 0 15 1.5h-1.5a3 3 0 0 0-2.663 1.618c-.225.015-.45.032-.673.05C8.662 3.295 7.554 4.542 7.502 6ZM13.5 3A1.5 1.5 0 0 0 12 4.5h4.5A1.5 1.5 0 0 0 15 3h-1.5Z"
-                                        clip-rule="evenodd" />
-                                    <path fill-rule="evenodd"
-                                        d="M3 9.375C3 8.339 3.84 7.5 4.875 7.5h9.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-9.75A1.875 1.875 0 0 1 3 20.625V9.375ZM6 12a.75.75 0 0 1 .75-.75h.008a.75.75 0 0 1 .75.75v.008a.75.75 0 0 1-.75.75H6.75a.75.75 0 0 1-.75-.75V12Zm2.25 0a.75.75 0 0 1 .75-.75h3.75a.75.75 0 0 1 0 1.5H9a.75.75 0 0 1-.75-.75ZM6 15a.75.75 0 0 1 .75-.75h.008a.75.75 0 0 1 .75.75v.008a.75.75 0 0 1-.75.75H6.75a.75.75 0 0 1-.75-.75V15Zm2.25 0a.75.75 0 0 1 .75-.75h3.75a.75.75 0 0 1 0 1.5H9a.75.75 0 0 1-.75-.75ZM6 18a.75.75 0 0 1 .75-.75h.008a.75.75 0 0 1 .75.75v.008a.75.75 0 0 1-.75.75H6.75a.75.75 0 0 1-.75-.75V18Zm2.25 0a.75.75 0 0 1 .75-.75h3.75a.75.75 0 0 1 0 1.5H9a.75.75 0 0 1-.75-.75Z"
-                                        clip-rule="evenodd" />
-                                </svg>
-                            </button>
-                        @endif
-                    </div>
-                    <div class=" text-sm">
-                        <pre style="white-space: pre-wrap; word-wrap: break-word; font-family: monospace;">{!! $message['content'] !!}</pre>
-                    </div>
-
-                    @if ($message['attachments'] && count($message['attachments']) > 0)
-                        <div class=" pt-3">
-                            <div class="text-xs pb-2">
-                                Inclusions
+                                @if (in_array(auth()->user()->email, config('app.superadmins')))
+                                    <button type="button" class="rounded-md p-1 text-gray-500 hover:bg-gray-100"
+                                        onclick="copy(`{!! trim(preg_replace('/\s+/', ' ', $message['content'])) !!}`)" title="Copy message">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24"
+                                            fill="currentColor">
+                                            <path fill-rule="evenodd"
+                                                d="M7.502 6h7.128A3.375 3.375 0 0 1 18 9.375v9.375a3 3 0 0 0 3-3V6.108c0-1.505-1.125-2.811-2.664-2.94a48.972 48.972 0 0 0-.673-.05A3 3 0 0 0 15 1.5h-1.5a3 3 0 0 0-2.663 1.618c-.225.015-.45.032-.673.05C8.662 3.295 7.554 4.542 7.502 6ZM13.5 3A1.5 1.5 0 0 0 12 4.5h4.5A1.5 1.5 0 0 0 15 3h-1.5Z"
+                                                clip-rule="evenodd" />
+                                            <path fill-rule="evenodd"
+                                                d="M3 9.375C3 8.339 3.84 7.5 4.875 7.5h9.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-9.75A1.875 1.875 0 0 1 3 20.625V9.375Z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                    </button>
+                                @endif
                             </div>
 
-                            <div class="flex w-full flex-wrap gap-2">
-                                @foreach ($message['attachments'] as $item)
-                                    <a href="/storage/{{ $item }}" target="_blank" rel="noopener noreferrer">
-                                        <img src="/storage/{{ $item }}" class=" h-20 rounded-md" alt="">
-                                    </a>
-                                @endforeach
+                            {{-- Content --}}
+                            <div class="text-sm {{ $isUser ? 'text-gray-800' : 'text-indigo-900' }}">
+                                <pre class="whitespace-pre-wrap break-words font-sans">{!! $message['content'] !!}</pre>
                             </div>
 
+                            {{-- Attachments --}}
+                            @if ($message['attachments'] && count($message['attachments']) > 0)
+                                <div class="mt-3">
+                                    <div class="mb-2 text-xs {{ $isUser ? 'text-gray-500' : 'text-indigo-700' }}">
+                                        Attachments
+                                    </div>
+                                    <div class="flex flex-wrap gap-2">
+                                        @foreach ($message['attachments'] as $item)
+                                            <a href="/storage/{{ $item }}" target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="block overflow-hidden rounded-lg ring-1 ring-gray-200 hover:ring-indigo-300">
+                                                <img src="/storage/{{ $item }}" class="h-24 w-24 object-cover"
+                                                    alt="">
+                                            </a>
+                                        @endforeach
+                                    </div>
+                                </div>
+                            @endif
+
+                            <div class="mt-3 text-right text-xs text-gray-500">
+                                {{ $message['created_at'] }}
+                            </div>
                         </div>
-                    @endif
-
-                    <div class="text-end text-xs pt-3">
-                        {{ $message['created_at'] }}
                     </div>
                 </div>
-            </div>
-        @endforeach
-        {{--
-        <div class=" w-full text-white bg-[#7d71f7] rounded-md p-4  space-y-3">
-            <div class="  space-y-2 ">
-                <div class="font-semibold">DETAILS</div>
-                @if (in_array(auth()->user()->email, config('app.superadmins')) || in_array(auth()->user()->email, config('app.customer-cares')))
-                    <div>Email: {{ $data['ticket']['user']['email'] }} </div>
-                @endif
-                <div>Subject: {{ $data['ticket']['subject'] }} </div>
-                <div>Date: {{ $data['ticket']['created_at'] }} <span class="text-xs">
-                        ({{ $data['ticket']['date'] }})
-                    </span>
-                </div>
-            </div>
-        </div> --}}
+            @endforeach
+        </div>
+
     </div>
+
+    <script>
+        function copy(value) {
+            navigator.clipboard.writeText(value)
+                .then(() => {
+                    /* optionally toast */
+                })
+                .catch(() => {
+                    /* optionally toast error */
+                });
+        }
+    </script>
 @endcomponent

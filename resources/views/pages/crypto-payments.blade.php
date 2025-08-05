@@ -1,168 +1,244 @@
-<!DOCTYPE html>
-<html lang="en">
+@component('layouts.app')
+    <div class="pt-20 pb-16">
+        <section class="mx-auto w-full max-w-4xl px-4">
+            {{-- Header --}}
+            <div class="rounded-2xl border border-gray-200 bg-white shadow-sm">
+                <div class="flex items-start justify-between gap-4 border-b border-gray-200 p-6">
+                    <div>
+                        <h1 class="text-3xl font-bold tracking-tight text-gray-900">INVOICE</h1>
+                        <p class="mt-1 text-sm text-gray-600">
+                            Issued: <span class="font-medium text-gray-800">{{ $data['account']->wallet_gen }}</span>
+                            <span class="mx-2 text-gray-300">•</span>
+                            Due: <span class="font-medium text-gray-800">{{ $data['account']->wallet_due }}</span>
+                        </p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-xs font-medium uppercase tracking-wider text-gray-500">Invoice To</p>
+                        <p class="mt-1 text-base font-semibold text-gray-900">{{ $data['user']->name }}</p>
+                        <p class="text-sm text-gray-600">{{ $data['user']->country->name ?? '' }}</p>
+                        <p class="text-sm text-gray-600">IP: {{ request()->ip() }}</p>
+                    </div>
+                </div>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Invoice</title>
-    @vite(['resources/js/app.js', 'resources/css/app.css'])
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+                {{-- Summary strip --}}
+                <div class="flex items-center justify-between gap-4 bg-gray-50 px-6 py-4">
+                    <p class="text-sm font-medium text-gray-700">Amount due (USD)</p>
+                    <p class="text-xl font-semibold text-gray-900">${{ number_format($data['amount'] + 2.6, 2) }}</p>
+                </div>
 
-    <style>
-        .signature {
-            font-family: 'Dancing Script', cursive;
-        }
-    </style>
-</head>
+                {{-- Wallet instructions --}}
+                <div class="px-6 pb-6 pt-4">
+                    <p class="text-sm leading-6 text-gray-700">
+                        You can pay to <span class="font-medium">any</span> of the cryptocurrency addresses below. Select
+                        your preferred network
+                        and click <span class="font-semibold">Copy</span> to copy the wallet address safely.
+                        Payments made to these wallets are <span class="font-semibold">automatically approved</span>.
+                    </p>
 
-<body class=" bg-[#dfdbc6]">
+                    <div class="mt-6 space-y-4">
+                        {{-- USDT TRC20 --}}
+                        <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span
+                                            class="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-100">
+                                            USDT • TRC20
+                                        </span>
+                                        <span class="text-xs text-gray-500">
+                                            Pay
+                                            <span class="font-medium text-gray-700">
+                                                {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'USDT')->amount, 2) }}
+                                                USDT
+                                            </span>
+                                        </span>
+                                    </div>
+                                    <div class="mt-2 truncate font-mono text-[13px] text-gray-800">
+                                        {{ $data['account']['payment_wallets']['USDTTRC20'] }}
+                                    </div>
+                                </div>
+                                <button type="button"
+                                    onclick="copyToClipboard('{{ $data['account']['payment_wallets']['USDTTRC20'] }}')"
+                                    class="inline-flex items-center gap-2 rounded-lg bg-gray-900 px-3 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-indigo-400/70">
+                                    Copy
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24"
+                                        fill="currentColor">
+                                        <path
+                                            d="M9 7a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H14l-5 5v-5H11a2 2 0 0 1-2-2V7Z" />
+                                        <path d="M3 5a2 2 0 0 1 2-2h7v2H5v9H3V5Z" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
 
+                        {{-- BTC --}}
+                        <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span
+                                            class="inline-flex items-center rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700 ring-1 ring-inset ring-amber-100">
+                                            BTC • Bitcoin
+                                        </span>
+                                        <span class="text-xs text-gray-500">
+                                            Pay
+                                            <span class="font-medium text-gray-700">
+                                                {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'BTC')->amount, 8) }}
+                                                BTC
+                                            </span>
+                                        </span>
+                                    </div>
+                                    <div class="mt-2 truncate font-mono text-[13px] text-gray-800">
+                                        {{ $data['account']['payment_wallets']['BTC'] }}
+                                    </div>
+                                </div>
+                                <button type="button"
+                                    onclick="copyToClipboard('{{ $data['account']['payment_wallets']['BTC'] }}')"
+                                    class="inline-flex items-center gap-2 rounded-lg bg-gray-900 px-3 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-indigo-400/70">
+                                    Copy
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24"
+                                        fill="currentColor">
+                                        <path
+                                            d="M9 7a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H14l-5 5v-5H11a2 2 0 0 1-2-2V7Z" />
+                                        <path d="M3 5a2 2 0 0 1 2-2h7v2H5v9H3V5Z" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
 
+                        {{-- ETH --}}
+                        <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span
+                                            class="inline-flex items-center rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-100">
+                                            ETH • Ethereum
+                                        </span>
+                                        <span class="text-xs text-gray-500">
+                                            Pay
+                                            <span class="font-medium text-gray-700">
+                                                {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'ETH')->amount, 7) }}
+                                                ETH
+                                            </span>
+                                        </span>
+                                    </div>
+                                    <div class="mt-2 truncate font-mono text-[13px] text-gray-800">
+                                        {{ $data['account']['payment_wallets']['ETH'] }}
+                                    </div>
+                                </div>
+                                <button type="button"
+                                    onclick="copyToClipboard('{{ $data['account']['payment_wallets']['ETH'] }}')"
+                                    class="inline-flex items-center gap-2 rounded-lg bg-gray-900 px-3 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-indigo-400/70">
+                                    Copy
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24"
+                                        fill="currentColor">
+                                        <path
+                                            d="M9 7a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H14l-5 5v-5H11a2 2 0 0 1-2-2V7Z" />
+                                        <path d="M3 5a2 2 0 0 1 2-2h7v2H5v9H3V5Z" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- Totals --}}
+                    <div class="mt-8 grid gap-6 md:grid-cols-2">
+                        <div>
+                            <p class="text-sm font-semibold text-gray-900">Amount to Pay</p>
+                            <p class="mt-1 text-sm text-gray-600">
+                                Includes network fee and automatic-approval processing.
+                            </p>
+                        </div>
+                        <div class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+                            <dl class="space-y-2 text-sm">
+                                <div class="flex items-center justify-between">
+                                    <dt class="text-gray-600">Subtotal</dt>
+                                    <dd class="font-medium text-gray-900">${{ number_format($data['amount'], 2) }}</dd>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <dt class="text-gray-600">Network & Processing</dt>
+                                    <dd class="font-medium text-gray-900">${{ number_format(2.6, 2) }}</dd>
+                                </div>
+                                <div class="my-2 border-t border-dashed border-gray-200"></div>
+                                <div class="flex items-start justify-between">
+                                    <dt class="font-semibold text-gray-900">Total</dt>
+                                    <dd class="text-right">
+                                        <div class="font-semibold text-gray-900">
+                                            ${{ number_format($data['amount'] + 2.6, 2) }}
+                                        </div>
+                                        <div class="mt-1 text-xs text-gray-600">or</div>
+                                        <div class="text-sm font-medium text-gray-900">
+                                            {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'USDT')->amount, 2) }}
+                                            USDT
+                                        </div>
+                                        <div class="mt-1 text-xs text-gray-600">or</div>
+                                        <div class="text-sm font-medium text-gray-900">
+                                            {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'BTC')->amount, 8) }}
+                                            BTC
+                                        </div>
+                                        <div class="mt-1 text-xs text-gray-600">or</div>
+                                        <div class="text-sm font-medium text-gray-900">
+                                            {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'ETH')->amount, 8) }}
+                                            ETH
+                                        </div>
+                                    </dd>
+                                </div>
+                            </dl>
+                        </div>
+                    </div>
+
+                    {{-- Note + Signature --}}
+                    <div class="mt-10 space-y-6">
+                        <p class="text-sm leading-6 text-gray-700">
+                            This invoice was issued on <span
+                                class="font-medium text-gray-900">{{ $data['account']->wallet_gen }}</span> and
+                            will expire on <span
+                                class="font-medium text-gray-900">{{ $data['account']->wallet_due }}</span>.
+                            If you prefer to pay later, a new invoice will be generated. By proceeding with your payment,
+                            you agree to the payment terms and automatic approval policy described above.
+                        </p>
+
+                        <div class="flex items-center justify-between">
+                            <div class="signature text-3xl font-medium text-gray-900 underline underline-offset-8">
+                                Richard
+                            </div>
+                            <img src="{{ asset('logo.png') }}" alt="{{ config('app.name') }} logo" class="h-10 w-auto">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    {{-- Copy-to-clipboard helper --}}
     <script>
-        const copy = (wallet) => {
-            navigator.clipboard.writeText(wallet).then(() => {
-
-                alert('Wallet address copied.')
-            })
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                // Minimal, unobtrusive feedback:
+                const el = document.createElement('div');
+                el.className =
+                    'fixed bottom-4 left-1/2 z-[60] -translate-x-1/2 rounded-lg bg-gray-900 px-3 py-2 text-sm font-medium text-white shadow';
+                el.textContent = 'Wallet address copied';
+                document.body.appendChild(el);
+                setTimeout(() => {
+                    el.remove();
+                }, 1300);
+            }).catch(() => {
+                alert('Copy failed. Please copy manually.');
+            });
         }
     </script>
 
-    <div class="bg-[#dfdbc6] p-8 rounded-lg   w-full inline-flex justify-between">
-        <div>
-            <h1 class="text-5xl font-bold text-blue-900">INVOICE</h1>
-            <p class="mt-2 text-lg text-gray-700">Due {{ $data['account']->wallet_due }} </p>
-        </div>
-        <div class=" text-right">
-            <p class="text-gray-900 text-lg">Invoice to</p>
-            <p class="text-blue-900 font-bold text-lg">{{ $data['user']->name }}</p>
-            <p class="text-gray-700"> {{ $data['user']->country->name ?? '' }} </p>
-            <p class="text-gray-700">{{ request()->ip() }} </p>
-        </div>
-    </div>
-
-
-    <div class=" py-6 bg-[#8b899d]"></div>
-
-    <hr class=" mt-4  border-gray-800">
-
-    <div class=" mt-6 px-4">
-        <div class=" font-semibold">You can make payments to any of the following cryptocurrency
-            addresses. Click the "Copy" button to safely copy the wallet address.
-        </div>
-
-        <div class="inline-flex  px-4 w-full flex-col gap-y-8 py-7">
-            <div class="inline-flex w-full items-center justify-between">
-                <div>
-                    <span>USDT TRC20</span>
-                    <span class=" text-xs">(Pay
-                        {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'USDT')->amount, 2) }}
-                        USDT)</span>
-
-                    <div class=" text-xs text-gray-700">{{ $data['account']['payment_wallets']['USDTTRC20'] }}</div>
-                </div>
-                <div onclick="copy('{{ $data['account']['payment_wallets']['USDTTRC20'] }}')"> COPY </div>
-            </div>
-
-            <div class="inline-flex w-full items-center justify-between">
-                <div>
-
-                    <span>BTC</span>
-                    <span class=" text-xs">(Pay
-                        {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'BTC')->amount, 8) }} BTC)</span>
-
-                    <div class=" text-xs text-gray-700">{{ $data['account']['payment_wallets']['BTC'] }}</div>
-                </div>
-                <div onclick="copy('{{ $data['account']['payment_wallets']['BTC'] }}')">COPY</div>
-            </div>
-
-            <div class="inline-flex w-full items-center justify-between">
-                <div>
-                    <span>ETHERIUM</span>
-                    <span class=" text-xs">(Pay
-                        {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'ETH')->amount, 7) }}
-                        ETH)</span>
-
-                    <div class=" text-xs text-gray-700">{{ $data['account']['payment_wallets']['ETH'] }}</div>
-                </div>
-                <div onclick="copy('{{ $data['account']['payment_wallets']['ETH'] }}')">COPY</div>
-            </div>
-        </div>
-
-        <hr class="   border-gray-800">
-
-        <div class=" grid grid-cols-2 w-full gap-x-4 justify-between pt-8">
-            <div>
-                <div class="font-bold">Amount to pay:</div>
-                <div>Network deduction and
-                    automatic approval cost</div>
-
-            </div>
-            <div>
-                <div class="inline-flex justify-between w-full">
-                    <div class="font-bold">
-                        Subtotal
-                    </div>
-                    <div>${{ number_format($data['amount'], 2) }}</div>
-                </div>
-
-                <div class="inline-flex justify-between w-full">
-                    <div class="font-bold">
-
-                        Subtotal
-                    </div>
-                    <div> ${{ number_format(2.6, 2) }}</div>
-                </div>
-
-                <hr class=" border-gray-800 border-1">
-                <div class="inline-flex justify-between w-full">
-                    <div class="font-bold">
-                        Total
-                    </div>
-                    <div class=" text-end">
-
-                        <div> ${{ number_format($data['amount'] + 2.6, 2) }}</div>
-                        <div>or</div>
-                        <span> {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'USDT')->amount, 2) }}
-                            USDT </span>
-                        <div>or</div>
-                        <div> {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'BTC')->amount, 8) }} BTC
-                        </div>
-                        <div>or</div>
-                        <div> {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'ETH')->amount, 8) }} ETH
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-
-    </div>
-    <div class="py-6">
-
-        <hr class="   border-gray-800">
-    </div>
-
-    <div class=" px-5">
-        {{-- <span> {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'USDT')->amount, 2) }} USDT </span>
-        <div> {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'BTC')->amount, 8) }} BTC </div>
-        <div> {{ number_format(convertCurrency($data['amount'] + 2.6, 'USD', 'ETH')->amount, 8) }} ETH</div> --}}
-        <div>
-
-            The following invoice was issued on {{ $data['account']->wallet_gen }} and will expire on
-            {{ $data['account']->wallet_due }}. If you wish to make your payment at a later date,
-            a new invoice will be issued. Payments made using the cryptocurrency wallets shown above will be
-            automatically approved. By proceeding with your payment, you accept and agree to the payments terms and the
-            automatic approval.
-        </div>
-
-        <div class="inline-flex w-full justify-between pt-6">
-            <div class=" signature text-3xl underline underline-offset-[20px]
-            ">Richard </div>
-            <div class=" px-4 ">
-                <img src="{{ asset('logo.png') }}" class=" h-12" alt="">
-            </div>
-        </div>
-    </div>
-</body>
-
-</html>
+    {{-- Optional: signature font (only if your layout allows pushing extra assets) --}}
+    @once
+        @push('styles')
+            <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+            <style>
+                .signature {
+                    font-family: 'Dancing Script', cursive;
+                }
+            </style>
+        @endpush
+    @endonce
+@endcomponent

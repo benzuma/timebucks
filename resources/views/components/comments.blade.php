@@ -5,8 +5,6 @@
                 <div class="inline-flex justify-end w-full pb-4">
                     <div> {{ $data['comments']->count() }} Comments</div>
                 </div>
-                {{-- <hr class=" border-white border  w-full"> --}}
-
                 <div class="space-y-1 pb-3">
 
                     <div class=" inline-flex gap-x-2 w-full ">
@@ -47,10 +45,7 @@
                         <template x-for="comment,index in comments">
                             <div x-transition.duration.500ms>
                                 <div class=" inline-flex w-full gap-x-2">
-                                    {{-- <div class="  ">
-                                    <img :src="`https://ui-avatars.com/api/?color=ff0000&bold=true&name=${comment.user.name.replace(/ /g, '+')}&uppercase=true&background=363636&color=f3f4f6`"
-                                        class="  w-12 rounded-full " alt="">
-                                </div> --}}
+
                                     <div class="    w-full rounded-md p-2">
                                         <div class=" inline-flex items-center gap-x-2">
                                             <div class=" font-semibold text-gray-500 first-letter:uppercase"

@@ -1,385 +1,321 @@
 @component('layouts.app')
-    <style>
-        .custom-shape {
-            position: relative;
-            /* width: 100px; */
-            /* height: 60px; */
-            background-color: #8DE6E8;
-            /* Light cyan color */
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            font-size: 24px;
-            clip-path: polygon(15% 0, 100% 0, 85% 100%, 0% 100%);
-            /* This polygon shape approximates the hexagon shape with angled cuts */
+    <div class="pt-20 pb-16">
+        <section class="mx-auto w-full max-w-5xl px-4">
+            {{-- Page intro --}}
+            <header class="text-center">
+                <h1 class="text-2xl font-bold tracking-tight text-gray-900 md:text-3xl">
+                    Pay with Credit Card, Google Pay, Apple Pay, and Other Local/International Methods
+                </h1>
+                <p class="mt-3 text-sm text-gray-600">
+                    Account setup and wallet linking instructions.
+                </p>
+            </header>
+
+            {{-- Your unique wallet address --}}
+            <div class="mt-8 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-cyan-700">Where to pay</p>
+                        <p class="mt-1 max-w-2xl text-sm text-gray-700">
+                            Copy your unique <span class="font-medium">USDT (TRC20)</span> wallet address below. It is
+                            linked to your account for seamless, automatic verification.
+                        </p>
+                    </div>
+                    <span
+                        class="inline-flex items-center rounded-full bg-cyan-50 px-2 py-0.5 text-[11px] font-semibold text-cyan-700 ring-1 ring-inset ring-cyan-100">
+                        Linked Wallet
+                    </span>
+                </div>
+
+                <div class="mt-4 flex items-center gap-3 rounded-xl border border-gray-200 bg-gray-50 p-3">
+                    <div class="flex-1 truncate font-mono text-[13px] text-gray-900">
+                        {{ $data['account']['payment_wallets']['USDTTRC20'] }}
+                    </div>
+                    <button type="button"
+                        onclick="copyToClipboard('{{ $data['account']['payment_wallets']['USDTTRC20'] }}')"
+                        class="inline-flex items-center gap-2 rounded-lg bg-gray-900 px-3 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-cyan-400/70">
+                        Copy
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M9 7a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H14l-5 5v-5H11a2 2 0 0 1-2-2V7Z" />
+                            <path d="M3 5a2 2 0 0 1 2-2h7v2H5v9H3V5Z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            {{-- How to pay via card/Apple/Google through merchant --}}
+            <div class="mt-10 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+                <h2 class="text-lg font-semibold text-gray-900">How to pay through a merchant</h2>
+                <ol class="mt-4 space-y-4">
+                    <li class="flex gap-3">
+                        <div
+                            class="mt-0.5 h-5 w-5 shrink-0 rounded-full bg-cyan-600 text-white grid place-content-center text-[11px]">
+                            1</div>
+                        <div>
+                            <h3 class="font-medium text-gray-900">Select a bank merchant</h3>
+                            <p class="text-sm text-gray-700">
+                                Choose a merchant below. Availability can vary by country; if one is unavailable for you,
+                                try another.
+                            </p>
+                        </div>
+                    </li>
+                    <li class="flex gap-3">
+                        <div
+                            class="mt-0.5 h-5 w-5 shrink-0 rounded-full bg-cyan-600 text-white grid place-content-center text-[11px]">
+                            2</div>
+                        <div>
+                            <h3 class="font-medium text-gray-900">Change currency (if outside the USA)</h3>
+                            <p class="text-sm text-gray-700">
+                                Use the merchant’s “Local currency” option to convert your payment from your currency to
+                                USD.
+                            </p>
+                        </div>
+                    </li>
+                    <li class="flex gap-3">
+                        <div
+                            class="mt-0.5 h-5 w-5 shrink-0 rounded-full bg-cyan-600 text-white grid place-content-center text-[11px]">
+                            3</div>
+                        <div>
+                            <h3 class="font-medium text-gray-900">Use USDT (Tron) as the asset</h3>
+                            <p class="text-sm text-gray-700">
+                                If a default asset appears, switch it to <span class="font-medium">USDT (TRC20)</span>. Your
+                                wallet above is USDT (Tron).
+                            </p>
+                        </div>
+                    </li>
+                    <li class="flex gap-3">
+                        <div
+                            class="mt-0.5 h-5 w-5 shrink-0 rounded-full bg-cyan-600 text-white grid place-content-center text-[11px]">
+                            4</div>
+                        <div>
+                            <h3 class="font-medium text-gray-900">Enter the amount</h3>
+                            <p class="text-sm text-gray-700">
+                                Some merchants show a default (e.g., $300). Edit it to the amount you want to pay.
+                            </p>
+                        </div>
+                    </li>
+                    <li class="flex gap-3">
+                        <div
+                            class="mt-0.5 h-5 w-5 shrink-0 rounded-full bg-cyan-600 text-white grid place-content-center text-[11px]">
+                            5</div>
+                        <div>
+                            <h3 class="font-medium text-gray-900">Paste the USDT address</h3>
+                            <p class="text-sm text-gray-700">
+                                In the merchant’s wallet field, paste the USDT address you copied from this page.
+                            </p>
+                        </div>
+                    </li>
+                    <li class="flex gap-3">
+                        <div
+                            class="mt-0.5 h-5 w-5 shrink-0 rounded-full bg-cyan-600 text-white grid place-content-center text-[11px]">
+                            6</div>
+                        <div>
+                            <h3 class="font-medium text-gray-900">Provide your email</h3>
+                            <p class="text-sm text-gray-700">
+                                Use a valid email—most merchants send a verification code to confirm it.
+                            </p>
+                        </div>
+                    </li>
+                    <li class="flex gap-3">
+                        <div
+                            class="mt-0.5 h-5 w-5 shrink-0 rounded-full bg-cyan-600 text-white grid place-content-center text-[11px]">
+                            7</div>
+                        <div>
+                            <h3 class="font-medium text-gray-900">Select your verification document</h3>
+                            <p class="text-sm text-gray-700">
+                                Choose an ID you can verify with (national ID, driver’s license, or passport).
+                            </p>
+                        </div>
+                    </li>
+                    <li class="flex gap-3">
+                        <div
+                            class="mt-0.5 h-5 w-5 shrink-0 rounded-full bg-cyan-600 text-white grid place-content-center text-[11px]">
+                            8</div>
+                        <div>
+                            <h3 class="font-medium text-gray-900">Complete selfie (liveness) check</h3>
+                            <p class="text-sm text-gray-700">
+                                Take a live selfie in a well-lit space to confirm your identity.
+                            </p>
+                        </div>
+                    </li>
+                    <li class="flex gap-3">
+                        <div
+                            class="mt-0.5 h-5 w-5 shrink-0 rounded-full bg-cyan-600 text-white grid place-content-center text-[11px]">
+                            9</div>
+                        <div>
+                            <h3 class="font-medium text-gray-900">Wait for verification</h3>
+                            <p class="text-sm text-gray-700">
+                                Most verifications complete within ~3 minutes.
+                            </p>
+                        </div>
+                    </li>
+                    <li class="flex gap-3">
+                        <div
+                            class="mt-0.5 h-5 w-5 shrink-0 rounded-full bg-cyan-600 text-white grid place-content-center text-[11px]">
+                            10</div>
+                        <div>
+                            <h3 class="font-medium text-gray-900">Enter your payment details</h3>
+                            <p class="text-sm text-gray-700">
+                                For card payments, provide your name, card number, expiry, and CVV securely in the merchant
+                                flow.
+                            </p>
+                        </div>
+                    </li>
+                    <li class="flex gap-3">
+                        <div
+                            class="mt-0.5 h-5 w-5 shrink-0 rounded-full bg-cyan-600 text-white grid place-content-center text-[11px]">
+                            11</div>
+                        <div>
+                            <h3 class="font-medium text-gray-900">Confirm with OTP</h3>
+                            <p class="text-sm text-gray-700">
+                                Your bank may send an OTP via SMS, email, or app—enter it to confirm ownership.
+                            </p>
+                        </div>
+                    </li>
+                    <li class="flex gap-3">
+                        <div
+                            class="mt-0.5 h-5 w-5 shrink-0 rounded-full bg-cyan-600 text-white grid place-content-center text-[11px]">
+                            12</div>
+                        <div>
+                            <h3 class="font-medium text-gray-900">Watch for merchant confirmation</h3>
+                            <p class="text-sm text-gray-700">
+                                You’ll receive an email from the merchant. Once confirmed, your service will show as
+                                delivered or verified on our side.
+                            </p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+
+            {{-- Merchant list --}}
+            <div class="mt-14 text-center">
+                <h2 class="text-xl font-bold text-gray-900">Select a Merchant to Proceed</h2>
+                <p class="mt-1 text-xs text-gray-600">Pg 004: choose your preferred merchant</p>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                {{-- Alchemy Pay --}}
+                <a href="https://alchemypay.org/"
+                    class="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                    <div class="flex flex-col items-center text-center">
+                        <img src="{{ asset('alchemy.png') }}" alt="Alchemy Pay" class="h-16 w-auto" />
+                        <h3 class="mt-3 text-base font-semibold text-gray-900">Alchemy Pay</h3>
+                        <p class="mt-1 text-sm text-gray-600">
+                            Accepts fiat and crypto payments for a smooth checkout experience.
+                        </p>
+                        <span class="mt-3 inline-flex items-center text-sm font-semibold text-cyan-700">
+                            Open merchant
+                            <svg class="ml-1 h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                <path
+                                    d="M12.293 2.293a1 1 0 011.414 0L18 6.586a1 1 0 010 1.414l-7.5 7.5a1 1 0 01-1.414-1.414L14.586 8H7a1 1 0 110-2h9a1 1 0 011 1v9a1 1 0 11-2 0V7.414l-5.293 5.293a3 3 0 104.243 4.243l7.5-7.5a3 3 0 000-4.243l-4.293-4.293a3 3 0 00-4.243 0l-7.5 7.5a1 1 0 101.414 1.414l7.5-7.5z" />
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+                {{-- Transak --}}
+                <a href="https://global.transak.com/"
+                    class="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                    <div class="flex flex-col items-center text-center">
+                        <img src="{{ asset('transak.png') }}" alt="Transak" class="h-16 w-auto" />
+                        <h3 class="mt-3 text-base font-semibold text-gray-900">Transak</h3>
+                        <p class="mt-1 text-sm text-gray-600">
+                            Buy crypto using cards, bank transfers, and more payment methods.
+                        </p>
+                        <span class="mt-3 inline-flex items-center text-sm font-semibold text-cyan-700">
+                            Open merchant
+                            <svg class="ml-1 h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                <path
+                                    d="M12.293 2.293a1 1 0 011.414 0L18 6.586a1 1 0 010 1.414l-7.5 7.5a1 1 0 01-1.414-1.414L14.586 8H7a1 1 0 110-2h9a1 1 0 011 1v9a1 1 0 11-2 0V7.414l-5.293 5.293a3 3 0 104.243 4.243l7.5-7.5a3 3 0 000-4.243l-4.293-4.293a3 3 0 00-4.243 0l-7.5 7.5a1 1 0 101.414 1.414l7.5-7.5z" />
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+                {{-- MoonPay --}}
+                <a href="https://www.moonpay.com/buy/usdt"
+                    class="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                    <div class="flex flex-col items-center text-center">
+                        <img src="{{ asset('moonpay.png') }}" alt="MoonPay" class="h-16 w-auto" />
+                        <h3 class="mt-3 text-base font-semibold text-gray-900">MoonPay</h3>
+                        <p class="mt-1 text-sm text-gray-600">
+                            Purchase crypto with cards and bank transfers in supported regions.
+                        </p>
+                        <span class="mt-3 inline-flex items-center text-sm font-semibold text-cyan-700">
+                            Open merchant
+                            <svg class="ml-1 h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                <path
+                                    d="M12.293 2.293a1 1 0 011.414 0L18 6.586a1 1 0 010 1.414l-7.5 7.5a1 1 0 01-1.414-1.414L14.586 8H7a1 1 0 110-2h9a1 1 0 011 1v9a1 1 0 11-2 0V7.414l-5.293 5.293a3 3 0 104.243 4.243l7.5-7.5a3 3 0 000-4.243l-4.293-4.293a3 3 0 00-4.243 0l-7.5 7.5a1 1 0 101.414 1.414l7.5-7.5z" />
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+                {{-- Ramp --}}
+                <a href="https://ramp.network/buy"
+                    class="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                    <div class="flex flex-col items-center text-center">
+                        <img src="{{ asset('ramp.png') }}" alt="Ramp" class="h-16 w-auto" />
+                        <h3 class="mt-3 text-base font-semibold text-gray-900">Ramp</h3>
+                        <p class="mt-1 text-sm text-gray-600">
+                            Simple card and bank purchases for supported crypto assets.
+                        </p>
+                        <span class="mt-3 inline-flex items-center text-sm font-semibold text-cyan-700">
+                            Open merchant
+                            <svg class="ml-1 h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                <path
+                                    d="M12.293 2.293a1 1 0 011.414 0L18 6.586a1 1 0 010 1.414l-7.5 7.5a1 1 0 01-1.414-1.414L14.586 8H7a1 1 0 110-2h9a1 1 0 011 1v9a1 1 0 11-2 0V7.414l-5.293 5.293a3 3 0 104.243 4.243l7.5-7.5a3 3 0 000-4.243l-4.293-4.293a3 3 0 00-4.243 0l-7.5 7.5a1 1 0 101.414 1.414l7.5-7.5z" />
+                            </svg>
+                        </span>
+                    </div>
+                </a>
+
+                {{-- Mercuryo (no link provided originally) --}}
+                <div class="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+                    <div class="flex flex-col items-center text-center">
+                        <img src="{{ asset('mercuryo-logo.png') }}" alt="Mercuryo" class="h-16 w-auto" />
+                        <h3 class="mt-3 text-base font-semibold text-gray-900">Mercuryo</h3>
+                        <p class="mt-1 text-sm text-gray-600">
+                            Buy & sell crypto using a variety of local and international methods.
+                        </p>
+                        <span
+                            class="mt-3 inline-flex items-center rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
+                            Use if available in your region
+                        </span>
+                    </div>
+                </div>
+
+                {{-- Banxa (link provided points to Mercuryo in your code; leaving link off here) --}}
+                <div class="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+                    <div class="flex flex-col items-center text-center">
+                        <img src="{{ asset('banxa.webp') }}" alt="Banxa" class="h-16 w-auto" />
+                        <h3 class="mt-3 text-base font-semibold text-gray-900">Banxa</h3>
+                        <p class="mt-1 text-sm text-gray-600">
+                            Fiat-to-crypto on-ramps with regulatory compliance in supported locations.
+                        </p>
+                        <span
+                            class="mt-3 inline-flex items-center rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
+                            Use if available in your region
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    {{-- Copy helper --}}
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const el = document.createElement('div');
+                el.className =
+                    'fixed bottom-4 left-1/2 z-[60] -translate-x-1/2 rounded-lg bg-gray-900 px-3 py-2 text-sm font-medium text-white shadow';
+                el.textContent = 'Wallet address copied';
+                document.body.appendChild(el);
+                setTimeout(() => {
+                    el.remove();
+                }, 1300);
+            }).catch(() => alert('Copy failed. Please copy manually.'));
         }
-
-        .custom-shape .icon {
-            position: relative;
-            z-index: 1;
-            font-size: 24px;
-        }
-    </style>
-
-    <div class="text-xl text-center  text-gray-300 font-bold">
-        CREDIT CARD, GOOGLE PAY, APPLE PAY AND OTHER
-        LOCAL AND INTERNATIONAL FIAT PAYMENT METHODS
-    </div>
-    <div class=" font-semibold pb-5  text-gray-300 pt-2"> Account Set up and wallet linking</div>
-
-    <div class="space-y-4 text-gray-300">
-
-        <div class=" w-full  text-sm gap-x-3 ">
-            <div class="  inline-flex items-center gap-x-1">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                    stroke="currentColor" class="size-6 stroke-[#8DE6E8]">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                </svg>
-                <div class="font-semibold">
-                    Where to pay
-                </div>
-            </div>
-
-            <div>To make payments, click the copy button below to copy your wallet
-                address. This wallet functions like your personal bank account,
-                uniquely linked to your account for seamless transaction
-                automation</div>
-        </div>
-        <div class="px-3">
-
-            <div class=" inline-flex text-xs p-2 w-full justify-between basic-border items-center">
-                <div class="    ">
-                    {{ $data['account']['payment_wallets']['USDTTRC20'] }}
-                </div>
-                <div class=" cursor-pointer" onclick="copy('{{ $data['account']['payment_wallets']['USDTTRC20'] }}')">Copy
-                </div>
-            </div>
-        </div>
-
-        <script>
-            const copy = (text) => {
-                navigator.clipboard.writeText(text).then(() => {
-                    alert('copied successfully')
-                });
-            }
-        </script>
-
-        <div class="   w-full  text-sm gap-x-3 ">
-            {{-- <div class=" inline-flex gap-x-2  col-span-2 "> --}}
-            {{-- <div class="custom-shape p-2 w-fit"> --}}
-            {{-- <div class="icon"> --}}
-            <div class="  inline-flex items-center gap-x-1">
-
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="1.5"
-                    class="size-6  fill-transparent stroke-[#8DE6E8]">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                </svg>
-                {{-- </div> --}}
-                {{-- </div> --}}
-                <span class="font-semibold">
-                    Select bank merchant </span>
-                {{-- </div> --}}
-            </div>
-
-            <div class=" col-span-10">Please select the bank merchant you wish to pay. Note that some
-                merchants may not support your country. If your chosen
-                merchant is unavailable, please select another from the list
-                below.</div>
-        </div>
-
-        <div class=" w-full  text-sm gap-x-3 ">
-            <div class="  inline-flex items-center gap-x-1">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                    stroke="currentColor" class="size-6 stroke-[#8DE6E8]">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                </svg>
-                <div class="font-semibold">
-                    Change currency </div>
-            </div>
-            <div class=" col-span-10">For countries outside the USA, please click the local
-                currency button to convert your payment from your fiat currency to USD.</div>
-        </div>
-
-        <div class="  w-full text-sm gap-x-3 ">
-            <div class="  inline-flex items-center gap-x-1">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                    stroke="currentColor" class="size-6 stroke-[#8DE6E8]">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                </svg>
-                <div class="font-semibold">
-                    Define Crypto to USDT </div>
-            </div>
-            <div>You can now change the default cryptocurrency to USDT (Tron).
-                Most merchants will show a default option for you to purchase.
-                Simply click on it and switch to USDT (Tron), as your wallet
-                address linked to your account is in USDT (Tron).</div>
-        </div>
-
-        <div class=" w-full items-center text-sm gap-x-3 ">
-            <div class="  inline-flex items-center gap-x-1">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                    stroke="currentColor" class="size-6 stroke-[#8DE6E8]">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                </svg>
-                <div class="font-semibold">
-                    Enter amount to pay </div>
-            </div>
-
-            <div>Most merchants will display a default amount of 300 USD.
-                Please edit this amount to reflect the payment you wish to
-                make.</div>
-        </div>
-
-
-        <div class="  w-full items-center text-sm gap-x-3 ">
-            <div class="  inline-flex items-center gap-x-1">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                    stroke="currentColor" class="size-6 stroke-[#8DE6E8]">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                </svg>
-                <div class="font-semibold">
-                    Paste the usdt address</div>
-            </div>
-            <div>In the payment wallet section, please paste the USDT wallet
-                address you copied from our system. If you haven’t copied it
-                yet, please return and do so.</div>
-        </div>
-
-        <div class=" w-full items-center text-sm gap-x-3 ">
-            <div class="  inline-flex items-center gap-x-1">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                    stroke="currentColor" class="size-6 stroke-[#8DE6E8]">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                </svg>
-                <div class="font-semibold">
-                    Enter your email</div>
-            </div>
-            <div>In the email section, please enter your email address. You
-                will need to validate it using a code, so ensure you enter a
-                valid email address</div>
-        </div>
-
-        <div class=" w-full  text-sm gap-x-3 ">
-
-            <div class="  inline-flex items-center gap-x-1">
-
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                    stroke="currentColor" class="size-6 stroke-[#8DE6E8]">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                </svg>
-                <div class="font-semibold">
-                    Select verification
-                    document</div>
-            </div>
-
-            <div>If you have a list of verification documents, please select one
-                that you can use to verify your account, such as an ID, driver’s
-                license, passport, etc.</div>
-        </div>
-
-        <div class="  w-full items-center text-sm gap-x-3 ">
-            <div class="  inline-flex items-center gap-x-1">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                    stroke="currentColor" class="size-6 stroke-[#8DE6E8]">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                </svg>
-                <div class="font-semibold">
-                    Human verification </div>
-            </div>
-
-            <div>You will need to take a live selfie using your
-                camera to verify your identity. Please ensure you
-                are in a well-lit location</div>
-        </div>
-
-        <div class=" w-full items-center text-sm gap-x-3 ">
-            <div class="  inline-flex items-center gap-x-1">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                    stroke="currentColor" class="size-6 stroke-[#8DE6E8]">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                </svg>
-                <div class="font-semibold">
-                    Verification Time </div>
-            </div>
-
-            <div>Please wait approximately 3 minutes for the
-                merchant to complete your verification process.</div>
-        </div>
-
-        <div class="  w-full items-center text-sm gap-x-3 ">
-            <div class="  inline-flex items-center gap-x-1">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                    stroke="currentColor" class="size-6 stroke-[#8DE6E8]">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                </svg>
-                <div class="font-semibold">
-                    Amount </div>
-            </div>
-
-            <div>If you entered a specific amount to pay, you can confirm it
-                now. If not, please enter the desired amount in the designated
-                section.</div>
-        </div>
-
-        <div class=" w-full items-center text-sm gap-x-3 ">
-            <div class="  inline-flex items-center gap-x-1">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                    stroke="currentColor" class="size-6 stroke-[#8DE6E8]">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                </svg>
-                <div class="font-semibold">
-                    Payment details </div>
-            </div>
-
-            <div>If you are using a credit card or any other payment method,
-                please enter the required details in this section, including your full
-                name, CVV, card number, and expiration date.</div>
-        </div>
-
-        <div class="  w-full items-center text-sm gap-x-3 ">
-            <div class="  inline-flex items-center gap-x-1">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                    stroke="currentColor" class="size-6 stroke-[#8DE6E8]">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                </svg>
-                <div class="font-semibold">
-                    Confirmation </div>
-            </div>
-
-            <div>An OTP will be sent to the bank account, phone number, or
-                email you registered with. Please use it to confirm ownership
-                of the bank account.</div>
-        </div>
-
-
-        <div class="  w-full items-center text-sm gap-x-3 ">
-            <div class="  inline-flex items-center gap-x-1">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                    stroke="currentColor" class="size-6 stroke-[#8DE6E8]">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z" />
-                </svg>
-                <div class="font-semibold">
-                    System confirmation </div>
-            </div>
-
-            <div>You will receive an email from the merchant you transacted with.
-                Once this confirmation is complete, you will see the service
-                payment you were purchasing from us marked as delivered,
-                completed, or verified.</div>
-        </div>
-    </div>
-
-
-
-
-    <div class="pb-8 pt-10 text-gray-300">
-
-        <div class=" font-bold text-xl text-center">
-            SELECT A MERCHANT TO PROCEED
-
-        </div>
-
-        <div class=" text-center">Pg 004: Select your preferred merchant</div>
-    </div>
-
-    <div
-        class=" w-full   items-center  grid grid-cols-1 sm:grid-cols-2  md:grid-cols-4      justify-items-center lg:grid-cols-6 gap-10  ">
-        <a href="https://alchemypay.org/"
-            class="   text-gray-300    flex-col items-center max-w-60     rounded-md w-full inline-flex ">
-            <div class="font-semibold">Alchemy Pay</div>
-
-            <img class=" h-20" src="{{ asset('alchemy.png') }}" alt="">
-
-
-            <div class=" text-center ">Alchemy Pay enables
-                merchants to accept fiat
-                and crypto payments
-                easily.</div>
-
-        </a>
-
-        <a href="https://global.transak.com/" class="text-gray-300    w-fit inline-flex  flex-col items-center max-w-60">
-            <div class="font-semibold">Transak</div>
-            <img class=" h-20" src="{{ asset('transak.png') }}" alt="">
-
-
-            <div class=" text-center ">Transak allows users to
-                buy cryptocurrencies with
-                various payment
-                methods.</div>
-
-        </a>
-
-        <a href="https://www.moonpay.com/buy/usdt"
-            class="text-gray-300    w-fit inline-flex  flex-col items-center max-w-60">
-            <div class="font-semibold">Moonpay</div>
-            <img src="{{ asset('moonpay.png') }}" class=" h-20" alt="">
-
-            <div class=" text-center ">MoonPay facilitates
-                cryptocurrency purchases
-                using credit cards and
-                bank transfers.</div>
-
-        </a>
-
-        <a href="https://ramp.network/buy" class="text-gray-300    w-fit inline-flex  flex-col items-center max-w-60">
-            <div class="font-semibold">Ramp</div>
-            <img src="{{ asset('ramp.png') }}" class=" h-20" alt="">
-
-
-            <div class=" text-center ">Ramp enables easy crypto
-                purchases via credit cards
-                and bank transfers.</div>
-
-        </a>
-
-
-        <a class="  w-fit inline-flex text-gray-300    flex-col items-center max-w-60">
-            <div class="font-semibold">mercuryo</div>
-            <img src="{{ asset('mercuryo-logo.png') }}" class=" h-20" alt="">
-
-
-            <div class=" text-center ">Mercuryo allows users to
-                buy and sell
-                cryptocurrencies with
-                multiple payment options</div>
-
-        </a>
-
-
-        <a href="https://mercuryo.io/explore/coin/usdt"
-            class=" text-gray-300    w-fit inline-flex  flex-col items-center max-w-60">
-            <div class="font-semibold">banxa</div>
-            <img src="{{ asset('banxa.webp') }}" class=" h-20" alt="">
-
-
-            <div class=" text-center ">Banxa
-                provides
-                fiat-to-crypto
-                on-ramping
-                while
-                ensuring
-                regulatory
-                compliance.</div>
-
-        </a>
-
-
-
-    </div>
+    </script>
 @endcomponent
