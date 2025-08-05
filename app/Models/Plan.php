@@ -27,6 +27,7 @@ class Plan extends Model
     public function getDiscountAmountAttribute()
     {
 
+        return 222;
         $this->totalDeposit = Transaction::where('user_id', auth()->id())->where('type', Transaction::PLAN_SUBSCRIPTION)->where('status', Transaction::PROCESSING)->sum('amount');
         if ($this->totalDeposit > 0) {
             return number_format($this->totalDeposit > $this->amount ? 0 : $this->amount - $this->totalDeposit, 2);
