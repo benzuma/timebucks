@@ -69,53 +69,56 @@
     @endphp
 
     <div class="pb-16">
-        {{-- Hero / Summary --}}
-        <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10">
-            <div
-                class="rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white ring-1 ring-white/10">
+        {{-- Hero / Summary (light version for bg-slate-50 layouts) --}}
+        <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-8">
+            <div class="rounded-2xl bg-white ring-1 ring-slate-200">
                 <div class="p-6 sm:p-8">
                     <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                         <div>
-                            <h1 class="text-2xl font-semibold">Welcome back{{ $user?->name ? ', ' . $user->name : '' }} 👋
+                            <h1 class="text-2xl font-semibold text-slate-900">
+                                Welcome back{{ $user?->name ? ', ' . $user->name : '' }} 👋
                             </h1>
-                            <p class="mt-1 text-sm text-white/70">Your earnings, progress, and recent activity at a
-                                glance.</p>
+                            <p class="mt-1 text-sm text-slate-600">
+                                Your earnings, progress, and recent activity at a glance.
+                            </p>
+
                             @if (!$eligible)
-                                <div class="mt-4 text-xs text-white/80">
+                                <div class="mt-4 text-xs">
                                     <span
-                                        class="inline-flex items-center rounded-full bg-emerald-500/15 px-2.5 py-1 font-medium text-emerald-300 ring-1 ring-inset ring-emerald-400/30">
+                                        class="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-1 font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20">
                                         Complete the 1st withdrawal requirements below
                                     </span>
                                 </div>
                             @else
                                 <div class="mt-4 text-xs">
                                     <span
-                                        class="inline-flex items-center rounded-full bg-emerald-600/20 px-2.5 py-1 font-medium text-emerald-200 ring-1 ring-inset ring-emerald-400/40">
+                                        class="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-1 font-medium text-emerald-800 ring-1 ring-inset ring-emerald-700/20">
                                         You’re eligible to withdraw
                                     </span>
                                 </div>
                             @endif
                         </div>
+
                         <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:w-[52%]">
                             <a href="{{ route('home') }}"
-                                class="group rounded-xl bg-white/5 p-3 text-sm ring-1 ring-white/10 hover:bg-white/10 transition">
-                                <div class="font-semibold">Watch Videos</div>
-                                <div class="text-white/70">Earn by watching</div>
+                                class="group rounded-xl bg-white p-3 text-sm ring-1 ring-slate-200 hover:bg-slate-50 transition">
+                                <div class="font-semibold text-slate-900">Watch Videos</div>
+                                <div class="text-slate-500">Earn by watching</div>
                             </a>
                             <a href="{{ route('team') }}"
-                                class="group rounded-xl bg-white/5 p-3 text-sm ring-1 ring-white/10 hover:bg-white/10 transition">
-                                <div class="font-semibold">Friends</div>
-                                <div class="text-white/70">Manage invites</div>
+                                class="group rounded-xl bg-white p-3 text-sm ring-1 ring-slate-200 hover:bg-slate-50 transition">
+                                <div class="font-semibold text-slate-900">Friends</div>
+                                <div class="text-slate-500">Manage invites</div>
                             </a>
                             <a href="{{ route('sponsored-referrals') }}"
-                                class="group rounded-xl bg-white/5 p-3 text-sm ring-1 ring-white/10 hover:bg-white/10 transition">
-                                <div class="font-semibold">Hire Marketer</div>
-                                <div class="text-white/70">Get referrals</div>
+                                class="group rounded-xl bg-white p-3 text-sm ring-1 ring-cyan-200 hover:bg-cyan-50 transition">
+                                <div class="font-semibold text-slate-900">Hire Marketer</div>
+                                <div class="text-slate-500">Get referrals</div>
                             </a>
                             <a href="{{ route('withdraw') }}"
-                                class="group rounded-xl bg-white/5 p-3 text-sm ring-1 ring-white/10 hover:bg-white/10 transition">
-                                <div class="font-semibold">Withdraw</div>
-                                <div class="text-white/70">Payouts</div>
+                                class="group rounded-xl bg-white p-3 text-sm ring-1 ring-slate-200 hover:bg-slate-50 transition">
+                                <div class="font-semibold text-slate-900">Withdraw</div>
+                                <div class="text-slate-500">Payouts</div>
                             </a>
                         </div>
                     </div>
