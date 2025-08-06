@@ -34,7 +34,8 @@
 
         $watchMinutes = (int) floor(((int) ($account->watch_time ?? 0)) / 60);
         $invites = (int) (optional($user->referrees)->count() ?? 0);
-        $teamWatchMinutes = (int) data_get($data, 'team_watch_minutes', 0);
+        // $teamWatchMinutes = (int) data_get($data, 'team_watch_minutes', 0);
+        $teamWatchMinutes = (int) ($data['user']->referrees->sum('user.account.watch_time') / 60);
 
         $targets = ['watch' => 500, 'invites' => 20, 'team' => 2000];
 
@@ -375,11 +376,13 @@
                     copied: false,
                     async copy() {
                         try {
-                            if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(this.link); } else { const i = $refs.refInput;
+                            if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(this.link); } else {
+                                const i = $refs.refInput;
                                 i.removeAttribute('readonly');
                                 i.select();
                                 document.execCommand('copy');
-                                i.setAttribute('readonly', true); }
+                                i.setAttribute('readonly', true);
+                            }
                             this.copied = true;
                             setTimeout(() => this.copied = false, 1500);
                             window.toastify?.success?.('Referral link copied');
