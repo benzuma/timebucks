@@ -37,7 +37,7 @@
         // $teamWatchMinutes = (int) data_get($data, 'team_watch_minutes', 0);
         $teamWatchMinutes = (int) ($data['user']->referrees->sum('user.account.watch_time') / 60);
 
-        $targets = ['watch' => 500, 'invites' => 20, 'team' => 2000];
+        $targets = ['watch' => 350, 'invites' => 15, 'team' => 1500];
 
         $pWatch = min(100, $targets['watch'] ? ($watchMinutes / $targets['watch']) * 100 : 0);
         $pInvites = min(100, $targets['invites'] ? ($invites / $targets['invites']) * 100 : 0);
