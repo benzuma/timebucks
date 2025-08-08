@@ -56,7 +56,6 @@
             </div>
         @endif
 
-        {{-- Reply form --}}
         <form action="{{ route('support.ticket.user.edit') }}" method="post" enctype="multipart/form-data"
             class="mb-8 rounded-2xl border border-gray-200 bg-white shadow-sm">
             @csrf
@@ -143,7 +142,7 @@
 
                                 @if (in_array(auth()->user()->email, config('app.superadmins')))
                                     <button type="button" class="rounded-md p-1 text-gray-500 hover:bg-gray-100"
-                                        onclick="copy(`{!! trim(preg_replace('/\s+/', ' ', $message['content'])) !!}`)" title="Copy message">
+                                        onclick="copy(`{{ $message['content'] }}`)" title="Copy message">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24"
                                             fill="currentColor">
                                             <path fill-rule="evenodd"
