@@ -151,9 +151,12 @@
                     class="rounded-lg border border-gray-300 p-2 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                     @click="openMenu=!openMenu" :aria-expanded="openMenu" aria-controls="mobile-menu"
                     aria-label="Open menu">
-                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M3 6h18M3 12h18M3 18h18" />
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M3.75 5.25h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5" />
                     </svg>
+
                 </button>
             </div>
         </div>

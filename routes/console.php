@@ -138,8 +138,6 @@ Artisan::command('test-usdt', function () {
 
     // API endpoint
     $url = "https://apilist.tronscan.org/api/token_trc20/transfers";
-
-    // API parameters
     $params = [
         'limit' => 200, // Number of transactions to fetch
         'start' => 0,   // Start index (for pagination)
@@ -203,12 +201,12 @@ Artisan::command('app:correcct-postpaid-referrals-for {email}', function ($email
 })->everySixHours();
 
 
-Artisan::command('app:add-postpaid-referral-comments', function () {
-    dispatch(function () {
+// Artisan::command('app:add-postpaid-referral-comments', function () {
+//     dispatch(function () {
 
-        TeamController::addFakePostpaidComments();
-    })->delay(fake()->numberBetween(60 * 0.5, 2 * 60));
-})->everyThreeMinutes();
+//         TeamController::addFakePostpaidComments();
+//     })->delay(fake()->numberBetween(60 * 0.5, 2 * 60));
+// })->everyThreeMinutes();
 Artisan::command('app:post-random-message', function () {
     $group =  FacebookGroup::random();
     $post =  FacebookAdvert::random();
@@ -258,4 +256,10 @@ Artisan::command('app:test-cache {key?} {value?}', function () {
     } else {
         cache([$key => $value]);
     }
+});
+
+
+
+Artisan::command('app:delete-fake-comments', function () {
+    FakeComment::where('type', FakeComment::POSTPAID_MARKETER)->delete();
 });
