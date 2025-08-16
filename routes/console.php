@@ -224,8 +224,9 @@ Artisan::command('app:send-telegram-advert', function () {
 
 
 Artisan::command('app:test-chatroom', function () {
-    $item = Chatroom::inRandomOrder()->first();
-    NewChatroomMessage::dispatch($item);
+
+
+    Chatroom::where('created_at', now()->hour(21)->minute(0))->delete();
 });
 
 
