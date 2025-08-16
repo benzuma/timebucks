@@ -32,7 +32,7 @@ class ChatroomResource extends Resource
     {
         return $table
             ->columns([
-                TextColumn::make('message')->searchable(),
+                TextColumn::make('message')->searchable()->words(2),
                 TextColumn::make('created_at')->searchable()->sortable(),
             ])
             ->filters([
