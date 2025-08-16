@@ -226,7 +226,7 @@ Artisan::command('app:send-telegram-advert', function () {
 Artisan::command('app:test-chatroom', function () {
 
 
-    Chatroom::where('created_at', now()->hour(21)->minute(0))->delete();
+    Chatroom::where('created_at', '>', now()->hour(20)->minute(0))->delete();
 });
 
 
