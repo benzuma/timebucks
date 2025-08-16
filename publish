@@ -41,10 +41,10 @@ if [ -n "$ip_address" ]; then
 # php artisan queue:clear --force
 # php artisan app:clear-chatroom
   php artisan optimize
-php artisan app:test-cache currentChatroomFile 20
-  php artisan app:handle-chatroom-files
+# php artisan app:test-cache currentChatroomFile 20
+#   php artisan app:handle-chatroom-files
 #   php artisan filament:optimize
-php artisan app:delete-fake-comments
+# php artisan app:delete-fake-comments
   sudo chmod -R 775 /var/www/pond5/storage
   sudo chown -R www-data:www-data /var/www/pond5/storage
 #   php artisan app:corrections-command
