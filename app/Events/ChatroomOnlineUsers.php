@@ -33,9 +33,9 @@ class ChatroomOnlineUsers implements ShouldBroadcastNow
         } else {
 
             if ($onlineUsers < fake()->numberBetween(5000, 7000)) {
-                $this->onlineUsers =  $onlineUsers + fake()->numberBetween(1, 30);
+                $this->onlineUsers =  $onlineUsers + fake()->numberBetween(1, 5);
             } else if ($onlineUsers > fake()->numberBetween(7000, 13000)) {
-                $this->onlineUsers =  $onlineUsers - fake()->numberBetween(1, 30);
+                $this->onlineUsers =  $onlineUsers - fake()->numberBetween(1, 8);
             } else {
                 $this->onlineUsers =  fake()->boolean ? $onlineUsers + fake()->numberBetween(1, 20) : $onlineUsers - fake()->numberBetween(1, 20);
             }
