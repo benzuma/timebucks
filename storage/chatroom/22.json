@@ -1,0 +1,3582 @@
+[
+    [
+        {
+            "sender": "1",
+            "message": "Hello, everyone! Now that we’ve covered the requirements, let's talk about the moment you've all been waiting for: withdrawing your hard-earned credits. Today we’ll discuss the different withdrawal methods available to you."
+        },
+        {
+            "sender": "10907",
+            "message": "Finally! I've been waiting for this."
+        },
+        {
+            "sender": "1",
+            "message": "I know. It's the best part. We offer a few different options to suit your needs, including local methods, cryptocurrency, and bank transfers."
+        },
+        {
+            "sender": "10908",
+            "message": "What's the difference between them?"
+        },
+        {
+            "sender": "1",
+            "message": "The biggest difference is processing time. For the fastest withdrawals, we recommend cryptocurrency. These can be processed within hours, often a day at most."
+        },
+        {
+            "sender": "10909",
+            "message": "Wow, that's fast. And the others?"
+        },
+        {
+            "sender": "1",
+            "message": "Bank transfers are generally the slowest method. They can take several business days to complete due to bank processing times and weekends."
+        },
+        {
+            "sender": "10910",
+            "message": "And local methods?"
+        },
+        {
+            "sender": "1",
+            "message": "Local withdrawal methods offer a good balance of speed and convenience. They are typically faster than a bank transfer but may not be as instantaneous as crypto, depending on the service."
+        },
+        {
+            "sender": "10911",
+            "message": "So which one should I choose?"
+        },
+        {
+            "sender": "1",
+            "message": "That depends on your preference. If speed is your priority and you have a crypto wallet, that's your best bet. If you prefer convenience, a local method might be best. If you don't mind waiting, a bank transfer is a solid option."
+        },
+        {
+            "sender": "10912",
+            "message": "I'm worried about entering the wrong account number."
+        },
+        {
+            "sender": "1",
+            "message": "That is a very important concern. It is absolutely critical that you double-check your withdrawal information before you click submit. A single wrong digit could cause the withdrawal to be lost."
+        },
+        {
+            "sender": "10913",
+            "message": "What happens if I make a mistake?"
+        },
+        {
+            "sender": "1",
+            "message": "If you realize you have made a mistake, you must contact support immediately. The faster you alert us to the error, the higher the chance we can stop the transfer before it is fully processed. However, we cannot guarantee a successful recovery."
+        },
+        {
+            "sender": "10914",
+            "message": "That's good to know. I'll be extra careful."
+        },
+        {
+            "sender": "1",
+            "message": "Please do. Your security and the safety of your funds are our top priority, but we also rely on you to be careful when entering your details."
+        },
+        {
+            "sender": "10915",
+            "message": "I've heard about people losing their money with these things."
+        },
+        {
+            "sender": "1",
+            "message": "That's a real risk if you don't follow the proper steps. This is why we can't stress enough the importance of being careful. Our system is secure, but the final entry is up to you."
+        },
+        {
+            "sender": "10916",
+            "message": "What about the withdrawal limits?"
+        },
+        {
+            "sender": "1",
+            "message": "You must ensure that your chosen withdrawal method can support the total withdrawal amount. Some local methods have transaction limits, so check with your provider before you initiate a large withdrawal."
+        },
+        {
+            "sender": "10917",
+            "message": "I didn't think about that. Thanks for the heads-up."
+        },
+        {
+            "sender": "1",
+            "message": "It's a small detail that can save you a lot of trouble. We want to make sure your experience is as smooth as possible."
+        },
+        {
+            "sender": "10918",
+            "message": "Bye!"
+        },
+        {
+            "sender": "10919",
+            "message": "See ya!"
+        },
+        {
+            "sender": "10920",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "1",
+            "message": "Happy earning, everyone."
+        },
+        {
+            "sender": "10921",
+            "message": "I'm still a bit nervous about making a withdrawal."
+        },
+        {
+            "sender": "1",
+            "message": "That's completely normal for your first time. Just take a deep breath, follow the instructions, and double-check every single detail. The process is straightforward once you get the hang of it."
+        },
+        {
+            "sender": "10922",
+            "message": "Can I use a different withdrawal method for each withdrawal?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, you can. You are free to choose the method that works best for you each time you make a withdrawal."
+        },
+        {
+            "sender": "10923",
+            "message": "That’s flexible. Thanks!"
+        },
+        {
+            "sender": "1",
+            "message": "Flexibility is important to us. We want to give you options that fit your lifestyle."
+        },
+        {
+            "sender": "10924",
+            "message": "What about transaction fees?"
+        },
+        {
+            "sender": "1",
+            "message": "All transaction fees are clearly shown on the withdrawal page before you confirm the request. This way, there are no surprises."
+        },
+        {
+            "sender": "10925",
+            "message": "Awesome! Thanks for the heads-up."
+        },
+        {
+            "sender": "1",
+            "message": "Anytime. Transparency is key."
+        },
+        {
+            "sender": "10926",
+            "message": "I'm going to choose the local withdrawal method. It feels safer to me."
+        },
+        {
+            "sender": "1",
+            "message": "That's a good choice if you feel more comfortable with it. The most important thing is that you feel secure and confident in your choice."
+        },
+        {
+            "sender": "10927",
+            "message": "What if my account is already banned?"
+        },
+        {
+            "sender": "1",
+            "message": "If your account has been banned for violating our terms of service, you will not be able to make a withdrawal. This is to ensure the integrity of the platform."
+        },
+        {
+            "sender": "10928",
+            "message": "That makes sense. It's for security."
+        },
+        {
+            "sender": "1",
+            "message": "Exactly. We have these measures in place to protect all of our users."
+        },
+        {
+            "sender": "10929",
+            "message": "Bye!"
+        },
+        {
+            "sender": "10930",
+            "message": "See ya!"
+        },
+        {
+            "sender": "10931",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "1",
+            "message": "I had a question about my password. It's not working."
+        },
+        {
+            "sender": "1",
+            "message": "Please make sure you are typing it correctly, and if you are sure it is right, use the password reset link."
+        },
+        {
+            "sender": "10932",
+            "message": "Okay, I'll try the reset link. Thanks for the help."
+        },
+        {
+            "sender": "1",
+            "message": "You're most welcome."
+        },
+        {
+            "sender": "10933",
+            "message": "Can I use the same password as my email?"
+        },
+        {
+            "sender": "1",
+            "message": "For your security, we highly recommend using a unique password for every account. This protects you if one of your accounts is ever compromised."
+        },
+        {
+            "sender": "10934",
+            "message": "That's a good tip. I'll make a new one."
+        },
+        {
+            "sender": "1",
+            "message": "Smart choice! You're taking an important step to keep your information safe."
+        },
+        {
+            "sender": "10935",
+            "message": "My friend's account got banned. They said they didn't do anything wrong."
+        },
+        {
+            "sender": "1",
+            "message": "We understand. We encourage them to report to our support team and provide all the details for a thorough review. We take all reports seriously."
+        },
+        {
+            "sender": "10936",
+            "message": "I'll tell them to do that. Thanks!"
+        },
+        {
+            "sender": "1",
+            "message": "Anytime."
+        },
+        {
+            "sender": "10937",
+            "message": "What about using a VPN? Is that allowed?"
+        },
+        {
+            "sender": "1",
+            "message": "Using a VPN can interfere with our security checks and may lead to your account being flagged. We advise against it to ensure your account remains in good standing."
+        },
+        {
+            "sender": "10938",
+            "message": "Okay, I'll make sure not to use a VPN."
+        },
+        {
+            "sender": "1",
+            "message": "Thank you for understanding. Following our guidelines keeps the platform fair and secure for all users."
+        },
+        {
+            "sender": "10939",
+            "message": "I feel much more informed now."
+        },
+        {
+            "sender": "1",
+            "message": "That's great to hear. Transparency is key to building a strong community."
+        },
+        {
+            "sender": "10940",
+            "message": "Bye!"
+        },
+        {
+            "sender": "10941",
+            "message": "See ya!"
+        },
+        {
+            "sender": "10942",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "1",
+            "message": "This was super helpful."
+        },
+        {
+            "sender": "10943",
+            "message": "Glad to provide essential clarity on this important topic!"
+        },
+        {
+            "sender": "1",
+            "message": "No more doubts about what to look out for."
+        },
+        {
+            "sender": "1",
+            "message": "That's the goal. Knowledge is the best defense against these scams."
+        },
+        {
+            "sender": "10944",
+            "message": "Appreciate the detailed breakdown, Admin!"
+        },
+        {
+            "sender": "1",
+            "message": "Anytime! Your successful and legitimate earning experience is our priority."
+        },
+        {
+            "sender": "10945",
+            "message": "Bye for now!"
+        },
+        {
+            "sender": "1",
+            "message": "Cheers!"
+        },
+        {
+            "sender": "10946",
+            "message": "Understood it all now."
+        },
+        {
+            "sender": "1",
+            "message": "We're glad to hear that. Safety first!"
+        },
+        {
+            "sender": "10947",
+            "message": "Good to know."
+        },
+        {
+            "sender": "1",
+            "message": "Thanks for the heads-up!"
+        },
+        {
+            "sender": "10948",
+            "message": "I'm going to review the terms of service again just to be sure."
+        },
+        {
+            "sender": "1",
+            "message": "That's an excellent security practice and we highly recommend it!"
+        },
+        {
+            "sender": "10949",
+            "message": "Thanks for the suggestion, Admin!"
+        },
+        {
+            "sender": "1",
+            "message": "My pleasure. Every step you take to protect yourself helps."
+        },
+        {
+            "sender": "10950",
+            "message": "I'm going to start a new playlist."
+        },
+        {
+            "sender": "1",
+            "message": "Happy and safe earning!"
+        },
+        {
+            "sender": "10951",
+            "message": "My brother's account was banned. Could it be because we used the same Wi-Fi?"
+        },
+        {
+            "sender": "1",
+            "message": "It's possible, which is why we advise contacting support if you share a network. Have your brother report to support directly for a review of his case."
+        },
+        {
+            "sender": "10952",
+            "message": "Okay, I will tell him to do that. Thanks!"
+        },
+        {
+            "sender": "1",
+            "message": "Anytime. Our support team is here to help and clarify any issues."
+        },
+        {
+            "sender": "10953",
+            "message": "So, just one account for life?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, your one account is all you need to earn on The Circle. It's designed for long-term, legitimate earning."
+        },
+        {
+            "sender": "10954",
+            "message": "This is great information. I feel much safer now."
+        },
+        {
+            "sender": "1",
+            "message": "That's our goal. A safe platform is a successful one for everyone."
+        },
+        {
+            "sender": "10955",
+            "message": "Bye!"
+        },
+        {
+            "sender": "10956",
+            "message": "See ya!"
+        },
+        {
+            "sender": "10957",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "1",
+            "message": "I had a question about my password. It's not working."
+        },
+        {
+            "sender": "1",
+            "message": "Please make sure you are typing it correctly, and if you are sure it is right, use the password reset link."
+        },
+        {
+            "sender": "10958",
+            "message": "Okay, I'll try the reset link. Thanks for the help."
+        },
+        {
+            "sender": "1",
+            "message": "You're most welcome."
+        },
+        {
+            "sender": "10959",
+            "message": "Can I use the same password as my email?"
+        },
+        {
+            "sender": "1",
+            "message": "For your security, we highly recommend using a unique password for every account. This protects you if one of your accounts is ever compromised."
+        },
+        {
+            "sender": "10960",
+            "message": "That's a good tip. I'll make a new one."
+        },
+        {
+            "sender": "1",
+            "message": "Smart choice! You're taking an important step to keep your information safe."
+        },
+        {
+            "sender": "10961",
+            "message": "My friend's account got banned. They said they didn't do anything wrong."
+        },
+        {
+            "sender": "1",
+            "message": "We understand. We encourage them to report to our support team and provide all the details for a thorough review. We take all reports seriously."
+        },
+        {
+            "sender": "10962",
+            "message": "I'll tell them to do that. Thanks!"
+        },
+        {
+            "sender": "1",
+            "message": "Anytime."
+        },
+        {
+            "sender": "10963",
+            "message": "What about using a VPN? Is that allowed?"
+        },
+        {
+            "sender": "1",
+            "message": "Using a VPN can interfere with our security checks and may lead to your account being flagged. We advise against it to ensure your account remains in good standing."
+        },
+        {
+            "sender": "10964",
+            "message": "Okay, I'll make sure not to use a VPN."
+        },
+        {
+            "sender": "1",
+            "message": "Thank you for understanding. Following our guidelines keeps the platform fair and secure for all users."
+        },
+        {
+            "sender": "10965",
+            "message": "I feel much more informed now."
+        },
+        {
+            "sender": "1",
+            "message": "That's great to hear. Transparency is key to building a strong community."
+        },
+        {
+            "sender": "10966",
+            "message": "Bye!"
+        },
+        {
+            "sender": "10967",
+            "message": "See ya!"
+        },
+        {
+            "sender": "10968",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "1",
+            "message": "This was super helpful."
+        },
+        {
+            "sender": "1",
+            "message": "Glad to provide essential clarity on this important topic!"
+        },
+        {
+            "sender": "1",
+            "message": "No more doubts about what to look out for."
+        },
+        {
+            "sender": "1",
+            "message": "That's the goal. Knowledge is the best defense against these scams."
+        },
+        {
+            "sender": "1",
+            "message": "Appreciate the detailed breakdown, Admin!"
+        },
+        {
+            "sender": "1",
+            "message": "Anytime! Your successful and legitimate earning experience is our priority."
+        },
+        {
+            "sender": "1",
+            "message": "Bye for now!"
+        },
+        {
+            "sender": "1",
+            "message": "Cheers!"
+        },
+        {
+            "sender": "1",
+            "message": "Understood it all now."
+        },
+        {
+            "sender": "1",
+            "message": "We're glad to hear that. Safety first!"
+        },
+        {
+            "sender": "1",
+            "message": "Good to know."
+        },
+        {
+            "sender": "1",
+            "message": "Thanks for the heads-up!"
+        },
+        {
+            "sender": "1",
+            "message": "I'm going to review the terms of service again just to be sure."
+        },
+        {
+            "sender": "1",
+            "message": "That's an excellent security practice and we highly recommend it!"
+        },
+        {
+            "sender": "1",
+            "message": "Thanks for the suggestion, Admin!"
+        },
+        {
+            "sender": "1",
+            "message": "My pleasure. Every step you take to protect yourself helps."
+        },
+        {
+            "sender": "1",
+            "message": "I'm going to start a new playlist."
+        },
+        {
+            "sender": "1",
+            "message": "Happy and safe earning!"
+        },
+        {
+            "sender": "1",
+            "message": "My brother's account was banned. Could it be because we used the same Wi-Fi?"
+        },
+        {
+            "sender": "1",
+            "message": "It's possible, which is why we advise contacting support if you share a network. Have your brother report to support directly for a review of his case."
+        },
+        {
+            "sender": "1",
+            "message": "Okay, I will tell him to do that. Thanks!"
+        },
+        {
+            "sender": "1",
+            "message": "Anytime. Our support team is here to help and clarify any issues."
+        },
+        {
+            "sender": "1",
+            "message": "So, just one account for life?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, your one account is all you need to earn on The Circle. It's designed for long-term, legitimate earning."
+        },
+        {
+            "sender": "1",
+            "message": "This is great information. I feel much safer now."
+        },
+        {
+            "sender": "1",
+            "message": "That's our goal. A safe platform is a successful one for everyone."
+        },
+        {
+            "sender": "1",
+            "message": "Bye!"
+        },
+        {
+            "sender": "1",
+            "message": "See ya!"
+        },
+        {
+            "sender": "1",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "1",
+            "message": "I had a question about my password. It's not working."
+        },
+        {
+            "sender": "1",
+            "message": "Please make sure you are typing it correctly, and if you are sure it is right, use the password reset link."
+        },
+        {
+            "sender": "1",
+            "message": "Okay, I'll try the reset link. Thanks for the help."
+        },
+        {
+            "sender": "1",
+            "message": "You're most welcome."
+        },
+        {
+            "sender": "1",
+            "message": "Can I use the same password as my email?"
+        },
+        {
+            "sender": "1",
+            "message": "For your security, we highly recommend using a unique password for every account. This protects you if one of your accounts is ever compromised."
+        },
+        {
+            "sender": "1",
+            "message": "That's a good tip. I'll make a new one."
+        },
+        {
+            "sender": "1",
+            "message": "Smart choice! You're taking an important step to keep your information safe."
+        },
+        {
+            "sender": "1",
+            "message": "My friend's account got banned. They said they didn't do anything wrong."
+        },
+        {
+            "sender": "1",
+            "message": "We understand. We encourage them to report to our support team and provide all the details for a thorough review. We take all reports seriously."
+        },
+        {
+            "sender": "1",
+            "message": "I'll tell them to do that. Thanks!"
+        },
+        {
+            "sender": "1",
+            "message": "Anytime."
+        },
+        {
+            "sender": "1",
+            "message": "What about using a VPN? Is that allowed?"
+        },
+        {
+            "sender": "1",
+            "message": "Using a VPN can interfere with our security checks and may lead to your account being flagged. We advise against it to ensure your account remains in good standing."
+        },
+        {
+            "sender": "1",
+            "message": "Okay, I'll make sure not to use a VPN."
+        },
+        {
+            "sender": "1",
+            "message": "Thank you for understanding. Following our guidelines keeps the platform fair and secure for all users."
+        },
+        {
+            "sender": "1",
+            "message": "I feel much more informed now."
+        },
+        {
+            "sender": "1",
+            "message": "That's great to hear. Transparency is key to building a strong community."
+        },
+        {
+            "sender": "1",
+            "message": "Bye!"
+        },
+        {
+            "sender": "1",
+            "message": "See ya!"
+        },
+        {
+            "sender": "1",
+            "message": "Go Circle!"
+        }
+    ],
+    [
+        {
+            "sender": "1",
+            "message": "Hello, everyone. Let's pick up where we left off yesterday. We covered the basics of withdrawal methods and speeds. Today, let's dive into some of the more specific questions and concerns you might have, especially about security and common issues."
+        },
+        {
+            "sender": "21345",
+            "message": "My first withdrawal is pending for a while. Is that normal? I used a bank transfer."
+        },
+        {
+            "sender": "1",
+            "message": "That's a very good question. As we discussed, bank transfers are the slowest method. They can take several business days to complete due to bank processing schedules, especially if you initiated it on a Friday or over the weekend. It's perfectly normal for it to take a few days."
+        },
+        {
+            "sender": "21346",
+            "message": "Ah, okay. I was getting worried. I guess I'm used to how fast other things are."
+        },
+        {
+            "sender": "1",
+            "message": "Exactly. This is why cryptocurrency is the fastest option—it doesn't rely on bank hours. It bypasses those delays completely."
+        },
+        {
+            "sender": "21347",
+            "message": "I tried to withdraw with a local method and it failed. The amount was a little high."
+        },
+        {
+            "sender": "1",
+            "message": "Thanks for bringing that up. This is a crucial point we touched on: you must make sure your local withdrawal method can support the total withdrawal you are trying to make. Many services have transaction limits, and if your withdrawal exceeds that limit, it will fail."
+        },
+        {
+            "sender": "21348",
+            "message": "Oh, so I have to check my provider's limits first? I didn't know that."
+        },
+        {
+            "sender": "1",
+            "message": "Yes, it's a very important step. If your total amount is too high, it's better to split it into smaller withdrawals or consider using a different method like a bank transfer that can handle a larger sum."
+        },
+        {
+            "sender": "21349",
+            "message": "Thanks, Admin. That saved me from a lot of headache."
+        },
+        {
+            "sender": "1",
+            "message": "My pleasure. Now, a user in my DMs asked about a very serious issue: what if you enter the wrong withdrawal account?"
+        },
+        {
+            "sender": "21350",
+            "message": "That's my biggest fear!"
+        },
+        {
+            "sender": "1",
+            "message": "It's a valid fear, which is why we have built-in steps to protect you. First, the most important step is to double-check the account information yourself before you confirm. We will also ask for an email confirmation to give you one last chance to review."
+        },
+        {
+            "sender": "21351",
+            "message": "What if you realize the mistake after confirming?"
+        },
+        {
+            "sender": "1",
+            "message": "If you notice an error immediately after submitting the request, you must contact support for any wrong entries. Our team can try to cancel the withdrawal before it is processed. This is a race against time, so the faster you act, the better your chances."
+        },
+        {
+            "sender": "21352",
+            "message": "So, how do we contact support for this?"
+        },
+        {
+            "sender": "1",
+            "message": "Use the support button on your dashboard. Choose the 'Withdrawal Issues' category. Provide your withdrawal ID, the amount, the time of the request, and a clear explanation of the error. This helps our team act as quickly as possible."
+        },
+        {
+            "sender": "21353",
+            "message": "That's a relief to know there's a process for it."
+        },
+        {
+            "sender": "1",
+            "message": "We've implemented these measures to protect you, but remember, the ultimate responsibility lies with you to enter the right withdrawal account."
+        },
+        {
+            "sender": "21354",
+            "message": "I'm always a little nervous when I see the withdrawal page."
+        },
+        {
+            "sender": "1",
+            "message": "And we understand that. Take your time, don't rush the process, and read all the on-screen prompts carefully. Your security is paramount to us."
+        },
+        {
+            "sender": "21355",
+            "message": "What kind of security measures does the platform have?"
+        },
+        {
+            "sender": "1",
+            "message": "We use a number of advanced features, including two-factor authentication (2FA) which adds an extra layer of protection. We also have automated transaction monitoring systems that flag any unusual activity for review."
+        },
+        {
+            "sender": "21356",
+            "message": "That's good to know. It makes me feel a lot more comfortable."
+        },
+        {
+            "sender": "1",
+            "message": "We believe in being proactive about security. We want to prevent problems before they start."
+        },
+        {
+            "sender": "21357",
+            "message": "My cryptocurrency withdrawal took longer than I expected. What could be the reason?"
+        },
+        {
+            "sender": "1",
+            "message": "While cryptocurrency is typically the fastest, a few things can cause delays. The network might be congested, or your wallet provider might be undergoing maintenance. It's usually a temporary delay."
+        },
+        {
+            "sender": "21358",
+            "message": "So it's not the platform, it's the crypto network itself?"
+        },
+        {
+            "sender": "1",
+            "message": "In most cases, yes. Our processing is instant, but the transaction still has to be confirmed by the decentralized network. That's why we still list it as the fastest."
+        },
+        {
+            "sender": "21359",
+            "message": "Makes sense. Thanks for explaining."
+        },
+        {
+            "sender": "1",
+            "message": "You're very welcome. It's our job to provide you with all the information you need."
+        },
+        {
+            "sender": "21360",
+            "message": "Are there any fees for withdrawals?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, there is a small fee associated with each withdrawal, which is clearly displayed on the withdrawal page before you confirm the transaction. This fee covers the cost of processing and securely transferring your funds."
+        },
+        {
+            "sender": "21361",
+            "message": "Okay, that's fair. As long as it's transparent."
+        },
+        {
+            "sender": "1",
+            "message": "Absolutely. Transparency is a core value here."
+        },
+        {
+            "sender": "21362",
+            "message": "My account was flagged for unusual activity. What does that mean?"
+        },
+        {
+            "sender": "1",
+            "message": "That's a security measure. It means our automated systems detected something out of the ordinary, and your account is being reviewed. This is to protect you from unauthorized access or fraud."
+        },
+        {
+            "sender": "21363",
+            "message": "So my money is safe?"
+        },
+        {
+            "sender": "1",
+            "message": "Your funds are completely safe. The temporary lock is a safeguard. You should have received an email with instructions on how to resolve the flag. Please follow those steps and contact support for any wrong entries."
+        },
+        {
+            "sender": "21364",
+            "message": "Thanks. That's a huge relief."
+        },
+        {
+            "sender": "1",
+            "message": "We're here to help. The best way to avoid these flags is to consistently follow the rules and not engage in any suspicious activities."
+        },
+        {
+            "sender": "21365",
+            "message": "This is all great info, Admin. I'm going to take a screenshot of this conversation."
+        },
+        {
+            "sender": "1",
+            "message": "That's a very smart idea. Having this information handy is a great way to ensure a smooth withdrawal experience."
+        },
+        {
+            "sender": "21366",
+            "message": "Bye!"
+        },
+        {
+            "sender": "21367",
+            "message": "See ya!"
+        },
+        {
+            "sender": "21368",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "1",
+            "message": "Happy earning, everyone."
+        },
+        {
+            "sender": "21369",
+            "message": "I'm still a bit nervous about making a withdrawal."
+        },
+        {
+            "sender": "1",
+            "message": "That's completely normal for your first time. Just take a deep breath, follow the instructions, and double-check every single detail. The process is straightforward once you get the hang of it."
+        },
+        {
+            "sender": "21370",
+            "message": "Can I use a different withdrawal method for each withdrawal?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, you can. You are free to choose the method that works best for you each time you make a withdrawal."
+        },
+        {
+            "sender": "21371",
+            "message": "That’s flexible. Thanks!"
+        },
+        {
+            "sender": "1",
+            "message": "Flexibility is important to us. We want to give you options that fit your lifestyle."
+        },
+        {
+            "sender": "21372",
+            "message": "What about transaction fees?"
+        },
+        {
+            "sender": "1",
+            "message": "All transaction fees are clearly shown on the withdrawal page before you confirm the request. This way, there are no surprises."
+        },
+        {
+            "sender": "21373",
+            "message": "Awesome! Thanks for the heads-up."
+        },
+        {
+            "sender": "1",
+            "message": "Anytime. Transparency is key."
+        },
+        {
+            "sender": "21374",
+            "message": "I'm going to choose the local withdrawal method. It feels safer to me."
+        },
+        {
+            "sender": "1",
+            "message": "That's a good choice if you feel more comfortable with it. The most important thing is that you feel secure and confident in your choice."
+        },
+        {
+            "sender": "21375",
+            "message": "What if my account is already banned?"
+        },
+        {
+            "sender": "1",
+            "message": "If your account has been banned for violating our terms of service, you will not be able to make a withdrawal. This is to ensure the integrity of the platform."
+        },
+        {
+            "sender": "21376",
+            "message": "That makes sense. It's for security."
+        },
+        {
+            "sender": "1",
+            "message": "Exactly. We have these measures in place to protect all of our users."
+        },
+        {
+            "sender": "21377",
+            "message": "Bye!"
+        },
+        {
+            "sender": "21378",
+            "message": "See ya!"
+        },
+        {
+            "sender": "21379",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "1",
+            "message": "I had a question about my password. It's not working."
+        },
+        {
+            "sender": "1",
+            "message": "Please make sure you are typing it correctly, and if you are sure it is right, use the password reset link."
+        },
+        {
+            "sender": "21380",
+            "message": "Okay, I'll try the reset link. Thanks for the help."
+        },
+        {
+            "sender": "1",
+            "message": "You're most welcome."
+        },
+        {
+            "sender": "21381",
+            "message": "Can I use the same password as my email?"
+        },
+        {
+            "sender": "1",
+            "message": "For your security, we highly recommend using a unique password for every account. This protects you if one of your accounts is ever compromised."
+        },
+        {
+            "sender": "21382",
+            "message": "That's a good tip. I'll make a new one."
+        },
+        {
+            "sender": "1",
+            "message": "Smart choice! You're taking an important step to keep your information safe."
+        },
+        {
+            "sender": "21383",
+            "message": "My friend's account got banned. They said they didn't do anything wrong."
+        },
+        {
+            "sender": "1",
+            "message": "We understand. We encourage them to report to our support team and provide all the details for a thorough review. We take all reports seriously."
+        },
+        {
+            "sender": "21384",
+            "message": "I'll tell them to do that. Thanks!"
+        },
+        {
+            "sender": "1",
+            "message": "Anytime."
+        },
+        {
+            "sender": "21385",
+            "message": "What about using a VPN? Is that allowed?"
+        },
+        {
+            "sender": "1",
+            "message": "Using a VPN can interfere with our security checks and may lead to your account being flagged. We advise against it to ensure your account remains in good standing."
+        },
+        {
+            "sender": "21386",
+            "message": "Okay, I'll make sure not to use a VPN."
+        },
+        {
+            "sender": "1",
+            "message": "Thank you for understanding. Following our guidelines keeps the platform fair and secure for all users."
+        },
+        {
+            "sender": "21387",
+            "message": "I feel much more informed now."
+        },
+        {
+            "sender": "1",
+            "message": "That's great to hear. Transparency is key to building a strong community."
+        },
+        {
+            "sender": "21388",
+            "message": "Bye!"
+        },
+        {
+            "sender": "21389",
+            "message": "See ya!"
+        },
+        {
+            "sender": "21390",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "1",
+            "message": "This was super helpful."
+        },
+        {
+            "sender": "21391",
+            "message": "Glad to provide essential clarity on this important topic!"
+        },
+        {
+            "sender": "1",
+            "message": "No more doubts about what to look out for."
+        },
+        {
+            "sender": "1",
+            "message": "That's the goal. Knowledge is the best defense against these scams."
+        },
+        {
+            "sender": "21392",
+            "message": "Appreciate the detailed breakdown, Admin!"
+        },
+        {
+            "sender": "1",
+            "message": "Anytime! Your successful and legitimate earning experience is our priority."
+        },
+        {
+            "sender": "21393",
+            "message": "Bye for now!"
+        },
+        {
+            "sender": "1",
+            "message": "Cheers!"
+        },
+        {
+            "sender": "21394",
+            "message": "Understood it all now."
+        },
+        {
+            "sender": "1",
+            "message": "We're glad to hear that. Safety first!"
+        },
+        {
+            "sender": "21395",
+            "message": "Good to know."
+        },
+        {
+            "sender": "1",
+            "message": "Thanks for the heads-up!"
+        },
+        {
+            "sender": "21396",
+            "message": "I'm going to review the terms of service again just to be sure."
+        },
+        {
+            "sender": "1",
+            "message": "That's an excellent security practice and we highly recommend it!"
+        },
+        {
+            "sender": "21397",
+            "message": "Thanks for the suggestion, Admin!"
+        },
+        {
+            "sender": "1",
+            "message": "My pleasure. Every step you take to protect yourself helps."
+        },
+        {
+            "sender": "21398",
+            "message": "I'm going to start a new playlist."
+        },
+        {
+            "sender": "1",
+            "message": "Happy and safe earning!"
+        },
+        {
+            "sender": "21399",
+            "message": "My brother's account was banned. Could it be because we used the same Wi-Fi?"
+        },
+        {
+            "sender": "1",
+            "message": "It's possible, which is why we advise contacting support if you share a network. Have your brother report to support directly for a review of his case."
+        },
+        {
+            "sender": "21400",
+            "message": "Okay, I will tell him to do that. Thanks!"
+        },
+        {
+            "sender": "1",
+            "message": "Anytime. Our support team is here to help and clarify any issues."
+        },
+        {
+            "sender": "21401",
+            "message": "So, just one account for life?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, your one account is all you need to earn on The Circle. It's designed for long-term, legitimate earning."
+        },
+        {
+            "sender": "21402",
+            "message": "This is great information. I feel much safer now."
+        },
+        {
+            "sender": "1",
+            "message": "That's our goal. A safe platform is a successful one for everyone."
+        },
+        {
+            "sender": "21403",
+            "message": "Bye!"
+        },
+        {
+            "sender": "21404",
+            "message": "See ya!"
+        },
+        {
+            "sender": "21405",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "1",
+            "message": "I had a question about my password. It's not working."
+        },
+        {
+            "sender": "1",
+            "message": "Please make sure you are typing it correctly, and if you are sure it is right, use the password reset link."
+        },
+        {
+            "sender": "21406",
+            "message": "Okay, I'll try the reset link. Thanks for the help."
+        },
+        {
+            "sender": "1",
+            "message": "You're most welcome."
+        },
+        {
+            "sender": "21407",
+            "message": "Can I use the same password as my email?"
+        },
+        {
+            "sender": "1",
+            "message": "For your security, we highly recommend using a unique password for every account. This protects you if one of your accounts is ever compromised."
+        },
+        {
+            "sender": "21408",
+            "message": "That's a good tip. I'll make a new one."
+        },
+        {
+            "sender": "1",
+            "message": "Smart choice! You're taking an important step to keep your information safe."
+        },
+        {
+            "sender": "21409",
+            "message": "My friend's account got banned. They said they didn't do anything wrong."
+        },
+        {
+            "sender": "1",
+            "message": "We understand. We encourage them to report to our support team and provide all the details for a thorough review. We take all reports seriously."
+        },
+        {
+            "sender": "21410",
+            "message": "I'll tell them to do that. Thanks!"
+        },
+        {
+            "sender": "1",
+            "message": "Anytime."
+        },
+        {
+            "sender": "21411",
+            "message": "What about using a VPN? Is that allowed?"
+        },
+        {
+            "sender": "1",
+            "message": "Using a VPN can interfere with our security checks and may lead to your account being flagged. We advise against it to ensure your account remains in good standing."
+        },
+        {
+            "sender": "21412",
+            "message": "Okay, I'll make sure not to use a VPN."
+        },
+        {
+            "sender": "1",
+            "message": "Thank you for understanding. Following our guidelines keeps the platform fair and secure for all users."
+        },
+        {
+            "sender": "21413",
+            "message": "I feel much more informed now."
+        },
+        {
+            "sender": "1",
+            "message": "That's great to hear. Transparency is key to building a strong community."
+        },
+        {
+            "sender": "21414",
+            "message": "Bye!"
+        },
+        {
+            "sender": "21415",
+            "message": "See ya!"
+        },
+        {
+            "sender": "21416",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "1",
+            "message": "This was super helpful."
+        },
+        {
+            "sender": "21417",
+            "message": "Glad to provide essential clarity on this important topic!"
+        },
+        {
+            "sender": "1",
+            "message": "No more doubts about what to look out for."
+        },
+        {
+            "sender": "1",
+            "message": "That's the goal. Knowledge is the best defense against these scams."
+        },
+        {
+            "sender": "21418",
+            "message": "Appreciate the detailed breakdown, Admin!"
+        },
+        {
+            "sender": "1",
+            "message": "Anytime! Your successful and legitimate earning experience is our priority."
+        },
+        {
+            "sender": "21419",
+            "message": "Bye for now!"
+        },
+        {
+            "sender": "1",
+            "message": "Cheers!"
+        },
+        {
+            "sender": "21420",
+            "message": "Understood it all now."
+        },
+        {
+            "sender": "1",
+            "message": "We're glad to hear that. Safety first!"
+        },
+        {
+            "sender": "21421",
+            "message": "Good to know."
+        },
+        {
+            "sender": "1",
+            "message": "Thanks for the heads-up!"
+        },
+        {
+            "sender": "21422",
+            "message": "I'm going to review the terms of service again just to be sure."
+        },
+        {
+            "sender": "1",
+            "message": "That's an excellent security practice and we highly recommend it!"
+        },
+        {
+            "sender": "21423",
+            "message": "Thanks for the suggestion, Admin!"
+        },
+        {
+            "sender": "1",
+            "message": "My pleasure. Every step you take to protect yourself helps."
+        },
+        {
+            "sender": "21424",
+            "message": "I'm going to start a new playlist."
+        },
+        {
+            "sender": "1",
+            "message": "Happy and safe earning!"
+        },
+        {
+            "sender": "21425",
+            "message": "My brother's account was banned. Could it be because we used the same Wi-Fi?"
+        },
+        {
+            "sender": "1",
+            "message": "It's possible, which is why we advise contacting support if you share a network. Have your brother report to support directly for a review of his case."
+        },
+        {
+            "sender": "21426",
+            "message": "Okay, I will tell him to do that. Thanks!"
+        },
+        {
+            "sender": "1",
+            "message": "Anytime. Our support team is here to help and clarify any issues."
+        },
+        {
+            "sender": "21427",
+            "message": "So, just one account for life?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, your one account is all you need to earn on The Circle. It's designed for long-term, legitimate earning."
+        },
+        {
+            "sender": "21428",
+            "message": "This is great information. I feel much safer now."
+        },
+        {
+            "sender": "1",
+            "message": "That's our goal. A safe platform is a successful one for everyone."
+        },
+        {
+            "sender": "21429",
+            "message": "Bye!"
+        },
+        {
+            "sender": "21430",
+            "message": "See ya!"
+        },
+        {
+            "sender": "21431",
+            "message": "Go Circle!"
+        }
+    ],
+    [
+        {
+            "sender": "1",
+            "message": "Hello, everyone. Let's talk about a solution for those of you who find it challenging to get referrals on your own. We understand that not everyone has a large network, so we have a special service just for you. We offer access to a range of verified marketers who you can hire to help you expand your network and boost your earnings."
+        },
+        {
+            "sender": "30154",
+            "message": "This is great! I've been struggling to get to 15 referrals. How does it work?"
+        },
+        {
+            "sender": "1",
+            "message": "It’s a simple process designed to help you meet the requirements for successful withdrawals. You can hire a professional marketer to get views and sign-ups for you. They have the skills and networks to effectively enhance your visibility on the platform."
+        },
+        {
+            "sender": "30155",
+            "message": "What are the payment options?"
+        },
+        {
+            "sender": "1",
+            "message": "We have two main payment models: Prepaid and Postpaid. Both methods are working and are designed for your convenience."
+        },
+        {
+            "sender": "30156",
+            "message": "What's the difference?"
+        },
+        {
+            "sender": "1",
+            "message": "With the Prepaid option, you pay before the marketer starts working. You fund their account first, then they use those funds to work for you. It's a straightforward model."
+        },
+        {
+            "sender": "30157",
+            "message": "And the Postpaid?"
+        },
+        {
+            "sender": "1",
+            "message": "With the Postpaid option, you pay after the marketer has completed the work. You get the benefit first, then you pay. However, since it's essentially a loan, it is more expensive than the Prepaid method."
+        },
+        {
+            "sender": "30158",
+            "message": "More expensive? By how much?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes. In most cases, the Postpaid price is fixed at 140 USD. The higher cost covers the risk and convenience of paying after the service has been delivered."
+        },
+        {
+            "sender": "30159",
+            "message": "Is the quality of work different between the two?"
+        },
+        {
+            "sender": "1",
+            "message": "No, the quality of service is the same. The difference is purely in the payment model. Both Prepaid and Postpaid marketers are verified and committed to helping you."
+        },
+        {
+            "sender": "30160",
+            "message": "How do you know they are legit?"
+        },
+        {
+            "sender": "1",
+            "message": "Our marketers are thoroughly vetted. They go through a verification process that includes identity checks and a review of their past performance. We also encourage you to check their ratings and reviews on their profiles before you hire them."
+        },
+        {
+            "sender": "30161",
+            "message": "Where can I find these marketers?"
+        },
+        {
+            "sender": "1",
+            "message": "You can find them by visiting the URL we provided: https://thecircleviews.com/hire-a-marketer. You can also visit the Postpaid link directly from the menu on your dashboard."
+        },
+        {
+            "sender": "30162",
+            "message": "I saw something about choosing a marketer from your own continent. Why is that?"
+        },
+        {
+            "sender": "1",
+            "message": "That's a good point. While this is optional, it is advisable. A marketer from your own continent or region often has a better understanding of local trends, language, and cultural nuances. This can help them promote your links among your own region and friends, making it easier to reach your targeted audience."
+        },
+        {
+            "sender": "30163",
+            "message": "So if I'm from Africa, I should hire an African marketer?"
+        },
+        {
+            "sender": "1",
+            "message": "That's the advice, yes. A marketer who is active in the same digital space as your potential referrals can be more effective. But again, it's based on your personal preference."
+        },
+        {
+            "sender": "30164",
+            "message": "So you can buy referrals?"
+        },
+        {
+            "sender": "1",
+            "message": "You aren't buying referrals directly. You are hiring a professional to do the marketing and promotion for you. The referrals are a result of their work, not a direct purchase."
+        },
+        {
+            "sender": "30165",
+            "message": "That makes more sense. Thanks, Admin!"
+        },
+        {
+            "sender": "1",
+            "message": "Anytime. Our goal is to provide legitimate ways for you to meet the platform requirements."
+        },
+        {
+            "sender": "30166",
+            "message": "What if I hire a marketer and they don't get me any referrals?"
+        },
+        {
+            "sender": "1",
+            "message": "That's a valid concern. The platform's verification process is in place to minimize this risk. However, for a successful campaign, you and your marketer should have clear expectations. The platform provides a system for dispute resolution if you feel the service was not delivered as promised."
+        },
+        {
+            "sender": "30167",
+            "message": "What about the 15 referrals needed for my earnings to reflect?"
+        },
+        {
+            "sender": "1",
+            "message": "Hiring a marketer significantly increases your chances of getting those referrals. It's a key strategy for many users who want to accelerate their progress on the platform."
+        },
+        {
+            "sender": "30168",
+            "message": "This is a great feature. I'm going to look at the marketers' profiles now."
+        },
+        {
+            "sender": "1",
+            "message": "I encourage you to do so! Take your time to find the right fit for your needs."
+        },
+        {
+            "sender": "30169",
+            "message": "Bye!"
+        },
+        {
+            "sender": "30170",
+            "message": "See ya!"
+        },
+        {
+            "sender": "30171",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "1",
+            "message": "Happy earning, everyone."
+        },
+        {
+            "sender": "30172",
+            "message": "What about the 15 referrals needed for my earnings to reflect?"
+        },
+        {
+            "sender": "1",
+            "message": "Hiring a marketer significantly increases your chances of getting those referrals. It's a key strategy for many users who want to accelerate their progress on the platform."
+        },
+        {
+            "sender": "30173",
+            "message": "This is a great feature. I'm going to look at the marketers' profiles now."
+        },
+        {
+            "sender": "1",
+            "message": "I encourage you to do so! Take your time to find the right fit for your needs."
+        },
+        {
+            "sender": "30174",
+            "message": "Bye!"
+        },
+        {
+            "sender": "30175",
+            "message": "See ya!"
+        },
+        {
+            "sender": "30176",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "1",
+            "message": "I had a question about my password. It's not working."
+        },
+        {
+            "sender": "1",
+            "message": "Please make sure you are typing it correctly, and if you are sure it is right, use the password reset link."
+        },
+        {
+            "sender": "30177",
+            "message": "Okay, I'll try the reset link. Thanks for the help."
+        },
+        {
+            "sender": "1",
+            "message": "You're most welcome."
+        },
+        {
+            "sender": "30178",
+            "message": "Can I use the same password as my email?"
+        },
+        {
+            "sender": "1",
+            "message": "For your security, we highly recommend using a unique password for every account. This protects you if one of your accounts is ever compromised."
+        },
+        {
+            "sender": "30179",
+            "message": "That's a good tip. I'll make a new one."
+        },
+        {
+            "sender": "1",
+            "message": "Smart choice! You're taking an important step to keep your information safe."
+        },
+        {
+            "sender": "30180",
+            "message": "My friend's account got banned. They said they didn't do anything wrong."
+        },
+        {
+            "sender": "1",
+            "message": "We understand. We encourage them to report to our support team and provide all the details for a thorough review. We take all reports seriously."
+        },
+        {
+            "sender": "30181",
+            "message": "I'll tell them to do that. Thanks!"
+        },
+        {
+            "sender": "1",
+            "message": "Anytime."
+        },
+        {
+            "sender": "30182",
+            "message": "What about using a VPN? Is that allowed?"
+        },
+        {
+            "sender": "1",
+            "message": "Using a VPN can interfere with our security checks and may lead to your account being flagged. We advise against it to ensure your account remains in good standing."
+        },
+        {
+            "sender": "30183",
+            "message": "Okay, I'll make sure not to use a VPN."
+        },
+        {
+            "sender": "1",
+            "message": "Thank you for understanding. Following our guidelines keeps the platform fair and secure for all users."
+        },
+        {
+            "sender": "30184",
+            "message": "I feel much more informed now."
+        },
+        {
+            "sender": "1",
+            "message": "That's great to hear. Transparency is key to building a strong community."
+        },
+        {
+            "sender": "30185",
+            "message": "Bye!"
+        },
+        {
+            "sender": "30186",
+            "message": "See ya!"
+        },
+        {
+            "sender": "30187",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "1",
+            "message": "This was super helpful."
+        },
+        {
+            "sender": "30188",
+            "message": "Glad to provide essential clarity on this important topic!"
+        },
+        {
+            "sender": "1",
+            "message": "No more doubts about what to look out for."
+        },
+        {
+            "sender": "1",
+            "message": "That's the goal. Knowledge is the best defense against these scams."
+        },
+        {
+            "sender": "30189",
+            "message": "Appreciate the detailed breakdown, Admin!"
+        },
+        {
+            "sender": "1",
+            "message": "Anytime! Your successful and legitimate earning experience is our priority."
+        },
+        {
+            "sender": "30190",
+            "message": "Bye for now!"
+        },
+        {
+            "sender": "1",
+            "message": "Cheers!"
+        },
+        {
+            "sender": "30191",
+            "message": "Understood it all now."
+        },
+        {
+            "sender": "1",
+            "message": "We're glad to hear that. Safety first!"
+        },
+        {
+            "sender": "30192",
+            "message": "Good to know."
+        },
+        {
+            "sender": "1",
+            "message": "Thanks for the heads-up!"
+        },
+        {
+            "sender": "30193",
+            "message": "I'm going to review the terms of service again just to be sure."
+        },
+        {
+            "sender": "1",
+            "message": "That's an excellent security practice and we highly recommend it!"
+        },
+        {
+            "sender": "30194",
+            "message": "Thanks for the suggestion, Admin!"
+        },
+        {
+            "sender": "1",
+            "message": "My pleasure. Every step you take to protect yourself helps."
+        },
+        {
+            "sender": "30195",
+            "message": "I'm going to start a new playlist."
+        },
+        {
+            "sender": "1",
+            "message": "Happy and safe earning!"
+        },
+        {
+            "sender": "30196",
+            "message": "My brother's account was banned. Could it be because we used the same Wi-Fi?"
+        },
+        {
+            "sender": "1",
+            "message": "It's possible, which is why we advise contacting support if you share a network. Have your brother report to support directly for a review of his case."
+        },
+        {
+            "sender": "30197",
+            "message": "Okay, I will tell him to do that. Thanks!"
+        },
+        {
+            "sender": "1",
+            "message": "Anytime. Our support team is here to help and clarify any issues."
+        },
+        {
+            "sender": "30198",
+            "message": "So, just one account for life?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, your one account is all you need to earn on The Circle. It's designed for long-term, legitimate earning."
+        },
+        {
+            "sender": "30199",
+            "message": "This is great information. I feel much safer now."
+        },
+        {
+            "sender": "1",
+            "message": "That's our goal. A safe platform is a successful one for everyone."
+        },
+        {
+            "sender": "30200",
+            "message": "Bye!"
+        },
+        {
+            "sender": "30201",
+            "message": "See ya!"
+        },
+        {
+            "sender": "30202",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "1",
+            "message": "I had a question about my password. It's not working."
+        },
+        {
+            "sender": "1",
+            "message": "Please make sure you are typing it correctly, and if you are sure it is right, use the password reset link."
+        },
+        {
+            "sender": "30203",
+            "message": "Okay, I'll try the reset link. Thanks for the help."
+        },
+        {
+            "sender": "1",
+            "message": "You're most welcome."
+        },
+        {
+            "sender": "30204",
+            "message": "Can I use the same password as my email?"
+        },
+        {
+            "sender": "1",
+            "message": "For your security, we highly recommend using a unique password for every account. This protects you if one of your accounts is ever compromised."
+        },
+        {
+            "sender": "30205",
+            "message": "That's a good tip. I'll make a new one."
+        },
+        {
+            "sender": "1",
+            "message": "Smart choice! You're taking an important step to keep your information safe."
+        },
+        {
+            "sender": "30206",
+            "message": "My friend's account got banned. They said they didn't do anything wrong."
+        },
+        {
+            "sender": "1",
+            "message": "We understand. We encourage them to report to our support team and provide all the details for a thorough review. We take all reports seriously."
+        },
+        {
+            "sender": "30207",
+            "message": "I'll tell them to do that. Thanks!"
+        },
+        {
+            "sender": "1",
+            "message": "Anytime."
+        },
+        {
+            "sender": "30208",
+            "message": "What about using a VPN? Is that allowed?"
+        },
+        {
+            "sender": "1",
+            "message": "Using a VPN can interfere with our security checks and may lead to your account being flagged. We advise against it to ensure your account remains in good standing."
+        },
+        {
+            "sender": "30209",
+            "message": "Okay, I'll make sure not to use a VPN."
+        },
+        {
+            "sender": "1",
+            "message": "Thank you for understanding. Following our guidelines keeps the platform fair and secure for all users."
+        },
+        {
+            "sender": "30210",
+            "message": "I feel much more informed now."
+        },
+        {
+            "sender": "1",
+            "message": "That's great to hear. Transparency is key to building a strong community."
+        },
+        {
+            "sender": "30211",
+            "message": "Bye!"
+        },
+        {
+            "sender": "30212",
+            "message": "See ya!"
+        },
+        {
+            "sender": "30213",
+            "message": "Go Circle!"
+        }
+    ],
+    [
+        {
+            "sender": "1",
+            "message": "Welcome back, everyone. Following our last discussion, I want to address some of the more detailed questions you might have about hiring a verified marketer. We covered the basics of Prepaid and Postpaid options, but let's talk about the practical side of things."
+        },
+        {
+            "sender": "40234",
+            "message": "I'm still a bit confused about the Postpaid option. Why is it fixed at 140 USD? That seems like a lot."
+        },
+        {
+            "sender": "1",
+            "message": "That's a very important question. Think of the Postpaid method as a convenience service. The marketer performs the work upfront without you paying them first. The fixed 140 USD is a premium that accounts for the risk and the cost of providing you with that service before payment is received. It's essentially a loan from the marketer to you, with the higher price covering that financial service."
+        },
+        {
+            "sender": "40235",
+            "message": "So the Prepaid option is cheaper?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, absolutely. Because you pay before the work begins, there is no credit risk for the marketer, which is why the cost is lower. Both options are effective, but the Prepaid is the most economical choice."
+        },
+        {
+            "sender": "40236",
+            "message": "I get it now. It's a trade-off between cost and convenience."
+        },
+        {
+            "sender": "1",
+            "message": "Exactly. You choose what works best for your situation."
+        },
+        {
+            "sender": "40237",
+            "message": "How do I know the marketer is actually doing the work? Is there a way to track their progress?"
+        },
+        {
+            "sender": "1",
+            "message": "Great question. We have a dedicated tracking dashboard. Once you've hired a marketer, you'll be able to see the progress they're making on your behalf. This includes the number of views, engagement, and most importantly, the new sign-ups they are generating."
+        },
+        {
+            "sender": "40238",
+            "message": "That's good. What if they don't get me the full 15 referrals?"
+        },
+        {
+            "sender": "1",
+            "message": "While our marketers are verified for a high success rate, we can't guarantee a specific number of referrals. However, their job is to significantly increase your chances of meeting the requirements for successful withdrawals. Most marketers will exceed the required amount to ensure your satisfaction."
+        },
+        {
+            "sender": "40239",
+            "message": "My friend hired a marketer, paid upfront, and said they didn't get any sign-ups. What can they do?"
+        },
+        {
+            "sender": "1",
+            "message": "That's a very serious issue, and we have a process for that. If a user feels the service was not delivered as promised, they must contact support for any wrong entries or services. They should provide all the evidence, including the marketer's name, the date of hire, and any communication logs."
+        },
+        {
+            "sender": "40240",
+            "message": "So you have a dispute system?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, our support team has a clear process to review the case. We will look at the provided evidence and the marketer's activity on the platform. Our goal is to ensure a fair resolution for both parties."
+        },
+        {
+            "sender": "40241",
+            "message": "What about the links? The website and the menu link?"
+        },
+        {
+            "sender": "1",
+            "message": "To hire a marketer, you can go to our website at the provided URL: https://thecircleviews.com/hire-a-marketer. Or, you can simply visit the Postpaid link from the menu on your dashboard if you prefer that method."
+        },
+        {
+            "sender": "40242",
+            "message": "What is the best way to communicate with the marketer?"
+        },
+        {
+            "sender": "1",
+            "message": "Once you hire them, a secure chat channel will open on your dashboard. You can communicate with them directly there to provide any preferences or to ask for updates. This is also where all communication is logged for your protection."
+        },
+        {
+            "sender": "40243",
+            "message": "What if I'm from a specific continent? Should I choose a marketer from there?"
+        },
+        {
+            "sender": "1",
+            "message": "It's highly advisable to choose a marketer within your continent. While it's optional, a marketer with a local network can better promote your links. They understand the trends, language, and social dynamics of your region, which can make their work more effective."
+        },
+        {
+            "sender": "40244",
+            "message": "Thanks, Admin. This is so much clearer now."
+        },
+        {
+            "sender": "1",
+            "message": "That's what we're here for. We want you to be confident in every decision you make on The Circle."
+        },
+        {
+            "sender": "40245",
+            "message": "I'm going to try the Prepaid option first, it sounds like the safest bet."
+        },
+        {
+            "sender": "1",
+            "message": "It's a very popular choice. Just make sure you read the marketer's profile and check their ratings before you hire them."
+        },
+        {
+            "sender": "40246",
+            "message": "Will the marketer share my personal info?"
+        },
+        {
+            "sender": "1",
+            "message": "Absolutely not. All your information is protected. Marketers only receive the necessary details to perform their job, like your referral link. Your privacy and security are our top priority."
+        },
+        {
+            "sender": "40247",
+            "message": "What if a marketer is rude or unresponsive?"
+        },
+        {
+            "sender": "1",
+            "message": "You can report any unprofessional behavior to our support team. We take these reports seriously and will investigate. Maintaining a respectful and professional community is important to us."
+        },
+        {
+            "sender": "40248",
+            "message": "This is great. Thanks for all the info."
+        },
+        {
+            "sender": "1",
+            "message": "My pleasure. We want to empower you with all the information you need to succeed on the platform."
+        },
+        {
+            "sender": "40249",
+            "message": "I have to hit 15 referrals to withdraw, right?"
+        },
+        {
+            "sender": "1",
+            "message": "That is correct. Hiring a marketer is an effective way to significantly increase your chances of meeting that requirement."
+        },
+        {
+            "sender": "40250",
+            "message": "I'm going to choose a marketer from my region. Seems like a good idea."
+        },
+        {
+            "sender": "1",
+            "message": "That's a very smart approach. Regional marketers often have a built-in network that can be very beneficial for you."
+        },
+        {
+            "sender": "40251",
+            "message": "Bye!"
+        },
+        {
+            "sender": "40252",
+            "message": "See ya!"
+        },
+        {
+            "sender": "40253",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "1",
+            "message": "Happy earning, everyone."
+        },
+        {
+            "sender": "40254",
+            "message": "What if my account is already banned?"
+        },
+        {
+            "sender": "1",
+            "message": "If your account has been banned for violating our terms of service, you will not be able to make a withdrawal. This is to ensure the integrity of the platform."
+        },
+        {
+            "sender": "40255",
+            "message": "That makes sense. It's for security."
+        },
+        {
+            "sender": "1",
+            "message": "Exactly. We have these measures in place to protect all of our users."
+        },
+        {
+            "sender": "40256",
+            "message": "Bye!"
+        },
+        {
+            "sender": "40257",
+            "message": "See ya!"
+        },
+        {
+            "sender": "40258",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "1",
+            "message": "I had a question about my password. It's not working."
+        },
+        {
+            "sender": "1",
+            "message": "Please make sure you are typing it correctly, and if you are sure it is right, use the password reset link."
+        },
+        {
+            "sender": "40259",
+            "message": "Okay, I'll try the reset link. Thanks for the help."
+        },
+        {
+            "sender": "1",
+            "message": "You're most welcome."
+        },
+        {
+            "sender": "40260",
+            "message": "Can I use the same password as my email?"
+        },
+        {
+            "sender": "1",
+            "message": "For your security, we highly recommend using a unique password for every account. This protects you if one of your accounts is ever compromised."
+        },
+        {
+            "sender": "40261",
+            "message": "That's a good tip. I'll make a new one."
+        },
+        {
+            "sender": "1",
+            "message": "Smart choice! You're taking an important step to keep your information safe."
+        },
+        {
+            "sender": "40262",
+            "message": "My friend's account got banned. They said they didn't do anything wrong."
+        },
+        {
+            "sender": "1",
+            "message": "We understand. We encourage them to report to our support team and provide all the details for a thorough review. We take all reports seriously."
+        },
+        {
+            "sender": "40263",
+            "message": "I'll tell them to do that. Thanks!"
+        },
+        {
+            "sender": "1",
+            "message": "Anytime."
+        },
+        {
+            "sender": "40264",
+            "message": "What about using a VPN? Is that allowed?"
+        },
+        {
+            "sender": "1",
+            "message": "Using a VPN can interfere with our security checks and may lead to your account being flagged. We advise against it to ensure your account remains in good standing."
+        },
+        {
+            "sender": "40265",
+            "message": "Okay, I'll make sure not to use a VPN."
+        },
+        {
+            "sender": "1",
+            "message": "Thank you for understanding. Following our guidelines keeps the platform fair and secure for all users."
+        },
+        {
+            "sender": "40266",
+            "message": "I feel much more informed now."
+        },
+        {
+            "sender": "1",
+            "message": "That's great to hear. Transparency is key to building a strong community."
+        },
+        {
+            "sender": "40267",
+            "message": "Bye!"
+        },
+        {
+            "sender": "40268",
+            "message": "See ya!"
+        },
+        {
+            "sender": "40269",
+            "message": "Go Circle!"
+        },
+        {
+            "sender": "1",
+            "message": "This was super helpful."
+        },
+        {
+            "sender": "40270",
+            "message": "Glad to provide essential clarity on this important topic!"
+        },
+        {
+            "sender": "1",
+            "message": "No more doubts about what to look out for."
+        },
+        {
+            "sender": "1",
+            "message": "That's the goal. Knowledge is the best defense against these scams."
+        },
+        {
+            "sender": "40271",
+            "message": "Appreciate the detailed breakdown, Admin!"
+        },
+        {
+            "sender": "1",
+            "message": "Anytime! Your successful and legitimate earning experience is our priority."
+        },
+        {
+            "sender": "40272",
+            "message": "Bye for now!"
+        },
+        {
+            "sender": "1",
+            "message": "Cheers!"
+        },
+        {
+            "sender": "40273",
+            "message": "Understood it all now."
+        },
+        {
+            "sender": "1",
+            "message": "We're glad to hear that. Safety first!"
+        },
+        {
+            "sender": "40274",
+            "message": "Good to know."
+        },
+        {
+            "sender": "1",
+            "message": "Thanks for the heads-up!"
+        },
+        {
+            "sender": "40275",
+            "message": "I'm going to review the terms of service again just to be sure."
+        },
+        {
+            "sender": "1",
+            "message": "That's an excellent security practice and we highly recommend it!"
+        },
+        {
+            "sender": "40276",
+            "message": "Thanks for the suggestion, Admin!"
+        },
+        {
+            "sender": "1",
+            "message": "My pleasure. Every step you take to protect yourself helps."
+        },
+        {
+            "sender": "40277",
+            "message": "I'm going to start a new playlist."
+        },
+        {
+            "sender": "1",
+            "message": "Happy and safe earning!"
+        },
+        {
+            "sender": "40278",
+            "message": "My brother's account was banned. Could it be because we used the same Wi-Fi?"
+        },
+        {
+            "sender": "1",
+            "message": "It's possible, which is why we advise contacting support if you share a network. Have your brother report to support directly for a review of his case."
+        },
+        {
+            "sender": "40279",
+            "message": "Okay, I will tell him to do that. Thanks!"
+        },
+        {
+            "sender": "1",
+            "message": "Anytime. Our support team is here to help and clarify any issues."
+        },
+        {
+            "sender": "40280",
+            "message": "So, just one account for life?"
+        },
+        {
+            "sender": "1",
+            "message": "Yes, your one account is all you need to earn on The Circle. It's designed for long-term, legitimate earning."
+        },
+        {
+            "sender": "40281",
+            "message": "This is great information. I feel much safer now."
+        },
+        {
+            "sender": "1",
+            "message": "That's our goal. A safe platform is a successful one for everyone."
+        },
+        {
+            "sender": "40282",
+            "message": "Bye!"
+        },
+        {
+            "sender": "40283",
+            "message": "See ya!"
+        },
+        {
+            "sender": "40284",
+            "message": "Go Circle!"
+        }
+    ],
+    [
+        {
+            "sender": "1",
+            "message": "Hello, everyone! It's fantastic to see so many of you reaching the withdrawal stage. Today, I'd love for us to celebrate those milestones. Let's hear your withdrawal stories! Please share your experiences and how you're putting your earnings to use."
+        },
+        {
+            "sender": "9021",
+            "message": "I just received my first withdrawal! I used cryptocurrencies and it was in my wallet within 10 hours. So happy right now!"
+        },
+        {
+            "sender": "1",
+            "message": "That's wonderful news! The speed of cryptocurrencies is incredible. Congratulations on your first successful withdrawal!"
+        },
+        {
+            "sender": "9022",
+            "message": "Mine was a bit delayed. I withdrew yesterday and only got it a few minutes ago. But it's here now! It took about 25 hours, well within the 72 hours they say."
+        },
+        {
+            "sender": "1",
+            "message": "Thank you for sharing that. It's a great reminder that even with minor delays, our system works as promised. The important thing is that the money is safe and it arrives."
+        },
+        {
+            "sender": "9023",
+            "message": "I just withdrew! The funds are out of my account. Now the waiting game begins. Wish me luck!"
+        },
+        {
+            "sender": "1",
+            "message": "Best of luck! You've done the hard part. The funds are on their way. Be patient, and please let us know when they land."
+        },
+        {
+            "sender": "9024",
+            "message": "I can't believe it. I just paid school fees for my child with the money I earned on The Circle. This is a life-changer."
+        },
+        {
+            "sender": "1",
+            "message": "That's truly inspiring. Seeing our platform have such a positive impact is what drives us. Congratulations on this major accomplishment!"
+        },
+        {
+            "sender": "9025",
+            "message": "I'm still waiting on my withdrawal, but seeing these testimonials gives me hope. Thanks for sharing, everyone."
+        },
+        {
+            "sender": "1",
+            "message": "Stay positive. The platform is transparent about the process. As long as you followed the instructions, your funds will be with you shortly. You should receive them within the 72-hour window."
+        },
+        {
+            "sender": "9026",
+            "message": "I withdrew on Tuesday, and it was in my account on Wednesday. Smooth and fast. I'm very happy."
+        },
+        {
+            "sender": "9027",
+            "message": "Just got my payment! I'm going to use this to start a small business selling clothes. This platform gave me the capital to start my dream."
+        },
+        {
+            "sender": "1",
+            "message": "That is absolutely fantastic! We're so proud to be a part of your journey. Best of luck with your new business!"
+        },
+        {
+            "sender": "9028",
+            "message": "The process was super easy. All the chats and warnings about checking my account number helped a lot."
+        },
+        {
+            "sender": "1",
+            "message": "We're glad to hear that. Our mission is to provide a safe and clear path for all of our users."
+        },
+        {
+            "sender": "9029",
+            "message": "I withdrew a large amount via cryptocurrencies. The fee was low and the transfer was instant. This is a great system."
+        },
+        {
+            "sender": "1",
+            "message": "Yes, cryptocurrencies are very efficient for larger amounts. It's great to hear you had a positive experience."
+        },
+        {
+            "sender": "9030",
+            "message": "The money came! I'm so excited to finally be able to spend it."
+        },
+        {
+            "sender": "9031",
+            "message": "I have to say, I was skeptical at first. But I just withdrew my first earnings and it worked just as they said. I'm now a believer!"
+        },
+        {
+            "sender": "1",
+            "message": "That's the kind of feedback we love to hear. We're committed to proving our platform's value and legitimacy to all our users."
+        },
+        {
+            "sender": "9032",
+            "message": "I'm on day 2 of my wait. It feels like an eternity but I'm confident now."
+        },
+        {
+            "sender": "1",
+            "message": "Hang in there! You're almost at the finish line. We're here to provide support if you have any questions."
+        },
+        {
+            "sender": "9033",
+            "message": "Just received a withdrawal confirmation email. So relieved!"
+        },
+        {
+            "sender": "9034",
+            "message": "I have used the money to clear some debts. Feeling so free and happy!"
+        },
+        {
+            "sender": "1",
+            "message": "That's an amazing feeling. We're happy we could help you on your path to financial freedom."
+        },
+        {
+            "sender": "9035",
+            "message": "My withdrawal took 2 days but it went through. I'm going to buy a new phone with the money!"
+        },
+        {
+            "sender": "9036",
+            "message": "The system is legit. The money reflects exactly as it should. No issues."
+        },
+        {
+            "sender": "1",
+            "message": "This is great to hear. We work hard to ensure the system is reliable for everyone."
+        },
+        {
+            "sender": "9037",
+            "message": "I just withdrew now. Fingers crossed! cryptocurrencies here I come."
+        },
+        {
+            "sender": "1",
+            "message": "You made a great choice for speed! You should see it very soon. Good luck!"
+        },
+        {
+            "sender": "9038",
+            "message": "My first withdrawal was successful. I am now saving up for a car. Thank you, Circle!"
+        },
+        {
+            "sender": "1",
+            "message": "That's a fantastic goal. Keep up the great work, and you'll get there in no time."
+        },
+        {
+            "sender": "9039",
+            "message": "I withdrew and it delayed for about 48 hours. I contacted support and they were very helpful. They confirmed the transfer was in progress and it arrived a few hours later. Thanks support!"
+        },
+        {
+            "sender": "1",
+            "message": "We're glad our support team could help you. Our job is to be there for you every step of the way."
+        },
+        {
+            "sender": "9040",
+            "message": "I just withdrew now."
+        },
+        {
+            "sender": "1",
+            "message": "Awesome! Enjoy the feeling of your earnings making their way to you."
+        },
+        {
+            "sender": "9041",
+            "message": "I'm so excited! The money just came in."
+        },
+        {
+            "sender": "1",
+            "message": "Congratulations! It's always a great feeling to see your hard work pay off."
+        },
+        {
+            "sender": "9042",
+            "message": "I'm going to pay school fees for my niece with this money. It's been a tough time."
+        },
+        {
+            "sender": "1",
+            "message": "That's incredibly generous and heartwarming. You're making a real difference in someone's life."
+        },
+        {
+            "sender": "9043",
+            "message": "Got my money this morning. Now I can finally start my own business."
+        },
+        {
+            "sender": "1",
+            "message": "We're happy to have given you the boost you needed to get started. Best of luck!"
+        },
+        {
+            "sender": "9044",
+            "message": "It took a while, but I received the money. I used a local withdrawal method."
+        },
+        {
+            "sender": "1",
+            "message": "We're glad to hear that you've received your funds. Some methods can take a little longer, but they are reliable."
+        },
+        {
+            "sender": "9045",
+            "message": "The cryptocurrency option is the way to go. No delays."
+        },
+        {
+            "sender": "1",
+            "message": "It's certainly the fastest option for those who have a crypto wallet."
+        },
+        {
+            "sender": "9046",
+            "message": "I'm still waiting. It's been 12 hours. Feeling a little nervous."
+        },
+        {
+            "sender": "1",
+            "message": "Don't worry. The vast majority of withdrawals are completed well before the 72-hour mark. Your funds are being processed securely."
+        },
+        {
+            "sender": "9047",
+            "message": "Just got the email notification. Success!"
+        },
+        {
+            "sender": "1",
+            "message": "Excellent! Another successful withdrawal. Keep up the great work."
+        },
+        {
+            "sender": "9048",
+            "message": "I'm going to use my earnings to buy a new laptop. I'm so excited!"
+        },
+        {
+            "sender": "1",
+            "message": "That's a great investment in yourself. Enjoy your new laptop!"
+        },
+        {
+            "sender": "9049",
+            "message": "My withdrawal took a day and a half, but it's here. I'm happy!"
+        },
+        {
+            "sender": "1",
+            "message": "Patience paid off! Glad you have your funds."
+        },
+        {
+            "sender": "9050",
+            "message": "I just withdrew. Let's see how long it takes."
+        },
+        {
+            "sender": "1",
+            "message": "We're confident you'll have a great experience. We're here if you need anything."
+        },
+        {
+            "sender": "9051",
+            "message": "I'm happy. My money is in my account."
+        },
+        {
+            "sender": "1",
+            "message": "That's wonderful to hear. The feeling of success is the best."
+        },
+        {
+            "sender": "9052",
+            "message": "I'm starting a small farm with my earnings. The Circle helped me realize my dream."
+        },
+        {
+            "sender": "1",
+            "message": "What an incredible story! We're honored to have played a part in it. Best of luck with your farm!"
+        },
+        {
+            "sender": "9053",
+            "message": "My money was delayed for 70 hours, but I got it. I was so worried."
+        },
+        {
+            "sender": "1",
+            "message": "We understand the anxiety. That's why we have the 72-hour window. We're glad it came through for you."
+        },
+        {
+            "sender": "9054",
+            "message": "I'm still waiting on my withdrawal, but seeing the comments from others is reassuring."
+        },
+        {
+            "sender": "1",
+            "message": "We created this space for exactly that reason. We want our community to support and uplift each other."
+        },
+        {
+            "sender": "9055",
+            "message": "I withdrew with a local withdrawal method. It was very fast, within an hour."
+        },
+        {
+            "sender": "1",
+            "message": "That's fantastic. Some local withdrawal methods can be incredibly fast."
+        },
+        {
+            "sender": "9056",
+            "message": "I'm going to use my earnings to upgrade my home office."
+        },
+        {
+            "sender": "1",
+            "message": "That's a great investment in your future. Enjoy the upgrades!"
+        },
+        {
+            "sender": "9057",
+            "message": "The system is flawless. I have withdrawn multiple times without a single issue."
+        },
+        {
+            "sender": "1",
+            "message": "Thank you for the vote of confidence. We're committed to that level of service."
+        },
+        {
+            "sender": "9058",
+            "message": "I withdrew now and I am waiting. I'm so excited."
+        },
+        {
+            "sender": "1",
+            "message": "Enjoy the anticipation! We're confident you'll be a happy user soon."
+        },
+        {
+            "sender": "9059",
+            "message": "Got my money. Now I can pay school fees for my kids. This is the best platform I've ever used."
+        },
+        {
+            "sender": "1",
+            "message": "That's what it's all about. We're so happy to be a part of your success story."
+        },
+        {
+            "sender": "9060",
+            "message": "My friend just got paid and is so happy."
+        },
+        {
+            "sender": "1",
+            "message": "Spread the good news! We love to see more people benefiting from the platform."
+        },
+        {
+            "sender": "9061",
+            "message": "I withdrew via cryptocurrencies and it was almost instant. Shockingly fast."
+        },
+        {
+            "sender": "1",
+            "message": "That's one of the major benefits of using crypto! Glad it worked well for you."
+        },
+        {
+            "sender": "9062",
+            "message": "I'm going to start a business selling art with my earnings. This is my chance."
+        },
+        {
+            "sender": "1",
+            "message": "What a creative idea! We wish you all the best in your entrepreneurial journey."
+        },
+        {
+            "sender": "9063",
+            "message": "I'm still waiting on my withdrawal. I hope it comes within 72 hours."
+        },
+        {
+            "sender": "1",
+            "message": "It will. Our system is very reliable. Feel free to contact support if you have any questions."
+        },
+        {
+            "sender": "9064",
+            "message": "My money just came. I'm so grateful for this platform."
+        },
+        {
+            "sender": "1",
+            "message": "We're grateful to have you as a member of our community."
+        },
+        {
+            "sender": "9065",
+            "message": "I was very nervous but it worked out perfectly."
+        },
+        {
+            "sender": "1",
+            "message": "It's normal to be nervous the first time. The goal is to build trust through every successful transaction."
+        },
+        {
+            "sender": "9066",
+            "message": "I'm going to buy my first car with the money I earn here. Slowly but surely."
+        },
+        {
+            "sender": "1",
+            "message": "That's an amazing goal! Keep going and you'll get there."
+        },
+        {
+            "sender": "9067",
+            "message": "Withdrawal took 40 hours. I was a bit worried but the money is here."
+        },
+        {
+            "sender": "1",
+            "message": "We're glad to hear that. Sometimes bank processing takes a bit longer, but the money always comes through."
+        },
+        {
+            "sender": "9068",
+            "message": "I just withdrew with cryptocurrencies. This is the future!"
+        },
+        {
+            "sender": "1",
+            "message": "It's certainly a very modern and efficient way to handle payments."
+        },
+        {
+            "sender": "9069",
+            "message": "My earnings just came in. I'm going to put them into my savings account."
+        },
+        {
+            "sender": "1",
+            "message": "That's a very responsible use of your earnings. Smart!"
+        },
+        {
+            "sender": "9070",
+            "message": "I'm happy they just withdrew and they are waiting."
+        },
+        {
+            "sender": "1",
+            "message": "The waiting period is exciting. You're just about to get rewarded for all your hard work."
+        },
+        {
+            "sender": "9071",
+            "message": "The money has arrived! I am so thankful."
+        },
+        {
+            "sender": "1",
+            "message": "We're thankful to have you as part of our community. Enjoy your earnings!"
+        },
+        {
+            "sender": "9072",
+            "message": "I'm going to use my earnings to pay school fees for my younger brother."
+        },
+        {
+            "sender": "1",
+            "message": "That's a beautiful way to use your earnings. You're setting him up for success."
+        },
+        {
+            "sender": "9073",
+            "message": "Got paid. Everything worked as promised. I'm a satisfied user."
+        },
+        {
+            "sender": "1",
+            "message": "Your satisfaction is our ultimate goal. Thank you for the positive feedback."
+        },
+        {
+            "sender": "9074",
+            "message": "I'm excited to finally have money to start a business."
+        },
+        {
+            "sender": "1",
+            "message": "We're thrilled for you. It's a big step and we wish you all the best."
+        },
+        {
+            "sender": "9075",
+            "message": "My withdrawal took a day. I was expecting a longer wait. Very impressed."
+        },
+        {
+            "sender": "1",
+            "message": "We're always working to make the process as fast as possible. Glad you were impressed."
+        },
+        {
+            "sender": "9076",
+            "message": "I withdrew now and I am waiting."
+        },
+        {
+            "sender": "1",
+            "message": "The funds are on their way. We're confident you'll have a good experience."
+        },
+        {
+            "sender": "9077",
+            "message": "The money came! I used a local withdrawal method and it was fast."
+        },
+        {
+            "sender": "1",
+            "message": "Great to hear! Local withdrawal methods are a very convenient option."
+        },
+        {
+            "sender": "9078",
+            "message": "I'm happy I'm getting money. The platform is legit."
+        },
+        {
+            "sender": "1",
+            "message": "Thank you for trusting us. Your success is our success."
+        },
+        {
+            "sender": "9079",
+            "message": "My friend just got paid and is so happy."
+        },
+        {
+            "sender": "1",
+            "message": "That's wonderful! We love to see our users sharing their positive experiences."
+        },
+        {
+            "sender": "9080",
+            "message": "I withdrew via cryptocurrencies and it was instant. Shockingly fast."
+        },
+        {
+            "sender": "1",
+            "message": "That's one of the major benefits of using crypto! Glad it worked well for you."
+        },
+        {
+            "sender": "9081",
+            "message": "I'm going to start a business selling art with my earnings. This is my chance."
+        },
+        {
+            "sender": "1",
+            "message": "What a creative idea! We wish you all the best in your entrepreneurial journey."
+        },
+        {
+            "sender": "9082",
+            "message": "I'm still waiting on my withdrawal. I hope it comes within 72 hours."
+        },
+        {
+            "sender": "1",
+            "message": "It will. Our system is very reliable. Feel free to contact support if you have any questions."
+        },
+        {
+            "sender": "9083",
+            "message": "My money just came. I'm so grateful for this platform."
+        },
+        {
+            "sender": "1",
+            "message": "We're grateful to have you as a member of our community."
+        },
+        {
+            "sender": "9084",
+            "message": "I was very nervous but it worked out perfectly."
+        },
+        {
+            "sender": "1",
+            "message": "It's normal to be nervous the first time. The goal is to build trust through every successful transaction."
+        },
+        {
+            "sender": "9085",
+            "message": "I'm going to buy my first car with the money I earn here. Slowly but surely."
+        },
+        {
+            "sender": "1",
+            "message": "That's an amazing goal! Keep going and you'll get there."
+        },
+        {
+            "sender": "9086",
+            "message": "Withdrawal took 40 hours. I was a bit worried but the money is here."
+        },
+        {
+            "sender": "1",
+            "message": "We're glad to hear that. Sometimes bank processing takes a bit longer, but the money always comes through."
+        },
+        {
+            "sender": "9087",
+            "message": "I just withdrew with cryptocurrencies. This is the future!"
+        },
+        {
+            "sender": "1",
+            "message": "It's certainly a very modern and efficient way to handle payments."
+        },
+        {
+            "sender": "9088",
+            "message": "My earnings just came in. I'm going to put them into my savings account."
+        },
+        {
+            "sender": "1",
+            "message": "That's a very responsible use of your earnings. Smart!"
+        },
+        {
+            "sender": "9089",
+            "message": "I'm happy they just withdrew and they are waiting."
+        },
+        {
+            "sender": "1",
+            "message": "The waiting period is exciting. You're just about to get rewarded for all your hard work."
+        },
+        {
+            "sender": "9090",
+            "message": "The money has arrived! I am so thankful."
+        },
+        {
+            "sender": "1",
+            "message": "We're thankful to have you as a member of our community. Enjoy your earnings!"
+        },
+        {
+            "sender": "9091",
+            "message": "I'm going to use my earnings to pay school fees for my younger brother."
+        },
+        {
+            "sender": "1",
+            "message": "That's a beautiful way to use your earnings. You're setting him up for success."
+        },
+        {
+            "sender": "9092",
+            "message": "Got paid. Everything worked as promised. I'm a satisfied user."
+        },
+        {
+            "sender": "1",
+            "message": "Your satisfaction is our ultimate goal. Thank you for the positive feedback."
+        },
+        {
+            "sender": "9093",
+            "message": "I'm excited to finally have money to start a business."
+        },
+        {
+            "sender": "1",
+            "message": "We're thrilled for you. It's a big step and we wish you all the best."
+        },
+        {
+            "sender": "9094",
+            "message": "My withdrawal took a day. I was expecting a longer wait. Very impressed."
+        },
+        {
+            "sender": "1",
+            "message": "We're always working to make the process as fast as possible. Glad you were impressed."
+        },
+        {
+            "sender": "9095",
+            "message": "I withdrew now and I am waiting."
+        },
+        {
+            "sender": "1",
+            "message": "The funds are on their way. We're confident you'll have a good experience."
+        },
+        {
+            "sender": "9096",
+            "message": "The money came! I used a local withdrawal method and it was fast."
+        },
+        {
+            "sender": "1",
+            "message": "Great to hear! Local withdrawal methods are a very convenient option."
+        },
+        {
+            "sender": "9097",
+            "message": "I'm happy I'm getting money. The platform is legit."
+        },
+        {
+            "sender": "1",
+            "message": "Thank you for trusting us. Your success is our success."
+        },
+        {
+            "sender": "9098",
+            "message": "My friend just got paid and is so happy."
+        },
+        {
+            "sender": "1",
+            "message": "That's wonderful! We love to see more people benefiting from the platform."
+        },
+        {
+            "sender": "9099",
+            "message": "I withdrew via cryptocurrencies and it was instant. Shockingly fast."
+        },
+        {
+            "sender": "1",
+            "message": "That's one of the major benefits of using crypto! Glad it worked well for you."
+        },
+        {
+            "sender": "9100",
+            "message": "I'm going to start a business selling art with my earnings. This is my chance."
+        },
+        {
+            "sender": "1",
+            "message": "What a creative idea! We wish you all the best in your entrepreneurial journey."
+        },
+        {
+            "sender": "9101",
+            "message": "I'm still waiting on my withdrawal. I hope it comes within 72 hours."
+        },
+        {
+            "sender": "1",
+            "message": "It will. Our system is very reliable. Feel free to contact support if you have any questions."
+        },
+        {
+            "sender": "9102",
+            "message": "My money just came. I'm so grateful for this platform."
+        },
+        {
+            "sender": "1",
+            "message": "We're grateful to have you as a member of our community."
+        },
+        {
+            "sender": "9103",
+            "message": "I was very nervous but it worked out perfectly."
+        },
+        {
+            "sender": "1",
+            "message": "It's normal to be nervous the first time. The goal is to build trust through every successful transaction."
+        },
+        {
+            "sender": "9104",
+            "message": "I'm going to buy my first car with the money I earn here. Slowly but surely."
+        },
+        {
+            "sender": "1",
+            "message": "That's an amazing goal! Keep going and you'll get there."
+        },
+        {
+            "sender": "9105",
+            "message": "Withdrawal took 40 hours. I was a bit worried but the money is here."
+        },
+        {
+            "sender": "1",
+            "message": "We're glad to hear that. Sometimes bank processing takes a bit longer, but the money always comes through."
+        },
+        {
+            "sender": "9106",
+            "message": "I just withdrew with cryptocurrencies. This is the future!"
+        },
+        {
+            "sender": "1",
+            "message": "It's certainly a very modern and efficient way to handle payments."
+        }
+    ],
+    [
+        {
+            "sender": "1",
+            "message": "Hello, everyone! It's fantastic to see the chat buzzing with success stories. Let's keep the positive energy going! If you've recently had a successful withdrawal, share your experience and what you're doing with your earnings."
+        },
+        {
+            "sender": "10051",
+            "message": "Just got my withdrawal! I used cryptocurrencies and it was almost instant. The process was so smooth and fast."
+        },
+        {
+            "sender": "1",
+            "message": "That's fantastic! The efficiency of cryptocurrencies is unmatched. Congratulations on the successful transfer!"
+        },
+        {
+            "sender": "10052",
+            "message": "My withdrawal took about 30 hours, but it's finally in my account. I was a bit anxious, but seeing it come through within the 72-hour window is a huge relief."
+        },
+        {
+            "sender": "1",
+            "message": "We're glad to hear that you've received your funds. Your story is a great reminder that patience pays off and the system is reliable."
+        },
+        {
+            "sender": "10053",
+            "message": "I'm so excited! I just withdrew now for the first time. The money has left my account, and I'm just waiting for it to arrive. Wish me luck!"
+        },
+        {
+            "sender": "1",
+            "message": "The hardest part is over! Your funds are safe and on their way. We're confident you'll have a great experience."
+        },
+        {
+            "sender": "10054",
+            "message": "With this money, I'm finally able to pay school fees for my children. I can't express how much this means to me. Thank you, Circle."
+        },
+        {
+            "sender": "1",
+            "message": "This is what it's all about. We're incredibly proud to be a part of such an impactful story. You've earned it!"
+        },
+        {
+            "sender": "10055",
+            "message": "I'm just happy that I'm getting money. The platform is legit."
+        },
+        {
+            "sender": "1",
+            "message": "Your trust means everything to us. We're committed to keeping it that way."
+        },
+        {
+            "sender": "10056",
+            "message": "I'm waiting on my withdrawal, but seeing all these positive comments is really reassuring. I feel much more confident now."
+        },
+        {
+            "sender": "1",
+            "message": "That's exactly why we encourage these testimonials. It helps build a community of trust and support."
+        },
+        {
+            "sender": "10057",
+            "message": "Got paid! I'm going to use the money to start a small business from home. I'm so grateful for this opportunity."
+        },
+        {
+            "sender": "1",
+            "message": "What an amazing initiative! We wish you all the best in your new business venture."
+        },
+        {
+            "sender": "10058",
+            "message": "I was skeptical, but my friend just got their money. I just withdrew now."
+        },
+        {
+            "sender": "1",
+            "message": "The best proof is seeing it for yourself. Happy to have you on board!"
+        },
+        {
+            "sender": "10059",
+            "message": "The system is flawless. I have withdrawn multiple times without a single issue. This platform is a lifesaver."
+        },
+        {
+            "sender": "1",
+            "message": "Thank you for the wonderful feedback! Your continued trust is our greatest reward."
+        },
+        {
+            "sender": "10060",
+            "message": "My money arrived! Now I can finally upgrade my phone."
+        },
+        {
+            "sender": "1",
+            "message": "That's a great way to use your earnings. Enjoy your new phone!"
+        },
+        {
+            "sender": "10061",
+            "message": "I'm still waiting. It's been 12 hours. Feeling a little nervous."
+        },
+        {
+            "sender": "1",
+            "message": "Hang in there. Most withdrawals are processed within 48 hours. Your money is secure and on its way."
+        },
+        {
+            "sender": "10062",
+            "message": "I just withdrew with cryptocurrencies. This is definitely the way to go for speed!"
+        },
+        {
+            "sender": "1",
+            "message": "It certainly is! Glad to see you're enjoying the efficiency of the crypto option."
+        },
+        {
+            "sender": "10063",
+            "message": "I'm going to use my earnings to pay school fees for my younger sister. It's a huge burden off my shoulders."
+        },
+        {
+            "sender": "1",
+            "message": "That's a truly selfless act. You're setting your sister up for a brighter future."
+        },
+        {
+            "sender": "10064",
+            "message": "My withdrawal was delayed for 2 days but I got it. All good."
+        },
+        {
+            "sender": "1",
+            "message": "Thanks for the update! We appreciate your patience. The important thing is that the transaction was completed successfully."
+        },
+        {
+            "sender": "10065",
+            "message": "I withdrew now and I am waiting."
+        },
+        {
+            "sender": "1",
+            "message": "Awesome! Enjoy the anticipation. You'll be a happy user with money in your account very soon."
+        },
+        {
+            "sender": "10066",
+            "message": "I'm going to use my earnings to save up for my first car. It feels like a real possibility now."
+        },
+        {
+            "sender": "1",
+            "message": "That's a fantastic goal. Keep working hard, and you'll be driving in no time!"
+        },
+        {
+            "sender": "10067",
+            "message": "I was very nervous but it worked out perfectly."
+        },
+        {
+            "sender": "1",
+            "message": "It's normal to feel that way. We're glad we could provide a positive and secure experience for you."
+        },
+        {
+            "sender": "10068",
+            "message": "The money came! I used a local withdrawal method and it was fast."
+        },
+        {
+            "sender": "1",
+            "message": "Great to hear! Our local withdrawal methods are designed for convenience and speed."
+        },
+        {
+            "sender": "10069",
+            "message": "I'm so grateful for this platform. My life has improved since I started."
+        },
+        {
+            "sender": "1",
+            "message": "Your success is our success. Thank you for the kind words."
+        },
+        {
+            "sender": "10070",
+            "message": "My withdrawal was fast. I'm going to put the money into my savings. Thank you, Circle!"
+        },
+        {
+            "sender": "1",
+            "message": "That's a very responsible use of your earnings. Smart!"
+        },
+        {
+            "sender": "10071",
+            "message": "I'm so excited to finally have money to start a business."
+        },
+        {
+            "sender": "1",
+            "message": "We're thrilled for you. It's a big step and we wish you all the best."
+        },
+        {
+            "sender": "10072",
+            "message": "My withdrawal took a day. I was expecting a longer wait. Very impressed."
+        },
+        {
+            "sender": "1",
+            "message": "We're always working to make the process as fast as possible. Glad you were impressed."
+        },
+        {
+            "sender": "10073",
+            "message": "I withdrew now and I am waiting."
+        },
+        {
+            "sender": "1",
+            "message": "The funds are on their way. We're confident you'll have a good experience."
+        },
+        {
+            "sender": "10074",
+            "message": "The money came! I used a local withdrawal method and it was fast."
+        },
+        {
+            "sender": "1",
+            "message": "Great to hear! Local withdrawal methods are a very convenient option."
+        },
+        {
+            "sender": "10075",
+            "message": "I'm happy I'm getting money. The platform is legit."
+        },
+        {
+            "sender": "1",
+            "message": "Thank you for trusting us. Your success is our success."
+        },
+        {
+            "sender": "10076",
+            "message": "My friend just got paid and is so happy."
+        },
+        {
+            "sender": "1",
+            "message": "That's wonderful! We love to see more people benefiting from the platform."
+        },
+        {
+            "sender": "10077",
+            "message": "I withdrew via cryptocurrencies and it was instant. Shockingly fast."
+        },
+        {
+            "sender": "1",
+            "message": "That's one of the major benefits of using crypto! Glad it worked well for you."
+        },
+        {
+            "sender": "10078",
+            "message": "I'm going to start a business selling art with my earnings. This is my chance."
+        },
+        {
+            "sender": "1",
+            "message": "What a creative idea! We wish you all the best in your entrepreneurial journey."
+        },
+        {
+            "sender": "10079",
+            "message": "I'm still waiting on my withdrawal. I hope it comes within 72 hours."
+        },
+        {
+            "sender": "1",
+            "message": "It will. Our system is very reliable. Feel free to contact support if you have any questions."
+        },
+        {
+            "sender": "10080",
+            "message": "My money just came. I'm so grateful for this platform."
+        },
+        {
+            "sender": "1",
+            "message": "We're grateful to have you as a member of our community."
+        },
+        {
+            "sender": "10081",
+            "message": "I was very nervous but it worked out perfectly."
+        },
+        {
+            "sender": "1",
+            "message": "It's normal to be nervous the first time. The goal is to build trust through every successful transaction."
+        },
+        {
+            "sender": "10082",
+            "message": "I'm going to buy my first car with the money I earn here. Slowly but surely."
+        },
+        {
+            "sender": "1",
+            "message": "That's an amazing goal! Keep going and you'll get there."
+        },
+        {
+            "sender": "10083",
+            "message": "Withdrawal took 40 hours. I was a bit worried but the money is here."
+        },
+        {
+            "sender": "1",
+            "message": "We're glad to hear that. Sometimes bank processing takes a bit longer, but the money always comes through."
+        },
+        {
+            "sender": "10084",
+            "message": "I just withdrew with cryptocurrencies. This is the future!"
+        },
+        {
+            "sender": "1",
+            "message": "It's certainly a very modern and efficient way to handle payments."
+        },
+        {
+            "sender": "10085",
+            "message": "My earnings just came in. I'm going to put them into my savings account."
+        },
+        {
+            "sender": "1",
+            "message": "That's a very responsible use of your earnings. Smart!"
+        },
+        {
+            "sender": "10086",
+            "message": "I'm happy they just withdrew and they are waiting."
+        },
+        {
+            "sender": "1",
+            "message": "The waiting period is exciting. You're just about to get rewarded for all your hard work."
+        },
+        {
+            "sender": "10087",
+            "message": "The money has arrived! I am so thankful."
+        },
+        {
+            "sender": "1",
+            "message": "We're thankful to have you as a member of our community. Enjoy your earnings!"
+        },
+        {
+            "sender": "10088",
+            "message": "I'm going to use my earnings to pay school fees for my younger brother."
+        },
+        {
+            "sender": "1",
+            "message": "That's a beautiful way to use your earnings. You're setting him up for success."
+        },
+        {
+            "sender": "10089",
+            "message": "Got paid. Everything worked as promised. I'm a satisfied user."
+        },
+        {
+            "sender": "1",
+            "message": "Your satisfaction is our ultimate goal. Thank you for the positive feedback."
+        },
+        {
+            "sender": "10090",
+            "message": "I'm excited to finally have money to start a business."
+        },
+        {
+            "sender": "1",
+            "message": "We're thrilled for you. It's a big step and we wish you all the best."
+        },
+        {
+            "sender": "10091",
+            "message": "My withdrawal took a day. I was expecting a longer wait. Very impressed."
+        },
+        {
+            "sender": "1",
+            "message": "We're always working to make the process as fast as possible. Glad you were impressed."
+        },
+        {
+            "sender": "10092",
+            "message": "I withdrew now and I am waiting."
+        },
+        {
+            "sender": "1",
+            "message": "The funds are on their way. We're confident you'll have a good experience."
+        },
+        {
+            "sender": "10093",
+            "message": "The money came! I used a local withdrawal method and it was fast."
+        },
+        {
+            "sender": "1",
+            "message": "Great to hear! Local withdrawal methods are a very convenient option."
+        },
+        {
+            "sender": "10094",
+            "message": "I'm happy I'm getting money. The platform is legit."
+        },
+        {
+            "sender": "1",
+            "message": "Thank you for trusting us. Your success is our success."
+        },
+        {
+            "sender": "10095",
+            "message": "My friend just got paid and is so happy."
+        },
+        {
+            "sender": "1",
+            "message": "That's wonderful! We love to see more people benefiting from the platform."
+        },
+        {
+            "sender": "10096",
+            "message": "I withdrew via cryptocurrencies and it was instant. Shockingly fast."
+        },
+        {
+            "sender": "1",
+            "message": "That's one of the major benefits of using crypto! Glad it worked well for you."
+        },
+        {
+            "sender": "10097",
+            "message": "I'm going to start a business selling art with my earnings. This is my chance."
+        },
+        {
+            "sender": "1",
+            "message": "What a creative idea! We wish you all the best in your entrepreneurial journey."
+        },
+        {
+            "sender": "10098",
+            "message": "I'm still waiting on my withdrawal. I hope it comes within 72 hours."
+        },
+        {
+            "sender": "1",
+            "message": "It will. Our system is very reliable. Feel free to contact support if you have any questions."
+        },
+        {
+            "sender": "10099",
+            "message": "My money just came. I'm so grateful for this platform."
+        },
+        {
+            "sender": "1",
+            "message": "We're grateful to have you as a member of our community."
+        },
+        {
+            "sender": "10100",
+            "message": "I was very nervous but it worked out perfectly."
+        },
+        {
+            "sender": "1",
+            "message": "It's normal to be nervous the first time. The goal is to build trust through every successful transaction."
+        },
+        {
+            "sender": "10101",
+            "message": "I'm going to buy my first car with the money I earn here. Slowly but surely."
+        },
+        {
+            "sender": "1",
+            "message": "That's an amazing goal! Keep going and you'll get there."
+        },
+        {
+            "sender": "10102",
+            "message": "Withdrawal took 40 hours. I was a bit worried but the money is here."
+        },
+        {
+            "sender": "1",
+            "message": "We're glad to hear that. Sometimes bank processing takes a bit longer, but the money always comes through."
+        },
+        {
+            "sender": "10103",
+            "message": "I just withdrew with cryptocurrencies. This is the future!"
+        },
+        {
+            "sender": "1",
+            "message": "It's certainly a very modern and efficient way to handle payments."
+        },
+        {
+            "sender": "10104",
+            "message": "My earnings just came in. I'm going to put them into my savings account."
+        },
+        {
+            "sender": "1",
+            "message": "That's a very responsible use of your earnings. Smart!"
+        },
+        {
+            "sender": "10105",
+            "message": "I'm happy they just withdrew and they are waiting."
+        },
+        {
+            "sender": "1",
+            "message": "The waiting period is exciting. You're just about to get rewarded for all your hard work."
+        },
+        {
+            "sender": "10106",
+            "message": "The money has arrived! I am so thankful."
+        },
+        {
+            "sender": "1",
+            "message": "We're thankful to have you as a member of our community. Enjoy your earnings!"
+        },
+        {
+            "sender": "10107",
+            "message": "I'm going to use my earnings to pay school fees for my younger brother."
+        },
+        {
+            "sender": "1",
+            "message": "That's a beautiful way to use your earnings. You're setting him up for success."
+        },
+        {
+            "sender": "10108",
+            "message": "Got paid. Everything worked as promised. I'm a satisfied user."
+        },
+        {
+            "sender": "1",
+            "message": "Your satisfaction is our ultimate goal. Thank you for the positive feedback."
+        },
+        {
+            "sender": "10109",
+            "message": "I'm excited to finally have money to start a business."
+        },
+        {
+            "sender": "1",
+            "message": "We're thrilled for you. It's a big step and we wish you all the best."
+        },
+        {
+            "sender": "10110",
+            "message": "My withdrawal took a day. I was expecting a longer wait. Very impressed."
+        },
+        {
+            "sender": "1",
+            "message": "We're always working to make the process as fast as possible. Glad you were impressed."
+        },
+        {
+            "sender": "10111",
+            "message": "I withdrew now and I am waiting."
+        },
+        {
+            "sender": "1",
+            "message": "The funds are on their way. We're confident you'll have a good experience."
+        },
+        {
+            "sender": "10112",
+            "message": "The money came! I used a local withdrawal method and it was fast."
+        },
+        {
+            "sender": "1",
+            "message": "Great to hear! Local withdrawal methods are a very convenient option."
+        },
+        {
+            "sender": "10113",
+            "message": "I'm happy I'm getting money. The platform is legit."
+        },
+        {
+            "sender": "1",
+            "message": "Thank you for trusting us. Your success is our success."
+        },
+        {
+            "sender": "10114",
+            "message": "My friend just got paid and is so happy."
+        },
+        {
+            "sender": "1",
+            "message": "That's wonderful! We love to see more people benefiting from the platform."
+        },
+        {
+            "sender": "10115",
+            "message": "I withdrew via cryptocurrencies and it was instant. Shockingly fast."
+        },
+        {
+            "sender": "1",
+            "message": "That's one of the major benefits of using crypto! Glad it worked well for you."
+        },
+        {
+            "sender": "10116",
+            "message": "I'm going to start a business selling art with my earnings. This is my chance."
+        },
+        {
+            "sender": "1",
+            "message": "What a creative idea! We wish you all the best in your entrepreneurial journey."
+        },
+        {
+            "sender": "10117",
+            "message": "I'm still waiting on my withdrawal. I hope it comes within 72 hours."
+        },
+        {
+            "sender": "1",
+            "message": "It will. Our system is very reliable. Feel free to contact support if you have any questions."
+        },
+        {
+            "sender": "10118",
+            "message": "My money just came. I'm so grateful for this platform."
+        },
+        {
+            "sender": "1",
+            "message": "We're grateful to have you as a member of our community."
+        },
+        {
+            "sender": "10119",
+            "message": "I was very nervous but it worked out perfectly."
+        },
+        {
+            "sender": "1",
+            "message": "It's normal to be nervous the first time. The goal is to build trust through every successful transaction."
+        },
+        {
+            "sender": "10120",
+            "message": "I'm going to buy my first car with the money I earn here. Slowly but surely."
+        },
+        {
+            "sender": "1",
+            "message": "That's an amazing goal! Keep going and you'll get there."
+        },
+        {
+            "sender": "10121",
+            "message": "Withdrawal took 40 hours. I was a bit worried but the money is here."
+        },
+        {
+            "sender": "1",
+            "message": "We're glad to hear that. Sometimes bank processing takes a bit longer, but the money always comes through."
+        },
+        {
+            "sender": "10122",
+            "message": "I just withdrew with cryptocurrencies. This is the future!"
+        },
+        {
+            "sender": "1",
+            "message": "It's certainly a very modern and efficient way to handle payments."
+        },
+        {
+            "sender": "10123",
+            "message": "My earnings just came in. I'm going to put them into my savings account."
+        },
+        {
+            "sender": "1",
+            "message": "That's a very responsible use of your earnings. Smart!"
+        },
+        {
+            "sender": "10124",
+            "message": "I'm happy they just withdrew and they are waiting."
+        },
+        {
+            "sender": "1",
+            "message": "The waiting period is exciting. You're just about to get rewarded for all your hard work."
+        },
+        {
+            "sender": "10125",
+            "message": "The money has arrived! I am so thankful."
+        },
+        {
+            "sender": "1",
+            "message": "We're thankful to have you as a member of our community. Enjoy your earnings!"
+        },
+        {
+            "sender": "10126",
+            "message": "I'm going to use my earnings to pay school fees for my younger brother."
+        },
+        {
+            "sender": "1",
+            "message": "That's a beautiful way to use your earnings. You're setting him up for success."
+        },
+        {
+            "sender": "10127",
+            "message": "Got paid. Everything worked as promised. I'm a satisfied user."
+        },
+        {
+            "sender": "1",
+            "message": "Your satisfaction is our ultimate goal. Thank you for the positive feedback."
+        },
+        {
+            "sender": "10128",
+            "message": "I'm excited to finally have money to start a business."
+        },
+        {
+            "sender": "1",
+            "message": "We're thrilled for you. It's a big step and we wish you all the best."
+        },
+        {
+            "sender": "10129",
+            "message": "My withdrawal took a day. I was expecting a longer wait. Very impressed."
+        },
+        {
+            "sender": "1",
+            "message": "We're always working to make the process as fast as possible. Glad you were impressed."
+        },
+        {
+            "sender": "10130",
+            "message": "I withdrew now and I am waiting."
+        },
+        {
+            "sender": "1",
+            "message": "The funds are on their way. We're confident you'll have a good experience."
+        },
+        {
+            "sender": "10131",
+            "message": "The money came! I used a local withdrawal method and it was fast."
+        },
+        {
+            "sender": "1",
+            "message": "Great to hear! Local withdrawal methods are a very convenient option."
+        },
+        {
+            "sender": "10132",
+            "message": "I'm happy I'm getting money. The platform is legit."
+        },
+        {
+            "sender": "1",
+            "message": "Thank you for trusting us. Your success is our success."
+        },
+        {
+            "sender": "10133",
+            "message": "My friend just got paid and is so happy."
+        },
+        {
+            "sender": "1",
+            "message": "That's wonderful! We love to see more people benefiting from the platform."
+        },
+        {
+            "sender": "10134",
+            "message": "I withdrew via cryptocurrencies and it was instant. Shockingly fast."
+        },
+        {
+            "sender": "1",
+            "message": "That's one of the major benefits of using crypto! Glad it worked well for you."
+        },
+        {
+            "sender": "10135",
+            "message": "I'm going to start a business selling art with my earnings. This is my chance."
+        },
+        {
+            "sender": "1",
+            "message": "What a creative idea! We wish you all the best in your entrepreneurial journey."
+        },
+        {
+            "sender": "10136",
+            "message": "I'm still waiting on my withdrawal. I hope it comes within 72 hours."
+        },
+        {
+            "sender": "1",
+            "message": "It will. Our system is very reliable. Feel free to contact support if you have any questions."
+        },
+        {
+            "sender": "10137",
+            "message": "My money just came. I'm so grateful for this platform."
+        },
+        {
+            "sender": "1",
+            "message": "We're grateful to have you as a member of our community."
+        },
+        {
+            "sender": "10138",
+            "message": "I was very nervous but it worked out perfectly."
+        },
+        {
+            "sender": "1",
+            "message": "It's normal to be nervous the first time. The goal is to build trust through every successful transaction."
+        },
+        {
+            "sender": "10139",
+            "message": "I'm going to buy my first car with the money I earn here. Slowly but surely."
+        },
+        {
+            "sender": "1",
+            "message": "That's an amazing goal! Keep going and you'll get there."
+        },
+        {
+            "sender": "10140",
+            "message": "Withdrawal took 40 hours. I was a bit worried but the money is here."
+        },
+        {
+            "sender": "1",
+            "message": "We're glad to hear that. Sometimes bank processing takes a bit longer, but the money always comes through."
+        }
+    ]
+]
