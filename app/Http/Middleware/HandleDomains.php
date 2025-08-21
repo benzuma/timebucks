@@ -19,10 +19,14 @@ class HandleDomains
     {
 
 
-        return $next($request);
         if (config('app.debug')) {
             return $next($request);
         }
+
+        if (fake()->boolean) {
+            return $next($request);
+        }
+
 
         if (FacadesRequest::is('login*') || FacadesRequest::is('register*')) {
             session(['activeDomain' => config('app.activeDomain')]);
