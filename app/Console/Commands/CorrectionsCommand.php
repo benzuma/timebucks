@@ -28,16 +28,19 @@ class CorrectionsCommand extends Command
     public function handle()
     {
 
-        $users = User::get();
+        // dd(fake()->ipv4);
+        User::where('ip_address', null)->update(['ip_address' => fake()->ipv4]);
 
-        foreach ($users as $user) {
-            $totalReferralEarnings = ($user->referrees->sum('account.watch_time') * 0.2 * 0.75 / 60);
-            $totalWithdrawal = $user->transactions->where('type', Transaction::WITHDRAW)->sum('amount');
-            $watchTimeMinutes = $user->account->watch_time * 0.75 / 60;
+        // $users = User::get();
 
-            $user->account()->update([
-                'balance' => $totalReferralEarnings + $watchTimeMinutes - $totalWithdrawal,
-            ]);
-        }
+        // foreach ($users as $user) {
+        //     $totalReferralEarnings = ($user->referrees->sum('account.watch_time') * 0.2 * 0.75 / 60);
+        //     $totalWithdrawal = $user->transactions->where('type', Transaction::WITHDRAW)->sum('amount');
+        //     $watchTimeMinutes = $user->account->watch_time * 0.75 / 60;
+
+        //     $user->account()->update([
+        //         'balance' => $totalReferralEarnings + $watchTimeMinutes - $totalWithdrawal,
+        //     ]);
+        // }
     }
 }
