@@ -47,7 +47,6 @@ if [ -n "$ip_address" ]; then
 #   php artisan filament:optimize
 # supervisor
 # php artisan app:delete-fake-comments
-php artisan app:corrections-command
   sudo chmod -R 775 /var/www/pond5/storage
   sudo chown -R www-data:www-data /var/www/pond5/storage
 #   php artisan app:corrections-command
