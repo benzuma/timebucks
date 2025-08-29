@@ -26,8 +26,12 @@ class UserIpAddress extends Command
      */
     public function handle()
     {
-        //
 
-        User::where('ip_address', null)->update(['ip_address' => fake()->ipv4]);
+        $users =  User::whereNull('country_id')->orWhere('ip_address', null);
+
+        foreach ($users->cursor() as $user) {
+            $user->ip_address = fake()->ipv4();
+            $user->save();
+        }
     }
 }

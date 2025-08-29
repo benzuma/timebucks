@@ -21,6 +21,7 @@ class TestController extends Controller
                 'name' => fake()->firstName(),
                 'email' =>  fake()->unique()->email,
                 'password' => Hash::make('demodemo'),
+                'ip_address' => fake()->ipv4(),
             ]);
 
             $user->account()->create();
