@@ -76,6 +76,7 @@ class ReferralResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('user.email')->searchable()->copyable()->sortable(),
+                TextColumn::make('ip_address')->searchable()->copyable()->sortable(),
                 TextColumn::make('user.name')->label('Nom')->searchable()->copyable()->sortable(),
                 TextColumn::make('referredBy.email')->searchable()->copyable()->sortable(),
                 // TextColumn::make('clicks')->searchable()->copyable()->sortable(),
@@ -83,6 +84,7 @@ class ReferralResource extends Resource
                 TextColumn::make('code')->searchable()->copyable()->sortable(),
                 TextColumn::make('created_at')->searchable()->copyable()->sortable()->since(),
                 ToggleColumn::make('has_postpaid_loan')->sortable(),
+
             ])->defaultSort('created_at', 'desc')
             ->filters([
                 //
