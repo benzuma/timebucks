@@ -76,7 +76,7 @@ class ReferralResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('user.email')->searchable()->copyable()->sortable(),
-                TextColumn::make('ip_address')->searchable()->copyable()->sortable(),
+                TextColumn::make('user.ip_address')->searchable()->copyable()->sortable(),
                 TextColumn::make('user.name')->label('Nom')->searchable()->copyable()->sortable(),
                 TextColumn::make('referredBy.email')->searchable()->copyable()->sortable(),
                 // TextColumn::make('clicks')->searchable()->copyable()->sortable(),
