@@ -27,7 +27,7 @@ class DailyDeposits extends ChartWidget
         $activeUsersCount = [];
 
 
-        self::$heading = "Deposits in the last 19 days.";
+        self::$heading = "Deposits in the last 19 sikus.";
 
         // Iterate through each of the last 7 days
         for ($i =  19; $i >= 0; $i--) {
