@@ -72,7 +72,7 @@ class TransactionResource extends Resource
 
                 TextColumn::make('address')->searchable(),
                 TextColumn::make('approved_at')->since(),
-                TextColumn::make('created_at')->since(),
+                TextColumn::make('created_at')->since()->sortable(),
 
             ])->defaultSort('created_at', 'desc')
             ->filters([

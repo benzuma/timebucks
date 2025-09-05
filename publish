@@ -41,7 +41,7 @@ if [ -n "$ip_address" ]; then
 # php artisan queue:clear --force
 # php artisan app:clear-chatroom
   php artisan optimize
-  php artisan app:user-ip-address
+  # php artisan app:user-ip-address
 #   php artisan app:test-chatroom
 # php artisan app:test-cache currentChatroomFile 20
 #   php artisan app:handle-chatroom-files
