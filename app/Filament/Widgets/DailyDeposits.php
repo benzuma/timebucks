@@ -10,7 +10,7 @@ class DailyDeposits extends ChartWidget
 {
     protected static ?string $heading = 'Chart';
     protected static ?string $pollingInterval = '200s';
-    protected static ?int $sort = 3;
+    protected static ?int $sort = 5;
 
 
 

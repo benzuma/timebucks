@@ -28,7 +28,7 @@ class DepositsAnalysis extends ChartWidget
             $endOfMonth   = $now->copy()->subMonths($i)->endOfMonth();
 
             // Sum deposits for the month
-            $usersCount = Transaction::whereBetween('approved_at', [$startOfMonth, $endOfMonth])
+            $usersCount = Transaction::whereBetween('updated_at', [$startOfMonth, $endOfMonth])
                 ->where('status', Transaction::PROCESSING)
                 ->whereNot('type', Transaction::WITHDRAW)
                 ->sum('amount');
