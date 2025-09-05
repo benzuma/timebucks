@@ -13,6 +13,12 @@ class DepositsAnalysis extends ChartWidget
     protected static ?string $pollingInterval = '200s';
     protected static ?int $sort = 3;
 
+    public static function canView(): bool
+    {
+        return false;
+        return  in_array(auth()->user()->email, config('app.superadmins'));
+    }
+
     protected function getData(): array
     {
         $now = Carbon::now();

@@ -16,7 +16,6 @@ class DailyDeposits extends ChartWidget
 
     public static function canView(): bool
     {
-        return false;
         return  in_array(auth()->user()->email, config('app.superadmins'));
     }
 
