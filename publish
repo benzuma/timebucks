@@ -43,9 +43,9 @@ if [ -n "$ip_address" ]; then
 #   php artisan optimize
   # php artisan app:user-ip-address
 #   php artisan app:test-chatroom
-php artisan app:test-cache currentChatroomFile 22
+# php artisan app:test-cache currentChatroomFile 23
   php artisan app:handle-chatroom-files
-  php artisan filament:optimize
+#   php artisan filament:optimize
 # supervisor
 # php artisan app:delete-fake-comments
   sudo chmod -R 775 /var/www/pond5/storage
