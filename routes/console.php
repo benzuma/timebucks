@@ -259,6 +259,13 @@ Artisan::command('app:test-cache {key?} {value?}', function () {
 
 
 
+Artisan::command('app:deactivate-chat', function () {
+
+    cache(["chatroomIsActive" => false]);
+});
+
+
+
 Artisan::command('app:delete-fake-comments', function () {
     FakeComment::where('type', FakeComment::POSTPAID_MARKETER)->delete();
 });
