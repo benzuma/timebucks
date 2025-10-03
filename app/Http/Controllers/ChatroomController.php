@@ -47,6 +47,8 @@ class ChatroomController extends Controller
 
     public static function handleChats()
     {
+
+
         $currentFile = Cache::get('currentChatroomFile');
 
         $chatroomFile = storage_path('chatroom/' . $currentFile . '.json');
@@ -89,7 +91,7 @@ class ChatroomController extends Controller
                     }
                 })->delay($delay);
 
-                $delay += fake()->numberBetween(5 * 60, 15 * 60);
+                $delay += fake()->numberBetween(60 * 2, 15 * 60);
             }
         }
     }
