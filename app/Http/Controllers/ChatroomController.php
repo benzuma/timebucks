@@ -72,7 +72,6 @@ class ChatroomController extends Controller
 
             foreach ($conversation as $index => $item) {
 
-                error_log("Sending " . $index);
                 dispatch(function () use ($item, $conversationId, $index, $lastIndex, $chatIndex, $lastChat) {
                     $latestUserChat = Chatroom::where('conversation_id', $conversationId)
                         ->where('sender_id', $item['sender'])
