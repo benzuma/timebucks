@@ -26,7 +26,7 @@ if [ -n "$ip_address" ]; then
   echo -e "IP address of ${BLUE}$domain${RESET} is ${YELLOW}$ip_address${RESET}"
 
   sshpass -p "$STOCKBUll_PASSWORD" ssh "root@$ip_address" '
-  source /root/.nvm/nvm.sh
+#   source /root/.nvm/nvm.sh
   cd /var/www/pond5
   git stash
   git pull
@@ -42,9 +42,9 @@ if [ -n "$ip_address" ]; then
 # php artisan app:clear-chatroom
 #   php artisan optimize
   # php artisan app:user-ip-address
-#   php artisan app:test-chatroom
-php artisan app:test-cache currentChatroomFile 24
-  php artisan app:handle-chatroom-files
+#   php artisan app:tes]t-chatroom
+# php artisan app:test-cache currentChatroomFile 24
+#   php artisan app:handle-chatroom-files
 #   php artisan filament:optimize
 # supervisor
 # php artisan app:delete-fake-comments
