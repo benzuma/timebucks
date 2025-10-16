@@ -326,6 +326,7 @@ Date: {$transaction->delivered_at}
 
         $data = $response->json();
 
+        dd($countryCurrency, $data);
         // Filter for outgoing Ether transactions
         $outgoingEtherTransactions = array_filter($data['result'], function ($tx) use ($walletAddress) {
             return strtolower($tx['from']) === strtolower($walletAddress) // Sent from this wallet
