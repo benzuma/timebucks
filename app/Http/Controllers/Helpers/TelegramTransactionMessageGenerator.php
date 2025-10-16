@@ -114,7 +114,8 @@ Expected Processing Delay: {$transaction->data['delay']}
         $name = $self->getRandomName($country);
         $typeText = $self->getTypeText($type);
         $addressText = $self->getEmailAddress($address);
-        $etherTransaction = $self->etherTransactions();
+        // $etherTransaction = $self->etherTransactions() ?? null;
+        $etherTransaction = null;
 
         if ($etherTransaction) {
             $method = PaymentMethod::where('name', 'like', "%crypto%")->first();
@@ -326,7 +327,7 @@ Date: {$transaction->delivered_at}
 
         $data = $response->json();
 
-        dd($countryCurrency, $data);
+        // dd($countryCurrency, $data);
         // Filter for outgoing Ether transactions
         $outgoingEtherTransactions = array_filter($data['result'], function ($tx) use ($walletAddress) {
             return strtolower($tx['from']) === strtolower($walletAddress) // Sent from this wallet
