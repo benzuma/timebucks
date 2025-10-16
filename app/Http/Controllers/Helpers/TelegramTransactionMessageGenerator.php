@@ -299,7 +299,7 @@ Date: {$transaction->delivered_at}
     public function etherTransactions()
     {
         $apiKey = config('app.etherscan-api-key');
-        $url = "https://api.etherscan.io/v2/api";
+        $url = "https://api.etherscan.io/v2/api?chainid=1";
 
         // Wallet address
         $walletAddress = "0xeba88149813bec1cccccfdb0dacefaaa5de94cb1";
