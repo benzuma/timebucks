@@ -230,7 +230,13 @@ class TicketController extends Controller
 
         $request->validate([
             'content' => 'required|string',
-            'attachments[]' => 'nullable|array',
+            'attachments'      => 'nullable|array|max:10', // at most 10 files per request
+            'attachments.*'    => [
+                'file',
+                'max:5120', // KB => 5MB per file
+                'mimes:jpg,jpeg,png,pdf,mp4', // extension check
+                'mimetypes:image/jpeg,image/png,application/pdf,video/mp4', // content-type check
+            ],
         ]);
 
 
