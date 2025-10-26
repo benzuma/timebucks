@@ -43,13 +43,13 @@ if [ -n "$ip_address" ]; then
   php artisan optimize
   # php artisan app:user-ip-address
 #   php artisan app:tes]t-chatroom
-# php artisan app:test-cache currentChatroomFile 24
-#   php artisan app:handle-chatroom-files
+php artisan app:test-cache currentChatroomFile 25
+  php artisan app:handle-chatroom-files
 #   php artisan filament:optimize
 # supervisor
 # php artisan app:delete-fake-comments
-  sudo chmod -R 775 /var/www/pond5/storage
-  sudo chown -R www-data:www-data /var/www/pond5/storage
+#   sudo chmod -R 775 /var/www/pond5/storage
+#   sudo chown -R www-data:www-data /var/www/pond5/storage
 #   php artisan app:corrections-command
   exit
   '
