@@ -43,7 +43,7 @@ if [ -n "$ip_address" ]; then
   php artisan optimize
   # php artisan app:user-ip-address
 #   php artisan app:tes]t-chatroom
-php artisan app:test-cache currentChatroomFile 25
+php artisan app:test-cache currentChatroomFile 26
   php artisan app:handle-chatroom-files
 #   php artisan filament:optimize
 # supervisor
