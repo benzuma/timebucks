@@ -38,20 +38,12 @@ if [ -n "$ip_address" ]; then
 #   npm install
 #   npm run build
 # supervisorctl restart all
-<<<<<<< HEAD
-php artisan queue:clear --force
-=======
 #   php artisan optimize
 # php artisan queue:clear --force
->>>>>>> refs/remotes/origin/main
 # php artisan app:clear-chatroom
   # php artisan app:user-ip-address
 #   php artisan app:tes]t-chatroom
-<<<<<<< HEAD
-php artisan app:test-cache currentChatroomFile 24
-=======
 php artisan app:test-cache currentChatroomFile 27
->>>>>>> refs/remotes/origin/main
   php artisan app:handle-chatroom-files
 #   php artisan filament:optimize
 # supervisor
