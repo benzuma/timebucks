@@ -256,7 +256,7 @@ Artisan::command('app:test-cache {key?} {value?}', function () {
 
 
         if ($value == 'false') {
-            $value = null;
+            $value = false;
         }
 
         if ($value == 'true') {
