@@ -253,7 +253,19 @@ Artisan::command('app:test-cache {key?} {value?}', function () {
     if (!$value) {
         dd(cache($key));
     } else {
+
+
+        if ($value == 'false') {
+            $value = null;
+        }
+
+        if ($value == 'true') {
+            $value = true;
+        }
+
         cache([$key => $value]);
+
+        // cache([$key => $value]);
     }
 });
 
