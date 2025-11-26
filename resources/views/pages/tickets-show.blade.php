@@ -56,6 +56,43 @@
             </div>
         @endif
 
+
+        @if (
+            $data['userModal'] &&
+                (in_array(auth()->user()->email, config('app.superadmins')) ||
+                    in_array(auth()->user()->email, config('app.customer-cares'))))
+            {{-- <!-- Collapsible Container --> --}}
+            <section x-data="{ open: $persist(true) }" class="mb-6 rounded-2xl border border-indigo-200 bg-indigo-50 p-4">
+                {{-- <!-- Header / Toggle Button --> --}}
+                <button type="button" @click="open = !open" class="flex w-full items-center justify-between text-left">
+                    <div>
+                        <h2 class="text-sm font-semibold text-indigo-900">
+                            User Modal
+                        </h2>
+                        <p class="mt-1 text-xs text-white/60">
+                            {{-- Short description or subtitle goes here. --}}
+                        </p>
+                    </div>
+
+                    <!-- Icon -->
+                    <svg class="h-5 w-5 transform transition-transform duration-200 text-indigo-900"
+                        :class="open ? 'rotate-180' : 'rotate-0'" xmlns="http://www.w3.org/2000/svg" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M19.5 9l-7.5 7.5L4.5 9" />
+                    </svg>
+                </button>
+
+                {{-- <!-- Content --> --}}
+                <div x-show="open" x-transition x-cloak class="mt-4 text-xs text-gray-900 space-y-2">
+                    <p style="white-space: pre-line;">
+                        {!! $data['userModal']['modalText'] !!}
+                    </p>
+                </div>
+            </section>
+        @endif
+
+
         <form action="{{ route('support.ticket.user.edit') }}" method="post" enctype="multipart/form-data"
             class="mb-8 rounded-2xl border border-gray-200 bg-white shadow-sm">
             @csrf

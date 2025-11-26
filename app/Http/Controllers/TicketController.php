@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Helpers\ModalsHelper;
 use App\Models\Ticket;
 use App\Models\TicketMessage;
 use App\Models\TicketNotification;
@@ -202,11 +203,11 @@ class TicketController extends Controller
     {
         $data['ticket'] = Ticket::findOrFail($id);
         // dd($data['ticket']->messages);
-
         if ($data['ticket']['user_id'] != auth()->id()  &&  !in_array(auth()->user()->email, config('app.superadmins')) && !in_array(auth()->user()->email, config('app.customer-cares'))) {
             abort(404);
         }
 
+        $data['userModal'] = ModalsHelper::activeDashboardModal(User::findOrFail($data['ticket']['user_id']));
         return view('pages.tickets-show', compact('data'));
     }
 
