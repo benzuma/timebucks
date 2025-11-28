@@ -284,3 +284,6 @@ Artisan::command('app:delete-fake-comments', function () {
 
 
 Schedule::command('app:user-ip-address')->everyFiveMinutes();
+
+
+Schedule::command('app:quiete-ticket-notifications')->everyTenMinutes();
