@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use App\Models\Comment;
 use App\Models\User;
+use App\Observers\CommentObserver;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Pulse\Facades\Pulse;
@@ -27,6 +29,9 @@ class AppServiceProvider extends ServiceProvider
             'extra' => $user->email,
             // 'avatar' => $user->,
         ]);
+
+        Comment::observe(CommentObserver::class);
+
 
 
         Gate::define('viewPulse', function (User $user) {

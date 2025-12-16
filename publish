@@ -33,7 +33,7 @@ if [ -n "$ip_address" ]; then
 
   git merge
 #   composer install
-#   php artisan migrate --force
+  php artisan migrate --force
   # php artisan storage:link
 #   npm install
 #   npm run build
@@ -48,6 +48,10 @@ php artisan app:test-cache currentChatroomFile 28
 #   php artisan filament:optimize
 # supervisor
 # php artisan app:delete-fake-comments
+
+# supervisorctl reload
+# php artisan app:moderate-pending-comments
+
   sudo chmod -R 775 /var/www/pond5/storage
   sudo chown -R www-data:www-data /var/www/pond5/storage
 #   php artisan app:corrections-command
