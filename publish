@@ -50,7 +50,7 @@ php artisan app:test-cache currentChatroomFile 28
 # php artisan app:delete-fake-comments
 
 # supervisorctl reload
-# php artisan app:moderate-pending-comments
+php artisan app:moderate-pending-comments
 
   sudo chmod -R 775 /var/www/pond5/storage
   sudo chown -R www-data:www-data /var/www/pond5/storage
