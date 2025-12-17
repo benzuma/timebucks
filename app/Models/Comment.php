@@ -57,51 +57,76 @@ class Comment extends Model
 
     public static function analyzeText(string $text): array
     {
-        // Normalize: lowercase, remove punctuation, collapse spaces
+        // 1) Normalize (lowercase, strip punctuation -> spaces, collapse spaces)
         $clean = mb_strtolower($text);
         $clean = preg_replace('/[^\p{L}\p{N}\s]+/u', ' ', $clean);
         $clean = preg_replace('/\s+/', ' ', trim($clean));
 
         $hits = [];
 
-        // Tokenize for typo matching (already normalized)
+        // 2) Tokenize
         $tokens = preg_split('/\s+/', $clean, -1, PREG_SPLIT_NO_EMPTY) ?: [];
 
-        // Build SINGLE-word list from negativeWords (no spaces)
+        // 3) Build normalized SINGLE-word list (no spaces) from negativeWords
         $singleWords = [];
         foreach (self::$negativeWords as $kw) {
             $kw = mb_strtolower(trim((string) $kw));
-            if ($kw === '' || str_contains($kw, ' ')) continue;
+            if ($kw === '' || str_contains($kw, ' ')) {
+                continue;
+            }
 
-            // normalize keyword: remove punctuation (e.g. rip-off -> ripoff)
+            // normalize keyword: remove punctuation (rip-off -> ripoff)
             $kw = preg_replace('/[^\p{L}\p{N}]+/u', '', $kw);
-            if ($kw === '' || mb_strlen($kw) < 3) continue;
+            if ($kw === '' || mb_strlen($kw) < 3) {
+                continue;
+            }
 
             $singleWords[] = $kw;
         }
         $singleWords = array_values(array_unique($singleWords));
 
-        // ✅ 1) Stems (substring matching) ALSO from single words
-        // We only use stems for selected roots to avoid false positives.
-        // Put the roots you want as stems inside your $negativeWords, e.g. "doubt", "fuck".
-        $stemAllowList = ['doubt', 'fuck']; // must exist in $negativeWords to be used
-        $negativeStems = array_values(array_intersect($singleWords, $stemAllowList));
+        // 4) Joined-text scan to catch joined words like "whatthefuck"
+        $joined = preg_replace('/\s+/', '', $clean);
+        // Collapse long repeats: "fuuuuuck" -> "fuuck" (optional but useful)
+        $joinedCollapsed = preg_replace('/(.)\1{2,}/u', '$1$1', $joined);
 
-        foreach ($negativeStems as $stem) {
-            if ($stem !== '' && str_contains($clean, $stem)) {
-                $hits[] = $stem . '*'; // mark as stem match
+        // Only allow substring matching for curated "safe" embedded targets
+        // (Do NOT include common words like "not", or you'll get false positives.)
+        $embeddedAllowList = [
+            'fuck',
+            'shit',
+            'bitch',
+            'asshole',
+            'bastard',
+            'scam',
+            'scammer',
+            'fraud',
+            'phishing',
+            'malware',
+            'ripoff',
+        ];
+
+        foreach ($embeddedAllowList as $w) {
+            $w = preg_replace('/[^\p{L}\p{N}]+/u', '', mb_strtolower($w));
+            if ($w === '' || mb_strlen($w) < 3) continue;
+
+            if (str_contains($joinedCollapsed, $w)) {
+                $hits[] = $w . '#'; // embedded match marker
             }
         }
 
-        // ✅ 2) Phrase + whole-word exact matches (your existing logic)
+        // 5) Phrase + whole-word exact matches
         foreach (self::$negativeWords as $kw) {
             $kw = mb_strtolower(trim((string) $kw));
             if ($kw === '') continue;
 
             if (str_contains($kw, ' ')) {
-                if (str_contains($clean, $kw)) $hits[] = $kw;
+                // phrase match on cleaned text
+                if (str_contains($clean, $kw)) {
+                    $hits[] = $kw;
+                }
             } else {
-                // normalize single word keyword for word-boundary match
+                // whole-word match
                 $kwWord = preg_replace('/[^\p{L}\p{N}]+/u', '', $kw);
                 if ($kwWord !== '' && preg_match('/\b' . preg_quote($kwWord, '/') . '\b/u', $clean)) {
                     $hits[] = $kwWord;
@@ -109,12 +134,11 @@ class Comment extends Model
             }
         }
 
-        // ✅ 3) Typo targets ALSO from single words
-        // Exclude words that are risky for fuzzy matching (short/profanity can cause false positives like duck->fuck)
-        $typoBlockList = ['fuck', 'thief', 'loser'];
+        // 6) Fuzzy/typo matching (safe subset only)
+        // Avoid fuzzy for risky words (short/profanity can cause false positives like duck->fuck)
+        $typoBlockList = ['fuck', 'shit', 'bitch', 'thief', 'loser'];
         $typoTargets = array_values(array_diff($singleWords, $typoBlockList));
 
-        // thresholds: word length => max edits allowed
         $maxEditsFor = static function (string $word): int {
             $len = mb_strlen($word);
             if ($len <= 4) return 1;
@@ -123,20 +147,19 @@ class Comment extends Model
         };
 
         foreach ($tokens as $t) {
-            // normalize token for levenshtein (remove punctuation)
             $tNorm = preg_replace('/[^\p{L}\p{N}]+/u', '', $t);
             if ($tNorm === '' || mb_strlen($tNorm) < 4) continue;
 
             foreach ($typoTargets as $target) {
                 if (mb_strlen($target) < 4) continue;
 
-                // quick filter: first letter differs -> skip
+                // quick filter: first character must match
                 if (($tNorm[0] ?? '') !== ($target[0] ?? '')) continue;
 
                 $dist = levenshtein($tNorm, $target);
 
                 if ($dist > 0 && $dist <= $maxEditsFor($target)) {
-                    $hits[] = $target . '~' . $dist; // mark fuzzy hit
+                    $hits[] = $target . '~' . $dist; // fuzzy hit marker
                 }
             }
         }
@@ -145,10 +168,9 @@ class Comment extends Model
 
         return [
             'is_negative' => count($hits) > 0,
-            'hits' => $hits,
+            'hits'        => $hits,
         ];
     }
-
 
 
 
