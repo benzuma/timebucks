@@ -54,9 +54,16 @@ class Comment extends Model
     }
 
 
-
     public static function analyzeText(string $text): array
     {
+        // 0) Quick language gate: reject non-English text
+        if (!self::looksLikeEnglish($text)) {
+            return [
+                'is_negative' => true,
+                'hits'        => ['non_english'],
+            ];
+        }
+
         // 1) Normalize (lowercase, strip punctuation -> spaces, collapse spaces)
         $clean = mb_strtolower($text);
         $clean = preg_replace('/[^\p{L}\p{N}\s]+/u', ' ', $clean);
@@ -71,15 +78,10 @@ class Comment extends Model
         $singleWords = [];
         foreach (self::$negativeWords as $kw) {
             $kw = mb_strtolower(trim((string) $kw));
-            if ($kw === '' || str_contains($kw, ' ')) {
-                continue;
-            }
+            if ($kw === '' || str_contains($kw, ' ')) continue;
 
-            // normalize keyword: remove punctuation (rip-off -> ripoff)
             $kw = preg_replace('/[^\p{L}\p{N}]+/u', '', $kw);
-            if ($kw === '' || mb_strlen($kw) < 3) {
-                continue;
-            }
+            if ($kw === '' || mb_strlen($kw) < 3) continue;
 
             $singleWords[] = $kw;
         }
@@ -87,11 +89,8 @@ class Comment extends Model
 
         // 4) Joined-text scan to catch joined words like "whatthefuck"
         $joined = preg_replace('/\s+/', '', $clean);
-        // Collapse long repeats: "fuuuuuck" -> "fuuck" (optional but useful)
         $joinedCollapsed = preg_replace('/(.)\1{2,}/u', '$1$1', $joined);
 
-        // Only allow substring matching for curated "safe" embedded targets
-        // (Do NOT include common words like "not", or you'll get false positives.)
         $embeddedAllowList = [
             'fuck',
             'shit',
@@ -111,7 +110,7 @@ class Comment extends Model
             if ($w === '' || mb_strlen($w) < 3) continue;
 
             if (str_contains($joinedCollapsed, $w)) {
-                $hits[] = $w . '#'; // embedded match marker
+                $hits[] = $w . '#';
             }
         }
 
@@ -121,12 +120,8 @@ class Comment extends Model
             if ($kw === '') continue;
 
             if (str_contains($kw, ' ')) {
-                // phrase match on cleaned text
-                if (str_contains($clean, $kw)) {
-                    $hits[] = $kw;
-                }
+                if (str_contains($clean, $kw)) $hits[] = $kw;
             } else {
-                // whole-word match
                 $kwWord = preg_replace('/[^\p{L}\p{N}]+/u', '', $kw);
                 if ($kwWord !== '' && preg_match('/\b' . preg_quote($kwWord, '/') . '\b/u', $clean)) {
                     $hits[] = $kwWord;
@@ -135,7 +130,6 @@ class Comment extends Model
         }
 
         // 6) Fuzzy/typo matching (safe subset only)
-        // Avoid fuzzy for risky words (short/profanity can cause false positives like duck->fuck)
         $typoBlockList = ['fuck', 'shit', 'bitch', 'thief', 'loser'];
         $typoTargets = array_values(array_diff($singleWords, $typoBlockList));
 
@@ -150,16 +144,17 @@ class Comment extends Model
             $tNorm = preg_replace('/[^\p{L}\p{N}]+/u', '', $t);
             if ($tNorm === '' || mb_strlen($tNorm) < 4) continue;
 
+            $tFirst = mb_substr($tNorm, 0, 1);
+
             foreach ($typoTargets as $target) {
                 if (mb_strlen($target) < 4) continue;
 
-                // quick filter: first character must match
-                if (($tNorm[0] ?? '') !== ($target[0] ?? '')) continue;
+                $targetFirst = mb_substr($target, 0, 1);
+                if ($tFirst !== $targetFirst) continue;
 
                 $dist = levenshtein($tNorm, $target);
-
                 if ($dist > 0 && $dist <= $maxEditsFor($target)) {
-                    $hits[] = $target . '~' . $dist; // fuzzy hit marker
+                    $hits[] = $target . '~' . $dist;
                 }
             }
         }
@@ -170,6 +165,112 @@ class Comment extends Model
             'is_negative' => count($hits) > 0,
             'hits'        => $hits,
         ];
+    }
+
+    /**
+     * Heuristic English detector (no external libs):
+     * - Rejects obvious non-Latin scripts (Arabic/Cyrillic/Han/etc.)
+     * - For Latin text, requires some “English signal” (common words) when there are enough words.
+     */
+    private static function looksLikeEnglish(string $text): bool
+    {
+        $raw = trim($text);
+        if ($raw === '') return false;
+
+        // If it contains strong non-Latin scripts, reject
+        if (preg_match('/\p{Arabic}|\p{Cyrillic}|\p{Han}|\p{Hiragana}|\p{Katakana}|\p{Thai}|\p{Devanagari}|\p{Hebrew}/u', $raw)) {
+            return false;
+        }
+
+        $lower = mb_strtolower($raw);
+
+        // Extract simple a-z words (English signal)
+        preg_match_all('/\b[a-z]{2,}\b/', $lower, $m);
+        $words = $m[0] ?? [];
+        $wordCount = count($words);
+
+        // If no a-z words (only numbers/emojis/symbols), don’t approve
+        if ($wordCount === 0) return false;
+
+        // Allow very short common English replies
+        $shortAllow = ['ok', 'okay', 'yes', 'no', 'hi', 'hello', 'hey', 'thanks', 'thank', 'pls', 'please', 'cool', 'nice'];
+        if ($wordCount <= 2) {
+            foreach ($words as $w) {
+                if (in_array($w, $shortAllow, true)) return true;
+            }
+            // If short but contains only ascii a-z words, still allow (names/short msgs)
+            return true;
+        }
+
+        // Common English “function words” to detect Englishness
+        $stop = [
+            'the',
+            'and',
+            'to',
+            'of',
+            'in',
+            'is',
+            'it',
+            'you',
+            'i',
+            'a',
+            'for',
+            'on',
+            'with',
+            'that',
+            'this',
+            'be',
+            'are',
+            'was',
+            'were',
+            'not',
+            'have',
+            'has',
+            'at',
+            'as',
+            'but',
+            'or',
+            'we',
+            'they',
+            'them',
+            'from',
+            'by',
+            'will',
+            'can',
+            'my',
+            'your',
+            'our',
+            'their',
+            'me',
+            'us',
+            'do',
+            'does',
+            'did',
+            'so',
+            'if',
+            'then',
+            'there',
+            'here',
+            'what',
+            'when',
+            'where',
+            'why',
+            'how'
+        ];
+
+        $hits = 0;
+        foreach ($words as $w) {
+            if (in_array($w, $stop, true)) $hits++;
+        }
+
+        // If there are enough words and almost no English signal -> reject
+        if ($wordCount >= 4) {
+            $score = $hits / $wordCount;
+            return $score >= 0.20; // tune: higher = stricter
+        }
+
+        // For 3-word phrases, require at least one stopword
+        return $hits >= 1;
     }
 
 

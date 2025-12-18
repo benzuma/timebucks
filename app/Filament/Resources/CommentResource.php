@@ -77,6 +77,7 @@ class CommentResource extends Resource
                 TextColumn::make('user.email')->searchable(),
                 TextColumn::make('video.code')->searchable()->copyable(),
                 TextColumn::make('created_at')->since()->sortable(),
+                TextColumn::make('flag_reason'),
 
 
             ])->defaultSort('created_at', 'desc')
