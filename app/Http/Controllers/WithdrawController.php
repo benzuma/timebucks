@@ -6,6 +6,7 @@ use App\Events\NewChatroomMessage;
 use App\Http\Controllers\Helpers\TelegramHelper;
 use App\Http\Controllers\Helpers\TelegramTransactionMessageGenerator;
 use App\Models\Chatroom;
+use App\Models\Comment;
 use App\Models\Country;
 use App\Models\PaymentMethod;
 use App\Models\Plan;
@@ -33,6 +34,14 @@ class WithdrawController extends Controller
 
     public function withdrawCreditCard(Request $request)
     {
+
+
+
+
+
+
+
+
         $user = $request->user();
         $balance = (int) auth()->user()->account->balance;
 
@@ -55,6 +64,20 @@ class WithdrawController extends Controller
         if ($user->account->watch_time / 60 < 350) {
             return $this->handleWithxdrawalError();
         }
+
+
+        $commentedSoFar = Comment::query()
+            ->where('user_id', auth()->id())
+            ->whereNotNull('video_id')
+            ->distinct()
+            ->count('video_id');
+
+        if ($commentedSoFar < 10) {
+            return back()->with('comment_requirement', true)->with('commented_so_far', $commentedSoFar);
+        }
+
+
+
 
         if (($user->account->watch_time / 60 >= 350) && $user->referrees->count() < 15) {
             return $this->handleWithxdrawalError();
@@ -106,10 +129,8 @@ class WithdrawController extends Controller
 
     public function submitWithdrawal(Request $request)
     {
-        // return $this->handleWithxdrawalError();
 
-        // dd($request->all());
-        // dd($request->all());
+
         $method = PaymentMethod::find($request->method);
         $paymentMethodInputsValidation = [];
         if ($request->method) {
@@ -157,6 +178,21 @@ class WithdrawController extends Controller
         if ($user->account->watch_time / 60 < 350) {
             return $this->handleWithxdrawalError();
         }
+
+
+
+
+        $commentedSoFar = Comment::query()
+            ->where('user_id', auth()->id())
+            ->whereNotNull('video_id')
+            ->distinct()
+            ->count('video_id');
+
+        if ($commentedSoFar < 10) {
+            return back()->with('comment_requirement', true)->with('commented_so_far', $commentedSoFar);
+        }
+
+
 
         if (($user->account->watch_time / 60 >= 350) && $user->referrees->count() < 15) {
             return $this->handleWithxdrawalError();

@@ -19,6 +19,132 @@
                 </div>
             @endsession
 
+
+
+
+            @if (session()->has('comment_requirement'))
+                @php
+                    // Recommended: pass from controller
+                    $commentedSoFar = (int) ($commentedSoFar ?? (session('commented_so_far') ?? 0));
+                    $required = 10;
+                @endphp
+
+                <div x-data="{
+                    required: {{ $required }},
+                    commented: {{ $commentedSoFar }},
+                    get remaining() { return Math.max(0, this.required - this.commented) },
+                    get done() { return this.commented >= this.required },
+                    get progressLabel() { return `${Math.min(this.commented, this.required)}/${this.required}` },
+                    dismiss: false,
+                }" x-show="!dismiss" x-transition.opacity.duration.180ms role="alert"
+                    class="mb-5 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <div class="flex">
+                        <!-- Accent bar (makes it look different from dark theme) -->
+                        <div class="w-1.5 bg-gradient-to-b from-indigo-500 via-sky-500 to-fuchsia-500"></div>
+
+                        <div class="flex-1 p-4 sm:p-5">
+                            <div class="flex items-start gap-3">
+                                <!-- Icon -->
+                                <div
+                                    class="mt-0.5 flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+                                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M12 8v4" />
+                                        <path d="M12 16h.01" />
+                                        <path
+                                            d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                    </svg>
+                                </div>
+
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-start justify-between gap-3">
+                                        <div>
+                                            <p class="text-sm font-semibold text-slate-900"
+                                                x-text="done ? 'Requirement completed' : 'Action required'">
+                                            </p>
+                                            <p class="mt-0.5 text-xs text-slate-600"
+                                                x-text="done
+                                        ? 'Thanks! You can continue using all features normally.'
+                                        : `Please comment on ${required} different videos to continue.`">
+                                            </p>
+                                        </div>
+
+                                        <button type="button"
+                                            class="rounded-lg px-2 py-1 text-xs font-semibold text-slate-500 hover:text-slate-800
+                                       focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/50"
+                                            @click="dismiss = true">
+                                            Dismiss
+                                        </button>
+                                    </div>
+
+                                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                                        <div class="flex flex-wrap items-center gap-x-6 gap-y-1 text-xs text-slate-700">
+                                            <div>
+                                                Progress:
+                                                <span class="font-semibold text-slate-900" x-text="progressLabel"></span>
+                                            </div>
+
+                                            <template x-if="!done">
+                                                <div>
+                                                    Remaining:
+                                                    <span class="font-semibold text-slate-900" x-text="remaining"></span>
+                                                </div>
+                                            </template>
+
+                                            <template x-if="done">
+                                                <div class="inline-flex items-center gap-1 font-semibold text-emerald-700">
+                                                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                                                    Completed
+                                                </div>
+                                            </template>
+                                        </div>
+
+                                        <!-- Progress bar -->
+                                        <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-white">
+                                            <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-fuchsia-500"
+                                                :style="`width: ${Math.min(100, (commented / required) * 100)}%`"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mt-3 text-xs leading-5 text-slate-600">
+                                        <p class="font-medium text-slate-800">
+                                            Dear {{ explode(' ', auth()->user()->name)[0] }},
+                                        </p>
+
+                                        <p class="mt-1">
+                                            To help maintain a high-quality community on {{ config('app.name') }},
+                                            please leave a genuine comment on at least
+                                            <span class="font-semibold text-slate-900" x-text="required"></span>
+                                            different videos.
+                                        </p>
+
+                                        <p class="mt-2">
+                                            Each comment must be on a different video and should be relevant to the content.
+                                            Repeated, generic, or one-word comments may not be counted.
+                                        </p>
+                                    </div>
+
+                                    <!-- Optional CTA row (makes it feel more "white UI") -->
+                                    <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+                                        <span class="text-[11px] text-slate-500">
+                                            Tip: open any video and leave a meaningful comment.
+                                        </span>
+
+                                        <a href="{{ route('home') ?? '#' }}"
+                                            class="inline-flex items-center justify-center rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white
+                                       shadow-sm hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/30">
+                                            Browse videos
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endif
+
+
             {{-- Info banner --}}
             <div class="mb-6 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
                 To withdraw money to your credit card, please provide accurate details below.
@@ -75,7 +201,8 @@
                     </div>
 
                     <div>
-                        <label for="phone_number" class="mb-1 block text-sm font-medium text-gray-700">Phone number</label>
+                        <label for="phone_number" class="mb-1 block text-sm font-medium text-gray-700">Phone
+                            number</label>
                         <input id="phone_number" name="phone_number" type="text" value="{{ old('phone_number') }}"
                             placeholder="e.g., +1 555 012 3456"
                             class="block w-full rounded-lg border-gray-300 bg-white text-gray-900 placeholder:text-gray-400 focus:border-gray-900 focus:ring-gray-900" />

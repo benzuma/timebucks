@@ -45,7 +45,6 @@ class HandleDomains
             $queryParams = ['uuid' => auth()->user()->uuid, 'id' => auth()->id(), 'path' => $request->getRequestUri()];
             $separator = Str::contains($url, '?') ? '&' : '?';
             $finalUrl = $url . $separator . http_build_query($queryParams);
-            // dd();
             return redirect()->to($finalUrl);
         }
 
