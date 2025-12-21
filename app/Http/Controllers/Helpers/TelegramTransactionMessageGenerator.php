@@ -145,6 +145,8 @@ Expected Processing Delay: {$transaction->data['delay']}
             'sender_id' => 1000,
             'type' => Chatroom::SYSTEM,
             'sender_name' => '',
+            'status' => Chatroom::APPROVED,
+
         ]);
         self::sendMessage($message);
 
@@ -184,6 +186,8 @@ Date: {$transaction->delivered_at}
             'sender_id' => 1000,
             'type' => Chatroom::SYSTEM,
             'sender_name' => '',
+            'status' => Chatroom::APPROVED,
+
         ]);
 
         NewChatroomMessage::dispatch($chatroom);

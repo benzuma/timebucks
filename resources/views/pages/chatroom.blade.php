@@ -4,8 +4,11 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Live Chat</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{{ config('app.name') }} Chatroom</title>
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
     <style>
         [x-cloak] {
             display: none !important
@@ -95,7 +98,6 @@
                     </div>
                     <div class="flex items-center gap-2">
                         <a href="{{ route('home') }}">
-
                             <button type="button"
                                 class="rounded-md border border-gray-300 px-2 py-1 text-xs text-gray-700 hover:bg-gray-50">
                                 Watch Videos
@@ -105,59 +107,69 @@
                 </header>
 
                 <!-- MESSAGES -->
-                <main class="relative overflow-y-auto px-3 py-3" x-ref="messagesContainer"
-                    @scroll.passive="checkScroll">
+                <main class="relative overflow-y-auto px-3 py-3" x-ref="messagesContainer" @scroll.passive="onScroll">
                     <!-- Sticky day chip -->
                     <div x-show="currentStickyDate" x-cloak
                         class="pointer-events-none sticky top-2 z-10 mx-auto mb-2 w-fit rounded-full bg-gray-900/85 px-2 py-0.5 text-[11px] font-medium text-white shadow"
                         x-text="currentStickyDate"></div>
 
                     <!-- Rendered messages -->
-                    <template x-for="(item, index) in messages" :key="index">
-                        <div class="mb-3" :data-datetime="item.datetime" x-ref="el => messageRefs[index] = el"
-                            x-init="messageRefs.push($el)">
-                            <!-- Incoming (type 1) -->
-                            <template x-if="item.type == 1">
-                                <div class="flex items-start gap-3">
-                                    <div class="mt-1 h-7 w-7 shrink-0 rounded-full bg-gray-200 text-center text-[11px] font-semibold leading-7 text-gray-600"
-                                        x-text="(item.sender_name||'?').slice(0,1).toUpperCase()"></div>
-                                    <div class="max-w-[78%]">
-                                        <div class="text-[11px] text-gray-500">
-                                            <span class="font-medium text-gray-700" x-text="item.sender_name"></span>
-                                            • <time x-text="getTime(item.datetime)"></time>
-                                        </div>
-                                        <div class="mt-1 rounded-2xl bg-gray-100 px-3 py-2 text-sm text-gray-900"
-                                            x-html="parseMessage(item.message)"></div>
-                                    </div>
-                                </div>
-                            </template>
-
-                            <!-- Outgoing / premium CTA (type 2) -->
-                            <template x-if="item.type == 2">
+                    <template x-for="(item, index) in messages"
+                        :key="item.client_id ?? item.id ?? (`${item.datetime}-${index}`)">
+                        <div class="mb-3" :data-datetime="item.datetime">
+                            <!-- MY MESSAGE -->
+                            <template x-if="Number(item.user_id) === Number(authId)">
                                 <div class="flex justify-end">
                                     <div class="max-w-[78%] text-right">
                                         <div class="text-[11px] text-gray-500">
                                             <span class="font-medium text-indigo-700">You</span>
                                             • <time x-text="getTime(item.datetime)"></time>
+
+                                            <template x-if="item.pending">
+                                                <span class="ml-2 text-gray-400">Sending…</span>
+                                            </template>
+                                            <template x-if="!item.pending && !item.failed">
+                                                <span class="ml-2 text-gray-400">✓✓</span>
+                                            </template>
+                                            <template x-if="item.failed">
+                                                <span class="ml-2 text-red-600">Failed</span>
+                                            </template>
                                         </div>
-                                        <a class="mt-1 inline-block rounded-2xl bg-indigo-600 px-3 py-2 text-left text-sm text-white shadow"
-                                            href="{{ route('payment-methods', ['amount' => 60, 'id' => 1, 'type' => App\Models\Transaction::CHATROOM_PREMIUM]) }}"
-                                            x-html="item.message.replace(/\n/g, '<br>')"></a>
-                                        <div class="mt-1 text-[11px] text-indigo-600/80">Buy premium discussion</div>
+
+                                        <div class="mt-1 inline-block rounded-2xl px-3 py-2 text-left text-sm shadow-sm border"
+                                            :class="item.failed ?
+                                                'bg-red-50 text-red-700 border-red-200' :
+                                                (item.pending ?
+                                                    'bg-indigo-50 text-gray-900 border-indigo-200' :
+                                                    'bg-indigo-600 text-white border-indigo-600')"
+                                            x-html="formatMessage(item.message)">
+                                        </div>
+
+                                        <!-- If this message is your premium CTA type, keep the hint -->
+                                        {{-- <template x-if="Number(item.type) === 2">
+                                            <div class="mt-1 text-[11px] text-indigo-600/80">Buy premium discussion
+                                            </div>
+                                        </template> --}}
                                     </div>
                                 </div>
                             </template>
-                        </div>
-                    </template>
 
-                    <!-- Pending (sending...) -->
-                    <template x-for="(item, i) in pendingMessages" :key="'pending-' + i">
-                        <div class="mb-3 flex justify-end">
-                            <div class="max-w-[78%] text-right">
-                                <div class="text-[11px] text-gray-400"><span>Sending…</span></div>
-                                <div class="mt-1 inline-block rounded-2xl bg-indigo-100 px-3 py-2 text-left text-sm text-gray-800"
-                                    x-html="item.replace(/\n/g, '<br>')"></div>
-                            </div>
+                            <!-- OTHER PEOPLE -->
+                            <template x-if="Number(item.user_id) !== Number(authId)">
+                                <div class="flex items-start gap-3">
+                                    <div class="mt-1 h-7 w-7 shrink-0 rounded-full bg-gray-200 text-center text-[11px] font-semibold leading-7 text-gray-600"
+                                        x-text="(item.sender_name||'?').slice(0,1).toUpperCase()"></div>
+                                    <div class="max-w-[78%]">
+                                        <div class="text-[11px] text-gray-500">
+                                            <span class="font-medium text-gray-700"
+                                                x-text="item.sender_name ?? 'User'"></span>
+                                            • <time x-text="getTime(item.datetime)"></time>
+                                        </div>
+                                        <div class="mt-1 rounded-2xl bg-gray-100 px-3 py-2 text-sm text-gray-900"
+                                            x-html="formatMessage(item.message)"></div>
+                                    </div>
+                                </div>
+                            </template>
                         </div>
                     </template>
 
@@ -176,9 +188,9 @@
                 <footer class="border-t border-gray-200 px-3 py-3">
                     <div class="flex gap-2">
                         <input type="text" x-model="message" placeholder="Write a message…"
-                            @keydown.enter.prevent="sendMessage" @keydown.shift.enter.stop
+                            @keydown.enter.prevent="sendMessage()"
                             class="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                        <button @click="sendMessage"
+                        <button type="button" @click="sendMessage()"
                             class="inline-flex items-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
                             <svg xmlns="http://www.w3.org/2000/svg" class="mr-1 h-4 w-4" viewBox="0 0 16 16"
                                 fill="currentColor">
@@ -193,151 +205,286 @@
         </div>
     </div>
 
-    <!-- Alpine component -->
+    <!-- Alpine component (LOGIC FROM YOUR ORIGINAL - kept) -->
     <script>
         document.addEventListener('alpine:init', () => {
-            function debounce(func, delay) {
+
+            const debounce = (fn, wait = 120) => {
                 let t;
-                return function(...args) {
+                return (...args) => {
                     clearTimeout(t);
-                    t = setTimeout(() => func.apply(this, args), delay);
+                    t = setTimeout(() => fn(...args), wait);
                 };
-            }
-            Alpine.data('chatroom', function() {
-                return {
-                    data: @js($data), // paginator + meta
-                    messages: @js($data).items.data.reverse(), // newest at bottom
-                    isLoading: false,
-                    message: '',
-                    currentStickyDate: '',
-                    onlineUsers: @js($data['onlineUsers']),
-                    typingUsers: 0,
-                    messageRefs: [],
-                    pendingMessages: [],
+            };
 
-                    parseMessage(msg) {
-                        return msg
-                            .replace(/\\\*/g, '__ESCAPED_ASTERISK__')
-                            .replace(/\*(.*?)\*/g, '<strong>$1</strong>')
-                            .replace(/__ESCAPED_ASTERISK__/g, '&#42;')
-                            .replace(/\n/g, '<br>')
-                            .replace(/((https?:\/\/)[\w\-._~:/?#@!$&'()*+,;=%]+)/gi,
-                                m =>
-                                `<a href="${m}" class="text-indigo-600 underline hover:text-indigo-700" target="_blank" rel="noopener noreferrer">${m}</a>`
-                            );
-                    },
+            Alpine.data('chatroom', () => ({
+                data: @js($data),
+                authId: @js(auth()->id()),
+                messages: [],
+                message: '',
+                onlineUsers: @js($data['onlineUsers'] ?? 0),
+                typingUsers: 0,
+                currentStickyDate: '',
+                isLoading: false,
 
-                    handlePendingMessages(message) {
-                        this.pendingMessages = this.pendingMessages.filter(item => item !== message);
-                    },
+                // debounced handler reference (created in init to keep Alpine `this`)
+                onScroll: () => {},
 
-                    sendMessage() {
-                        if (!/\S/.test(this.message)) return;
-                        const payload = this.message.trim();
-                        this.pendingMessages.push(payload);
-                        this.scrollToBottom();
+                init() {
 
-                        axios.post("{{ route('send.chatroom.message') }}", {
-                                message: payload
-                            })
-                            .then((response) => {
-                                this.messages.push(response.data);
-                                this.scrollToBottom();
-                                this.handlePendingMessages(response.data.message);
-                            })
-                            .catch(() => this.handlePendingMessages(payload));
+                    this.handleTyping();
 
-                        this.message = '';
-                    },
-
-                    handleTyping() {
-                        if (!@js($data['chatroomIsActive'])) return true;
-                        setInterval(() => {
-                            const pool = [0, 1, 2, 3, 4, 5];
-                            const idx = Math.floor(Math.random() * pool.length);
-                            const delay = Math.floor(Math.random() * (10000 - 2000 + 1)) + 2000;
-                            setTimeout(() => {
-                                this.typingUsers = pool[idx];
-                            }, delay);
-                        }, 3000);
-                    },
-
-                    async fetchPreviousMessages() {
-                        const nextPageUrl = this.data.items.next_page_url;
-                        if (!nextPageUrl || this.isLoading) return;
-                        this.isLoading = true;
-                        try {
-                            const container = this.$refs.messagesContainer;
-                            const oldH = container.scrollHeight;
-                            const {
-                                data: newData
-                            } = await axios.get(nextPageUrl, {
-                                params: {
-                                    json: true
-                                }
-                            });
-                            this.messages.unshift(...newData.data.reverse());
-                            this.data.items = newData;
-                            await this.$nextTick();
-                            const newH = container.scrollHeight;
-                            container.scrollTop = newH - oldH; // keep position
-                        } catch (e) {
-                            console.error(e);
-                        }
-                        this.isLoading = false;
-                    },
-
-                    checkScroll: debounce(function() {
-                        const c = this.$refs.messagesContainer;
-                        const crect = c.getBoundingClientRect();
-                        for (let i = 0; i < this.messageRefs.length; i++) {
-                            const el = this.messageRefs[i];
-                            if (!el) continue;
-                            const r = el.getBoundingClientRect();
-                            if (r.top >= crect.top + 10 && r.bottom <= crect.bottom) {
-                                const raw = new Date(el.dataset.datetime);
-                                this.currentStickyDate = raw.toLocaleDateString('en-US', {
-                                    month: 'long',
-                                    day: '2-digit'
-                                });
-                                break;
-                            }
-                        }
-                        if (c.scrollTop <= 50) this.fetchPreviousMessages();
-                    }, 100),
-
-                    async scrollToBottom(smooth = true) {
-                        await this.$nextTick();
-                        const c = this.$refs.messagesContainer;
-                        if (!c) return;
-                        smooth ? c.scrollTo({
-                            top: c.scrollHeight,
-                            behavior: 'smooth'
-                        }) : (c.scrollTop = c.scrollHeight);
-                    },
-
-                    getTime(dt) {
-                        const d = new Date(dt),
-                            h = String(d.getHours()).padStart(2, '0'),
-                            m = String(d.getMinutes()).padStart(2, '0');
-                        return `${h}:${m}`;
-                    },
-
-                    init() {
-                        this.scrollToBottom(false);
-                        this.handleTyping();
-                        window.Echo.channel('chatroom')
-                            .listen(".{{ config('app.chatroom-events.messages') }}", async (event) => {
-                                this.messages.push(event.data);
-                                await this.$nextTick();
-                                this.scrollToBottom();
-                            })
-                            .listen(".{{ config('app.chatroom-events.online-users') }}", (event) => {
-                                this.onlineUsers = event.data;
-                            });
+                    // axios csrf (safe)
+                    const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute(
+                        'content');
+                    if (token && window.axios) {
+                        axios.defaults.headers.common['X-CSRF-TOKEN'] = token;
                     }
-                };
-            });
+
+                    // initial messages (newest at bottom)
+                    const initial = (@js($data).items?.data ?? []);
+                    this.messages = [...initial].reverse();
+
+                    // IMPORTANT: keep Alpine context by using arrow fn here
+                    this.onScroll = debounce(() => this._handleScroll(), 120);
+
+                    this.$nextTick(() => this.scrollToBottom(false));
+                    this._bindRealtime();
+                },
+
+                _bindRealtime() {
+                    if (!window.Echo) return;
+
+                    window.Echo.channel('chatroom')
+                        .listen('.new.message', async (event) => {
+                            const incoming = event.data;
+
+                            // ignore own echoes
+                            if (Number(incoming.user_id) === Number(this.authId)) return;
+
+                            // de-dupe
+                            if (incoming.id && this.messages.some(m => m.id === incoming.id))
+                                return;
+
+                            this.messages.push(incoming);
+                            await this.$nextTick();
+                            this.scrollToBottom(true);
+                        })
+                        .listen('.online-users', (event) => {
+                            this.onlineUsers = event.data ?? 0;
+                        });
+                },
+
+                handleTyping() {
+                    if (!this.data?.chatroomIsActive) return;
+
+                    const pool = [0, 1, 2];
+
+                    const tick = () => {
+                        this.typingUsers = pool[Math.floor(Math.random() * pool.length)];
+                        const delay = Math.floor(Math.random() * (3000 - 900 + 1)) + 900; // 0.9s–3s
+                        this._typingTimer = setTimeout(tick, delay);
+                    };
+
+                    tick();
+                },
+
+                escapeHtml(str) {
+                    return String(str ?? '')
+                        .replace(/&/g, '&amp;')
+                        .replace(/</g, '&lt;')
+                        .replace(/>/g, '&gt;')
+                        .replace(/"/g, '&quot;')
+                        .replace(/'/g, '&#039;');
+                },
+
+                formatMessage(msg) {
+                    // 1) Escape HTML (XSS-safe)
+                    let s = this.escapeHtml(msg ?? '');
+
+                    // 2) Treat any "\*" (or "\\\*", etc.) as a literal star and REMOVE the slashes
+                    const AST = '__ESCAPED_AST__';
+                    s = s.replace(/\\+\*/g, AST);
+
+                    // 3) Single-star bold: *bold*
+                    //    - must NOT be just stars/spaces
+                    //    - requires at least one letter/number inside (so **** never becomes bold)
+                    s = s.replace(
+                        /(^|[^\p{L}\p{N}_*])\*([^\s*](?:[^*\n]*?[^\s*])?)\*/gu,
+                        (full, lead, inner) => {
+                            if (!/[\p{L}\p{N}]/u.test(inner)) return full;
+                            return `${lead}<strong>${inner}</strong>`;
+                        }
+                    );
+
+                    // 4) Links (match your light theme)
+                    s = s.replace(
+                        /((https?:\/\/)[^\s<]+[^\s<\.)\],!?:;"'])/gi,
+                        (match) =>
+                        `<a href="${match}" class="text-indigo-600 underline hover:text-indigo-700" target="_blank" rel="noopener noreferrer">${match}</a>`
+                    );
+
+                    // 5) Newlines
+                    s = s.replace(/\n/g, '<br>');
+
+                    // 6) Restore literal stars (keep as entity for safety)
+                    s = s.replaceAll(AST, '&#42;');
+
+                    return s;
+                },
+
+                makeClientId() {
+                    return `c_${Date.now()}_${Math.random().toString(16).slice(2)}`;
+                },
+
+                async sendMessage() {
+                    const text = String(this.message ?? '').trim();
+                    if (!text) return;
+
+                    const clientId = this.makeClientId();
+                    const now = new Date().toISOString();
+
+                    // optimistic message
+                    this.messages.push({
+                        client_id: clientId,
+                        id: null,
+                        user_id: this.authId,
+                        sender_name: 'You',
+                        message: text,
+                        datetime: now,
+                        pending: true,
+                        failed: false,
+                        // keep server schema compatible, but not required:
+                        type: 0,
+                    });
+
+                    this.message = '';
+                    await this.$nextTick();
+                    this.scrollToBottom(true);
+
+                    try {
+                        const res = await axios.post("{{ route('send.chatroom.message') }}", {
+                            message: text,
+                            client_id: clientId,
+                        });
+
+                        const serverMsg = res.data;
+
+                        const idx = this.messages.findIndex(m => m.client_id === clientId);
+                        if (idx !== -1) {
+                            this.messages[idx] = {
+                                ...serverMsg,
+                                client_id: clientId,
+                                pending: false,
+                                failed: false,
+                            };
+                        } else {
+                            this.messages.push(serverMsg);
+                        }
+
+                        await this.$nextTick();
+                        this.scrollToBottom(true);
+
+                    } catch (e) {
+                        const idx = this.messages.findIndex(m => m.client_id === clientId);
+                        if (idx !== -1) {
+                            this.messages[idx].pending = false;
+                            this.messages[idx].failed = true;
+                        }
+                        console.error(e);
+                    }
+                },
+
+                async fetchPreviousMessages() {
+                    const nextPageUrl = this.data?.items?.next_page_url;
+                    if (!nextPageUrl || this.isLoading) return;
+
+                    const container = this.$refs?.messagesContainer;
+                    if (!container) return;
+
+                    this.isLoading = true;
+                    const oldScrollHeight = container.scrollHeight;
+
+                    try {
+                        const response = await axios.get(nextPageUrl, {
+                            params: {
+                                json: true
+                            }
+                        });
+                        const page = response.data;
+
+                        const older = (page?.data ?? []).reverse();
+                        this.messages.unshift(...older);
+                        this.data.items = page;
+
+                        await this.$nextTick();
+
+                        const newScrollHeight = container.scrollHeight;
+                        container.scrollTop = newScrollHeight - oldScrollHeight;
+
+                    } catch (err) {
+                        console.error('Failed to load more messages:', err);
+                    } finally {
+                        this.isLoading = false;
+                    }
+                },
+
+                _handleScroll() {
+                    const container = this.$refs?.messagesContainer;
+                    if (!container) return;
+
+                    // sticky date (same logic as your original)
+                    const nodes = container.querySelectorAll('[data-datetime]');
+                    const topLine = container.scrollTop + 12;
+
+                    let activeDatetime = null;
+                    for (const node of nodes) {
+                        if (node.offsetTop >= topLine) {
+                            activeDatetime = node.getAttribute('data-datetime');
+                            break;
+                        }
+                    }
+
+                    if (!activeDatetime && nodes.length) {
+                        activeDatetime = nodes[nodes.length - 1].getAttribute('data-datetime');
+                    }
+
+                    if (activeDatetime) {
+                        const d = new Date(activeDatetime);
+                        this.currentStickyDate = d.toLocaleDateString('en-US', {
+                            month: 'long',
+                            day: '2-digit'
+                        });
+                    }
+
+                    // load older
+                    if (container.scrollTop <= 60) {
+                        this.fetchPreviousMessages();
+                    }
+                },
+
+                async scrollToBottom(smooth = true) {
+                    await this.$nextTick();
+                    const container = this.$refs?.messagesContainer;
+                    if (!container) return;
+
+                    if (smooth) {
+                        container.scrollTo({
+                            top: container.scrollHeight,
+                            behavior: 'smooth'
+                        });
+                    } else {
+                        container.scrollTop = container.scrollHeight;
+                    }
+                },
+
+                getTime(datetime) {
+                    const date = new Date(datetime);
+                    const h = String(date.getHours()).padStart(2, '0');
+                    const m = String(date.getMinutes()).padStart(2, '0');
+                    return `${h}:${m}`;
+                },
+            }));
         });
     </script>
 </body>

@@ -2,8 +2,10 @@
 
 namespace App\Providers;
 
+use App\Models\Chatroom;
 use App\Models\Comment;
 use App\Models\User;
+use App\Observers\ChatroomObserver;
 use App\Observers\CommentObserver;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
@@ -24,6 +26,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+
+        Chatroom::observe(ChatroomObserver::class);
+
+
         Pulse::user(fn($user) => [
             'name' => $user->name,
             'extra' => $user->email,

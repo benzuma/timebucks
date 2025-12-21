@@ -13,7 +13,7 @@ class Chatroom extends Model
 
     protected $guarded = [];
 
-    protected $appends = ['date', 'datetime',];
+    protected $appends = ['date', 'datetime', 'status_text'];
 
     protected $casts = [
         'data' => 'array'
@@ -26,6 +26,21 @@ class Chatroom extends Model
         self::SYSTEM => "SYSTEM",
         self::USER => "USER",
     ];
+
+    const STATUS_TEXT = [
+        0 => "FLAGGED",
+        1 => "PENDING",
+        2 => "APPROVED",
+    ];
+
+    const FLAGGED = 0;
+    const PENDING = 1;
+    const APPROVED = 2;
+
+    public function getStatusTextAttribute()
+    {
+        return self::STATUS_TEXT[$this->status];
+    }
 
 
     public function getSenderNameAttribute($value)

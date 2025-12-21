@@ -302,3 +302,17 @@ Artisan::command('app:moderate-pending-comments', function () {
             });
         });
 });
+
+
+
+
+Artisan::command('app:test', function () {
+
+
+
+    Chatroom::where('user_id', '>', 0)->delete();
+
+    Chatroom::where('id', '>', 0)->update([
+        'status' => Chatroom::APPROVED,
+    ]);
+});

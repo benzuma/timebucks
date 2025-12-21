@@ -16,8 +16,8 @@ class ChatroomController extends Controller
     {
 
         $data['items'] = Chatroom::where(function ($query) {
-            $query->where('user_id', auth()->id())->where('type', Chatroom::USER);
-        })->orWhere('type', Chatroom::SYSTEM)
+            $query->where('user_id', auth()->id());
+        })->orWhere('status', Chatroom::APPROVED)
             ->orderBy('id', 'desc')->paginate(30);
 
         $data['onlineUsers'] = Cache::get('chatroomOnlineUsers');
@@ -42,6 +42,8 @@ class ChatroomController extends Controller
             'message' => $request->message,
             'type' => Chatroom::USER,
             'sender_name' => auth()->user()->name,
+            'status' => Chatroom::PENDING,
+
         ]);
 
         return $message;
@@ -85,6 +87,8 @@ class ChatroomController extends Controller
                         'type' => Chatroom::SYSTEM,
                         'sender_name' => $latestUserChat ? $latestUserChat['sender_name'] : self::getRandomName(),
                         'conversation_id' => $conversationId,
+                        'status' => Chatroom::APPROVED,
+
                     ]);
 
                     NewChatroomMessage::dispatch($chatRoom->fresh());

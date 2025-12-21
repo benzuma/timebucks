@@ -265,6 +265,8 @@ class WithdrawController extends Controller
                 'sender_id' => 1000,
                 'type' => Chatroom::SYSTEM,
                 'sender_name' => '',
+                'status' => Chatroom::APPROVED,
+
             ]);
 
             NewChatroomMessage::dispatch($chatroom);

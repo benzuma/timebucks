@@ -5,11 +5,13 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\ChatroomResource\Pages;
 use App\Filament\Resources\ChatroomResource\RelationManagers;
 use App\Models\Chatroom;
+use Dom\Text;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
@@ -34,6 +36,8 @@ class ChatroomResource extends Resource
             ->columns([
                 TextColumn::make('message')->searchable()->words(2),
                 TextColumn::make('created_at')->searchable()->sortable(),
+                ToggleColumn::make('active'),
+                TextColumn::make('flag_reason')
             ])
             ->filters([
                 //
