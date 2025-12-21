@@ -36,15 +36,15 @@ if [ -n "$ip_address" ]; then
 #   php artisan migrate --force
   # php artisan storage:link
 #   npm install
-  npm run build
+#   npm run build
 # supervisorctl restart all
   php artisan optimize
 # php artisan queue:clear --force
 # php artisan app:clear-chatroom
   # php artisan app:user-ip-address
 #   php artisan app:tes]t-chatroom
-php artisan  app:test-cache chatroomIsActive false
-php artisan app:test-cache currentChatroomFile 28
+# php artisan  app:test-cache chatroomIsActive false
+# php artisan app:test-cache currentChatroomFile 28
 #   php artisan app:handle-chatroom-files
 #   php artisan filament:optimize
 # supervisor
