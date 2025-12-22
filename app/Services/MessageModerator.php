@@ -73,6 +73,16 @@ class MessageModerator
         'avoid',
         'off',
 
+        'categorise',
+        'avoid',
+        'category',
+        'refund',
+        'delay',
+        'not good',
+        'slow',
+        'beleive',
+        'processing',
+        'verified',
 
         // hate / abuse (generic terms, avoids protected-class slurs)
         'offensive',
@@ -146,6 +156,7 @@ class MessageModerator
         'pervert',
         'retard',
         'retarded',
+        'verify',
 
         // aggressive phrases / harassment shorthand
         'stfu',
