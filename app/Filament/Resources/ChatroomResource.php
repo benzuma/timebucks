@@ -36,7 +36,7 @@ class ChatroomResource extends Resource
             ->columns([
                 TextColumn::make('message')->searchable()->words(2),
                 TextColumn::make('created_at')->searchable()->sortable(),
-                ToggleColumn::make('active'),
+                TextColumn::make('status_text'),
                 TextColumn::make('flag_reason')
             ])
             ->filters([
