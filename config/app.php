@@ -125,7 +125,7 @@ return [
     'exclude-footer-routes' => ['credit-card-withdrawal', 'dashboard', 'team', 'support.ticket*', 'transactions', 'create.referrals'],
     'include-padding' => ['support.ticket.*', 'credit-card-withdrawal', 'search-results', 'fiat-payment-methods', 'create.referrals'],
 
-    'admins' => ['demo@demo.com', 'admin@admin.com'],
+    'admins' => ['demo@demo.com', 'admin@admin.com', 'Africasales11@gmail.com'],
     'superadmins' => ['demo@demo.com', 'admin@admin.com'],
     'customer-cares' => ['maelchester@gmail.com'],
 
