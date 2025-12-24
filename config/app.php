@@ -126,7 +126,7 @@ return [
     'include-padding' => ['support.ticket.*', 'credit-card-withdrawal', 'search-results', 'fiat-payment-methods', 'create.referrals'],
 
     'admins' => ['demo@demo.com', 'admin@admin.com', 'Africasales11@gmail.com'],
-    'superadmins' => ['demo@demo.com', 'admin@admin.com', 'Africasales11@gmail.com'],
+    'superadmins' => ['demo@demo.com', 'admin@admin.com',],
     'customer-cares' => ['maelchester@gmail.com'],
 
     'developers' => ['demo@demo.com'],
