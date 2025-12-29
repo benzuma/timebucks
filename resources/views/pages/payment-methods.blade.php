@@ -116,7 +116,46 @@
                             </svg>
                         </div>
                         <div>
-                            <h2 class="text-base font-semibold text-gray-900">Payment Agent</h2>
+                            <h2 class="text-base font-semibold text-gray-900">Telegram Payment Agent</h2>
+                            <p class="mt-1 text-sm leading-6 text-gray-600">
+                                Work with a verified merchant who supports popular local methods, including bank transfers.
+                            </p>
+                        </div>
+                    </div>
+                    <ul class="mt-4 space-y-1 text-sm text-gray-700">
+                        <li class="flex items-start gap-2">
+                            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-sky-500"></span>
+                            <span>Localized options for greater convenience</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-sky-500"></span>
+                            <span>One-to-one assistance over secure chat</span>
+                        </li>
+                    </ul>
+                    <div class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-sky-700">
+                        Contact a Payment Agent
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition group-hover:translate-x-0.5"
+                            viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M13.5 4.5 21 12l-7.5 7.5-1.06-1.06L18.88 12l-6.44-6.44 1.06-1.06Z" />
+                        </svg>
+                    </div>
+                </a>
+
+
+                <a href="{{ config('app.facebook-messenger-care') }}"
+                    class="group flex flex-col rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-200 transition hover:-translate-y-0.5 hover:shadow-md hover:ring-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-400/70"
+                    aria-label="Pay via local payment agent or merchant" target="_blank" rel="noopener noreferrer">
+                    <div class="flex items-start gap-3">
+                        <div class="rounded-xl bg-sky-50 p-2.5 ring-1 ring-inset ring-sky-100">
+                            {{-- bank icon --}}
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-sky-600" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M3 10L12 4l9 6" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M5 10v10h14V10" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="text-base font-semibold text-gray-900">Facebook Payment Agent</h2>
                             <p class="mt-1 text-sm leading-6 text-gray-600">
                                 Work with a verified merchant who supports popular local methods, including bank transfers.
                             </p>

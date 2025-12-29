@@ -134,6 +134,9 @@ return [
 
     'locale' => env('APP_LOCALE', 'en'),
 
+
+    'facebook-messenger-care' => 'https://m.me/61584112195152',
+
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
