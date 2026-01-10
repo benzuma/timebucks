@@ -224,7 +224,22 @@ class MessageModerator
         // Typos
         'facke',
         'fac',
-        'fake'
+        'fake',
+
+
+        'delay',
+        'Categorise',
+        'Avoid',
+        'category',
+        'refund',
+        'delay',
+        'not good',
+        'slow',
+        'beleive',
+        'processing',
+        'verified',
+        'verfy',
+        'problem'
     ];
 
     /**
