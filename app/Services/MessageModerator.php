@@ -227,6 +227,8 @@ class MessageModerator
         'fake',
 
 
+
+
         'delay',
         'Categorise',
         'Avoid',
@@ -238,7 +240,7 @@ class MessageModerator
         'beleive',
         'processing',
         'verified',
-        'verfy',
+        'verify',
         'problem'
     ];
 
