@@ -33,10 +33,10 @@ if [ -n "$ip_address" ]; then
 
   git merge
 #   composer install
-  php artisan migrate --force
+  # php artisan migrate --force
   # php artisan storage:link
 #   npm install
-  npm run build
+  # npm run build
 # supervisorctl restart all
   php artisan optimize
 # php artisan queue:clear --force
