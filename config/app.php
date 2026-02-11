@@ -22,6 +22,8 @@ return [
         'privateKey' => 'rQLbOJkRytZtChGMM_I3c4XoHtzF5cExYmjCXI5AFoE'
     ],
 
+    'telegram-referral-support' => "https://T.me/ethancranches",
+
     'name' => env('APP_NAME', 'Laravel'),
 
     /*

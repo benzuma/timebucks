@@ -68,9 +68,8 @@
 
 
                     <div class="mt-3 text-center">
-                        <a href="{{ config('app.telegram-care') }}"
-                            class="inline-flex w-full items-center justify-center rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-400/70"
-                            aria-label="Hire marketer for {{ number_format($plan->amount, 2) }} US dollars">
+                        <a href="{{ config('app.telegram-referral-support') }}"
+                            class="inline-flex w-full items-center justify-center rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-400/70">
                             Contact telegram Support
                         </a>
                     </div>
