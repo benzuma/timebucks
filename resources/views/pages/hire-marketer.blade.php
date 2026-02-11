@@ -84,6 +84,14 @@
                             your
                             <span class="font-medium text-gray-900">Friends</span> section.
                         </div>
+
+
+                        <div class=" text-center text-sm pt-4">
+                            <a href="{{ config('app.telegram-referral-support') }}">Contact marketing agent</a>
+                        </div>
+
+
+
                     </article>
                 @endforeach
             </div>

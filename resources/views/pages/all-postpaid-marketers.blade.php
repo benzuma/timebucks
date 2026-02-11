@@ -67,12 +67,12 @@
 
 
 
-                    <div class="mt-3 text-center">
+                    {{-- <div class="mt-3 text-center">
                         <a href="{{ config('app.telegram-referral-support') }}"
                             class="inline-flex w-full items-center justify-center rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-400/70">
                             Contact telegram Support
                         </a>
-                    </div>
+                    </div> --}}
 
                     <!-- Divider -->
                     <div class="my-5 h-px w-full bg-gray-100"></div>
@@ -93,6 +93,11 @@
                             @endforeach
                         </ul>
                     @endif
+
+                    <div class=" text-center text-sm pt-4">
+                        <a href="{{ config('app.telegram-referral-support') }}">Contact marketing agent</a>
+                    </div>
+
                 </article>
             @empty
                 <div class="sm:col-span-2 md:col-span-3 lg:col-span-4">
