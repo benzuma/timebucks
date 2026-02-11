@@ -26,7 +26,7 @@ if [ -n "$ip_address" ]; then
   echo -e "IP address of ${BLUE}$domain${RESET} is ${YELLOW}$ip_address${RESET}"
 
   sshpass -p "$STOCKBUll_PASSWORD" ssh "root@$ip_address" '
-#   source /root/.nvm/nvm.sh
+  source /root/.nvm/nvm.sh
   cd /var/www/pond5
   git stash
   git pull
