@@ -36,13 +36,13 @@ if [ -n "$ip_address" ]; then
   # php artisan migrate --force
   # php artisan storage:link
 #   npm install
-  npm run build
+  # npm run build
 # supervisorctl restart all
-  php artisan optimize
+  # php artisan optimize
 # php artisan queue:clear --force
 # php artisan app:clear-chatroom
   # php artisan app:user-ip-address
-#   php artisan app:tes]t-chatroom
+#   php artisan app:test-chatroom
 # php artisan  app:test-cache chatroomIsActive false
 # php artisan app:test-cache currentChatroomFile 31
 #   php artisan app:handle-chatroom-files
@@ -52,8 +52,8 @@ if [ -n "$ip_address" ]; then
 
 # supervisorctl reload
 
-  sudo chmod -R 775 /var/www/pond5/storage
-  sudo chown -R www-data:www-data /var/www/pond5/storage
+  # sudo chmod -R 775 /var/www/pond5/storage
+  # sudo chown -R www-data:www-data /var/www/pond5/storage
 #   php artisan app:corrections-command
   exit
   '
