@@ -182,3 +182,33 @@ function hasWebPush()
 {
     return request()->user()->sw;
 }
+
+
+function hasCompletedReferrals($user = null)
+{
+    $user = $user ?? auth()->user();
+    $userCountry = $user->country;
+    $referrees = $user->referrees();
+    if ($referrees->count() < 20) {
+
+
+        $crossCountryCount = $referrees
+            ->whereHas('user.country', function ($q) use ($userCountry) {
+                $q->whereNotNull('id')          // change "country" to your column name
+                    ->where('id', '!=', $userCountry->id); // change "id" to the column name of the country ID
+            })
+            ->count();
+
+
+
+        return [
+            'completed' => false,
+            'remainingOtherCountry' => 5 - $crossCountryCount,
+            'remainingSameCountry' => 20 - $referrees->count(),
+        ];
+    } else {
+        return [
+            'completed' => true,
+        ];
+    }
+}
