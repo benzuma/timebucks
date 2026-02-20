@@ -102,6 +102,8 @@ Route::get('/suitable-plan-for/{email}', function ($email) {
     return  $suitablePlan;
 });
 
+Route::post('/set-video-duration', [VideosController::class, 'setDuration']);
+
 
 Route::get('/contact', function () {
 
@@ -117,7 +119,7 @@ Route::get('/test', function () {
     return view('test');
 
     $video = TestController::videoId('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
-    dd($video);
+    // dd($video);
 
     // dd(hasCompletedReferrals());
 });

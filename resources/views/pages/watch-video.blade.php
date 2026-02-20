@@ -7,8 +7,7 @@
             <!-- ========== Player ========== -->
             <section class="md:col-span-8">
                 <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-                    <!-- Make the aspect box the parent, and put #player as an absolute child -->
-                    <div class="relative w-full  h-[280px]">
+                    <div class="relative w-full h-[280px]">
                         <div id="player" class="w-full h-[280px]"></div>
 
                         <!-- Pause overlay (only after user started) -->
@@ -17,7 +16,6 @@
                             <div class="text-center space-y-3">
                                 <button type="button" @click.stop="resume()"
                                     class="inline-flex items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-sm font-semibold text-gray-900 shadow">
-                                    <!-- play icon -->
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24"
                                         fill="currentColor">
                                         <path d="M8 5v14l11-7z" />
@@ -28,14 +26,10 @@
                             </div>
                         </div>
                     </div>
-
                 </div>
             </section>
 
-
-
             <style>
-                /* Force the YouTube iframe to fill the responsive box */
                 #player,
                 #player iframe {
                     width: 100% !important;
@@ -48,7 +42,6 @@
             <aside class="md:col-span-4">
                 <div class="md:sticky md:top-24 space-y-5">
 
-                    <!-- Title / meta -->
                     <div class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
                         <h1 class="text-xl font-bold leading-tight">
                             {{ $data['video']->title }}
@@ -67,7 +60,6 @@
                         </div>
                     </div>
 
-                    <!-- Rate / earnings -->
                     <div class="rounded-2xl border border-blue-200 bg-blue-50 p-4 shadow-sm">
                         <div class="flex items-start justify-between">
                             <div>
@@ -87,8 +79,8 @@
                             </div>
                             <template x-if="currency !== 'USD'">
                                 <div class="mt-1 text-right text-xs text-gray-600">
-                                    <span x-text="`≈ ${(watchTime * 0.75 * conversion / 60).toFixed(2)} ${currency}`">
-                                    </span>
+                                    <span
+                                        x-text="`≈ ${(watchTime * 0.75 * conversion / 60).toFixed(2)} ${currency}`"></span>
                                 </div>
                             </template>
                         </div>
@@ -101,7 +93,6 @@
                         </div>
                     </div>
 
-                    <!-- “Quality” (visual only) -->
                     <div class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
                         <p class="mb-2 text-xs uppercase tracking-wide text-gray-500">Quality</p>
                         <fieldset class="space-y-2 text-sm">
@@ -135,7 +126,6 @@
                     <span class="text-xs text-gray-500">{{ $data['comments']->count() }} total</span>
                 </div>
 
-                <!-- New comment -->
                 <div class="mb-4">
                     <div class="flex items-start gap-3">
                         <img src="https://ui-avatars.com/api/?bold=true&name={{ str_replace(' ', '+', auth()->user()->name) }}&background=E5E7EB&color=111827"
@@ -162,7 +152,6 @@
                     </div>
                 </div>
 
-                <!-- List -->
                 <div class="max-h-96 space-y-3 overflow-y-auto pr-1">
                     <template x-for="(comment, index) in comments" :key="index">
                         <div class="rounded-lg border border-gray-200 bg-gray-50 p-3">
@@ -175,7 +164,6 @@
                     </template>
                 </div>
 
-                <!-- Controls -->
                 <div class="mt-3 flex items-center justify-end gap-2">
                     <button x-show="canLoadMore" @click="showMore()"
                         class="rounded-full bg-white px-3 py-1 text-xs font-semibold text-gray-900 ring-1 ring-gray-300 hover:bg-gray-50">
@@ -189,18 +177,18 @@
             </div>
         </section>
 
-        <!-- ========== More videos ========== -->
         <div class="mx-auto max-w-7xl">
             @include('components.video-groups', ['data' => $data])
         </div>
     </div>
 
-    <!-- Keep your original player library and logic -->
+    <!-- Player library -->
     <script src="https://cdn.jsdelivr.net/npm/youtube-player@5.6.0/dist/index.min.js"></script>
 
     <script>
         document.addEventListener('alpine:init', () => {
-            // ===== Comments (light UI, same endpoints) =====
+
+            // ===== Comments =====
             Alpine.data('commentSection', function() {
                 return {
                     processing: false,
@@ -238,7 +226,6 @@
                     },
 
                     submitIfEnter(e) {
-                        // Enter to submit, Shift+Enter for newline
                         if (!e.shiftKey) this.pushComment();
                     },
 
@@ -260,7 +247,7 @@
                 }
             });
 
-            // ===== Watch page (keep your original player logic) =====
+            // ===== Watch page =====
             Alpine.data('watchPage', function() {
                 return {
                     states: {
@@ -272,10 +259,10 @@
                         5: 'video cued'
                     },
 
-                    // --- NEW flags/UI state ---
-                    hasStarted: false, // becomes true on first 'playing'
-                    uiStatus: null, // null | 'playing' | 'paused' | 'ended'
-                    nextUrl: @js($data['nextUrl'] ?? null), // pass a full URL for the next video in $data['nextUrl']
+                    // UI state
+                    hasStarted: false,
+                    uiStatus: null,
+                    nextUrl: @js($data['nextUrl'] ?? null),
 
                     formattedTime: null,
                     watchTime: @js($data['watchTime']),
@@ -283,7 +270,11 @@
                     conversion: @js(userConversionRate()),
                     formTime: this.$persist(0),
                     interval: null,
-                    isReady: false, // optional, useful to guard calls
+                    isReady: false,
+
+                    // ✅ NEW: duration tracking
+                    durationSent: false,
+                    durationSeconds: null,
 
                     submitWatchTime() {
                         const time = this.formTime;
@@ -293,13 +284,49 @@
                             videoId: "{{ request()->id }}"
                         });
                     },
+                    async submitVideoDuration(seconds) {
+                        if (this.durationSent) return;
+                        if (!seconds || seconds <= 0) return;
+
+                        this.durationSent = true;
+                        this.durationSeconds = seconds;
+
+                        return axios.post('/set-video-duration', {
+                            videoId: "{{ request()->id }}",
+                            duration: seconds,
+                            minutes: Math.ceil(seconds / 60),
+                        }).catch(() => {
+                            // allow retry if request failed
+                            this.durationSent = false;
+                        });
+                    },
+                    // ✅ NEW: duration sometimes returns 0 early, so retry
+                    async fetchDurationWithRetry(retries = 10, delayMs = 400) {
+                        // ✅ If backend already has duration, do nothing
+                        const hasDurationAlready = @js(!empty($data['video']->duration));
+                        if (hasDurationAlready) {
+                            this.durationSent = true; // prevents any accidental future posts
+                            return;
+                        }
+
+                        if (!this.player) return;
+
+                        for (let i = 0; i < retries; i++) {
+                            try {
+                                const seconds = await this.player.getDuration();
+                                if (seconds && seconds > 0) {
+                                    await this.submitVideoDuration(Math.floor(seconds));
+                                    return;
+                                }
+                            } catch (e) {
+                                // ignore and retry
+                            }
+                            await new Promise(r => setTimeout(r, delayMs));
+                        }
+                    },
                     resume() {
                         if (!this.player) return;
-                        // user-initiated clicks are allowed to play on all browsers
-                        this.player.playVideo()
-                            .catch(() => {
-                                /* ignore autoplay errors; user click should pass */
-                            });
+                        this.player.playVideo().catch(() => {});
                     },
                     pause() {
                         if (!this.player) return;
@@ -309,7 +336,6 @@
                         if (this.uiStatus === 'playing') this.pause();
                         else this.resume();
                     },
-
 
                     startTimer() {
                         this.watchTime += 1;
@@ -337,8 +363,7 @@
                         }
                     },
 
-                    // Only show PAUSED after playback actually started.
-                    isPausedOverlay: false, // <— define it
+                    isPausedOverlay: false,
 
                     handleStates(state) {
                         const name = this.states[state];
@@ -346,7 +371,7 @@
                         if (name === 'playing') {
                             this.hasStarted = true;
                             this.uiStatus = 'playing';
-                            this.isPausedOverlay = false; // <— hide on play
+                            this.isPausedOverlay = false;
                             if (!this.interval) this.startTimer();
                             return;
                         }
@@ -354,44 +379,44 @@
                         if (name === 'paused') {
                             if (!this.hasStarted) {
                                 this.uiStatus = null;
-                                this.isPausedOverlay = false; // ignore pre-playback "pauses"
+                                this.isPausedOverlay = false;
                                 return;
                             }
                             this.uiStatus = 'paused';
-                            this.isPausedOverlay = true; // <— show on pause
+                            this.isPausedOverlay = true;
                             this.stopTimer();
                             return;
                         }
 
                         if (name === 'ended') {
                             this.uiStatus = 'ended';
-                            this.isPausedOverlay = false; // <— clear on end
+                            this.isPausedOverlay = false;
                             this.submitWatchTime();
                             this.stopTimer();
                             if (this.nextUrl) setTimeout(() => (window.location.href = this.nextUrl), 600);
                             return;
                         }
 
-                        // unstarted / cued / buffering
                         this.uiStatus = null;
                         this.isPausedOverlay = false;
                     },
 
-                    // === keep your original player flow ===
+                    // YouTube player instance
                     player: YouTubePlayer('player'),
+
                     startPlayer() {
                         this.player.loadVideoById('{{ request()->id }}');
 
-                        // mark ready (optional)
-                        this.player.on('ready', () => {
+                        this.player.on('ready', async () => {
                             this.isReady = true;
+                            // ✅ get duration and send to backend
+                            await this.fetchDurationWithRetry();
                         });
 
                         this.player.on('stateChange', (event) => {
                             this.handleStates(event.data);
                         });
 
-                        // OPTIONAL: keyboard shortcuts (Space or "k")
                         window.addEventListener('keydown', (e) => {
                             if (e.code === 'Space' || e.key === 'k') {
                                 e.preventDefault();
