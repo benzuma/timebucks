@@ -196,7 +196,7 @@
                         {{-- Optional earn chip --}}
                         @if ($v->duration)
                             <div
-                                class="pointer-events-none absolute left-2 top-2 hidden rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200 md:block">
+                                class="pointer-events-none absolute left-2 top-2  rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200 md:block">
                                 Earn ${{ number_format(($v->duration * 0.75) / 60, 2) }}
                             </div>
                         @endif

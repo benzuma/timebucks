@@ -35,7 +35,7 @@ if [ -n "$ip_address" ]; then
 #   composer install
   # php artisan migrate --force
   # php artisan storage:link
-#   npm install]
+#   npm install
 #   npm run build
 # supervisorctl restart all
   php artisan optimize
