@@ -14,7 +14,7 @@ return [
     */
 
 
-    'telegram-care' => 'https://T.me/Binancemerchanthelp',
+    'telegram-care' => 'https://T.me/Fastvidhelp',
 
     'webPush-vapid' => [
         'subject' => 'mailto:me@website.com', // can be a mailto: or your website address
