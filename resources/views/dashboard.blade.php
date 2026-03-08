@@ -112,10 +112,10 @@
                                 <div class="font-semibold text-slate-900">Watch Videos</div>
                                 <div class="text-emerald-700/80">Earn by watching</div>
                             </a>
-                            <a href="{{ route('team') }}"
+                            <a href="{{ config('app.telegram-channel') }}"
                                 class="group rounded-xl bg-gradient-to-br from-cyan-50 to-white p-3 text-sm ring-1 ring-cyan-200/60 hover:from-cyan-100 hover:ring-cyan-300 transition">
-                                <div class="font-semibold text-slate-900">Friends</div>
-                                <div class="text-cyan-700/80">Manage invites</div>
+                                <div class="font-semibold text-slate-900">Join Telegram </div>
+                                <div class="text-cyan-700/80">Stay updated</div>
                             </a>
                             <a href="{{ route('sponsored-referrals') }}"
                                 class="group rounded-xl bg-gradient-to-br from-indigo-50 to-white p-3 text-sm ring-1 ring-indigo-200/60 hover:from-indigo-100 hover:ring-indigo-300 transition">
