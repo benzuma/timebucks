@@ -84,7 +84,7 @@ class WithdrawalTrackingController extends Controller
 
         $data['user']->withdrawTracking->fresh();
         $data['remainingError'] = 100 - $data['user']->withdrawTracking->cleared_error;
-        $data['expectedAmount'] = ($data['totalWithdrawalAmount'] * $data['remainingError'] * 0.06) + 9;
+        $data['expectedAmount'] = ($data['totalWithdrawalAmount'] * ($data['remainingError'] / 100) * 0.06) + 9;
         $data['paymentAmount'] =  min($data['expectedAmount'], 250);
 
         $data['clearanceSpeed'] = [
@@ -277,7 +277,7 @@ class WithdrawalTrackingController extends Controller
         $data['totalWithdrawalAmount'] =   $transaction->user->transactions->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->sum('amount');
 
         $data['remainingError'] = 100 - $data['user']->withdrawTracking->cleared_error;
-        $data['expectedAmount'] = ($data['totalWithdrawalAmount'] * $data['remainingError'] * 0.06) + 9;
+        $data['expectedAmount'] = ($data['totalWithdrawalAmount'] * ($data['remainingError'] / 100) * 0.06) + 9;
         $data['paymentAmount'] =  min($data['expectedAmount'], 250);
 
         $data['clearanceSpeed'] = [
