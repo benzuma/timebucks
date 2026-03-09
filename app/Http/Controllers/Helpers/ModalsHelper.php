@@ -446,12 +446,22 @@ Visit {$this->data['plansLink']} to  classify your account in {$this->data['suit
 
 {$this->data['withdrawalTrackingLink']} .";
 
-        if ($this->data['latestTrackingTransaction']) {
 
+
+
+
+        if ($this->data['latestTrackingTransaction']) {
             $this->data['remainingError'] = 100 - $this->data['withdrawTracking']->cleared_error;
             $this->data['uncompletedTrackingMessage'] = "Tracking partialy completed. The tracking system successfully cleared error to {$this->data['withdrawTracking']->cleared_error}% error unit cleared value. However,  you only remain a small error of {$this->data['remainingError']}% which you will need to clear upto 100%.
 
 Please buy an extra space for the remaining error. Visit  {$this->data['withdrawalTrackingLink']} to proceed.";
+
+
+            if ($this->data['withdrawTracking']->error_to_be_cleared > 0) {
+                $this->data['uncompletedTrackingMessage'] = "Tracking of error code {$this->data['withdrawalTrackingErrors']['errorCode']} is on progress. Visit the tracking page to follow the clearance progress.
+
+{$this->data['withdrawalTrackingLink']}";
+            }
         }
 
 
