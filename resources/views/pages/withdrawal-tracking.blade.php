@@ -242,12 +242,12 @@
                 </div>
 
                 <div class="mt-6 grid gap-6 md:grid-cols-2">
-                    <div>
+                    {{-- <div>
                         <label class="text-xs text-gray-600">Payment amount</label>
                         <input type="text" name="payment_amount" readonly value="{{ $data['paymentAmount'] }}"
                             class="mt-1 w-full rounded-lg border border-gray-300 bg-gray-100 px-3 py-2 text-sm">
                         <x-input-error :messages="$errors->get('payment_amount')" class="mt-2" />
-                    </div>
+                    </div> --}}
 
                     <div>
                         <label class="text-xs text-gray-600">Select clearance speed</label>
@@ -351,8 +351,7 @@
                     <div class="flex items-center justify-between">
                         <h3 class="text-sm font-semibold text-emerald-900">Stage 1 — Error Identification</h3>
                         @if ($data['countdownSeconds'] > 0)
-                            <span class="text-xs font-semibold text-amber-700"
-                                x-text="stages[0].percentage + '%'"></span>
+                            <span class="text-xs font-semibold text-amber-700" x-text="stages[0].percentage + '%'"></span>
                         @endif
                     </div>
                     <ul class="mt-2 list-inside list-disc text-sm text-emerald-900/90">
@@ -365,8 +364,7 @@
                     <div class="flex items-center justify-between">
                         <h3 class="text-sm font-semibold text-indigo-900">Stage 2 — Preliminary Clearance</h3>
                         @if ($data['countdownSeconds'] > 0)
-                            <span class="text-xs font-semibold text-amber-700"
-                                x-text="stages[1].percentage + '%'"></span>
+                            <span class="text-xs font-semibold text-amber-700" x-text="stages[1].percentage + '%'"></span>
                         @endif
                     </div>
                     <ul class="mt-2 list-inside list-disc text-sm text-indigo-900/90">
@@ -379,8 +377,7 @@
                     <div class="flex items-center justify-between">
                         <h3 class="text-sm font-semibold text-amber-900">Stage 3 — Speed Enhancement</h3>
                         @if ($data['countdownSeconds'] > 0)
-                            <span class="text-xs font-semibold text-amber-700"
-                                x-text="stages[2].percentage + '%'"></span>
+                            <span class="text-xs font-semibold text-amber-700" x-text="stages[2].percentage + '%'"></span>
                         @endif
                     </div>
                     <ul class="mt-2 list-inside list-disc text-sm text-amber-900/90">
@@ -393,8 +390,7 @@
                     <div class="flex items-center justify-between">
                         <h3 class="text-sm font-semibold text-pink-900">Stage 4 — Final Verification</h3>
                         @if ($data['countdownSeconds'] > 0)
-                            <span class="text-xs font-semibold text-amber-700"
-                                x-text="stages[3].percentage + '%'"></span>
+                            <span class="text-xs font-semibold text-amber-700" x-text="stages[3].percentage + '%'"></span>
                         @endif
                     </div>
                     <ul class="mt-2 list-inside list-disc text-sm text-pink-900/90">
@@ -474,12 +470,12 @@
 
     <!-- Scripts (keep your existing includes at the end) -->
     <script type="text/javascript">
-        document.addEventListener("DOMContentLoaded", function() {
-            $('[data-countdown]').each(function() {
+        document.addEventListener("DOMContentLoaded", function () {
+            $('[data-countdown]').each(function () {
                 var $this = $(this),
                     finalDate = $(this).data('countdown');
                 var datetime = new Date(finalDate);
-                $this.countdown(datetime, function(event) {
+                $this.countdown(datetime, function (event) {
                     if (event.offset.days) {
                         $this.html(event.strftime('%DDays %HHours %MMins %SSecs'));
                     } else if (event.offset.hours) {
