@@ -87,7 +87,7 @@ return [
 
     'timezone' => env('APP_TIMEZONE', 'UTC'),
 
-    'activeDomain' => "https://thecircleads.com",
+    'activeDomain' => "https://thecircleviews.com",
 
     'domains' => [
         // [
