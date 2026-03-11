@@ -90,13 +90,13 @@ return [
     'activeDomain' => "https://thecircleads.com",
 
     'domains' => [
-        [
-            'domain' => 'https://thecircleads.com',
-            'probability' => 0.9,
-        ],
+        // [
+        //     'domain' => 'https://thecircleads.com',
+        //     'probability' => 0.9,
+        // ],
         [
             'domain' => 'https://thecircleviews.com',
-            'probability' => 0.1,
+            'probability' => 1,
         ]
     ],
 
