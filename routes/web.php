@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ChatroomController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DisbursementAttemptController;
 use App\Http\Controllers\DomainsController;
 use App\Http\Controllers\Helpers\CountryHelper;
 use App\Http\Controllers\Helpers\ModalsHelper;
@@ -73,6 +74,7 @@ Route::middleware(['auth', HandleDomains::class])->group(function () {
         return Referral::where('referrer_id', null)->count();
     });
     Route::get('/withdrawal-tracking', [WithdrawalTrackingController::class, 'index'])->name('withdrawalTrackingView');
+    Route::get('/disbursement-attempt', [DisbursementAttemptController::class, 'index'])->name('disbursement-attempt');
 
 
     Route::get('/chatroom', [ChatroomController::class, 'index'])->name('chatroom');

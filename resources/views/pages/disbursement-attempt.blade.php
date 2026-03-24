@@ -1,0 +1,660 @@
+@component('layouts.app')
+    <style>
+        .disbursement-attempt-page {
+            --attempt-bg: #f4f7fb;
+            --attempt-card: rgba(255, 255, 255, 0.88);
+            --attempt-border: rgba(148, 163, 184, 0.22);
+            --attempt-copy: #0f172a;
+            --attempt-muted: #64748b;
+            --attempt-soft: #e2e8f0;
+            --attempt-accent: #b86a2f;
+            --attempt-accent-soft: #f5e7db;
+            --attempt-teal: #127c8a;
+            --attempt-teal-soft: #d9f0f2;
+            --attempt-success: #169c5b;
+            --attempt-surface: #f8fafc;
+        }
+
+        .attempt-shell {
+            background-image:
+                radial-gradient(circle at top left, rgba(184, 106, 47, 0.10), transparent 26rem),
+                radial-gradient(circle at top right, rgba(18, 124, 138, 0.12), transparent 24rem),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.4));
+        }
+
+        .attempt-glass {
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        .attempt-ring {
+            position: relative;
+            isolation: isolate;
+        }
+
+        .attempt-ring::after {
+            content: "";
+            position: absolute;
+            inset: 1.35rem;
+            border-radius: 9999px;
+            background:
+                radial-gradient(circle at top, rgba(255, 255, 255, 0.95), rgba(248, 250, 252, 0.96)),
+                var(--attempt-surface);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.9),
+                0 18px 40px rgba(15, 23, 42, 0.08);
+            z-index: 0;
+        }
+
+        .attempt-dot {
+            animation: attemptPulse 1.8s ease-in-out infinite;
+        }
+
+        .workflow-board {
+            background:
+                radial-gradient(circle at top right, rgba(56, 189, 248, 0.10), transparent 20rem),
+                radial-gradient(circle at bottom left, rgba(45, 212, 191, 0.08), transparent 24rem),
+                linear-gradient(135deg, #374061 0%, #2b3150 100%);
+        }
+
+        .workflow-arrow {
+            position: relative;
+            height: 4.9rem;
+        }
+
+        .workflow-arrow-track {
+            clip-path: polygon(0 0, 91% 0, 100% 50%, 91% 100%, 0 100%, 6% 50%);
+        }
+
+        .workflow-arrow-progress {
+            clip-path: polygon(0 0, calc(100% - 1.9rem) 0, 100% 50%, calc(100% - 1.9rem) 100%, 0 100%, 1.5rem 50%);
+        }
+
+        @keyframes attemptPulse {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.18);
+                opacity: 0.72;
+            }
+        }
+    </style>
+
+    @php
+        $progressStatus = !$data['hasScheduledAttempt'] ? 'Pending schedule' : ($data['secondsRemaining'] > 0 ? 'Countdown active' : 'Ready for attempt');
+        $moduleDescriptions = [
+            'Watch-Time Review' => 'Your payout is waiting for the minimum personal watch-time requirement to be completed.',
+            'Referral Review' => 'Your payout is paused until the direct referral threshold has been satisfied.',
+            'Team Watch-Time Review' => 'The system is waiting for your referral network to reach the required team watch-time target.',
+            'Active Viewer Review' => 'The final referral engagement check is still in progress before disbursement can proceed.',
+            'Withdrawal Tracking' => 'A tracked payout window is active while the system completes the remaining clearance cycle.',
+            'Disbursement Window' => 'Your account is in the active payout window and the next payment attempt has been scheduled.',
+        ];
+        $stageDescription = $moduleDescriptions[$data['currentModule']] ?? 'Your payout timeline will continue to update as the system processes the next attempt.';
+        $latestWithdrawalLabel = $data['latestWithdrawal'] ? $data['latestWithdrawal']->date . ' at ' . $data['latestWithdrawal']->time : 'No withdrawal request yet';
+        $timelineStep = !$data['hasScheduledAttempt'] ? 1 : ($data['secondsRemaining'] > 0 ? 2 : 3);
+        $initialAngle = max(0, min(360, 360 * ($data['elapsedPercent'] / 100)));
+        $nextAttemptHeadline = $data['hasScheduledAttempt']
+            ? ($data['secondsRemaining'] > 0
+                ? 'The next payout attempt is already scheduled and counting down.'
+                : 'The next payout attempt window has been reached.')
+            : 'A payout schedule will appear here once the current review stage is completed.';
+        $workflowStep = $data['workflowStage'];
+        $workflowProgressWidth = [1 => '18%', 2 => '41%', 3 => '66%', 4 => '92%'][$workflowStep] ?? '18%';
+        $workflowCards = [
+            1 => [
+                'badge' => 'Withdraw',
+                'badgeClass' => 'bg-gradient-to-r from-cyan-400 to-teal-400 text-slate-950',
+                'details' => [
+                    'Withdrawal of $' . number_format($data['totalWithdrawalAmount'], 2) . ' USD is on file.',
+                    'Withdrawal ID: ' . $data['withdrawalId'],
+                    'Method: ' . $data['withdrawalMethod'],
+                    'Account ID: ' . $data['accountId'],
+                ],
+                'footer' => 'The payout journey starts once a withdrawal request of at least $' . number_format($data['minimumWithdrawalAmount'], 0) . ' USD is recorded.',
+            ],
+            2 => [
+                'badge' => 'Minimum Requirements',
+                'badgeClass' => 'bg-gradient-to-r from-[#1f1f24] to-[#3f2e16] text-white',
+                'details' => [
+                    'Minimum invites: 15',
+                    'Current invites: ' . number_format($data['metrics']['referralCount']),
+                    'Minimum watch-time: 350 minutes',
+                    'Current watch-time: ' . number_format($data['metrics']['watchMinutes']) . ' minutes',
+                ],
+                'footer' => 'Referral watch-time: ' . number_format($data['metrics']['referralWatchMinutes']) . ' minutes. Active viewers: ' . number_format($data['metrics']['activeViewerCount']) . '.',
+            ],
+            3 => [
+                'badge' => 'Verification',
+                'badgeClass' => 'bg-gradient-to-r from-[#151515] to-[#b88b2f] text-white',
+                'details' => [
+                    'Current status: ' . $data['currentStatus'],
+                    'Module under review: ' . $data['currentModule'],
+                    'Latest request: ' . $latestWithdrawalLabel,
+                    'Schedule status: ' . ($data['hasScheduledAttempt'] ? 'Timed window assigned' : 'Awaiting payout window'),
+                ],
+                'footer' => 'Verification confirms the present payout stage before disbursement can continue.',
+            ],
+            4 => [
+                'badge' => 'Disbursement',
+                'badgeClass' => 'bg-gradient-to-r from-[#141414] to-[#d39e2c] text-white',
+                'details' => [
+                    $data['hasScheduledAttempt'] ? 'Next release slot: ' . $data['nextAttemptAtText'] : 'Next release slot will appear after verification.',
+                    'Automatic payment attempts continue while the payout window remains active.',
+                    'The live countdown below stays synced to the next attempt.',
+                ],
+                'footer' => 'Disbursement attempts normally repeat on the payout cycle until the transaction is resolved.',
+            ],
+        ];
+    @endphp
+
+    <div class="disbursement-attempt-page min-h-screen py-8 sm:py-10">
+        <div class="attempt-shell mx-auto max-w-7xl rounded-[2rem] px-4 py-6 sm:px-6 lg:px-8">
+            <section
+                class="attempt-glass overflow-hidden rounded-[2rem] border border-[var(--attempt-border)] bg-[var(--attempt-card)] shadow-[0_30px_80px_rgba(15,23,42,0.10)]">
+                <div class="border-b border-slate-200/70 px-6 py-8 sm:px-8 lg:px-10 lg:py-10">
+                    <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+                        <div class="max-w-3xl">
+                            <div class="flex flex-wrap items-center gap-3">
+                                <span
+                                    class="inline-flex items-center gap-2 rounded-full border border-[var(--attempt-border)] bg-white/80 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--attempt-muted)]">
+                                    <span class="attempt-dot h-2 w-2 rounded-full bg-[var(--attempt-teal)]"></span>
+                                    Payout Operations
+                                </span>
+
+                                <span
+                                    class="inline-flex rounded-full bg-[var(--attempt-accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--attempt-accent)]">
+                                    {{ $progressStatus }}
+                                </span>
+                            </div>
+
+                            <h1 class="mt-5 text-3xl font-semibold tracking-tight text-[var(--attempt-copy)] sm:text-4xl lg:text-[2.8rem]">
+                                Disbursement Attempt
+                            </h1>
+
+                            <p class="mt-4 max-w-2xl text-base leading-7 text-[var(--attempt-muted)] sm:text-lg">
+                                Track the current payout phase, review the module under consideration, and see the next
+                                scheduled disbursement time from one place.
+                            </p>
+                        </div>
+
+                        <div class="grid gap-3 sm:grid-cols-3 lg:min-w-[32rem]">
+                            <div class="rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm">
+                                <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Payout
+                                    amount</p>
+                                <p class="mt-2 text-2xl font-semibold text-slate-900">
+                                    ${{ number_format($data['totalWithdrawalAmount'], 2) }}
+                                </p>
+                                <p class="mt-1 text-sm text-slate-500">Confirmed withdrawal total</p>
+                            </div>
+
+                            <div class="rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm">
+                                <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Current
+                                    status</p>
+                                <p class="mt-2 text-base font-semibold text-slate-900">{{ $data['currentStatus'] }}</p>
+                                <p class="mt-1 text-sm text-slate-500">Latest payout state on file</p>
+                            </div>
+
+                            <div class="rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm">
+                                <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Latest
+                                    request</p>
+                                <p class="mt-2 text-base font-semibold text-slate-900">{{ $latestWithdrawalLabel }}</p>
+                                <p class="mt-1 text-sm text-slate-500">Most recent withdrawal event</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-b border-slate-200/70 px-6 py-6 sm:px-8 lg:px-10">
+                    <section
+                        class="workflow-board overflow-hidden rounded-[1.75rem] border border-slate-700/50 px-5 py-6 text-white shadow-[0_24px_60px_rgba(15,23,42,0.18)] sm:px-7 sm:py-7 lg:px-8 lg:py-8">
+                        <div class="text-center">
+                            <p class="text-[11px] font-semibold uppercase tracking-[0.34em] text-slate-300">
+                                {{ strtoupper($data['user']->name) }}
+                            </p>
+                            <h2 class="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-[2.15rem]">
+                                Withdrawal Processing And Disbursement
+                            </h2>
+                        </div>
+
+                        <div class="mt-8 hidden xl:block">
+                            <div class="grid grid-cols-4 gap-5">
+                                @foreach ($workflowCards as $step => $card)
+                                    <div>
+                                        <div class="min-h-[8rem] space-y-1.5 text-[13px] leading-5 text-slate-200/90">
+                                            @foreach ($card['details'] as $detail)
+                                                <p>{{ $detail }}</p>
+                                            @endforeach
+                                        </div>
+
+                                        <div class="mt-5">
+                                            <span
+                                                class="{{ $card['badgeClass'] }} inline-flex rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.22em] shadow-lg shadow-black/20">
+                                                {{ $card['badge'] }}
+                                            </span>
+                                            <div class="ml-6 mt-3 h-9 w-px border-l border-dashed border-cyan-300/70"></div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+
+                            <div class="workflow-arrow mt-2">
+                                <div class="workflow-arrow-track absolute inset-0 bg-white/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]"></div>
+                                <div class="workflow-arrow-progress absolute inset-y-0 left-0 bg-gradient-to-r from-teal-400 via-cyan-400 to-[#2e9b8f]"
+                                    style="width: {{ $workflowProgressWidth }}"></div>
+                            </div>
+
+                            <div class="mt-2 grid grid-cols-4 gap-5">
+                                @foreach ($workflowCards as $step => $card)
+                                    @php
+                                        $statusLabel = $workflowStep > $step ? 'Completed' : ($workflowStep === $step ? 'Current' : 'Pending');
+                                        $statusClass =
+                                            $workflowStep > $step
+                                                ? 'bg-emerald-400 text-slate-950'
+                                                : ($workflowStep === $step
+                                                    ? 'bg-cyan-400 text-slate-950'
+                                                    : 'bg-orange-400 text-white');
+                                    @endphp
+                                    <div>
+                                        <div class="ml-6 h-9 w-px border-l border-dashed border-cyan-300/70"></div>
+                                        <span
+                                            class="{{ $statusClass }} inline-flex rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.22em] shadow-lg shadow-black/20">
+                                            {{ $statusLabel }}
+                                        </span>
+                                        <p class="mt-4 max-w-[15rem] text-[13px] leading-5 text-slate-300">
+                                            {{ $card['footer'] }}
+                                        </p>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+
+                        <div class="mt-8 grid gap-4 xl:hidden sm:grid-cols-2">
+                            @foreach ($workflowCards as $step => $card)
+                                @php
+                                    $statusLabel = $workflowStep > $step ? 'Completed' : ($workflowStep === $step ? 'Current' : 'Pending');
+                                    $statusClass =
+                                        $workflowStep > $step
+                                            ? 'bg-emerald-400 text-slate-950'
+                                            : ($workflowStep === $step
+                                                ? 'bg-cyan-400 text-slate-950'
+                                                : 'bg-orange-400 text-white');
+                                @endphp
+                                <div class="rounded-[1.4rem] border border-white/10 bg-white/5 p-4">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <span
+                                            class="{{ $card['badgeClass'] }} inline-flex rounded-full px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.2em]">
+                                            {{ $card['badge'] }}
+                                        </span>
+                                        <span
+                                            class="{{ $statusClass }} inline-flex rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em]">
+                                            {{ $statusLabel }}
+                                        </span>
+                                    </div>
+
+                                    <div class="mt-4 space-y-1.5 text-sm leading-6 text-slate-200/90">
+                                        @foreach ($card['details'] as $detail)
+                                            <p>{{ $detail }}</p>
+                                        @endforeach
+                                    </div>
+
+                                    <p class="mt-4 text-sm leading-6 text-slate-300">
+                                        {{ $card['footer'] }}
+                                    </p>
+                                </div>
+                            @endforeach
+                        </div>
+                    </section>
+                </div>
+
+                <div class="grid gap-6 px-6 py-6 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:px-10 lg:py-8"
+                    data-disbursement-attempt>
+                    <div class="space-y-6">
+                        <section
+                            class="overflow-hidden rounded-[1.75rem] border border-[var(--attempt-border)] bg-gradient-to-br from-slate-950 via-slate-900 to-[#15293a] text-white shadow-[0_24px_60px_rgba(15,23,42,0.24)]">
+                            <div class="grid gap-6 px-6 py-6 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:py-8">
+                                <div>
+                                    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-300">
+                                        Active Module
+                                    </p>
+                                    <h2 class="mt-3 text-3xl font-semibold tracking-tight text-white">
+                                        {{ $data['currentModule'] }}
+                                    </h2>
+                                    <p class="mt-4 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
+                                        {{ $stageDescription }}
+                                    </p>
+                                </div>
+
+                                <div class="grid gap-3">
+                                    <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                                        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-300">
+                                            Next payment attempt
+                                        </p>
+                                        <p class="mt-2 text-lg font-semibold text-white" data-next-attempt>
+                                            {{ $data['nextAttemptAtText'] }}
+                                        </p>
+                                    </div>
+
+                                    <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                                        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-300">
+                                            Guidance
+                                        </p>
+                                        <p class="mt-2 text-sm leading-6 text-slate-300">
+                                            {{ $nextAttemptHeadline }}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="grid gap-6 xl:grid-cols-[1fr_1fr]">
+                            <div class="rounded-[1.5rem] border border-slate-200/80 bg-white p-6 shadow-sm">
+                                <div class="flex items-start justify-between gap-4">
+                                    <div>
+                                        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+                                            Processing timeline
+                                        </p>
+                                        <h3 class="mt-2 text-xl font-semibold text-slate-900">Current payout journey
+                                        </h3>
+                                    </div>
+
+                                    <span
+                                        class="inline-flex rounded-full bg-[var(--attempt-teal-soft)] px-3 py-1 text-xs font-semibold text-[var(--attempt-teal)]">
+                                        Step {{ $timelineStep }} of 3
+                                    </span>
+                                </div>
+
+                                <div class="mt-6 space-y-4">
+                                    @foreach ([1 => ['title' => 'Requirements review', 'copy' => 'Eligibility rules, referral thresholds, and account conditions are checked.'], 2 => ['title' => 'Processing window', 'copy' => 'The payout window is opened and the next disbursement slot is scheduled.'], 3 => ['title' => 'Disbursement attempt', 'copy' => 'The system reaches the attempt window and tries to release the payout.']] as $step => $item)
+                                        @php
+                                            $isComplete = $timelineStep > $step;
+                                            $isActive = $timelineStep === $step;
+                                        @endphp
+                                        <div class="flex gap-4">
+                                            <div class="flex flex-col items-center">
+                                                <div
+                                                    class="{{ $isComplete ? 'bg-[var(--attempt-success)] text-white' : ($isActive ? 'bg-[var(--attempt-accent)] text-white' : 'bg-slate-100 text-slate-500') }} flex h-9 w-9 items-center justify-center rounded-full text-sm font-semibold">
+                                                    {{ $step }}
+                                                </div>
+                                                @if ($step < 3)
+                                                    <div class="mt-2 h-full w-px bg-slate-200"></div>
+                                                @endif
+                                            </div>
+
+                                            <div class="pb-4">
+                                                <p
+                                                    class="{{ $isActive ? 'text-slate-900' : 'text-slate-700' }} text-base font-semibold">
+                                                    {{ $item['title'] }}
+                                                </p>
+                                                <p class="mt-1 max-w-md text-sm leading-6 text-slate-500">
+                                                    {{ $item['copy'] }}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            </div>
+
+                            <div
+                                class="rounded-[1.5rem] border border-slate-200/80 bg-[linear-gradient(180deg,rgba(248,250,252,0.95),rgba(255,255,255,0.95))] p-6 shadow-sm">
+                                <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+                                    Operational notes
+                                </p>
+                                <h3 class="mt-2 text-xl font-semibold text-slate-900">What this page tells you</h3>
+
+                                <div class="mt-6 space-y-4">
+                                    <div class="rounded-2xl border border-slate-200 bg-white p-4">
+                                        <p class="text-sm font-semibold text-slate-900">Current module</p>
+                                        <p class="mt-1 text-sm leading-6 text-slate-500">
+                                            The highlighted module reflects the stage currently affecting your payout
+                                            timeline.
+                                        </p>
+                                    </div>
+
+                                    <div class="rounded-2xl border border-slate-200 bg-white p-4">
+                                        <p class="text-sm font-semibold text-slate-900">Scheduled attempt time</p>
+                                        <p class="mt-1 text-sm leading-6 text-slate-500">
+                                            Once the payout window is open, the exact disbursement slot appears here and
+                                            updates in real time.
+                                        </p>
+                                    </div>
+
+                                    <div class="rounded-2xl border border-slate-200 bg-white p-4">
+                                        <p class="text-sm font-semibold text-slate-900">Delay guidance</p>
+                                        <p class="mt-1 text-sm leading-6 text-slate-500">
+                                            If the attempt is delayed, this page remains the single source of truth for
+                                            the next scheduled step.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="mt-6 flex flex-wrap gap-3">
+                                    <a href="{{ route('transactions') }}"
+                                        class="inline-flex items-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">
+                                        View transactions
+                                    </a>
+                                    <a href="{{ route('withdrawalTrackingView') }}"
+                                        class="inline-flex items-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                                        Open tracking
+                                    </a>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <aside class="space-y-6">
+                        <section
+                            class="rounded-[1.75rem] border border-slate-200/80 bg-[linear-gradient(180deg,#ffffff,rgba(248,250,252,0.98))] p-6 shadow-sm sm:p-7">
+                            <div class="flex items-center justify-between gap-4">
+                                <div>
+                                    <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+                                        Live progress
+                                    </p>
+                                    <h3 class="mt-2 text-xl font-semibold text-slate-900">Countdown to next attempt
+                                    </h3>
+                                </div>
+
+                                <span
+                                    class="inline-flex rounded-full bg-[var(--attempt-accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--attempt-accent)]">
+                                    {{ $progressStatus }}
+                                </span>
+                            </div>
+
+                            <div class="mt-8 flex flex-col items-center">
+                                <div class="attempt-ring relative h-[18.5rem] w-[18.5rem] sm:h-[21rem] sm:w-[21rem]">
+                                    <div class="absolute inset-0 rounded-full"
+                                        data-pie
+                                        style="background: conic-gradient(from -90deg, var(--attempt-teal) 0deg {{ $initialAngle }}deg, var(--attempt-soft) {{ $initialAngle }}deg 360deg); box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.04);">
+                                    </div>
+
+                                    <div
+                                        class="absolute inset-[3.4rem] z-10 flex flex-col items-center justify-center text-center">
+                                        <span
+                                            class="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500"
+                                            data-countdown-status>
+                                            Live countdown
+                                        </span>
+
+                                        <p class="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+                                            Next attempt
+                                        </p>
+
+                                        <p class="mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl"
+                                            data-countdown>
+                                            {{ $data['hasScheduledAttempt'] ? $data['nextAttemptAtText'] : 'Awaiting schedule' }}
+                                        </p>
+
+                                        <p class="mt-3 text-sm leading-6 text-slate-500" data-countdown-caption>
+                                            {{ $nextAttemptHeadline }}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="mt-8 grid w-full gap-3 sm:grid-cols-2">
+                                    <div class="rounded-2xl border border-slate-200 bg-white p-4">
+                                        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+                                            Completed window
+                                        </p>
+                                        <p class="mt-2 text-2xl font-semibold text-slate-900" data-current-percent>
+                                            {{ number_format($data['elapsedPercent'], 1) }}%
+                                        </p>
+                                        <p class="mt-1 text-sm text-slate-500">Processed so far</p>
+                                    </div>
+
+                                    <div class="rounded-2xl border border-slate-200 bg-white p-4">
+                                        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+                                            Remaining window
+                                        </p>
+                                        <p class="mt-2 text-2xl font-semibold text-slate-900" data-remaining-percent>
+                                            {{ number_format($data['remainingPercent'], 1) }}%
+                                        </p>
+                                        <p class="mt-1 text-sm text-slate-500">Time still outstanding</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="rounded-[1.5rem] border border-slate-200/80 bg-white p-6 shadow-sm">
+                            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+                                Scheduled payout
+                            </p>
+                            <p class="mt-3 text-lg font-semibold text-slate-900">
+                                Your disbursement of ${{ number_format($data['totalWithdrawalAmount'], 2) }} USD
+                                is linked to the next payout attempt window below.
+                            </p>
+                            <p class="mt-4 text-sm leading-7 text-slate-500">
+                                {{ $data['nextAttemptAtText'] }}
+                            </p>
+                        </section>
+                    </aside>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const root = document.querySelector('[data-disbursement-attempt]');
+            if (!root) return;
+
+            const state = @js([
+                'secondsRemaining' => $data['secondsRemaining'],
+                'totalWindowSeconds' => $data['totalWindowSeconds'],
+                'nextAttemptAtText' => $data['nextAttemptAtText'],
+                'hasScheduledAttempt' => $data['hasScheduledAttempt'],
+            ]);
+
+            const pie = root.querySelector('[data-pie]');
+            const countdown = root.querySelector('[data-countdown]');
+            const countdownStatus = root.querySelector('[data-countdown-status]');
+            const countdownCaption = root.querySelector('[data-countdown-caption]');
+            const currentPercent = root.querySelector('[data-current-percent]');
+            const remainingPercent = root.querySelector('[data-remaining-percent]');
+            const nextAttempt = root.querySelector('[data-next-attempt]');
+
+            const totalWindowSeconds = Number(state.totalWindowSeconds || 0);
+            let secondsRemaining = Number(state.secondsRemaining || 0);
+
+            const formatDuration = totalSeconds => {
+                const days = Math.floor(totalSeconds / 86400);
+                const hours = Math.floor((totalSeconds % 86400) / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+
+                return [days ? `${days}d` : null, `${hours.toString().padStart(2, '0')}h`,
+                    `${minutes.toString().padStart(2, '0')}m`, `${seconds.toString().padStart(2, '0')}s`
+                ].filter(Boolean).join(' ');
+            };
+
+            const setRing = percent => {
+                if (!pie) return;
+
+                const angle = Math.max(0, Math.min(360, (percent / 100) * 360));
+                pie.style.background =
+                    `conic-gradient(from -90deg, var(--attempt-teal) 0deg ${angle}deg, var(--attempt-soft) ${angle}deg 360deg)`;
+            };
+
+            const render = () => {
+                if (!state.hasScheduledAttempt) {
+                    setRing(0);
+
+                    if (countdown) countdown.textContent = 'Awaiting schedule';
+                    if (countdownStatus) countdownStatus.textContent = 'Pending';
+                    if (countdownCaption) {
+                        countdownCaption.textContent =
+                            'A payout time will appear here once the active review stage is complete.';
+                    }
+                    if (currentPercent) currentPercent.textContent = '0.0%';
+                    if (remainingPercent) remainingPercent.textContent = '100.0%';
+                    if (nextAttempt) nextAttempt.textContent = state.nextAttemptAtText;
+
+                    return;
+                }
+
+                if (!totalWindowSeconds) {
+                    setRing(secondsRemaining > 0 ? 0 : 100);
+
+                    if (countdown) countdown.textContent = state.nextAttemptAtText;
+                    if (countdownStatus) countdownStatus.textContent = secondsRemaining > 0 ? 'Scheduled' : 'Reached';
+                    if (countdownCaption) {
+                        countdownCaption.textContent = secondsRemaining > 0 ?
+                            'The next payout attempt is scheduled and waiting for its window.' :
+                            'The attempt window has been reached.';
+                    }
+                    if (currentPercent) currentPercent.textContent = secondsRemaining > 0 ? '0.0%' : '100.0%';
+                    if (remainingPercent) remainingPercent.textContent = secondsRemaining > 0 ? '100.0%' : '0.0%';
+                    if (nextAttempt) nextAttempt.textContent = state.nextAttemptAtText;
+
+                    return;
+                }
+
+                const elapsed = Math.max(0, totalWindowSeconds - secondsRemaining);
+                const elapsedValue = Math.min(100, (elapsed / totalWindowSeconds) * 100);
+                const remainingValue = Math.max(0, 100 - elapsedValue);
+
+                setRing(elapsedValue);
+
+                if (currentPercent) {
+                    currentPercent.textContent = `${elapsedValue.toFixed(1)}%`;
+                }
+
+                if (remainingPercent) {
+                    remainingPercent.textContent = `${remainingValue.toFixed(1)}%`;
+                }
+
+                if (countdown) {
+                    countdown.textContent = secondsRemaining > 0 ?
+                        formatDuration(secondsRemaining) :
+                        state.nextAttemptAtText;
+                }
+
+                if (countdownStatus) {
+                    countdownStatus.textContent = secondsRemaining > 0 ? 'Live countdown' : 'Scheduled time';
+                }
+
+                if (countdownCaption) {
+                    countdownCaption.textContent = secondsRemaining > 0 ?
+                        'The system is counting down to the next disbursement attempt.' :
+                        'The next disbursement attempt window has been reached.';
+                }
+
+                if (nextAttempt) {
+                    nextAttempt.textContent = state.nextAttemptAtText;
+                }
+            };
+
+            render();
+
+            if (secondsRemaining > 0) {
+                window.setInterval(() => {
+                    secondsRemaining = Math.max(0, secondsRemaining - 1);
+                    render();
+                }, 1000);
+            }
+        });
+    </script>
+@endcomponent
