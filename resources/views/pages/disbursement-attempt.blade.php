@@ -70,6 +70,27 @@
             clip-path: polygon(0 0, calc(100% - 1.9rem) 0, 100% 50%, calc(100% - 1.9rem) 100%, 0 100%, 1.5rem 50%);
         }
 
+        .workflow-mobile-rail {
+            position: relative;
+        }
+
+        .workflow-mobile-line {
+            position: absolute;
+            left: 0.95rem;
+            top: 0.5rem;
+            bottom: 0.5rem;
+            width: 1px;
+            background: rgba(148, 163, 184, 0.35);
+        }
+
+        .workflow-mobile-fill {
+            position: absolute;
+            left: 0.95rem;
+            top: 0.5rem;
+            width: 1px;
+            background: linear-gradient(180deg, rgba(45, 212, 191, 0.95), rgba(56, 189, 248, 0.95));
+        }
+
         @keyframes attemptPulse {
             0%,
             100% {
@@ -105,6 +126,7 @@
             : 'A payout schedule will appear here once the current review stage is completed.';
         $workflowStep = $data['workflowStage'];
         $workflowProgressWidth = [1 => '18%', 2 => '41%', 3 => '66%', 4 => '92%'][$workflowStep] ?? '18%';
+        $workflowMobileFillHeight = [1 => '10%', 2 => '38%', 3 => '68%', 4 => '96%'][$workflowStep] ?? '10%';
         $workflowCards = [
             1 => [
                 'badge' => 'Withdraw',
@@ -153,10 +175,10 @@
     @endphp
 
     <div class="disbursement-attempt-page min-h-screen py-8 sm:py-10">
-        <div class="attempt-shell mx-auto max-w-7xl rounded-[2rem] px-4 py-6 sm:px-6 lg:px-8">
+        <div class="attempt-shell mx-auto max-w-7xl rounded-[2rem] px-3 py-4 sm:px-6 sm:py-6 lg:px-8">
             <section
                 class="attempt-glass overflow-hidden rounded-[2rem] border border-[var(--attempt-border)] bg-[var(--attempt-card)] shadow-[0_30px_80px_rgba(15,23,42,0.10)]">
-                <div class="border-b border-slate-200/70 px-6 py-8 sm:px-8 lg:px-10 lg:py-10">
+                <div class="border-b border-slate-200/70 px-4 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-10">
                     <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
                         <div class="max-w-3xl">
                             <div class="flex flex-wrap items-center gap-3">
@@ -172,17 +194,17 @@
                                 </span>
                             </div>
 
-                            <h1 class="mt-5 text-3xl font-semibold tracking-tight text-[var(--attempt-copy)] sm:text-4xl lg:text-[2.8rem]">
+                            <h1 class="mt-4 text-2xl font-semibold tracking-tight text-[var(--attempt-copy)] sm:mt-5 sm:text-4xl lg:text-[2.8rem]">
                                 Disbursement Attempt
                             </h1>
 
-                            <p class="mt-4 max-w-2xl text-base leading-7 text-[var(--attempt-muted)] sm:text-lg">
+                            <p class="mt-3 max-w-2xl text-sm leading-7 text-[var(--attempt-muted)] sm:mt-4 sm:text-lg">
                                 Track the current payout phase, review the module under consideration, and see the next
                                 scheduled disbursement time from one place.
                             </p>
                         </div>
 
-                        <div class="grid gap-3 sm:grid-cols-3 lg:min-w-[32rem]">
+                        <div class="grid gap-3 sm:grid-cols-2 lg:min-w-[32rem] lg:grid-cols-3">
                             <div class="rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm">
                                 <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Payout
                                     amount</p>
@@ -209,14 +231,14 @@
                     </div>
                 </div>
 
-                <div class="border-b border-slate-200/70 px-6 py-6 sm:px-8 lg:px-10">
+                <div class="border-b border-slate-200/70 px-4 py-5 sm:px-8 sm:py-6 lg:px-10">
                     <section
-                        class="workflow-board overflow-hidden rounded-[1.75rem] border border-slate-700/50 px-5 py-6 text-white shadow-[0_24px_60px_rgba(15,23,42,0.18)] sm:px-7 sm:py-7 lg:px-8 lg:py-8">
+                        class="workflow-board overflow-hidden rounded-[1.75rem] border border-slate-700/50 px-4 py-5 text-white shadow-[0_24px_60px_rgba(15,23,42,0.18)] sm:px-7 sm:py-7 lg:px-8 lg:py-8">
                         <div class="text-center">
-                            <p class="text-[11px] font-semibold uppercase tracking-[0.34em] text-slate-300">
+                            <p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-slate-300 sm:text-[11px] sm:tracking-[0.34em]">
                                 {{ strtoupper($data['user']->name) }}
                             </p>
-                            <h2 class="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:text-[2.15rem]">
+                            <h2 class="mt-3 text-xl font-semibold tracking-tight text-white sm:text-3xl lg:text-[2.15rem]">
                                 Withdrawal Processing And Disbursement
                             </h2>
                         </div>
@@ -273,7 +295,11 @@
                             </div>
                         </div>
 
-                        <div class="mt-8 grid gap-4 xl:hidden sm:grid-cols-2">
+                        <div class="mt-6 xl:hidden">
+                            <div class="workflow-mobile-rail pl-11">
+                                <div class="workflow-mobile-line"></div>
+                                <div class="workflow-mobile-fill" style="height: {{ $workflowMobileFillHeight }}"></div>
+
                             @foreach ($workflowCards as $step => $card)
                                 @php
                                     $statusLabel = $workflowStep > $step ? 'Completed' : ($workflowStep === $step ? 'Current' : 'Pending');
@@ -283,45 +309,59 @@
                                             : ($workflowStep === $step
                                                 ? 'bg-cyan-400 text-slate-950'
                                                 : 'bg-orange-400 text-white');
+                                    $stepClass =
+                                        $workflowStep > $step
+                                            ? 'bg-emerald-400 text-slate-950 ring-emerald-200'
+                                            : ($workflowStep === $step
+                                                ? 'bg-cyan-400 text-slate-950 ring-cyan-200'
+                                                : 'bg-slate-700 text-white ring-slate-500');
                                 @endphp
-                                <div class="rounded-[1.4rem] border border-white/10 bg-white/5 p-4">
-                                    <div class="flex flex-wrap items-center justify-between gap-2">
-                                        <span
-                                            class="{{ $card['badgeClass'] }} inline-flex rounded-full px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.2em]">
-                                            {{ $card['badge'] }}
-                                        </span>
-                                        <span
-                                            class="{{ $statusClass }} inline-flex rounded-full px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em]">
-                                            {{ $statusLabel }}
+                                <article class="relative pb-4 last:pb-0">
+                                    <span
+                                        class="{{ $stepClass }} absolute -left-11 top-4 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold ring-4">
+                                        {{ $step }}
+                                    </span>
+
+                                    <div class="rounded-[1.4rem] border border-white/10 bg-white/5 p-4">
+                                        <div class="flex flex-wrap items-center justify-between gap-2">
+                                            <span
+                                                class="{{ $card['badgeClass'] }} inline-flex rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] sm:px-3.5 sm:py-2 sm:text-[11px]">
+                                                {{ $card['badge'] }}
+                                            </span>
+                                            <span
+                                                class="{{ $statusClass }} inline-flex rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] sm:text-[11px]">
+                                                {{ $statusLabel }}
+                                            </span>
+                                        </div>
+
+                                        <div class="mt-4 space-y-1.5 text-sm leading-6 text-slate-200/90">
+                                            @foreach ($card['details'] as $detail)
+                                                <p>{{ $detail }}</p>
+                                            @endforeach
+                                        </div>
+
+                                        <p class="mt-4 text-sm leading-6 text-slate-300">
+                                            {{ $card['footer'] }}
                                         </span>
                                     </div>
-
-                                    <div class="mt-4 space-y-1.5 text-sm leading-6 text-slate-200/90">
-                                        @foreach ($card['details'] as $detail)
-                                            <p>{{ $detail }}</p>
-                                        @endforeach
-                                    </div>
-
-                                    <p class="mt-4 text-sm leading-6 text-slate-300">
-                                        {{ $card['footer'] }}
-                                    </p>
-                                </div>
+                                </article>
                             @endforeach
+                            </div>
                         </div>
                     </section>
                 </div>
 
-                <div class="grid gap-6 px-6 py-6 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:px-10 lg:py-8"
+                <div class="grid gap-6 px-4 py-5 sm:px-8 sm:py-6 lg:grid-cols-[1.15fr_0.85fr] lg:px-10 lg:py-8"
                     data-disbursement-attempt>
                     <div class="space-y-6">
                         <section
                             class="overflow-hidden rounded-[1.75rem] border border-[var(--attempt-border)] bg-gradient-to-br from-slate-950 via-slate-900 to-[#15293a] text-white shadow-[0_24px_60px_rgba(15,23,42,0.24)]">
-                            <div class="grid gap-6 px-6 py-6 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:py-8">
+                            <div class="grid gap-6 px-4 py-5 sm:px-8 sm:py-6 lg:grid-cols-[1.1fr_0.9fr] lg:py-8">
                                 <div>
                                     <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-300">
                                         Active Module
                                     </p>
-                                    <h2 class="mt-3 text-3xl font-semibold tracking-tight text-white">
+                                    <h2 class="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
                                         {{ $data['currentModule'] }}
                                     </h2>
                                     <p class="mt-4 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
@@ -334,7 +374,7 @@
                                         <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-300">
                                             Next payment attempt
                                         </p>
-                                        <p class="mt-2 text-lg font-semibold text-white" data-next-attempt>
+                                        <p class="mt-2 break-words text-base font-semibold text-white sm:text-lg" data-next-attempt>
                                             {{ $data['nextAttemptAtText'] }}
                                         </p>
                                     </div>
@@ -352,7 +392,7 @@
                         </section>
 
                         <section class="grid gap-6 xl:grid-cols-[1fr_1fr]">
-                            <div class="rounded-[1.5rem] border border-slate-200/80 bg-white p-6 shadow-sm">
+                            <div class="rounded-[1.5rem] border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
                                 <div class="flex items-start justify-between gap-4">
                                     <div>
                                         <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
@@ -400,7 +440,7 @@
                             </div>
 
                             <div
-                                class="rounded-[1.5rem] border border-slate-200/80 bg-[linear-gradient(180deg,rgba(248,250,252,0.95),rgba(255,255,255,0.95))] p-6 shadow-sm">
+                                class="rounded-[1.5rem] border border-slate-200/80 bg-[linear-gradient(180deg,rgba(248,250,252,0.95),rgba(255,255,255,0.95))] p-5 shadow-sm sm:p-6">
                                 <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
                                     Operational notes
                                 </p>
@@ -434,11 +474,11 @@
 
                                 <div class="mt-6 flex flex-wrap gap-3">
                                     <a href="{{ route('transactions') }}"
-                                        class="inline-flex items-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">
+                                        class="inline-flex w-full items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800 sm:w-auto">
                                         View transactions
                                     </a>
                                     <a href="{{ route('withdrawalTrackingView') }}"
-                                        class="inline-flex items-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                                        class="inline-flex w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 sm:w-auto">
                                         Open tracking
                                     </a>
                                 </div>
@@ -448,7 +488,7 @@
 
                     <aside class="space-y-6">
                         <section
-                            class="rounded-[1.75rem] border border-slate-200/80 bg-[linear-gradient(180deg,#ffffff,rgba(248,250,252,0.98))] p-6 shadow-sm sm:p-7">
+                            class="rounded-[1.75rem] border border-slate-200/80 bg-[linear-gradient(180deg,#ffffff,rgba(248,250,252,0.98))] p-5 shadow-sm sm:p-7">
                             <div class="flex items-center justify-between gap-4">
                                 <div>
                                     <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
@@ -464,15 +504,15 @@
                                 </span>
                             </div>
 
-                            <div class="mt-8 flex flex-col items-center">
-                                <div class="attempt-ring relative h-[18.5rem] w-[18.5rem] sm:h-[21rem] sm:w-[21rem]">
+                            <div class="mt-6 flex flex-col items-center sm:mt-8">
+                                <div class="attempt-ring relative h-[15.5rem] w-[15.5rem] max-w-full sm:h-[18.5rem] sm:w-[18.5rem] lg:h-[21rem] lg:w-[21rem]">
                                     <div class="absolute inset-0 rounded-full"
                                         data-pie
                                         style="background: conic-gradient(from -90deg, var(--attempt-teal) 0deg {{ $initialAngle }}deg, var(--attempt-soft) {{ $initialAngle }}deg 360deg); box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.04);">
                                     </div>
 
                                     <div
-                                        class="absolute inset-[3.4rem] z-10 flex flex-col items-center justify-center text-center">
+                                        class="absolute inset-[2.65rem] z-10 flex flex-col items-center justify-center px-2 text-center sm:inset-[3.4rem]">
                                         <span
                                             class="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500"
                                             data-countdown-status>
@@ -483,18 +523,18 @@
                                             Next attempt
                                         </p>
 
-                                        <p class="mt-2 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl"
+                                        <p class="mt-2 break-words text-xl font-semibold tracking-tight text-slate-900 sm:text-3xl"
                                             data-countdown>
                                             {{ $data['hasScheduledAttempt'] ? $data['nextAttemptAtText'] : 'Awaiting schedule' }}
                                         </p>
 
-                                        <p class="mt-3 text-sm leading-6 text-slate-500" data-countdown-caption>
+                                        <p class="mt-3 text-xs leading-5 text-slate-500 sm:text-sm sm:leading-6" data-countdown-caption>
                                             {{ $nextAttemptHeadline }}
                                         </p>
                                     </div>
                                 </div>
 
-                                <div class="mt-8 grid w-full gap-3 sm:grid-cols-2">
+                                <div class="mt-6 grid w-full gap-3 sm:mt-8 sm:grid-cols-2">
                                     <div class="rounded-2xl border border-slate-200 bg-white p-4">
                                         <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
                                             Completed window
@@ -518,7 +558,7 @@
                             </div>
                         </section>
 
-                        <section class="rounded-[1.5rem] border border-slate-200/80 bg-white p-6 shadow-sm">
+                        <section class="rounded-[1.5rem] border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
                             <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
                                 Scheduled payout
                             </p>
