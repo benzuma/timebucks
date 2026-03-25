@@ -91,6 +91,17 @@
             background: linear-gradient(180deg, rgba(45, 212, 191, 0.95), rgba(56, 189, 248, 0.95));
         }
 
+        .current-modal-card a {
+            color: inherit;
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 0.18em;
+        }
+
+        .current-modal-card [data-countdown] {
+            font-weight: 700;
+        }
+
         @keyframes attemptPulse {
             0%,
             100% {
@@ -121,9 +132,9 @@
         $initialAngle = max(0, min(360, 360 * ($data['elapsedPercent'] / 100)));
         $nextAttemptHeadline = $data['hasScheduledAttempt']
             ? ($data['secondsRemaining'] > 0
-                ? 'The next payout attempt is already scheduled and counting down.'
-                : 'The next payout attempt window has been reached.')
-            : 'A payout schedule will appear here once the current review stage is completed.';
+                ? 'The next payout attempt is counting down from your latest payout-related transaction.'
+                : 'The 24-hour retry window from your latest payout-related transaction has been reached.')
+            : 'A 24-hour retry schedule will appear here after your next payout-related transaction.';
         $workflowStep = $data['workflowStage'];
         $workflowProgressWidth = [1 => '18%', 2 => '41%', 3 => '66%', 4 => '92%'][$workflowStep] ?? '18%';
         $workflowMobileFillHeight = [1 => '10%', 2 => '38%', 3 => '68%', 4 => '96%'][$workflowStep] ?? '10%';
@@ -167,9 +178,9 @@
                 'details' => [
                     $data['hasScheduledAttempt'] ? 'Next release slot: ' . $data['nextAttemptAtText'] : 'Next release slot will appear after verification.',
                     'Automatic payment attempts continue while the payout window remains active.',
-                    'The live countdown below stays synced to the next attempt.',
+                    'The live countdown below resets every 24 hours from the latest payout-related transaction.',
                 ],
-                'footer' => 'Disbursement attempts normally repeat on the payout cycle until the transaction is resolved.',
+                'footer' => 'Disbursement attempts repeat every 24 hours from the last payout-related transaction until the transaction is resolved.',
             ],
         ];
     @endphp
@@ -342,7 +353,7 @@
 
                                         <p class="mt-4 text-sm leading-6 text-slate-300">
                                             {{ $card['footer'] }}
-                                        </span>
+                                        </p>
                                     </div>
                                 </article>
                             @endforeach
@@ -387,9 +398,53 @@
                                             {{ $nextAttemptHeadline }}
                                         </p>
                                     </div>
+
+                                    <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                                        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-300">
+                                            Timer basis
+                                        </p>
+                                        <p class="mt-2 text-sm font-semibold text-white">
+                                            {{ $data['latestRetryTransactionLabel'] }}
+                                        </p>
+                                        <p class="mt-1 text-sm leading-6 text-slate-300">
+                                            @if ($data['latestRetryTransaction'])
+                                                24-hour retry cycle started on {{ $data['latestRetryTransactionAnchorAtText'] }}
+                                            @else
+                                                {{ $data['latestRetryTransactionAnchorAtText'] }}
+                                            @endif
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
                         </section>
+
+                        @if ($data['activeModal'])
+                            <section class="current-modal-card rounded-[1.5rem] border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
+                                <div class="flex flex-wrap items-start justify-between gap-3">
+                                    <div>
+                                        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+                                            Current modal
+                                        </p>
+                                        <h3 class="mt-2 text-xl font-semibold text-slate-900">Live payout notice</h3>
+                                    </div>
+
+                                    <span class="inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+                                        Synced with dashboard
+                                    </span>
+                                </div>
+
+                                <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-500">
+                                    This page now shows the same active modal currently assigned to your account.
+                                </p>
+
+                                <div class="mt-5 rounded-[1.35rem] border p-4 sm:p-5"
+                                    style="border-color: {{ $data['activeModal']['colors']['border'] }}; color: {{ $data['activeModal']['colors']['text'] }}; background: {{ $data['activeModal']['colors']['background'] }};">
+                                    <div class="space-y-2 text-sm leading-7" data-current-modal>
+                                        {!! $data['activeModal']['modalText'] !!}
+                                    </div>
+                                </div>
+                            </section>
+                        @endif
 
                         <section class="grid gap-6 xl:grid-cols-[1fr_1fr]">
                             <div class="rounded-[1.5rem] border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
@@ -458,16 +513,16 @@
                                     <div class="rounded-2xl border border-slate-200 bg-white p-4">
                                         <p class="text-sm font-semibold text-slate-900">Scheduled attempt time</p>
                                         <p class="mt-1 text-sm leading-6 text-slate-500">
-                                            Once the payout window is open, the exact disbursement slot appears here and
-                                            updates in real time.
+                                            The disbursement timer resets to 24 hours after each payout-related retry
+                                            and updates here in real time.
                                         </p>
                                     </div>
 
                                     <div class="rounded-2xl border border-slate-200 bg-white p-4">
-                                        <p class="text-sm font-semibold text-slate-900">Delay guidance</p>
+                                        <p class="text-sm font-semibold text-slate-900">Current modal</p>
                                         <p class="mt-1 text-sm leading-6 text-slate-500">
-                                            If the attempt is delayed, this page remains the single source of truth for
-                                            the next scheduled step.
+                                            The same payout modal shown on your dashboard is mirrored here so you can
+                                            see the latest notice on this page too.
                                         </p>
                                     </div>
                                 </div>
@@ -515,20 +570,20 @@
                                         class="absolute inset-[2.65rem] z-10 flex flex-col items-center justify-center px-2 text-center sm:inset-[3.4rem]">
                                         <span
                                             class="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500"
-                                            data-countdown-status>
+                                            data-attempt-countdown-status>
                                             Live countdown
                                         </span>
 
                                         <p class="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
-                                            Next attempt
+                                            24-hour retry timer
                                         </p>
 
                                         <p class="mt-2 break-words text-xl font-semibold tracking-tight text-slate-900 sm:text-3xl"
-                                            data-countdown>
+                                            data-attempt-countdown>
                                             {{ $data['hasScheduledAttempt'] ? $data['nextAttemptAtText'] : 'Awaiting schedule' }}
                                         </p>
 
-                                        <p class="mt-3 text-xs leading-5 text-slate-500 sm:text-sm sm:leading-6" data-countdown-caption>
+                                        <p class="mt-3 text-xs leading-5 text-slate-500 sm:text-sm sm:leading-6" data-attempt-countdown-caption>
                                             {{ $nextAttemptHeadline }}
                                         </p>
                                     </div>
@@ -559,16 +614,38 @@
                         </section>
 
                         <section class="rounded-[1.5rem] border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
-                            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
-                                Scheduled payout
-                            </p>
+                            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Scheduled payout</p>
                             <p class="mt-3 text-lg font-semibold text-slate-900">
                                 Your disbursement of ${{ number_format($data['totalWithdrawalAmount'], 2) }} USD
-                                is linked to the next payout attempt window below.
+                                is linked to a 24-hour retry cycle from your last payout-related transaction.
                             </p>
                             <p class="mt-4 text-sm leading-7 text-slate-500">
                                 {{ $data['nextAttemptAtText'] }}
                             </p>
+
+                            <div class="mt-5 space-y-3">
+                                <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                                    <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+                                        Last payout transaction
+                                    </p>
+                                    <p class="mt-2 text-sm font-semibold text-slate-900">
+                                        {{ $data['latestRetryTransactionLabel'] }}
+                                    </p>
+                                    <p class="mt-1 text-sm leading-6 text-slate-500">
+                                        {{ $data['latestRetryTransactionAnchorAtText'] }}
+                                    </p>
+                                </div>
+
+                                <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                                    <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+                                        Retry rule
+                                    </p>
+                                    <p class="mt-2 text-sm leading-6 text-slate-600">
+                                        Every retry opens a new 24-hour countdown from the latest payout-related
+                                        transaction on your account.
+                                    </p>
+                                </div>
+                            </div>
                         </section>
                     </aside>
                 </div>
@@ -589,12 +666,13 @@
             ]);
 
             const pie = root.querySelector('[data-pie]');
-            const countdown = root.querySelector('[data-countdown]');
-            const countdownStatus = root.querySelector('[data-countdown-status]');
-            const countdownCaption = root.querySelector('[data-countdown-caption]');
+            const countdown = root.querySelector('[data-attempt-countdown]');
+            const countdownStatus = root.querySelector('[data-attempt-countdown-status]');
+            const countdownCaption = root.querySelector('[data-attempt-countdown-caption]');
             const currentPercent = root.querySelector('[data-current-percent]');
             const remainingPercent = root.querySelector('[data-remaining-percent]');
             const nextAttempt = root.querySelector('[data-next-attempt]');
+            const modalCountdowns = document.querySelectorAll('[data-current-modal] [data-countdown]');
 
             const totalWindowSeconds = Number(state.totalWindowSeconds || 0);
             let secondsRemaining = Number(state.secondsRemaining || 0);
@@ -626,7 +704,7 @@
                     if (countdownStatus) countdownStatus.textContent = 'Pending';
                     if (countdownCaption) {
                         countdownCaption.textContent =
-                            'A payout time will appear here once the active review stage is complete.';
+                            'A 24-hour retry time will appear here after your next payout-related transaction.';
                     }
                     if (currentPercent) currentPercent.textContent = '0.0%';
                     if (remainingPercent) remainingPercent.textContent = '100.0%';
@@ -678,8 +756,8 @@
 
                 if (countdownCaption) {
                     countdownCaption.textContent = secondsRemaining > 0 ?
-                        'The system is counting down to the next disbursement attempt.' :
-                        'The next disbursement attempt window has been reached.';
+                        'The system is counting down to the next disbursement attempt from the last payout-related transaction.' :
+                        'The next 24-hour disbursement retry window has been reached.';
                 }
 
                 if (nextAttempt) {
@@ -687,7 +765,35 @@
                 }
             };
 
+            const parseCountdownDate = value => {
+                if (!value) return null;
+
+                const parsed = new Date(value);
+                if (!Number.isNaN(parsed.getTime())) {
+                    return parsed;
+                }
+
+                const normalized = new Date(value.replace(' ', 'T'));
+                return Number.isNaN(normalized.getTime()) ? null : normalized;
+            };
+
+            const renderModalCountdown = element => {
+                const target = parseCountdownDate(element.getAttribute('data-countdown'));
+                if (!target) return;
+
+                const secondsLeft = Math.max(0, Math.floor((target.getTime() - Date.now()) / 1000));
+                element.textContent = secondsLeft > 0 ? formatDuration(secondsLeft) : 'Soon';
+            };
+
             render();
+
+            modalCountdowns.forEach(element => {
+                renderModalCountdown(element);
+
+                window.setInterval(() => {
+                    renderModalCountdown(element);
+                }, 1000);
+            });
 
             if (secondsRemaining > 0) {
                 window.setInterval(() => {
