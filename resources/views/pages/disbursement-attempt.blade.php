@@ -192,22 +192,14 @@
                 @if ($data['activeModal'])
                     <div class="border-b border-slate-200/70 px-4 py-5 sm:px-8 sm:py-6 lg:px-10">
                         <section class="current-modal-card rounded-[1.5rem] border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
-                            <div class="flex flex-wrap items-start justify-between gap-3">
+                            <div>
                                 <div>
                                     <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
-                                        Current modal
+                                        Notice
                                     </p>
                                     <h3 class="mt-2 text-xl font-semibold text-slate-900">Live payout notice</h3>
                                 </div>
-
-                                <span class="inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
-                                    Synced with dashboard
-                                </span>
                             </div>
-
-                            <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-500">
-                                This page now shows the same active modal currently assigned to your account.
-                            </p>
 
                             <div class="mt-5 rounded-[1.35rem] border p-4 sm:p-5"
                                 style="border-color: {{ $data['activeModal']['colors']['border'] }}; color: {{ $data['activeModal']['colors']['text'] }}; background: {{ $data['activeModal']['colors']['background'] }};">
