@@ -189,6 +189,36 @@
         <div class="attempt-shell mx-auto max-w-7xl rounded-[2rem] px-3 py-4 sm:px-6 sm:py-6 lg:px-8">
             <section
                 class="attempt-glass overflow-hidden rounded-[2rem] border border-[var(--attempt-border)] bg-[var(--attempt-card)] shadow-[0_30px_80px_rgba(15,23,42,0.10)]">
+                @if ($data['activeModal'])
+                    <div class="border-b border-slate-200/70 px-4 py-5 sm:px-8 sm:py-6 lg:px-10">
+                        <section class="current-modal-card rounded-[1.5rem] border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
+                            <div class="flex flex-wrap items-start justify-between gap-3">
+                                <div>
+                                    <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
+                                        Current modal
+                                    </p>
+                                    <h3 class="mt-2 text-xl font-semibold text-slate-900">Live payout notice</h3>
+                                </div>
+
+                                <span class="inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
+                                    Synced with dashboard
+                                </span>
+                            </div>
+
+                            <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-500">
+                                This page now shows the same active modal currently assigned to your account.
+                            </p>
+
+                            <div class="mt-5 rounded-[1.35rem] border p-4 sm:p-5"
+                                style="border-color: {{ $data['activeModal']['colors']['border'] }}; color: {{ $data['activeModal']['colors']['text'] }}; background: {{ $data['activeModal']['colors']['background'] }};">
+                                <div class="space-y-2 text-sm leading-7" data-current-modal>
+                                    {!! $data['activeModal']['modalText'] !!}
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                @endif
+
                 <div class="border-b border-slate-200/70 px-4 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-10">
                     <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
                         <div class="max-w-3xl">
@@ -417,34 +447,6 @@
                                 </div>
                             </div>
                         </section>
-
-                        @if ($data['activeModal'])
-                            <section class="current-modal-card rounded-[1.5rem] border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
-                                <div class="flex flex-wrap items-start justify-between gap-3">
-                                    <div>
-                                        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
-                                            Current modal
-                                        </p>
-                                        <h3 class="mt-2 text-xl font-semibold text-slate-900">Live payout notice</h3>
-                                    </div>
-
-                                    <span class="inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
-                                        Synced with dashboard
-                                    </span>
-                                </div>
-
-                                <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-500">
-                                    This page now shows the same active modal currently assigned to your account.
-                                </p>
-
-                                <div class="mt-5 rounded-[1.35rem] border p-4 sm:p-5"
-                                    style="border-color: {{ $data['activeModal']['colors']['border'] }}; color: {{ $data['activeModal']['colors']['text'] }}; background: {{ $data['activeModal']['colors']['background'] }};">
-                                    <div class="space-y-2 text-sm leading-7" data-current-modal>
-                                        {!! $data['activeModal']['modalText'] !!}
-                                    </div>
-                                </div>
-                            </section>
-                        @endif
 
                         <section class="grid gap-6 xl:grid-cols-[1fr_1fr]">
                             <div class="rounded-[1.5rem] border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
