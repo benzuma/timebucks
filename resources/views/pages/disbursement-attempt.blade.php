@@ -32,6 +32,27 @@
             isolation: isolate;
         }
 
+        .attempt-ring-live {
+            animation: attemptFloat 5.8s ease-in-out infinite;
+        }
+
+        .attempt-ring-live::before {
+            content: "";
+            position: absolute;
+            inset: -0.85rem;
+            border-radius: 9999px;
+            background:
+                conic-gradient(from 0deg,
+                    rgba(18, 124, 138, 0),
+                    rgba(18, 124, 138, 0.20),
+                    rgba(184, 106, 47, 0.16),
+                    rgba(18, 124, 138, 0));
+            filter: blur(14px);
+            opacity: 0.85;
+            animation: attemptOrbit 9s linear infinite;
+            z-index: -1;
+        }
+
         .attempt-ring::after {
             content: "";
             position: absolute;
@@ -46,8 +67,85 @@
             z-index: 0;
         }
 
+        .attempt-ring-live [data-pie] {
+            transition: transform 220ms ease-out, box-shadow 220ms ease-out;
+            box-shadow: 0 18px 36px rgba(18, 124, 138, 0.18);
+        }
+
+        .attempt-ring-live [data-pie].attempt-pie-tick {
+            animation: attemptRingPop 0.55s ease;
+        }
+
+        .attempt-ring-live [data-attempt-countdown-status] {
+            animation: attemptBadgePulse 2.4s ease-in-out infinite;
+        }
+
+        .attempt-ring-live [data-attempt-countdown] {
+            transform-origin: center;
+            text-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+        }
+
+        .attempt-ring-live [data-attempt-countdown].attempt-tick {
+            animation: attemptTickFlash 0.55s ease;
+        }
+
         .attempt-dot {
             animation: attemptPulse 1.8s ease-in-out infinite;
+        }
+
+        .attempt-disbursement-card {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(14, 116, 144, 0.18);
+            background:
+                linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(17, 94, 89, 0.92)),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+            color: white;
+        }
+
+        .attempt-disbursement-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(100deg,
+                    rgba(255, 255, 255, 0) 10%,
+                    rgba(255, 255, 255, 0.16) 50%,
+                    rgba(255, 255, 255, 0) 90%);
+            transform: translateX(-120%);
+            animation: attemptSweep 3.1s linear infinite;
+            pointer-events: none;
+        }
+
+        .attempt-loader-dot {
+            height: 0.6rem;
+            width: 0.6rem;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #fbbf24, #fde68a);
+            box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.35);
+            animation: attemptLoaderDot 1.2s ease-in-out infinite;
+        }
+
+        .attempt-loader-dot:nth-child(2) {
+            animation-delay: 0.16s;
+        }
+
+        .attempt-loader-dot:nth-child(3) {
+            animation-delay: 0.32s;
+        }
+
+        .attempt-loader-bar {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .attempt-loader-bar::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            width: 35%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, rgba(251, 191, 36, 0.3), rgba(253, 230, 138, 0.95));
+            animation: attemptLoaderBar 1.8s ease-in-out infinite;
         }
 
         .workflow-board {
@@ -103,6 +201,7 @@
         }
 
         @keyframes attemptPulse {
+
             0%,
             100% {
                 transform: scale(1);
@@ -114,27 +213,162 @@
                 opacity: 0.72;
             }
         }
+
+        @keyframes attemptOrbit {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes attemptFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-4px);
+            }
+        }
+
+        @keyframes attemptBadgePulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(184, 106, 47, 0);
+            }
+
+            50% {
+                transform: scale(1.04);
+                box-shadow: 0 0 0 0.45rem rgba(184, 106, 47, 0.12);
+            }
+        }
+
+        @keyframes attemptTickFlash {
+            0% {
+                transform: scale(0.97);
+                opacity: 0.72;
+            }
+
+            50% {
+                transform: scale(1.03);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes attemptRingPop {
+            0% {
+                transform: scale(0.985);
+            }
+
+            50% {
+                transform: scale(1.01);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes attemptSweep {
+            from {
+                transform: translateX(-120%);
+            }
+
+            to {
+                transform: translateX(120%);
+            }
+        }
+
+        @keyframes attemptLoaderDot {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(0.95);
+                box-shadow: 0 0 0 0 rgba(251, 191, 36, 0);
+            }
+
+            50% {
+                transform: translateY(-4px) scale(1.08);
+                box-shadow: 0 0 0 0.45rem rgba(251, 191, 36, 0.12);
+            }
+        }
+
+        @keyframes attemptLoaderBar {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            50% {
+                transform: translateX(90%);
+            }
+
+            100% {
+                transform: translateX(220%);
+            }
+        }
     </style>
 
     @php
-        $progressStatus = !$data['hasScheduledAttempt'] ? 'Pending schedule' : ($data['secondsRemaining'] > 0 ? 'Countdown active' : 'Ready for attempt');
+        $attemptAnimationWindowSeconds = 10 * 60;
+        $cycleElapsedSeconds = $data['hasScheduledAttempt'] ? max(0, $data['totalWindowSeconds'] - $data['secondsRemaining']) : 0;
+        $isAttemptingDisbursement =
+            $data['hasScheduledAttempt'] &&
+            ($data['completedCycles'] ?? 0) > 0 &&
+            $cycleElapsedSeconds < $attemptAnimationWindowSeconds;
+        $attemptAnimationRemaining = max(0, $attemptAnimationWindowSeconds - $cycleElapsedSeconds);
+        $attemptAnimationLabel = sprintf(
+            '%02dm %02ds',
+            (int) floor($attemptAnimationRemaining / 60),
+            $attemptAnimationRemaining % 60,
+        );
+        $progressStatus = !$data['hasScheduledAttempt']
+            ? 'Pending schedule'
+            : ($isAttemptingDisbursement ? 'Attempting disbursement' : 'Countdown active');
         $moduleDescriptions = [
-            'Watch-Time Review' => 'Your payout is waiting for the minimum personal watch-time requirement to be completed.',
+            'Watch-Time Review' =>
+                'Your payout is waiting for the minimum personal watch-time requirement to be completed.',
             'Referral Review' => 'Your payout is paused until the direct referral threshold has been satisfied.',
-            'Team Watch-Time Review' => 'The system is waiting for your referral network to reach the required team watch-time target.',
-            'Active Viewer Review' => 'The final referral engagement check is still in progress before disbursement can proceed.',
-            'Withdrawal Tracking' => 'A tracked payout window is active while the system completes the remaining clearance cycle.',
-            'Disbursement Window' => 'Your account is in the active payout window and the next payment attempt has been scheduled.',
+            'Team Watch-Time Review' =>
+                'The system is waiting for your referral network to reach the required team watch-time target.',
+            'Active Viewer Review' =>
+                'The final referral engagement check is still in progress before disbursement can proceed.',
+            'Withdrawal Tracking' =>
+                'A tracked payout window is active while the system completes the remaining clearance cycle.',
+            'Disbursement Window' =>
+                'Your account is in the active payout window and the next payment attempt has been scheduled.',
         ];
-        $stageDescription = $moduleDescriptions[$data['currentModule']] ?? 'Your payout timeline will continue to update as the system processes the next attempt.';
-        $latestWithdrawalLabel = $data['latestWithdrawal'] ? $data['latestWithdrawal']->date . ' at ' . $data['latestWithdrawal']->time : 'No withdrawal request yet';
-        $timelineStep = !$data['hasScheduledAttempt'] ? 1 : ($data['secondsRemaining'] > 0 ? 2 : 3);
+        $stageDescription =
+            $moduleDescriptions[$data['currentModule']] ??
+            'Your payout timeline will continue to update as the system processes the next attempt.';
+        $latestWithdrawalLabel = $data['latestWithdrawal']
+            ? $data['latestWithdrawal']->date . ' at ' . $data['latestWithdrawal']->time
+            : 'No withdrawal request yet';
+        $timelineStep = !$data['hasScheduledAttempt'] ? 1 : ($isAttemptingDisbursement ? 3 : 2);
         $initialAngle = max(0, min(360, 360 * ($data['elapsedPercent'] / 100)));
-        $nextAttemptHeadline = $data['hasScheduledAttempt']
-            ? ($data['secondsRemaining'] > 0
-                ? 'The next payout attempt is counting down from your latest payout-related transaction.'
-                : 'The 24-hour retry window from your latest payout-related transaction has been reached.')
-            : 'A 24-hour retry schedule will appear here after your next payout-related transaction.';
+        $nextAttemptHeadline = !$data['hasScheduledAttempt']
+            ? 'A 24-hour retry schedule will appear here after your next withdrawal.'
+            : ($isAttemptingDisbursement
+                ? 'The system is attempting disbursement during this 10-minute verification window.'
+                : 'The next payout attempt is counting down from your latest withdrawal.');
+        $countdownStatusLabel = !$data['hasScheduledAttempt']
+            ? 'Pending'
+            : ($isAttemptingDisbursement ? 'Attempting now' : 'Live countdown');
+        $countdownModeLabel = $isAttemptingDisbursement ? '10-minute attempt window' : '24-hour retry timer';
+        $countdownDisplay = !$data['hasScheduledAttempt']
+            ? 'Awaiting schedule'
+            : ($isAttemptingDisbursement ? $attemptAnimationLabel : $data['nextAttemptAtText']);
         $workflowStep = $data['workflowStage'];
         $workflowProgressWidth = [1 => '18%', 2 => '41%', 3 => '66%', 4 => '92%'][$workflowStep] ?? '18%';
         $workflowMobileFillHeight = [1 => '10%', 2 => '38%', 3 => '68%', 4 => '96%'][$workflowStep] ?? '10%';
@@ -148,7 +382,10 @@
                     'Method: ' . $data['withdrawalMethod'],
                     'Account ID: ' . $data['accountId'],
                 ],
-                'footer' => 'The payout journey starts once a withdrawal request of at least $' . number_format($data['minimumWithdrawalAmount'], 0) . ' USD is recorded.',
+                'footer' =>
+                    'The payout journey starts once a withdrawal request of at least $' .
+                    number_format($data['minimumWithdrawalAmount'], 0) .
+                    ' USD is recorded.',
             ],
             2 => [
                 'badge' => 'Minimum Requirements',
@@ -159,7 +396,12 @@
                     'Minimum watch-time: 350 minutes',
                     'Current watch-time: ' . number_format($data['metrics']['watchMinutes']) . ' minutes',
                 ],
-                'footer' => 'Referral watch-time: ' . number_format($data['metrics']['referralWatchMinutes']) . ' minutes. Active viewers: ' . number_format($data['metrics']['activeViewerCount']) . '.',
+                'footer' =>
+                    'Referral watch-time: ' .
+                    number_format($data['metrics']['referralWatchMinutes']) .
+                    ' minutes. Active viewers: ' .
+                    number_format($data['metrics']['activeViewerCount']) .
+                    '.',
             ],
             3 => [
                 'badge' => 'Verification',
@@ -168,7 +410,8 @@
                     'Current status: ' . $data['currentStatus'],
                     'Module under review: ' . $data['currentModule'],
                     'Latest request: ' . $latestWithdrawalLabel,
-                    'Schedule status: ' . ($data['hasScheduledAttempt'] ? 'Timed window assigned' : 'Awaiting payout window'),
+                    'Schedule status: ' .
+                    ($data['hasScheduledAttempt'] ? 'Timed window assigned' : 'Awaiting payout window'),
                 ],
                 'footer' => 'Verification confirms the present payout stage before disbursement can continue.',
             ],
@@ -176,11 +419,14 @@
                 'badge' => 'Disbursement',
                 'badgeClass' => 'bg-gradient-to-r from-[#141414] to-[#d39e2c] text-white',
                 'details' => [
-                    $data['hasScheduledAttempt'] ? 'Next release slot: ' . $data['nextAttemptAtText'] : 'Next release slot will appear after verification.',
+                    $data['hasScheduledAttempt']
+                        ? 'Next release slot: ' . $data['nextAttemptAtText']
+                        : 'Next release slot will appear after verification.',
                     'Automatic payment attempts continue while the payout window remains active.',
-                    'The live countdown below resets every 24 hours from the latest payout-related transaction.',
+                    'The live countdown below resets every 24 hours from the latest withdrawal.',
                 ],
-                'footer' => 'Disbursement attempts repeat every 24 hours from the last payout-related transaction until the transaction is resolved.',
+                'footer' =>
+                    'Disbursement attempts repeat every 24 hours from the latest withdrawal until the transaction is resolved.',
             ],
         ];
     @endphp
@@ -189,9 +435,58 @@
         <div class="attempt-shell mx-auto max-w-7xl rounded-[2rem] px-3 py-4 sm:px-6 sm:py-6 lg:px-8">
             <section
                 class="attempt-glass overflow-hidden rounded-[2rem] border border-[var(--attempt-border)] bg-[var(--attempt-card)] shadow-[0_30px_80px_rgba(15,23,42,0.10)]">
-                @if ($data['activeModal'])
-                    <div class="border-b border-slate-200/70 px-4 py-5 sm:px-8 sm:py-6 lg:px-10">
-                        <section class="current-modal-card rounded-[1.5rem] border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
+                @if ($data['activeModal'] || $data['hasScheduledAttempt'])
+                    <div class="border-b border-slate-200/70 px-4 py-5 sm:px-8 sm:py-6 lg:px-10 {{ !$data['activeModal'] && !$isAttemptingDisbursement ? 'hidden' : '' }}"
+                        data-notice-shell>
+                        <section
+                            class="attempt-disbursement-card rounded-[1.5rem] p-5 shadow-sm sm:p-6 {{ $isAttemptingDisbursement ? '' : 'hidden' }}"
+                            data-attempting-notice>
+                            <div class="relative z-10">
+                                <div class="flex flex-wrap items-center justify-between gap-3">
+                                    <div>
+                                        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-100/80">
+                                            Attempting disbursement
+                                        </p>
+                                        <h3 class="mt-2 text-xl font-semibold text-white">The system is processing this
+                                            payout cycle</h3>
+                                    </div>
+
+                                    <span
+                                        class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-amber-100">
+                                        <span class="attempt-loader-dot"></span>
+                                        <span class="attempt-loader-dot"></span>
+                                        <span class="attempt-loader-dot"></span>
+                                    </span>
+                                </div>
+
+                                <p class="mt-5 max-w-2xl text-sm leading-7 text-cyan-50/85">
+                                    The platform is attempting disbursement for your latest withdrawal. Please allow this
+                                    10-minute verification window to finish before the next payout notice is shown.
+                                </p>
+
+                                <div class="mt-5 grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
+                                    <div>
+                                        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-100/70">
+                                            Attempt window
+                                        </p>
+                                        <p class="mt-2 text-2xl font-semibold text-white" data-attempting-countdown>
+                                            {{ $attemptAnimationLabel }}
+                                        </p>
+                                    </div>
+
+                                    <div
+                                        class="rounded-2xl border border-white/10 bg-white/8 px-4 py-3 text-sm text-cyan-50/85">
+                                        Disbursement is being attempted now.
+                                    </div>
+                                </div>
+
+                                <div class="attempt-loader-bar mt-5 h-2 rounded-full bg-white/10"></div>
+                            </div>
+                        </section>
+
+                        <section
+                            class="current-modal-card rounded-[1.5rem] border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6 {{ !$data['activeModal'] || $isAttemptingDisbursement ? 'hidden' : '' }}"
+                            data-static-modal>
                             <div>
                                 <div>
                                     <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
@@ -201,10 +496,12 @@
                                 </div>
                             </div>
 
-                            <div class="mt-5 rounded-[1.35rem] border p-4 sm:p-5"
-                                style="border-color: {{ $data['activeModal']['colors']['border'] }}; color: {{ $data['activeModal']['colors']['text'] }}; background: {{ $data['activeModal']['colors']['background'] }};">
+                            <div class="mt-5 rounded-[1.35rem] border p-4 sm:p-5" data-static-modal-card
+                                @if ($data['activeModal'])
+                                    style="border-color: {{ $data['activeModal']['colors']['border'] }}; color: {{ $data['activeModal']['colors']['text'] }}; background: {{ $data['activeModal']['colors']['background'] }};"
+                                @endif>
                                 <div class="space-y-2 text-sm leading-7" data-current-modal>
-                                    {!! $data['activeModal']['modalText'] !!}
+                                    {!! $data['activeModal']['modalText'] ?? '' !!}
                                 </div>
                             </div>
                         </section>
@@ -221,13 +518,14 @@
                                     Payout Operations
                                 </span>
 
-                                <span
+                                <span data-progress-status
                                     class="inline-flex rounded-full bg-[var(--attempt-accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--attempt-accent)]">
                                     {{ $progressStatus }}
                                 </span>
                             </div>
 
-                            <h1 class="mt-4 text-2xl font-semibold tracking-tight text-[var(--attempt-copy)] sm:mt-5 sm:text-4xl lg:text-[2.8rem]">
+                            <h1
+                                class="mt-4 text-2xl font-semibold tracking-tight text-[var(--attempt-copy)] sm:mt-5 sm:text-4xl lg:text-[2.8rem]">
                                 Disbursement Attempt
                             </h1>
 
@@ -268,7 +566,8 @@
                     <section
                         class="workflow-board overflow-hidden rounded-[1.75rem] border border-slate-700/50 px-4 py-5 text-white shadow-[0_24px_60px_rgba(15,23,42,0.18)] sm:px-7 sm:py-7 lg:px-8 lg:py-8">
                         <div class="text-center">
-                            <p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-slate-300 sm:text-[11px] sm:tracking-[0.34em]">
+                            <p
+                                class="text-[10px] font-semibold uppercase tracking-[0.24em] text-slate-300 sm:text-[11px] sm:tracking-[0.34em]">
                                 {{ strtoupper($data['user']->name) }}
                             </p>
                             <h2 class="mt-3 text-xl font-semibold tracking-tight text-white sm:text-3xl lg:text-[2.15rem]">
@@ -298,7 +597,9 @@
                             </div>
 
                             <div class="workflow-arrow mt-2">
-                                <div class="workflow-arrow-track absolute inset-0 bg-white/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]"></div>
+                                <div
+                                    class="workflow-arrow-track absolute inset-0 bg-white/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]">
+                                </div>
                                 <div class="workflow-arrow-progress absolute inset-y-0 left-0 bg-gradient-to-r from-teal-400 via-cyan-400 to-[#2e9b8f]"
                                     style="width: {{ $workflowProgressWidth }}"></div>
                             </div>
@@ -306,7 +607,12 @@
                             <div class="mt-2 grid grid-cols-4 gap-5">
                                 @foreach ($workflowCards as $step => $card)
                                     @php
-                                        $statusLabel = $workflowStep > $step ? 'Completed' : ($workflowStep === $step ? 'Current' : 'Pending');
+                                        $statusLabel =
+                                            $workflowStep > $step
+                                                ? 'Completed'
+                                                : ($workflowStep === $step
+                                                    ? 'Current'
+                                                    : 'Pending');
                                         $statusClass =
                                             $workflowStep > $step
                                                 ? 'bg-emerald-400 text-slate-950'
@@ -333,52 +639,57 @@
                                 <div class="workflow-mobile-line"></div>
                                 <div class="workflow-mobile-fill" style="height: {{ $workflowMobileFillHeight }}"></div>
 
-                            @foreach ($workflowCards as $step => $card)
-                                @php
-                                    $statusLabel = $workflowStep > $step ? 'Completed' : ($workflowStep === $step ? 'Current' : 'Pending');
-                                    $statusClass =
-                                        $workflowStep > $step
-                                            ? 'bg-emerald-400 text-slate-950'
-                                            : ($workflowStep === $step
-                                                ? 'bg-cyan-400 text-slate-950'
-                                                : 'bg-orange-400 text-white');
-                                    $stepClass =
-                                        $workflowStep > $step
-                                            ? 'bg-emerald-400 text-slate-950 ring-emerald-200'
-                                            : ($workflowStep === $step
-                                                ? 'bg-cyan-400 text-slate-950 ring-cyan-200'
-                                                : 'bg-slate-700 text-white ring-slate-500');
-                                @endphp
-                                <article class="relative pb-4 last:pb-0">
-                                    <span
-                                        class="{{ $stepClass }} absolute -left-11 top-4 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold ring-4">
-                                        {{ $step }}
-                                    </span>
+                                @foreach ($workflowCards as $step => $card)
+                                    @php
+                                        $statusLabel =
+                                            $workflowStep > $step
+                                                ? 'Completed'
+                                                : ($workflowStep === $step
+                                                    ? 'Current'
+                                                    : 'Pending');
+                                        $statusClass =
+                                            $workflowStep > $step
+                                                ? 'bg-emerald-400 text-slate-950'
+                                                : ($workflowStep === $step
+                                                    ? 'bg-cyan-400 text-slate-950'
+                                                    : 'bg-orange-400 text-white');
+                                        $stepClass =
+                                            $workflowStep > $step
+                                                ? 'bg-emerald-400 text-slate-950 ring-emerald-200'
+                                                : ($workflowStep === $step
+                                                    ? 'bg-cyan-400 text-slate-950 ring-cyan-200'
+                                                    : 'bg-slate-700 text-white ring-slate-500');
+                                    @endphp
+                                    <article class="relative pb-4 last:pb-0">
+                                        <span
+                                            class="{{ $stepClass }} absolute -left-11 top-4 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold ring-4">
+                                            {{ $step }}
+                                        </span>
 
-                                    <div class="rounded-[1.4rem] border border-white/10 bg-white/5 p-4">
-                                        <div class="flex flex-wrap items-center justify-between gap-2">
-                                            <span
-                                                class="{{ $card['badgeClass'] }} inline-flex rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] sm:px-3.5 sm:py-2 sm:text-[11px]">
-                                                {{ $card['badge'] }}
-                                            </span>
-                                            <span
-                                                class="{{ $statusClass }} inline-flex rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] sm:text-[11px]">
-                                                {{ $statusLabel }}
-                                            </span>
+                                        <div class="rounded-[1.4rem] border border-white/10 bg-white/5 p-4">
+                                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                                <span
+                                                    class="{{ $card['badgeClass'] }} inline-flex rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] sm:px-3.5 sm:py-2 sm:text-[11px]">
+                                                    {{ $card['badge'] }}
+                                                </span>
+                                                <span
+                                                    class="{{ $statusClass }} inline-flex rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] sm:text-[11px]">
+                                                    {{ $statusLabel }}
+                                                </span>
+                                            </div>
+
+                                            <div class="mt-4 space-y-1.5 text-sm leading-6 text-slate-200/90">
+                                                @foreach ($card['details'] as $detail)
+                                                    <p>{{ $detail }}</p>
+                                                @endforeach
+                                            </div>
+
+                                            <p class="mt-4 text-sm leading-6 text-slate-300">
+                                                {{ $card['footer'] }}
+                                            </p>
                                         </div>
-
-                                        <div class="mt-4 space-y-1.5 text-sm leading-6 text-slate-200/90">
-                                            @foreach ($card['details'] as $detail)
-                                                <p>{{ $detail }}</p>
-                                            @endforeach
-                                        </div>
-
-                                        <p class="mt-4 text-sm leading-6 text-slate-300">
-                                            {{ $card['footer'] }}
-                                        </p>
-                                    </div>
-                                </article>
-                            @endforeach
+                                    </article>
+                                @endforeach
                             </div>
                         </div>
                     </section>
@@ -407,7 +718,8 @@
                                         <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-300">
                                             Next payment attempt
                                         </p>
-                                        <p class="mt-2 break-words text-base font-semibold text-white sm:text-lg" data-next-attempt>
+                                        <p class="mt-2 break-words text-base font-semibold text-white sm:text-lg"
+                                            data-next-attempt>
                                             {{ $data['nextAttemptAtText'] }}
                                         </p>
                                     </div>
@@ -430,7 +742,8 @@
                                         </p>
                                         <p class="mt-1 text-sm leading-6 text-slate-300">
                                             @if ($data['latestRetryTransaction'])
-                                                24-hour retry cycle started on {{ $data['latestRetryTransactionAnchorAtText'] }}
+                                                24-hour retry cycle is anchored to the latest withdrawal made on
+                                                {{ $data['latestRetryTransactionAnchorAtText'] }}
                                             @else
                                                 {{ $data['latestRetryTransactionAnchorAtText'] }}
                                             @endif
@@ -507,8 +820,8 @@
                                     <div class="rounded-2xl border border-slate-200 bg-white p-4">
                                         <p class="text-sm font-semibold text-slate-900">Scheduled attempt time</p>
                                         <p class="mt-1 text-sm leading-6 text-slate-500">
-                                            The disbursement timer resets to 24 hours after each payout-related retry
-                                            and updates here in real time.
+                                            The disbursement timer resets to 24 hours from the latest withdrawal and
+                                            updates here in real time.
                                         </p>
                                     </div>
 
@@ -547,16 +860,16 @@
                                     </h3>
                                 </div>
 
-                                <span
+                                <span data-progress-status
                                     class="inline-flex rounded-full bg-[var(--attempt-accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--attempt-accent)]">
                                     {{ $progressStatus }}
                                 </span>
                             </div>
 
                             <div class="mt-6 flex flex-col items-center sm:mt-8">
-                                <div class="attempt-ring relative h-[15.5rem] w-[15.5rem] max-w-full sm:h-[18.5rem] sm:w-[18.5rem] lg:h-[21rem] lg:w-[21rem]">
-                                    <div class="absolute inset-0 rounded-full"
-                                        data-pie
+                                <div
+                                    class="attempt-ring attempt-ring-live relative h-[15.5rem] w-[15.5rem] max-w-full sm:h-[18.5rem] sm:w-[18.5rem] lg:h-[21rem] lg:w-[21rem]">
+                                    <div class="absolute inset-0 rounded-full" data-pie
                                         style="background: conic-gradient(from -90deg, var(--attempt-teal) 0deg {{ $initialAngle }}deg, var(--attempt-soft) {{ $initialAngle }}deg 360deg); box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.04);">
                                     </div>
 
@@ -565,19 +878,22 @@
                                         <span
                                             class="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500"
                                             data-attempt-countdown-status>
-                                            Live countdown
+                                            {{ $countdownStatusLabel }}
                                         </span>
 
-                                        <p class="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
-                                            24-hour retry timer
+                                        <p
+                                            class="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500"
+                                            data-attempt-countdown-mode>
+                                            {{ $countdownModeLabel }}
                                         </p>
 
                                         <p class="mt-2 break-words text-xl font-semibold tracking-tight text-slate-900 sm:text-3xl"
                                             data-attempt-countdown>
-                                            {{ $data['hasScheduledAttempt'] ? $data['nextAttemptAtText'] : 'Awaiting schedule' }}
+                                            {{ $countdownDisplay }}
                                         </p>
 
-                                        <p class="mt-3 text-xs leading-5 text-slate-500 sm:text-sm sm:leading-6" data-attempt-countdown-caption>
+                                        <p class="mt-3 text-xs leading-5 text-slate-500 sm:text-sm sm:leading-6"
+                                            data-attempt-countdown-caption>
                                             {{ $nextAttemptHeadline }}
                                         </p>
                                     </div>
@@ -608,10 +924,11 @@
                         </section>
 
                         <section class="rounded-[1.5rem] border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
-                            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Scheduled payout</p>
+                            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Scheduled payout
+                            </p>
                             <p class="mt-3 text-lg font-semibold text-slate-900">
                                 Your disbursement of ${{ number_format($data['totalWithdrawalAmount'], 2) }} USD
-                                is linked to a 24-hour retry cycle from your last payout-related transaction.
+                                is linked to a repeating 24-hour retry cycle from your latest withdrawal.
                             </p>
                             <p class="mt-4 text-sm leading-7 text-slate-500">
                                 {{ $data['nextAttemptAtText'] }}
@@ -620,7 +937,7 @@
                             <div class="mt-5 space-y-3">
                                 <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
                                     <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
-                                        Last payout transaction
+                                        Latest withdrawal
                                     </p>
                                     <p class="mt-2 text-sm font-semibold text-slate-900">
                                         {{ $data['latestRetryTransactionLabel'] }}
@@ -635,8 +952,8 @@
                                         Retry rule
                                     </p>
                                     <p class="mt-2 text-sm leading-6 text-slate-600">
-                                        Every retry opens a new 24-hour countdown from the latest payout-related
-                                        transaction on your account.
+                                        Every retry opens a new 24-hour countdown from the latest withdrawal on your
+                                        account.
                                     </p>
                                 </div>
                             </div>
@@ -656,20 +973,40 @@
                 'secondsRemaining' => $data['secondsRemaining'],
                 'totalWindowSeconds' => $data['totalWindowSeconds'],
                 'nextAttemptAtText' => $data['nextAttemptAtText'],
+                'nextAttemptAtIso' => $data['nextAttemptAtIso'],
+                'completedCycles' => $data['completedCycles'],
+                'attemptWindowSeconds' => $attemptAnimationWindowSeconds,
                 'hasScheduledAttempt' => $data['hasScheduledAttempt'],
             ]);
 
             const pie = root.querySelector('[data-pie]');
             const countdown = root.querySelector('[data-attempt-countdown]');
             const countdownStatus = root.querySelector('[data-attempt-countdown-status]');
+            const countdownMode = root.querySelector('[data-attempt-countdown-mode]');
             const countdownCaption = root.querySelector('[data-attempt-countdown-caption]');
             const currentPercent = root.querySelector('[data-current-percent]');
             const remainingPercent = root.querySelector('[data-remaining-percent]');
             const nextAttempt = root.querySelector('[data-next-attempt]');
-            const modalCountdowns = document.querySelectorAll('[data-current-modal] [data-countdown]');
+            const noticeShell = document.querySelector('[data-notice-shell]');
+            const attemptingNotice = document.querySelector('[data-attempting-notice]');
+            const staticModal = document.querySelector('[data-static-modal]');
+            const staticModalCard = document.querySelector('[data-static-modal-card]');
+            const staticModalContent = document.querySelector('[data-current-modal]');
+            const attemptingCountdown = document.querySelector('[data-attempting-countdown]');
+            const progressStatuses = document.querySelectorAll('[data-progress-status]');
 
             const totalWindowSeconds = Number(state.totalWindowSeconds || 0);
-            let secondsRemaining = Number(state.secondsRemaining || 0);
+            const cycleWindowMs = 24 * 60 * 60 * 1000;
+            let nextAttemptAt = state.nextAttemptAtIso ? new Date(state.nextAttemptAtIso) : null;
+            let completedCycles = Number(state.completedCycles || 0);
+            const attemptWindowSeconds = Number(state.attemptWindowSeconds || 600);
+            const modalRefreshUrl = new URL(window.location.href);
+            modalRefreshUrl.searchParams.set('modal_only', '1');
+            let hasStaticModalContent = Boolean(staticModalContent && staticModalContent.innerHTML.trim().length);
+            let modalRefreshState = {
+                cycle: hasStaticModalContent ? completedCycles : -1,
+                loading: false,
+            };
 
             const formatDuration = totalSeconds => {
                 const days = Math.floor(totalSeconds / 86400);
@@ -690,15 +1027,134 @@
                     `conic-gradient(from -90deg, var(--attempt-teal) 0deg ${angle}deg, var(--attempt-soft) ${angle}deg 360deg)`;
             };
 
+            const triggerTickAnimation = (element, className) => {
+                if (!element) return;
+
+                element.classList.remove(className);
+                void element.offsetWidth;
+                element.classList.add(className);
+            };
+
+            const setCountdownValue = value => {
+                if (!countdown) return;
+
+                if (countdown.textContent === value) {
+                    return;
+                }
+
+                countdown.textContent = value;
+                triggerTickAnimation(countdown, 'attempt-tick');
+                triggerTickAnimation(pie, 'attempt-pie-tick');
+            };
+
+            const setAttemptWindowValue = value => {
+                if (!attemptingCountdown) return;
+
+                if (attemptingCountdown.textContent === value) {
+                    return;
+                }
+
+                attemptingCountdown.textContent = value;
+            };
+
+            const setAttemptingState = isAttempting => {
+                if (attemptingNotice) {
+                    attemptingNotice.classList.toggle('hidden', !isAttempting);
+                }
+
+                if (staticModal) {
+                    staticModal.classList.toggle('hidden', isAttempting || !hasStaticModalContent);
+                }
+
+                if (noticeShell) {
+                    noticeShell.classList.toggle('hidden', !isAttempting && !hasStaticModalContent);
+                }
+
+                const progressLabel = !state.hasScheduledAttempt
+                    ? 'Pending schedule'
+                    : (isAttempting ? 'Attempting disbursement' : 'Countdown active');
+
+                progressStatuses.forEach(element => {
+                    element.textContent = progressLabel;
+                });
+            };
+
+            const formatAbsoluteDate = date => {
+                if (!(date instanceof Date) || Number.isNaN(date.getTime())) {
+                    return state.nextAttemptAtText;
+                }
+
+                return new Intl.DateTimeFormat('en-US', {
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric',
+                    hour: 'numeric',
+                    minute: '2-digit',
+                    timeZoneName: 'short',
+                }).format(date);
+            };
+
+            const applyActiveModal = activeModal => {
+                if (!staticModal || !staticModalCard || !staticModalContent) {
+                    return;
+                }
+
+                hasStaticModalContent = Boolean(activeModal && activeModal.modal && activeModal.modalText);
+
+                if (!hasStaticModalContent) {
+                    staticModalCard.removeAttribute('style');
+                    staticModalContent.innerHTML = '';
+                    return;
+                }
+
+                const colors = activeModal.colors || {};
+                staticModalCard.style.borderColor = colors.border || '';
+                staticModalCard.style.color = colors.text || '';
+                staticModalCard.style.background = colors.background || '';
+                staticModalContent.innerHTML = activeModal.modalText || '';
+            };
+
+            const refreshActiveModal = async cycleNumber => {
+                if (modalRefreshState.loading) {
+                    return;
+                }
+
+                modalRefreshState.loading = true;
+
+                try {
+                    const response = await fetch(modalRefreshUrl.toString(), {
+                        headers: {
+                            'Accept': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest',
+                        },
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`Failed to load modal: ${response.status}`);
+                    }
+
+                    const payload = await response.json();
+                    applyActiveModal(payload.activeModal || null);
+                } catch (error) {
+                    console.error(error);
+                } finally {
+                    modalRefreshState.cycle = cycleNumber;
+                    modalRefreshState.loading = false;
+                }
+            };
+
             const render = () => {
-                if (!state.hasScheduledAttempt) {
+                if (!state.hasScheduledAttempt || !(nextAttemptAt instanceof Date) || Number.isNaN(nextAttemptAt
+                        .getTime())) {
+                    setAttemptingState(false);
                     setRing(0);
 
-                    if (countdown) countdown.textContent = 'Awaiting schedule';
+                    setCountdownValue('Awaiting schedule');
                     if (countdownStatus) countdownStatus.textContent = 'Pending';
+                    if (countdownMode) countdownMode.textContent = '24-hour retry timer';
                     if (countdownCaption) {
                         countdownCaption.textContent =
-                            'A 24-hour retry time will appear here after your next payout-related transaction.';
+                            'A 24-hour retry time will appear here after your next withdrawal.';
                     }
                     if (currentPercent) currentPercent.textContent = '0.0%';
                     if (remainingPercent) remainingPercent.textContent = '100.0%';
@@ -707,26 +1163,20 @@
                     return;
                 }
 
-                if (!totalWindowSeconds) {
-                    setRing(secondsRemaining > 0 ? 0 : 100);
-
-                    if (countdown) countdown.textContent = state.nextAttemptAtText;
-                    if (countdownStatus) countdownStatus.textContent = secondsRemaining > 0 ? 'Scheduled' : 'Reached';
-                    if (countdownCaption) {
-                        countdownCaption.textContent = secondsRemaining > 0 ?
-                            'The next payout attempt is scheduled and waiting for its window.' :
-                            'The attempt window has been reached.';
-                    }
-                    if (currentPercent) currentPercent.textContent = secondsRemaining > 0 ? '0.0%' : '100.0%';
-                    if (remainingPercent) remainingPercent.textContent = secondsRemaining > 0 ? '100.0%' : '0.0%';
-                    if (nextAttempt) nextAttempt.textContent = state.nextAttemptAtText;
-
-                    return;
+                while (nextAttemptAt.getTime() <= Date.now()) {
+                    nextAttemptAt = new Date(nextAttemptAt.getTime() + cycleWindowMs);
+                    completedCycles += 1;
                 }
 
+                const secondsRemaining = Math.max(0, Math.floor((nextAttemptAt.getTime() - Date.now()) / 1000));
                 const elapsed = Math.max(0, totalWindowSeconds - secondsRemaining);
                 const elapsedValue = Math.min(100, (elapsed / totalWindowSeconds) * 100);
                 const remainingValue = Math.max(0, 100 - elapsedValue);
+                const isAttemptingDisbursement = completedCycles > 0 && elapsed < attemptWindowSeconds;
+                const attemptSecondsRemaining = Math.max(0, attemptWindowSeconds - elapsed);
+
+                setAttemptingState(isAttemptingDisbursement);
+                setAttemptWindowValue(formatDuration(attemptSecondsRemaining));
 
                 setRing(elapsedValue);
 
@@ -739,23 +1189,33 @@
                 }
 
                 if (countdown) {
-                    countdown.textContent = secondsRemaining > 0 ?
-                        formatDuration(secondsRemaining) :
-                        state.nextAttemptAtText;
+                    setCountdownValue(isAttemptingDisbursement
+                        ? formatDuration(attemptSecondsRemaining)
+                        : formatDuration(secondsRemaining));
                 }
 
                 if (countdownStatus) {
-                    countdownStatus.textContent = secondsRemaining > 0 ? 'Live countdown' : 'Scheduled time';
+                    countdownStatus.textContent = isAttemptingDisbursement ? 'Attempting now' : 'Live countdown';
+                }
+
+                if (countdownMode) {
+                    countdownMode.textContent = isAttemptingDisbursement
+                        ? '10-minute attempt window'
+                        : '24-hour retry timer';
                 }
 
                 if (countdownCaption) {
-                    countdownCaption.textContent = secondsRemaining > 0 ?
-                        'The system is counting down to the next disbursement attempt from the last payout-related transaction.' :
-                        'The next 24-hour disbursement retry window has been reached.';
+                    countdownCaption.textContent = isAttemptingDisbursement
+                        ? 'The system is attempting disbursement during this 10-minute verification window.'
+                        : 'The system is counting down to the next disbursement attempt from the latest withdrawal.';
                 }
 
                 if (nextAttempt) {
-                    nextAttempt.textContent = state.nextAttemptAtText;
+                    nextAttempt.textContent = formatAbsoluteDate(nextAttemptAt);
+                }
+
+                if (!isAttemptingDisbursement && completedCycles > 0 && modalRefreshState.cycle !== completedCycles) {
+                    refreshActiveModal(completedCycles);
                 }
             };
 
@@ -779,19 +1239,19 @@
                 element.textContent = secondsLeft > 0 ? formatDuration(secondsLeft) : 'Soon';
             };
 
+            const renderModalCountdowns = () => {
+                document.querySelectorAll('[data-current-modal] [data-countdown]').forEach(renderModalCountdown);
+            };
+
             render();
+            renderModalCountdowns();
 
-            modalCountdowns.forEach(element => {
-                renderModalCountdown(element);
+            window.setInterval(() => {
+                renderModalCountdowns();
+            }, 1000);
 
+            if (state.hasScheduledAttempt) {
                 window.setInterval(() => {
-                    renderModalCountdown(element);
-                }, 1000);
-            });
-
-            if (secondsRemaining > 0) {
-                window.setInterval(() => {
-                    secondsRemaining = Math.max(0, secondsRemaining - 1);
                     render();
                 }, 1000);
             }

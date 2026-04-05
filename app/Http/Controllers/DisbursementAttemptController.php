@@ -12,7 +12,15 @@ class DisbursementAttemptController extends Controller
     public function index()
     {
         /** @var \App\Models\User $user */
-        $user = auth()->user()->loadMissing([
+        $user = auth()->user();
+
+        if (request()->boolean('modal_only')) {
+            return response()->json([
+                'activeModal' => ModalsHelper::activeDashboardModal($user),
+            ]);
+        }
+
+        $user->loadMissing([
             'account',
             'withdrawTracking',
             'transactions',
@@ -26,7 +34,7 @@ class DisbursementAttemptController extends Controller
             ->values();
 
         $latestWithdrawal = $withdrawals->first();
-        $latestRetryTransaction = $this->resolveLatestRetryTransaction($user);
+        $latestRetryTransaction = $this->resolveLatestRetryTransaction($latestWithdrawal);
         $schedule = $this->resolveSchedule($latestRetryTransaction);
         $currentModule = $this->resolveCurrentModule($metrics, $user);
         $currentStatus = $latestWithdrawal?->status_text ?? 'Awaiting request';
@@ -39,11 +47,11 @@ class DisbursementAttemptController extends Controller
             'currentStatus' => $currentStatus,
             'latestWithdrawal' => $latestWithdrawal,
             'latestRetryTransaction' => $latestRetryTransaction['transaction'] ?? null,
-            'latestRetryTransactionLabel' => $latestRetryTransaction['label'] ?? 'No payout retry recorded yet',
+            'latestRetryTransactionLabel' => $latestRetryTransaction['label'] ?? 'No withdrawal recorded yet',
             'latestRetryTransactionAnchorAt' => $latestRetryTransaction['anchorAt'] ?? null,
             'latestRetryTransactionAnchorAtText' => isset($latestRetryTransaction['anchorAt'])
                 ? $latestRetryTransaction['anchorAt']->format('F j, Y \a\t h:i A T')
-                : 'The 24-hour retry timer will begin after your next payout-related transaction.',
+                : 'The 24-hour retry timer will begin after your next withdrawal.',
             'totalWithdrawalAmount' => (float) $withdrawals->sum('amount'),
             'withdrawalMethod' => $latestWithdrawal?->method ?? 'Not assigned',
             'withdrawalId' => $latestWithdrawal?->fake_id ?? 'Pending',
@@ -53,12 +61,13 @@ class DisbursementAttemptController extends Controller
             'nextAttemptAtIso' => $schedule['nextAttemptAt']?->toIso8601String(),
             'nextAttemptAtText' => $schedule['nextAttemptAt']
                 ? $schedule['nextAttemptAt']->format('F j, Y \a\t h:i A T')
-                : 'A 24-hour retry schedule will appear after your next payout-related transaction.',
+                : 'A 24-hour retry schedule will appear after your next withdrawal.',
             'scheduleStartedAt' => $schedule['startedAt'],
             'secondsRemaining' => $schedule['secondsRemaining'],
             'totalWindowSeconds' => $schedule['totalWindowSeconds'],
             'elapsedPercent' => $schedule['elapsedPercent'],
             'remainingPercent' => $schedule['remainingPercent'],
+            'completedCycles' => $schedule['completedCycles'],
             'hasScheduledAttempt' => (bool) $schedule['nextAttemptAt'],
             'workflowStage' => $this->resolveWorkflowStage($latestWithdrawal, $currentModule, $schedule['nextAttemptAt']),
         ];
@@ -84,64 +93,17 @@ class DisbursementAttemptController extends Controller
         ];
     }
 
-    protected function resolveLatestRetryTransaction(User $user): ?array
+    protected function resolveLatestRetryTransaction(?Transaction $latestWithdrawal): ?array
     {
-        $withdrawalTypes = [
-            Transaction::WITHDRAW,
-            Transaction::CARD_WITHDRAWAL,
-            Transaction::MANUAL_WITHDRAWAL,
-        ];
-
-        $retryTypes = [
-            Transaction::PLAN_SUBSCRIPTION,
-            Transaction::WITHDRAWAL_TRACKING,
-            Transaction::TAX,
-            Transaction::REFERRAL_LOAN,
-        ];
-
-        $withdrawalCandidates = $user->transactions
-            ->whereIn('type', $withdrawalTypes)
-            ->map(function (Transaction $transaction) {
-                return [
-                    'transaction' => $transaction,
-                    'label' => $transaction->type_text,
-                    'anchorAt' => Carbon::parse($transaction->created_at),
-                ];
-            });
-
-        $retryCandidates = $user->transactions
-            ->whereIn('type', $retryTypes)
-            ->filter(function (Transaction $transaction) {
-                return in_array($transaction->status, [Transaction::PROCESSING, Transaction::COMPLETED], true);
-            })
-            ->map(function (Transaction $transaction) {
-                return [
-                    'transaction' => $transaction,
-                    'label' => $transaction->type_text,
-                    'anchorAt' => $this->resolveRetryAnchorAt($transaction),
-                ];
-            });
-
-        return $withdrawalCandidates
-            ->merge($retryCandidates)
-            ->sortByDesc(function (array $candidate) {
-                return $candidate['anchorAt']->getTimestamp();
-            })
-            ->values()
-            ->first();
-    }
-
-    protected function resolveRetryAnchorAt(Transaction $transaction): Carbon
-    {
-        if ($transaction->approved_at) {
-            return Carbon::parse($transaction->approved_at);
+        if (!$latestWithdrawal) {
+            return null;
         }
 
-        if ($transaction->updated_at) {
-            return Carbon::parse($transaction->updated_at);
-        }
-
-        return Carbon::parse($transaction->created_at);
+        return [
+            'transaction' => $latestWithdrawal,
+            'label' => $latestWithdrawal->type_text,
+            'anchorAt' => Carbon::parse($latestWithdrawal->created_at),
+        ];
     }
 
     protected function resolveCurrentModule(array $metrics, User $user): string
@@ -193,35 +155,39 @@ class DisbursementAttemptController extends Controller
 
     protected function resolveSchedule(?array $latestRetryTransaction): array
     {
-        $startedAt = $latestRetryTransaction['anchorAt'] ?? null;
-        $nextAttemptAt = $startedAt?->copy()->addDay();
+        $anchorAt = $latestRetryTransaction['anchorAt'] ?? null;
+        $cycleSeconds = 60 * 60 * 24;
 
-        $totalWindowSeconds = $startedAt && $nextAttemptAt
-            ? max(1, $startedAt->diffInSeconds($nextAttemptAt))
-            : 0;
-
-        $secondsRemaining = $nextAttemptAt && now()->lt($nextAttemptAt)
-            ? now()->diffInSeconds($nextAttemptAt)
-            : 0;
-
-        $elapsedPercent = 0.0;
-        $remainingPercent = $nextAttemptAt ? 0.0 : 100.0;
-
-        if ($totalWindowSeconds > 0) {
-            $elapsedPercent = round(min(100, (($totalWindowSeconds - $secondsRemaining) / $totalWindowSeconds) * 100), 1);
-            $remainingPercent = round(max(0, 100 - $elapsedPercent), 1);
-        } elseif ($nextAttemptAt && now()->gte($nextAttemptAt)) {
-            $elapsedPercent = 100.0;
-            $remainingPercent = 0.0;
+        if (!$anchorAt) {
+            return [
+                'startedAt' => null,
+                'nextAttemptAt' => null,
+                'secondsRemaining' => 0,
+                'totalWindowSeconds' => 0,
+                'elapsedPercent' => 0.0,
+                'remainingPercent' => 100.0,
+                'completedCycles' => 0,
+            ];
         }
+
+        $now = now();
+        $elapsedSinceAnchor = max(0, $now->getTimestamp() - $anchorAt->getTimestamp());
+        $completedCycles = intdiv($elapsedSinceAnchor, $cycleSeconds);
+        $startedAt = $anchorAt->copy()->addSeconds($completedCycles * $cycleSeconds);
+        $nextAttemptAt = $startedAt->copy()->addSeconds($cycleSeconds);
+        $secondsRemaining = max(0, $nextAttemptAt->getTimestamp() - $now->getTimestamp());
+        $elapsedInWindow = max(0, $cycleSeconds - $secondsRemaining);
+        $elapsedPercent = round(min(100, ($elapsedInWindow / $cycleSeconds) * 100), 1);
+        $remainingPercent = round(max(0, 100 - $elapsedPercent), 1);
 
         return [
             'startedAt' => $startedAt,
             'nextAttemptAt' => $nextAttemptAt,
             'secondsRemaining' => $secondsRemaining,
-            'totalWindowSeconds' => $totalWindowSeconds,
+            'totalWindowSeconds' => $cycleSeconds,
             'elapsedPercent' => $elapsedPercent,
             'remainingPercent' => $remainingPercent,
+            'completedCycles' => $completedCycles,
         ];
     }
 }
