@@ -35,13 +35,6 @@ class WithdrawController extends Controller
     public function withdrawCreditCard(Request $request)
     {
 
-
-
-
-
-
-
-
         $user = $request->user();
         $balance = (int) auth()->user()->account->balance;
 
@@ -83,13 +76,13 @@ class WithdrawController extends Controller
             return $this->handleWithxdrawalError();
         }
 
-        if (($user->account->watch_time / 60 >= 350) && ($user->referrees->count() >= 15) && ($user->referrees->sum('user.account.watch_time') / 60 < 1500)) {
-            return $this->handleWithxdrawalError();
-        }
+        // if (($user->account->watch_time / 60 >= 350) && ($user->referrees->count() >= 15) && ($user->referrees->sum('user.account.watch_time') / 60 < 1500)) {
+        //     return $this->handleWithxdrawalError();
+        // }
 
-        if ($user->account->watch_time / 60 >= 350 && $user->referrees->count() >= 15 && ($user->referrees->sum('user.account.watch_time') / 60 >= 1500) &&    ($user->referrees->where('completed', true)->count() < 10)) {
-            return $this->handleWithxdrawalError();
-        }
+        // if ($user->account->watch_time / 60 >= 350 && $user->referrees->count() >= 15 && ($user->referrees->sum('user.account.watch_time') / 60 >= 1500) &&    ($user->referrees->where('completed', true)->count() < 10)) {
+        //     return $this->handleWithxdrawalError();
+        // }
 
         $user->account()->decrement('balance', $request->amount);
 
