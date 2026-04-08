@@ -21,7 +21,7 @@ class ModalsHelper extends Controller
         'secondModal',
         'thirdModal',
         'fourthModal',
-        'fifthModal',
+        // 'fifthModal',
         'sixthModal',
         'sixAndHalfModal',
         'seventhModal',
@@ -71,6 +71,8 @@ class ModalsHelper extends Controller
 
     private function firstModal()
     {
+
+
         // If user registration date is more than  3 days ago, and wallet balance =0 and NO WITHDRAWAL
         $this->data['homeUrl'] = route('home');
         $this->data['homeLink'] = "<a href='{$this->data['homeUrl']}'> {$this->data['homeUrl']} </a>";
@@ -90,7 +92,7 @@ class ModalsHelper extends Controller
                     'color' => "red"
                 ]
             ],
-            'modalText' => "Welcome back {$this->data['user']->firstname} . We prioritize your support in viewing our paid videos. Also, if  you participate in viewing our paid videos,  you will be paid at the rate of 0.75USD per minute.
+            'modalText' => "Welcome back {$this->data['user']->firstname}. We prioritize your support in viewing our paid videos. Also, if  you participate in viewing our paid videos,  you will be paid at the rate of 0.75USD per minute. You can upto 100,000USD simply by watching these videos. 
 
 To proceed,  please visit {$this->data['homeLink']} to earn now.",
         ];
@@ -213,7 +215,7 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
 
         $this->data['withdrawUrl'] = route('withdraw');
         $this->data['withdrawLink'] = "<a href='{$this->data['withdrawUrl']}'> {$this->data['withdrawUrl']} </a>";
-
+        $this->data['comments'] = $this->data['user']->comments;
 
         return [
             'buttons' => [
@@ -228,15 +230,36 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
                 'text' => '#022bf5',
                 'background' => 'rgba(68, 99, 252, 0.3)',
             ],
-            'modal' =>    !$this->data['userHasWithdrawal'] && $this->data['referrees']->count() >= 15 && $this->data['friendsWatchTime'] / 60 >= 1500 && $this->data['account']['watch_time'] / 60 > 350 && $this->data['account']['balance']  > 750,
+            'modal' =>    !$this->data['userHasWithdrawal'] && $this->data['comments']->count() >= 10 && $this->data['account']->balance > 750,
             'modalText' => "You can withdraw now, visit withdraw page to make a withdrawal request {$this->data['withdrawLink']}"
+        ];
+    }
+
+    public function sixQuaterModal()
+    {
+        $this->data['totalWithdrawalMoney'] = number_format($this->data['totalWithdrawalAmount'], 2) . 'USD';
+
+        return [
+            'buttons' => [
+                'close' => [
+                    'label' => 'CLOSE',
+                    'action' => 'closeModal',
+                    'color' => "red"
+                ]
+            ],
+            'colors' => [
+                'border' => '#022bf5',
+                'text' => '#022bf5',
+                'background' => 'rgba(68, 99, 252, 0.3)',
+            ],
+            'modal' => $this->data['userHasWithdrawal'] && Carbon::parse($this->data['firstWithdrawal']->created_at)->diffInMinutes(now()) < 60 * 24,
+            'modalText' => "Congratulations! You have withdrawn {$this->data['totalWithdrawalMoney']} successfully.  Payments are expected in a few. Please keep checking your account balance."
         ];
     }
 
     public function sixAndHalfModal()
     {
 
-        $this->data['totalWithdrawalMoney'] = number_format($this->data['totalWithdrawalAmount'], 2) . 'USD';
 
         $this->data['loanPaymentURL'] = route('payment-methods', ['amount' => 140, 'type' => Transaction::REFERRAL_LOAN]);
 
@@ -260,11 +283,9 @@ To proceed,  click the following {$this->data['sponsoredReferralsLink']}.
                 'background' => 'rgba(252, 215, 3, 0.3)',
             ],
             'modal' =>    $this->data['userHasWithdrawal'] && $this->data['referral']->has_postpaid_loan && !$this->data['hasCompletedReferralLoan'],
-            'modalText' => "Congratulations on meeting the minimum requirements for withdrawals! We also acknowledge that you successfully made a withdrawal of {$this->data['totalWithdrawalMoney']}. However, we were unable to process your withdrawal due to an outstanding payment of $140 USD to the marketer who assisted in promoting your invitation link.
+            'modalText' => "Congratulations for watching our paid videos to earn ( get total withdrawal + account balance) USD.  However,  as we need to spread our videos to more and more people, we advise you to invite at least 15 Friends to open your transaction capacity. Also, encourage them to view more videos like you.
 
-To proceed, please follow the link below to pay the $140 USD to the marketer: {$this->data['loanPaymentLink']}
-
-Once the payment is made, we will begin processing your withdrawal."
+To proceed, click this link {$this->data['teamLink']}."
         ];
     }
 

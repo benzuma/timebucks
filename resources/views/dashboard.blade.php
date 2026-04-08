@@ -188,7 +188,7 @@
                 </section>
 
                 {{-- ELIGIBILITY PROGRESS — gradient bars --}}
-                <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                {{-- <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                     <div class="flex items-center justify-between">
                         <h2 class="text-base font-semibold text-slate-900">First Withdrawal Requirements</h2>
                         @if ($eligible)
@@ -199,7 +199,6 @@
                     </div>
 
                     <div class="mt-4 space-y-4">
-                        {{-- Watch --}}
                         <div>
                             <div class="mb-1 flex items-center justify-between text-sm">
                                 <span class="font-medium text-slate-700">Watch Videos</span>
@@ -210,7 +209,6 @@
                                     style="width: {{ $pWatch }}%"></div>
                             </div>
                         </div>
-                        {{-- Invites --}}
                         <div>
                             <div class="mb-1 flex items-center justify-between text-sm">
                                 <span class="font-medium text-slate-700">Invite Friends</span>
@@ -221,7 +219,6 @@
                                     style="width: {{ $pInvites }}%"></div>
                             </div>
                         </div>
-                        {{-- Team --}}
                         <div>
                             <div class="mb-1 flex items-center justify-between text-sm">
                                 <span class="font-medium text-slate-700">Team Watch Time</span>
@@ -248,7 +245,7 @@
                                 marketer</a>
                         </div>
                     @endif
-                </section>
+                </section> --}}
 
                 {{-- EARNINGS PACE — subtle tinted backgrounds --}}
                 <section class="grid gap-4 sm:grid-cols-2">
