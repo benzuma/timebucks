@@ -14,7 +14,7 @@ return [
     */
 
 
-    'telegram-care' => 'https://T.me/Binancemerchanthelp',
+    'telegram-care' => 'https://T.me/ethancranches',
 
     'webPush-vapid' => [
         'subject' => 'mailto:me@website.com', // can be a mailto: or your website address
@@ -87,16 +87,16 @@ return [
 
     'timezone' => env('APP_TIMEZONE', 'UTC'),
 
-    'activeDomain' => "https://thecircleads.com",
+    'activeDomain' => "https://thecircleviews.com",
 
     'domains' => [
-        [
-            'domain' => 'https://thecircleads.com',
-            'probability' => 0.9,
-        ],
+        // [
+        //     'domain' => 'https://thecircleads.com',
+        //     'probability' => 0.9,
+        // ],
         [
             'domain' => 'https://thecircleviews.com',
-            'probability' => 0.1,
+            'probability' => 1,
         ]
     ],
 

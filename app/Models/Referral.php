@@ -40,6 +40,12 @@ class Referral extends Model
     }
 
 
+    public function country()
+    {
+        return $this->hasOne(Country::class, 'user_id', 'user_id');
+    }
+
+
     public function user()
     {
         return $this->belongsTo(User::class);

@@ -18,9 +18,9 @@ git add .
 git commit -m "$commitMessage"
 git push
 
-STOCKBUll_PASSWORD="3rUgAAYMkERe8sZ6pwSC"
+STOCKBUll_PASSWORD="Demodemo20122"
 
-ip_address="63.250.32.220"
+ip_address="63.250.32.221"
 
 if [ -n "$ip_address" ]; then
   echo -e "IP address of ${BLUE}$domain${RESET} is ${YELLOW}$ip_address${RESET}"
@@ -36,7 +36,7 @@ if [ -n "$ip_address" ]; then
   # php artisan migrate --force
   # php artisan storage:link
 #   npm install
-  # npm run build
+#   npm run build
 # supervisorctl restart all
   php artisan optimize
 # php artisan queue:clear --force
@@ -44,7 +44,7 @@ if [ -n "$ip_address" ]; then
   # php artisan app:user-ip-address
 #   php artisan app:test-chatroom
 # php artisan  app:test-cache chatroomIsActive false
-# php artisan app:test-cache currentChatroomFile 31
+# php artisan app:test-cache currentChatroomFile 34
 #   php artisan app:handle-chatroom-files
 #   php artisan filament:optimize
 # supervisor
@@ -52,8 +52,8 @@ if [ -n "$ip_address" ]; then
 
 # supervisorctl reload
 
-  # sudo chmod -R 775 /var/www/pond5/storage
-  # sudo chown -R www-data:www-data /var/www/pond5/storage
+  sudo chmod -R 775 /var/www/pond5/storage
+  sudo chown -R www-data:www-data /var/www/pond5/storage
 #   php artisan app:corrections-command
   exit
   '

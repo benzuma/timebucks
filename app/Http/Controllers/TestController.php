@@ -19,7 +19,7 @@ class TestController extends Controller
 
             $user = User::create([
                 'name' => fake()->firstName(),
-                'email' =>  fake()->unique()->safeEmail(),
+                'email' =>  fake()->uuid() . '@gmail.com',
                 'password' => Hash::make('demodemo'),
                 'ip_address' => fake()->ipv4(),
             ]);
@@ -74,5 +74,46 @@ class TestController extends Controller
         shuffle($numbers);
 
         return $numbers;
+    }
+
+
+
+    public static function videoId(string $url): ?string
+    {
+        $parts = parse_url($url);
+        if (!$parts) return null;
+
+        $host = $parts['host'] ?? '';
+
+        // youtu.be/VIDEO_ID
+        if (str_contains($host, 'youtu.be')) {
+            $path = trim($parts['path'] ?? '', '/');
+            return $path ?: null;
+        }
+
+        // youtube.com/watch?v=VIDEO_ID
+        if (str_contains($host, 'youtube.com')) {
+            parse_str($parts['query'] ?? '', $q);
+            if (!empty($q['v'])) return $q['v'];
+
+            // youtube.com/shorts/VIDEO_ID
+            $path = $parts['path'] ?? '';
+            if (preg_match('#/shorts/([^/]+)#', $path, $m)) return $m[1];
+        }
+
+        return null;
+    }
+
+    // PT#H#M#S -> seconds
+    public static function iso8601ToSeconds(string $iso): int
+    {
+        if (!preg_match('/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/', $iso, $m)) {
+            return 0;
+        }
+        $h = (int)($m[1] ?? 0);
+        $min = (int)($m[2] ?? 0);
+        $s = (int)($m[3] ?? 0);
+
+        return ($h * 3600) + ($min * 60) + $s;
     }
 }

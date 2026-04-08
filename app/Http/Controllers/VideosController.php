@@ -211,4 +211,19 @@ class VideosController extends Controller
 
         // $country = $usersCollection->firstWhere('flag', $);
     }
+
+    public function setDuration(Request $request)
+    {
+
+        $request->validate([
+            'duration' => 'required',
+            'videoId' => 'required',
+        ]);
+
+        $video = Video::where('code', $request->videoId)->update([
+            'duration' => $request->duration
+        ]);
+
+        return true;
+    }
 }

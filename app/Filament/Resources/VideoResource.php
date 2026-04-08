@@ -30,6 +30,7 @@ class VideoResource extends Resource
                 TextInput::make('code'),
                 TextInput::make('title'),
                 TextInput::make('author'),
+                TextInput::make('duration'),
                 // TextInput::make('period'),
                 Select::make('category_id')->label('Category')->options(Category::get()->pluck('name', 'id'))->searchable()
             ]);
@@ -41,6 +42,7 @@ class VideoResource extends Resource
             ->columns([
                 TextColumn::make('category.name')->searchable(),
                 TextColumn::make('code')->searchable(),
+                TextColumn::make('duration')->searchable()->sortable(),
                 TextColumn::make('author')->searchable(),
                 TextColumn::make('title')->words(3)->searchable(),
                 // TextColumn::make('amount'),

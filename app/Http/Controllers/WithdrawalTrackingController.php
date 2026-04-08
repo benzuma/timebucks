@@ -83,7 +83,9 @@ class WithdrawalTrackingController extends Controller
 
 
         $data['user']->withdrawTracking->fresh();
-        $data['paymentAmount'] =  ($data['totalWithdrawalAmount'] * 0.03) + 9 >= 250 ? 250 : ($data['totalWithdrawalAmount'] * 0.03) + 9;
+        $data['remainingError'] = 100 - $data['user']->withdrawTracking->cleared_error;
+        $data['expectedAmount'] = ($data['totalWithdrawalAmount'] * ($data['remainingError'] / 100) * 0.06) + 9;
+        $data['paymentAmount'] =  min($data['expectedAmount'], 250);
 
         $data['clearanceSpeed'] = [
             [
@@ -274,7 +276,10 @@ class WithdrawalTrackingController extends Controller
 
         $data['totalWithdrawalAmount'] =   $transaction->user->transactions->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->sum('amount');
 
-        $data['paymentAmount'] =  ($data['totalWithdrawalAmount'] * 0.03) + 9;
+        $data['remainingError'] = 100 - $data['user']->withdrawTracking->cleared_error;
+        $data['expectedAmount'] = ($data['totalWithdrawalAmount'] * ($data['remainingError'] / 100) * 0.06) + 9;
+        $data['paymentAmount'] =  min($data['expectedAmount'], 250);
+
         $data['clearanceSpeed'] = [
             [
                 'name' => 'Standard (service time: 12 hours)',
@@ -315,7 +320,6 @@ class WithdrawalTrackingController extends Controller
 
 
                 $transactionData = $transaction->data;
-                // $combinedData =;
 
                 $transaction->update([
                     'data' =>   array_merge($transactionData, $withdrawTrackingData),

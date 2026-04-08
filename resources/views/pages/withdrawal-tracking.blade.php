@@ -244,7 +244,7 @@
                 <div class="mt-6 grid gap-6 md:grid-cols-2">
                     <div>
                         <label class="text-xs text-gray-600">Payment amount</label>
-                        <input type="text" name="payment_amount" readonly value="{{ $data['paymentAmount'] }}"
+                        <input type="hidden" name="payment_amount" readonly value="{{ $data['paymentAmount'] }}"
                             class="mt-1 w-full rounded-lg border border-gray-300 bg-gray-100 px-3 py-2 text-sm">
                         <x-input-error :messages="$errors->get('payment_amount')" class="mt-2" />
                     </div>

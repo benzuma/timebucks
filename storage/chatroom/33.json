@@ -1,0 +1,1506 @@
+[
+    [
+        {
+            "sender": "11262",
+            "message": "can i create a second account for my brother using the same device usage?"
+        },
+        {
+            "sender": "11263",
+            "message": "no, same device usage is strictly prohibited and will lead to an automatic ban."
+        },
+        {
+            "sender": "11264",
+            "message": "what about same wifi usage? my roommate and i both want to join the circle."
+        },
+        {
+            "sender": "1",
+            "message": "same wifi usage is allowed as long as you are using different devices and unique ips."
+        },
+        {
+            "sender": "11265",
+            "message": "i tried accounts registration for my wife but it said the ip was already in use."
+        },
+        {
+            "sender": "11266",
+            "message": "it is better to use mobile data during accounts registration to avoid same ip usage conflicts."
+        },
+        {
+            "sender": "11267",
+            "message": "i just got an account ban notice. i think it was because i logged in at a cyber cafe."
+        },
+        {
+            "sender": "1",
+            "message": "if you feel your account ban was a mistake, please report to support immediately for review."
+        },
+        {
+            "sender": "11268",
+            "message": "how long does account unban take? i have already sent my ticket to the help desk."
+        },
+        {
+            "sender": "11269",
+            "message": "account unban can take 48 to 72 hours depending on the nature of the violation."
+        },
+        {
+            "sender": "11270",
+            "message": "i forgot my login details. is the password reset link sent to my email or phone?"
+        },
+        {
+            "sender": "11271",
+            "message": "the password reset link is sent to your registered email. check your spam folder too."
+        },
+        {
+            "sender": "1",
+            "message": "do not share your password reset tokens with anyone, even those claiming to be support."
+        },
+        {
+            "sender": "11272",
+            "message": "can i use a vpn to avoid same ip usage issues when my family members are visiting?"
+        },
+        {
+            "sender": "11273",
+            "message": "using a vpn is a fast way to get an account ban. the system detects proxy servers."
+        },
+        {
+            "sender": "11274",
+            "message": "i am having trouble with accounts registration. it says my email is already taken."
+        },
+        {
+            "sender": "11275",
+            "message": "maybe you started accounts registration before and forgot? try a password reset first."
+        },
+        {
+            "sender": "1",
+            "message": "ensure your device time and date are correct before you report to support about login errors."
+        },
+        {
+            "sender": "11276",
+            "message": "others were caught by same device usage because they didn't log out properly."
+        },
+        {
+            "sender": "11277",
+            "message": "i had an account ban for 'suspicious activity' but support cleared it after i sent my id."
+        },
+        {
+            "sender": "11278",
+            "message": "i need a password reset because my keyboard was stuck on caps lock during signup."
+        },
+        {
+            "sender": "11279",
+            "message": "be careful with same wifi usage in public places. many people might be on the circle."
+        },
+        {
+            "sender": "1",
+            "message": "for accounts registration, use a strong password and a permanent email address."
+        },
+        {
+            "sender": "11280",
+            "message": "i am going to report to support because my friend count hasn't updated in two days."
+        },
+        {
+            "sender": "11281",
+            "message": "is account unban possible if i accidentally used my brother's tablet once?"
+        },
+        {
+            "sender": "11282",
+            "message": "same device usage is a major flag. you will have to explain that in your report to support."
+        },
+        {
+            "sender": "11283",
+            "message": "my password reset email hasn't arrived. i have been waiting for thirty minutes."
+        },
+        {
+            "sender": "1",
+            "message": "if the password reset doesn't arrive, try whitelisting our official domain in your email settings."
+        },
+        {
+            "sender": "11284",
+            "message": "i am happy they just withdrew $750 after their account unban was successful."
+        },
+        {
+            "sender": "11285",
+            "message": "others have reported that same ip usage only triggers if two people watch at the exact same time."
+        },
+        {
+            "sender": "11286",
+            "message": "i prefer using my phone data for accounts registration to stay safe from same ip usage bans."
+        },
+        {
+            "sender": "11287",
+            "message": "i got a message saying my account ban is permanent because of multiple accounts."
+        },
+        {
+            "sender": "1",
+            "message": "the circle allows only one account per person. multiple accounts result in a permanent ban."
+        },
+        {
+            "sender": "11288",
+            "message": "i am clicking the password reset button but the page is just loading forever."
+        },
+        {
+            "sender": "11289",
+            "message": "try clearing your browser cache before doing your accounts registration or login."
+        },
+        {
+            "sender": "11290",
+            "message": "i had to report to support because i lost access to my primary email account."
+        },
+        {
+            "sender": "11291",
+            "message": "account unban is not guaranteed if the system detects automated bots or scripts."
+        },
+        {
+            "sender": "1",
+            "message": "each member must watch 350 minutes actively. using bots leads to an account ban."
+        },
+        {
+            "sender": "11292",
+            "message": "i am using the same wifi usage as my dad but we use our own separate laptops."
+        },
+        {
+            "sender": "11293",
+            "message": "that should be fine as long as you don't swap devices. same device usage is the risk."
+        },
+        {
+            "sender": "11294",
+            "message": "i just finished my accounts registration and i am ready to earn $0.75 per minute."
+        },
+        {
+            "sender": "11295",
+            "message": "others are happy they did a password reset early before they reached the $750 limit."
+        },
+        {
+            "sender": "1",
+            "message": "it is important to keep your profile information up to date to avoid withdrawal delays."
+        },
+        {
+            "sender": "11296",
+            "message": "i was worried about same ip usage at my office so i only watch content at home."
+        },
+        {
+            "sender": "11297",
+            "message": "if you get an account ban, don't create a new one. wait for the report to support results."
+        },
+        {
+            "sender": "11298",
+            "message": "i am waiting for an account unban after my little brother played with my phone."
+        },
+        {
+            "sender": "11299",
+            "message": "my password reset link expired. it says it is only valid for 15 minutes."
+        },
+        {
+            "sender": "1",
+            "message": "security first. password reset links are short-lived to protect your account from hackers."
+        },
+        {
+            "sender": "11300",
+            "message": "others have used the money to pay school fees after an account unban saved their progress."
+        },
+        {
+            "sender": "11301",
+            "message": "i am doing accounts registration for my neighbor. should i use his phone or mine?"
+        },
+        {
+            "sender": "11302",
+            "message": "definitely use his phone to avoid same device usage flags in the future."
+        },
+        {
+            "sender": "11303",
+            "message": "i had to report to support because my watch time was stuck at 349 minutes."
+        },
+        {
+            "sender": "1",
+            "message": "sometimes there is a small delay in syncing minutes. refresh your dashboard after 10 minutes."
+        },
+        {
+            "sender": "11304",
+            "message": "is account unban possible if i used a vpn by mistake while traveling?"
+        },
+        {
+            "sender": "11305",
+            "message": "you can try to report to support with your travel tickets as proof for a potential unban."
+        },
+        {
+            "sender": "11306",
+            "message": "i am worried that same wifi usage in my apartment complex will cause a ban."
+        },
+        {
+            "sender": "11307",
+            "message": "if many people use the same wifi usage, the system might think it's a bot farm."
+        },
+        {
+            "sender": "1",
+            "message": "whenever possible, use a private connection for your accounts registration and viewing."
+        },
+        {
+            "sender": "11308",
+            "message": "i just requested a password reset because i think my account was phished."
+        },
+        {
+            "sender": "11309",
+            "message": "glad you acted fast. a password reset is the first step to regaining control."
+        },
+        {
+            "sender": "11310",
+            "message": "others were caught unaware by a ban for same device usage after lending their phone."
+        },
+        {
+            "sender": "11311",
+            "message": "i will report to support that i received my $750 but the dashboard still shows pending."
+        },
+        {
+            "sender": "1",
+            "message": "if you received your funds, the status will update automatically within the next sync cycle."
+        },
+        {
+            "sender": "11312",
+            "message": "i am nervous about accounts registration because i don't want to make a mistake."
+        },
+        {
+            "sender": "11313",
+            "message": "just take your time and follow the link from thecircleviews.com."
+        },
+        {
+            "sender": "11314",
+            "message": "can i get an account unban if i promise not to use a vpn again?"
+        },
+        {
+            "sender": "11315",
+            "message": "support is usually strict about vpns, but a sincere report to support might help."
+        },
+        {
+            "sender": "1",
+            "message": "integrity is valued in our community. avoid same device usage to keep the platform fair."
+        },
+        {
+            "sender": "11316",
+            "message": "my friend is on the same wifi usage as me and we have had no issues for 3 months."
+        },
+        {
+            "sender": "11317",
+            "message": "that is good to hear. as long as devices are unique, same wifi usage is usually okay."
+        },
+        {
+            "sender": "11318",
+            "message": "i am doing a password reset because i want to change to a more secure one."
+        },
+        {
+            "sender": "11319",
+            "message": "i just withdrew now after my account unban. i am so happy the admins listened."
+        },
+        {
+            "sender": "1",
+            "message": "for security reasons, we recommend a password reset every 90 days."
+        },
+        {
+            "sender": "11320",
+            "message": "others are happy they avoided same ip usage by using their data plans for the circle."
+        },
+        {
+            "sender": "11321",
+            "message": "i am going to report to support because my referral link is redirecting to the homepage."
+        },
+        {
+            "sender": "11322",
+            "message": "i made a mistake during accounts registration and misspelled my own name."
+        },
+        {
+            "sender": "11323",
+            "message": "you can fix that in the settings or report to support if the field is locked."
+        },
+        {
+            "sender": "1",
+            "message": "verification of your name is crucial when you want to withdraw to a bank account."
+        },
+        {
+            "sender": "11324",
+            "message": "i received an account ban today. i am so confused because i live alone."
+        },
+        {
+            "sender": "11325",
+            "message": "check if your ip address is dynamic. sometimes same ip usage happens with providers."
+        },
+        {
+            "sender": "11326",
+            "message": "i am waiting for a password reset. i hope i can finish my minutes tonight."
+        },
+        {
+            "sender": "11327",
+            "message": "others just withdrew now after their account unban was finalized yesterday."
+        },
+        {
+            "sender": "1",
+            "message": "support works around the clock. your report to support will be answered in order."
+        },
+        {
+            "sender": "11328",
+            "message": "is accounts registration open for people in south america?"
+        },
+        {
+            "sender": "11329",
+            "message": "yes, accounts registration is global. just avoid same ip usage if you are in a group."
+        },
+        {
+            "sender": "11330",
+            "message": "i want to use the money to start a business so i need this account unban."
+        },
+        {
+            "sender": "11331",
+            "message": "my password reset worked! i am back in and watching my favorites list."
+        },
+        {
+            "sender": "1",
+            "message": "welcome back. remember that 10 of your 15 invites must be active for withdrawal."
+        },
+        {
+            "sender": "11332",
+            "message": "i am going to report to support about a suspicious login from another city."
+        },
+        {
+            "sender": "11333",
+            "message": "that is a good idea. they can check the same device usage logs for your account."
+        },
+        {
+            "sender": "11334",
+            "message": "i am helping my aunt with accounts registration on her new tablet."
+        },
+        {
+            "sender": "11335",
+            "message": "just make sure her device usage is separate from yours to prevent an account ban."
+        },
+        {
+            "sender": "1",
+            "message": "we track hardware ids to prevent multiple accounts being run by a single person."
+        },
+        {
+            "sender": "11336",
+            "message": "others have reported that same wifi usage is safer with a strong router."
+        },
+        {
+            "sender": "11337",
+            "message": "i had an account ban for three days but the account unban was very smooth."
+        },
+        {
+            "sender": "11338",
+            "message": "i forgot to do a password reset and now i am locked out for too many attempts."
+        },
+        {
+            "sender": "11339",
+            "message": "you will have to wait 24 hours or report to support to unlock it manually."
+        },
+        {
+            "sender": "1",
+            "message": "too many failed login attempts trigger a security lock to protect your funds."
+        },
+        {
+            "sender": "11340",
+            "message": "i am searching videos for 4hd content after my successful accounts registration."
+        },
+        {
+            "sender": "11341",
+            "message": "others just withdrew now after they fixed their same ip usage errors."
+        },
+        {
+            "sender": "11342",
+            "message": "i used my earnings and paid school fees for my brother's second semester."
+        },
+        {
+            "sender": "11343",
+            "message": "i will report to support that i can't find the binance withdrawal option."
+        },
+        {
+            "sender": "1",
+            "message": "the cryptocurrency options appear once you reach the $750 minimum threshold."
+        },
+        {
+            "sender": "11344",
+            "message": "i am doing accounts registration for my team. we are 5 people in one office."
+        },
+        {
+            "sender": "11345",
+            "message": "be very careful with same ip usage there. use individual mobile data if possible."
+        },
+        {
+            "sender": "11346",
+            "message": "my account ban was lifted today! i am so relieved i didn't lose my $1200 balance."
+        },
+        {
+            "sender": "11347",
+            "message": "i need a password reset because i used a random generator and didn't save it."
+        },
+        {
+            "sender": "1",
+            "message": "always use a password manager to keep your circle credentials safe and accessible."
+        },
+        {
+            "sender": "11348",
+            "message": "others are happy they just withdrew via crypto after an account unban wait."
+        },
+        {
+            "sender": "11349",
+            "message": "is same device usage okay if i log out completely before the other person logs in?"
+        },
+        {
+            "sender": "11350",
+            "message": "no, the system still sees the hardware id. same device usage is still a risk."
+        },
+        {
+            "sender": "11351",
+            "message": "i will report to support that my 15 referrals are all active but the button is grey."
+        },
+        {
+            "sender": "1",
+            "message": "the button activates once all conditions, including your 350 minutes, are met."
+        },
+        {
+            "sender": "11352",
+            "message": "i am happy they just withdrew $2000 after their account unban was processed."
+        },
+        {
+            "sender": "11353",
+            "message": "received in time! my payout was fast despite my previous password reset."
+        },
+        {
+            "sender": "11354",
+            "message": "i am doing accounts registration on my pc. can i also watch on my phone?"
+        },
+        {
+            "sender": "11355",
+            "message": "yes, as long as it is the same account. just avoid same device usage for different accounts."
+        },
+        {
+            "sender": "1",
+            "message": "switching devices for the same account is allowed. multiple accounts are not."
+        },
+        {
+            "sender": "11356",
+            "message": "others have withdrawn with cryptocurrencies after they got an account unban."
+        },
+        {
+            "sender": "11357",
+            "message": "i am going to report to support because i am not getting the otp for signup."
+        },
+        {
+            "sender": "11358",
+            "message": "i had a temporary account ban for using a public proxy. never again."
+        },
+        {
+            "sender": "11359",
+            "message": "i am waiting for a password reset email. i want to check my friend's progress."
+        },
+        {
+            "sender": "1",
+            "message": "remember that 1500 combined minutes from friends are required for withdrawal."
+        },
+        {
+            "sender": "11360",
+            "message": "is same wifi usage okay for a hostel with 50 people on the same network?"
+        },
+        {
+            "sender": "11361",
+            "message": "that might trigger a flag for same ip usage. it is safer to use your own data."
+        },
+        {
+            "sender": "11362",
+            "message": "i just withdrew now and i am going to pay for my driving lessons."
+        },
+        {
+            "sender": "11363",
+            "message": "others are happy they did a password reset when they suspected a hack."
+        },
+        {
+            "sender": "1",
+            "message": "security is our priority. always report to support any unauthorized activity."
+        },
+        {
+            "sender": "11364",
+            "message": "i am happy they just withdrew $900 after their account unban was granted."
+        },
+        {
+            "sender": "11365",
+            "message": "i am doing accounts registration for my wife on her own phone now."
+        },
+        {
+            "sender": "11366",
+            "message": "i had an account ban because i used my friend's device usage for one minute."
+        },
+        {
+            "sender": "11367",
+            "message": "that is all it takes for the system to flag same device usage. be careful."
+        },
+        {
+            "sender": "1",
+            "message": "our system is automated to ensure fairness for all advertisers and viewers."
+        },
+        {
+            "sender": "11368",
+            "message": "i will report to support that my watch time decreased today. is that normal?"
+        },
+        {
+            "sender": "11369",
+            "message": "it might happen if some minutes were flagged as inactive or invalid viewing."
+        },
+        {
+            "sender": "11370",
+            "message": "i am waiting for an account unban. i really need to pay my rent this week."
+        },
+        {
+            "sender": "11371",
+            "message": "my password reset link worked on the first try. i am so glad."
+        },
+        {
+            "sender": "1",
+            "message": "keep your recovery details safe. a password reset is easy if you have your email."
+        },
+        {
+            "sender": "11372",
+            "message": "others have used the money to start a business after a long account unban wait."
+        },
+        {
+            "sender": "11373",
+            "message": "i am worried about same ip usage because i travel between different cities."
+        },
+        {
+            "sender": "11374",
+            "message": "traveling is fine. same ip usage is only an issue if multiple accounts use it."
+        },
+        {
+            "sender": "11375",
+            "message": "i just withdrew now and i feel like a weight has been lifted."
+        },
+        {
+            "sender": "1",
+            "message": "the circle does not apply fees on withdrawals. you receive the exact amount."
+        },
+        {
+            "sender": "11376",
+            "message": "i will report to support that i cannot change my withdrawal address."
+        },
+        {
+            "sender": "11377",
+            "message": "i had an account ban but it was just for 24 hours. i learned my lesson."
+        },
+        {
+            "sender": "11378",
+            "message": "i am doing accounts registration for my cousin in the village."
+        },
+        {
+            "sender": "11379",
+            "message": "make sure he understands the same device usage rules before he starts."
+        },
+        {
+            "sender": "1",
+            "message": "education is key. help your referrals understand the platform rules to avoid bans."
+        },
+        {
+            "sender": "11380",
+            "message": "others are happy they just withdrew via binance with no deductions."
+        },
+        {
+            "sender": "11381",
+            "message": "i am happy they just withdrew $1100. they worked so hard for it."
+        },
+        {
+            "sender": "11382",
+            "message": "i am waiting for a password reset to secure my new $1500 balance."
+        },
+        {
+            "sender": "11383",
+            "message": "received in time! the account unban didn't affect my payment schedule."
+        },
+        {
+            "sender": "1",
+            "message": "withdrawals are processed within 24 hours once all criteria are verified."
+        },
+        {
+            "sender": "11384",
+            "message": "i will report to support that my login button is not responding."
+        },
+        {
+            "sender": "11385",
+            "message": "i am doing accounts registration and i am choosing a unique username."
+        },
+        {
+            "sender": "11386",
+            "message": "i had an account ban for 'fast clicking'. i need to watch more naturally."
+        },
+        {
+            "sender": "11387",
+            "message": "yes, the system checks for human-like behavior. avoid same device usage too."
+        },
+        {
+            "sender": "1",
+            "message": "account unban requests are reviewed by our security team for authenticity."
+        },
+        {
+            "sender": "11388",
+            "message": "others have reported that same wifi usage is best on a 5g connection."
+        },
+        {
+            "sender": "11389",
+            "message": "i just withdrew now and i am going to buy a gift for my mother."
+        },
+        {
+            "sender": "11390",
+            "message": "i am waiting for a password reset so i can update my bank details."
+        },
+        {
+            "sender": "11391",
+            "message": "i had a temporary account ban for leaving the videos on mute all day."
+        },
+        {
+            "sender": "1",
+            "message": "you must actively view. keeping videos on mute for long periods might flag your account."
+        },
+        {
+            "sender": "11392",
+            "message": "is account unban possible if i admit i made a mistake with same ip usage?"
+        },
+        {
+            "sender": "11393",
+            "message": "honesty is best when you report to support. they might give you a second chance."
+        },
+        {
+            "sender": "11394",
+            "message": "i am doing accounts registration for my brother on his own phone now."
+        },
+        {
+            "sender": "11395",
+            "message": "good. same device usage is the fastest way to get everyone banned."
+        },
+        {
+            "sender": "1",
+            "message": "the minimum withdrawal is $750. stay active to reach it quickly."
+        },
+        {
+            "sender": "11396",
+            "message": "others just withdrew now after their account unban was approved."
+        },
+        {
+            "sender": "11397",
+            "message": "i am happy they just withdrew $1400. it is a great success story."
+        },
+        {
+            "sender": "11398",
+            "message": "i am waiting for a password reset because i lost my notes."
+        },
+        {
+            "sender": "11399",
+            "message": "received in time! my payment came through local bank transfer."
+        },
+        {
+            "sender": "1",
+            "message": "local currency withdrawals are reliable but take longer than crypto."
+        },
+        {
+            "sender": "11400",
+            "message": "i will report to support that my referral link has reached 50 people."
+        },
+        {
+            "sender": "11401",
+            "message": "wow! that is a lot. just make sure there is no same ip usage among them."
+        },
+        {
+            "sender": "11402",
+            "message": "i had an account ban but after the account unban i am back to 350 minutes."
+        },
+        {
+            "sender": "11403",
+            "message": "others are happy they just withdrew and paid their school fees."
+        },
+        {
+            "sender": "1",
+            "message": "the circle is here to stay. follow the rules to enjoy long-term earnings."
+        },
+        {
+            "sender": "11404",
+            "message": "i am doing accounts registration for a friend in nigeria today."
+        },
+        {
+            "sender": "11405",
+            "message": "great! just remind them about the same device usage and wifi rules."
+        },
+        {
+            "sender": "11406",
+            "message": "i just withdrew now and i am waiting for the confirmation email."
+        },
+        {
+            "sender": "11407",
+            "message": "i am waiting for an account unban so i can finish my 1500 friend minutes."
+        },
+        {
+            "sender": "11408",
+            "message": "my password reset was successful and i am now watching 4hd nature videos."
+        },
+        {
+            "sender": "1",
+            "message": "congratulations on regaining access. stay active and keep sharing your link."
+        },
+        {
+            "sender": "11409",
+            "message": "i will report to support that my withdrawal was processed but not received."
+        },
+        {
+            "sender": "11410",
+            "message": "check with your bank first. sometimes they hold international transfers."
+        },
+        {
+            "sender": "11411",
+            "message": "others just withdrew now and they are very happy with the $0.75 rate."
+        }
+    ],
+    [
+        {
+            "sender": "11412",
+            "message": "can i perform accounts registration for my sister using my phone if she has no data?"
+        },
+        {
+            "sender": "11413",
+            "message": "no, that counts as same device usage and will trigger an account ban for both of you."
+        },
+        {
+            "sender": "11414",
+            "message": "i am using same wifi usage at home with my husband. we use separate tablets."
+        },
+        {
+            "sender": "1",
+            "message": "same wifi usage is acceptable provided each member uses their own unique hardware."
+        },
+        {
+            "sender": "11415",
+            "message": "i just got an account ban because i logged into my account on a public library pc."
+        },
+        {
+            "sender": "11416",
+            "message": "public pcs often cause same ip usage flags. you must report to support to explain."
+        },
+        {
+            "sender": "11417",
+            "message": "how do i request an account unban? my dashboard just says restricted."
+        },
+        {
+            "sender": "1",
+            "message": "send a report to support with your registered email and a photo of your id for verification."
+        },
+        {
+            "sender": "11418",
+            "message": "i am trying a password reset but the captcha is not loading on my browser."
+        },
+        {
+            "sender": "11419",
+            "message": "try switching to chrome or safari for your password reset. it usually helps."
+        },
+        {
+            "sender": "11420",
+            "message": "i did my accounts registration yesterday and i already have 5 active friends."
+        },
+        {
+            "sender": "11421",
+            "message": "that is fast! just ensure they avoid same device usage when they start watching."
+        },
+        {
+            "sender": "1",
+            "message": "the circle uses advanced fingerprinting to detect multiple accounts on one device."
+        },
+        {
+            "sender": "11422",
+            "message": "i had an account ban for using a vpn. i didn't know it was against the rules."
+        },
+        {
+            "sender": "11423",
+            "message": "you can try an account unban appeal by promising to only use local mobile data."
+        },
+        {
+            "sender": "11424",
+            "message": "others were caught by same ip usage because they were all on the same office network."
+        },
+        {
+            "sender": "11425",
+            "message": "i am doing a password reset because i suspect my email was compromised."
+        },
+        {
+            "sender": "1",
+            "message": "always secure your email with 2fa before performing a password reset on the circle."
+        },
+        {
+            "sender": "11426",
+            "message": "i will report to support that my watch time stopped at 300 minutes for no reason."
+        },
+        {
+            "sender": "11427",
+            "message": "maybe your internet disconnected? the system only counts active view time."
+        },
+        {
+            "sender": "11428",
+            "message": "is account unban possible if i accidentally shared my login with a 'booster'?"
+        },
+        {
+            "sender": "11429",
+            "message": "sharing logins is risky. tell the truth in your report to support for a better chance."
+        },
+        {
+            "sender": "1",
+            "message": "the circle does not charge for account unban. ignore anyone asking for money to fix it."
+        },
+        {
+            "sender": "11430",
+            "message": "i am waiting for a password reset email. it has been ten minutes already."
+        },
+        {
+            "sender": "11431",
+            "message": "check your promotions folder. sometimes accounts registration emails go there."
+        },
+        {
+            "sender": "11432",
+            "message": "i am happy they just withdrew $1500 after a week of waiting for account unban."
+        },
+        {
+            "sender": "11433",
+            "message": "i used my earnings and paid school fees for my younger brother's hostel."
+        },
+        {
+            "sender": "1",
+            "message": "withdrawal limits are $750 minimum and $100,000 maximum per transaction."
+        },
+        {
+            "sender": "11434",
+            "message": "i am doing accounts registration for my neighbor. i am using his own 5g data."
+        },
+        {
+            "sender": "11435",
+            "message": "that is the safest way. avoid same wifi usage if you want to be 100% sure."
+        },
+        {
+            "sender": "11436",
+            "message": "i got an account ban for 'unusual traffic'. i think my router was glitching."
+        },
+        {
+            "sender": "11437",
+            "message": "report to support and provide your router logs if you can. it helps with account unban."
+        },
+        {
+            "sender": "1",
+            "message": "verified marketers can assist with accounts registration for your team members safely."
+        },
+        {
+            "sender": "11438",
+            "message": "i am doing a password reset so i can log in from my new phone."
+        },
+        {
+            "sender": "11439",
+            "message": "just don't use both phones at once. same device usage rules still apply."
+        },
+        {
+            "sender": "11440",
+            "message": "others just withdrew now after their account ban was lifted by the admins."
+        },
+        {
+            "sender": "11441",
+            "message": "i will report to support because i can't see my referral earnings today."
+        },
+        {
+            "sender": "1",
+            "message": "referral minutes update every 4 to 6 hours. please be patient."
+        },
+        {
+            "sender": "11442",
+            "message": "i am nervous about accounts registration. do i need to upload a photo immediately?"
+        },
+        {
+            "sender": "11443",
+            "message": "no, you only need your id when you are ready for your first withdrawal."
+        },
+        {
+            "sender": "11444",
+            "message": "i have an account ban because my roommate used my laptop while i was away."
+        },
+        {
+            "sender": "11445",
+            "message": "that is classic same device usage. you should both report to support."
+        },
+        {
+            "sender": "1",
+            "message": "one account, one device, one human. this is the core rule of the circle."
+        },
+        {
+            "sender": "11446",
+            "message": "is account unban likely if it's my first offense for same ip usage?"
+        },
+        {
+            "sender": "11447",
+            "message": "usually yes, if you explain that you were using same wifi usage with family."
+        },
+        {
+            "sender": "11448",
+            "message": "i am happy they just withdrew $800 after a successful password reset."
+        },
+        {
+            "sender": "11449",
+            "message": "i just withdrew now and i am going to buy a new phone for my dad."
+        },
+        {
+            "sender": "1",
+            "message": "withdrawals are processed within 24 hours. check your email for the receipt."
+        },
+        {
+            "sender": "11450",
+            "message": "i am doing accounts registration for my sister-in-law on her iphone."
+        },
+        {
+            "sender": "11451",
+            "message": "perfect. separate devices mean no same device usage flags."
+        },
+        {
+            "sender": "11452",
+            "message": "i had an account ban for using an emulator on my pc. i didn't know."
+        },
+        {
+            "sender": "11453",
+            "message": "emulators are blocked. you must use a real mobile device or a standard browser."
+        },
+        {
+            "sender": "1",
+            "message": "always use official browsers like chrome, firefox, or safari for the best experience."
+        },
+        {
+            "sender": "11454",
+            "message": "i will report to support that my account unban request was ignored for 3 days."
+        },
+        {
+            "sender": "11455",
+            "message": "check if you received a reply in your junk mail. they always answer."
+        },
+        {
+            "sender": "11456",
+            "message": "i am doing a password reset because i forgot if i used an uppercase letter."
+        },
+        {
+            "sender": "11457",
+            "message": "others are happy they just withdrew via crypto after their account unban."
+        },
+        {
+            "sender": "1",
+            "message": "crypto withdrawals like btc and usdt are the fastest way to get your money."
+        },
+        {
+            "sender": "11458",
+            "message": "i am worried about same wifi usage at my hostel since 200 people are here."
+        },
+        {
+            "sender": "11459",
+            "message": "it is risky. use your own mobile data plan to avoid any same ip usage bans."
+        },
+        {
+            "sender": "11460",
+            "message": "i just withdrew now and i am so relieved my account unban worked."
+        },
+        {
+            "sender": "11461",
+            "message": "i used my profit and paid school fees for my children's primary school."
+        },
+        {
+            "sender": "1",
+            "message": "your hard work pays off. keep watching to earn $0.75 per minute."
+        },
+        {
+            "sender": "11462",
+            "message": "i will report to support that i can't see the watch button on my screen."
+        },
+        {
+            "sender": "11463",
+            "message": "try rotating your phone to landscape mode. sometimes the layout shifts."
+        },
+        {
+            "sender": "11464",
+            "message": "i am doing accounts registration for a friend. i hope he gets active soon."
+        },
+        {
+            "sender": "11465",
+            "message": "remind him he needs to view at least 350 minutes himself to be active."
+        },
+        {
+            "sender": "1",
+            "message": "active invites are necessary for withdrawal. 10 out of 15 must be active."
+        },
+        {
+            "sender": "11466",
+            "message": "i have an account ban for 'bot behavior' but i am a real human!"
+        },
+        {
+            "sender": "11467",
+            "message": "maybe you were clicking too fast? report to support and ask for a manual review."
+        },
+        {
+            "sender": "11468",
+            "message": "i am waiting for a password reset. i need to check my balance."
+        },
+        {
+            "sender": "11469",
+            "message": "others have withdrawn with cryptocurrencies to avoid local bank delays."
+        },
+        {
+            "sender": "1",
+            "message": "there are no transaction deductions. if you withdraw $1000, you get $1000."
+        },
+        {
+            "sender": "11470",
+            "message": "i just withdrew now. i am so happy the circle is real and paying."
+        },
+        {
+            "sender": "11471",
+            "message": "i will report to support that my bank details were entered incorrectly."
+        },
+        {
+            "sender": "11472",
+            "message": "i am doing accounts registration for my mother. she is retired and wants to earn."
+        },
+        {
+            "sender": "11473",
+            "message": "that is great! just make sure she has her own device usage separate from yours."
+        },
+        {
+            "sender": "1",
+            "message": "the circle is open to everyone regardless of age or location."
+        },
+        {
+            "sender": "11474",
+            "message": "i had an account ban because i used a public vpn for one minute."
+        },
+        {
+            "sender": "11475",
+            "message": "even one minute of same ip usage via vpn can trigger the security bot."
+        },
+        {
+            "sender": "11476",
+            "message": "is account unban possible if i provide my id and a live selfie?"
+        },
+        {
+            "sender": "11477",
+            "message": "yes, that is usually what support asks for during an account unban process."
+        },
+        {
+            "sender": "1",
+            "message": "we value security and transparency. keep your profile verified at all times."
+        },
+        {
+            "sender": "11478",
+            "message": "i am happy they just withdrew $1200 after their password reset was done."
+        },
+        {
+            "sender": "11479",
+            "message": "i am doing a password reset because i lost my phone in a taxi."
+        },
+        {
+            "sender": "11480",
+            "message": "i hope you get your account back soon. don't forget to report to support."
+        },
+        {
+            "sender": "11481",
+            "message": "others just withdrew now and they are starting a small poultry business."
+        },
+        {
+            "sender": "1",
+            "message": "bank transfers are the slowest method. use crypto for faster results."
+        },
+        {
+            "sender": "11482",
+            "message": "i will report to support that i can't find my referral link anywhere."
+        },
+        {
+            "sender": "11483",
+            "message": "it should be on the main dashboard under the 'invite friends' tab."
+        },
+        {
+            "sender": "11484",
+            "message": "i am doing accounts registration on my tablet. can i use same wifi usage?"
+        },
+        {
+            "sender": "11485",
+            "message": "yes, as long as no other account is using that tablet. no same device usage!"
+        },
+        {
+            "sender": "1",
+            "message": "the system logs the mac address of every device to prevent fraud."
+        },
+        {
+            "sender": "11486",
+            "message": "i have an account ban for sharing my link in a forbidden group."
+        },
+        {
+            "sender": "11487",
+            "message": "you must follow the marketing rules. try an account unban appeal now."
+        },
+        {
+            "sender": "11488",
+            "message": "i am waiting for a password reset to change my withdrawal wallet."
+        },
+        {
+            "sender": "11489",
+            "message": "i just withdrew now and i am going to pay my medical bills."
+        },
+        {
+            "sender": "1",
+            "message": "the circle helps thousands of people daily with their financial needs."
+        },
+        {
+            "sender": "11490",
+            "message": "i am doing accounts registration for my brother. he lives in a different city."
+        },
+        {
+            "sender": "11491",
+            "message": "that is perfect. no risk of same ip usage or same device usage at all."
+        },
+        {
+            "sender": "11492",
+            "message": "i had a temporary account ban for watching the same video 100 times."
+        },
+        {
+            "sender": "11493",
+            "message": "try to vary your content. same video loop looks like a bot."
+        },
+        {
+            "sender": "1",
+            "message": "active viewing means engaging with different types of content available."
+        },
+        {
+            "sender": "11494",
+            "message": "others are happy they just withdrew via bank transfer in 48 hours."
+        },
+        {
+            "sender": "11495",
+            "message": "i am happy they just withdrew $750. it is their first time."
+        },
+        {
+            "sender": "11496",
+            "message": "i will report to support that my account unban was rejected."
+        },
+        {
+            "sender": "11497",
+            "message": "if it was rejected, there must be strong proof of a rule violation."
+        },
+        {
+            "sender": "1",
+            "message": "all account ban decisions are based on data logs and system flags."
+        },
+        {
+            "sender": "11498",
+            "message": "i am doing a password reset because i am paranoid about hackers."
+        },
+        {
+            "sender": "11499",
+            "message": "better safe than sorry. a password reset is a good security measure."
+        },
+        {
+            "sender": "11500",
+            "message": "i am doing accounts registration for my coworker. we are on mobile data."
+        },
+        {
+            "sender": "11501",
+            "message": "good choice. mobile data avoids any same ip usage issues in the office."
+        },
+        {
+            "sender": "1",
+            "message": "earn $0.75 for each minute spent watching paid content on our platform."
+        },
+        {
+            "sender": "11502",
+            "message": "i had an account ban for 24 hours because i didn't log out of a shared ipad."
+        },
+        {
+            "sender": "11503",
+            "message": "never use shared devices. same device usage is a very strict rule."
+        },
+        {
+            "sender": "11504",
+            "message": "is account unban possible if i show my isp logs to support?"
+        },
+        {
+            "sender": "11505",
+            "message": "yes, providing evidence helps a lot when you report to support."
+        },
+        {
+            "sender": "1",
+            "message": "our support team is dedicated to resolving issues fairly and quickly."
+        },
+        {
+            "sender": "11506",
+            "message": "i am happy they just withdrew $1100 after a long account unban process."
+        },
+        {
+            "sender": "11507",
+            "message": "i just withdrew now and i am going to buy groceries for the month."
+        },
+        {
+            "sender": "11508",
+            "message": "i will report to support that my referral count is wrong."
+        },
+        {
+            "sender": "11509",
+            "message": "i am waiting for a password reset to log in from my desktop."
+        },
+        {
+            "sender": "1",
+            "message": "ensure you use the same credentials on both mobile and desktop."
+        },
+        {
+            "sender": "11510",
+            "message": "others have withdrawn with cryptocurrencies and they received it in 6 hours."
+        },
+        {
+            "sender": "11511",
+            "message": "i am doing accounts registration for my neighbor's son. he needs a job."
+        },
+        {
+            "sender": "11512",
+            "message": "the circle is a great opportunity for students and job seekers alike."
+        },
+        {
+            "sender": "11513",
+            "message": "i had an account ban for using an ad-blocker. i have disabled it now."
+        },
+        {
+            "sender": "1",
+            "message": "ad-blockers interfere with our revenue. keep them off to avoid an account ban."
+        },
+        {
+            "sender": "11514",
+            "message": "can i get an account unban if i was banned for same ip usage by mistake?"
+        },
+        {
+            "sender": "11515",
+            "message": "explain your situation clearly in your report to support for a review."
+        },
+        {
+            "sender": "11516",
+            "message": "i am happy they just withdrew $950 after their password reset worked."
+        },
+        {
+            "sender": "11517",
+            "message": "i used my earnings and paid school fees for my nursing exams."
+        },
+        {
+            "sender": "1",
+            "message": "every minute counts toward your goal. stay consistent and watch daily."
+        },
+        {
+            "sender": "11518",
+            "message": "i will report to support that i can't see the 4hd video quality option."
+        },
+        {
+            "sender": "11519",
+            "message": "it depends on your internet speed. low speed hides the high-quality options."
+        },
+        {
+            "sender": "11520",
+            "message": "i am doing accounts registration on my new android phone today."
+        },
+        {
+            "sender": "11521",
+            "message": "congratulations! remember to avoid same device usage with your old phone."
+        },
+        {
+            "sender": "1",
+            "message": "one person per account. multiple accounts lead to a permanent ban."
+        },
+        {
+            "sender": "11522",
+            "message": "i have an account ban for 'click farming'. i don't even know what that is."
+        },
+        {
+            "sender": "11523",
+            "message": "it means the system thinks you are using a script. report to support now."
+        },
+        {
+            "sender": "11524",
+            "message": "is account unban possible if i was inactive for three months?"
+        },
+        {
+            "sender": "11525",
+            "message": "inactivity doesn't cause a ban, but same ip usage during your return might."
+        },
+        {
+            "sender": "1",
+            "message": "keep your account active by logging in at least once a week."
+        },
+        {
+            "sender": "11526",
+            "message": "i am doing a password reset because i forgot my security question."
+        },
+        {
+            "sender": "11527",
+            "message": "others just withdrew now and they are happy with the zero deductions."
+        },
+        {
+            "sender": "11528",
+            "message": "i just withdrew now and i am waiting for the alert from binance."
+        },
+        {
+            "sender": "11529",
+            "message": "i will report to support that my video is looping but minutes aren't moving."
+        },
+        {
+            "sender": "1",
+            "message": "refresh your page or clear cookies to fix video player sync issues."
+        },
+        {
+            "sender": "11530",
+            "message": "i am happy they just withdrew $1300 after their account unban."
+        },
+        {
+            "sender": "11531",
+            "message": "i am doing accounts registration for my dad on his old nokia smartphone."
+        },
+        {
+            "sender": "11532",
+            "message": "as long as it has a modern browser, it should work fine for him."
+        },
+        {
+            "sender": "11533",
+            "message": "i had an account ban for using a rooted phone. is that not allowed?"
+        },
+        {
+            "sender": "1",
+            "message": "rooted or jailbroken devices are often flagged for security risks. use standard devices."
+        },
+        {
+            "sender": "11534",
+            "message": "i am waiting for a password reset to get back to my 1500 minute goal."
+        },
+        {
+            "sender": "11535",
+            "message": "others have withdrawn with cryptocurrencies and they love the privacy."
+        },
+        {
+            "sender": "11536",
+            "message": "i just withdrew now and i am starting a small tailoring shop next week."
+        },
+        {
+            "sender": "1",
+            "message": "start small, dream big. the circle supports your entrepreneurial journey."
+        },
+        {
+            "sender": "11537",
+            "message": "i will report to support that i can't access the help desk page."
+        },
+        {
+            "sender": "11538",
+            "message": "i am doing accounts registration for a group of 10 people in my church."
+        },
+        {
+            "sender": "11539",
+            "message": "make sure they all use their own data to avoid same wifi usage bans."
+        },
+        {
+            "sender": "1",
+            "message": "education on rules is part of being a good inviter. lead by example."
+        },
+        {
+            "sender": "11540",
+            "message": "i had an account ban but it was lifted after i sent a video of me watching."
+        },
+        {
+            "sender": "11541",
+            "message": "that is great proof! sometimes support needs to see you are a real person."
+        },
+        {
+            "sender": "11542",
+            "message": "i am doing a password reset because i shared my screen on a zoom call."
+        },
+        {
+            "sender": "1",
+            "message": "never share your screen while logged in. it can expose your session tokens."
+        },
+        {
+            "sender": "11543",
+            "message": "others just withdrew now and they are very grateful for the 72 hour limit."
+        },
+        {
+            "sender": "11544",
+            "message": "i am happy they just withdrew $750. it changed their whole week."
+        },
+        {
+            "sender": "11545",
+            "message": "i am doing accounts registration and i am using my work email."
+        },
+        {
+            "sender": "11546",
+            "message": "make sure you always have access to it, even if you leave that job."
+        },
+        {
+            "sender": "1",
+            "message": "the circle is your partner in earning. follow the path and stay safe."
+        },
+        {
+            "sender": "11547",
+            "message": "i just withdrew now. i am so happy i didn't listen to the doubters."
+        },
+        {
+            "sender": "11548",
+            "message": "i will report to support that my withdrawal status is stuck on 'validating'."
+        },
+        {
+            "sender": "11549",
+            "message": "others are happy they just withdrew and paid their electricity bills."
+        },
+        {
+            "sender": "11550",
+            "message": "i am doing a password reset to keep my account fresh and secure."
+        },
+        {
+            "sender": "11551",
+            "message": "account unban is a relief! i'm never breaking the rules again."
+        },
+        {
+            "sender": "1",
+            "message": "one account per person. we are watching. stay honest, stay earning."
+        },
+        {
+            "sender": "11552",
+            "message": "i am doing accounts registration for my cousin in the ukraine."
+        },
+        {
+            "sender": "11553",
+            "message": "i will report to support that my login attempts were blocked by a firewall."
+        },
+        {
+            "sender": "11554",
+            "message": "others have withdrawn with cryptocurrencies and the speed is amazing."
+        },
+        {
+            "sender": "11555",
+            "message": "i just withdrew now and i am buying a new suit for my graduation."
+        },
+        {
+            "sender": "11556",
+            "message": "i had an account ban for 'device cloner' app. i have deleted it now."
+        },
+        {
+            "sender": "1",
+            "message": "device cloners are a violation of our terms. keep your device clean."
+        },
+        {
+            "sender": "11557",
+            "message": "i am happy they just withdrew $1000. it is a real blessing."
+        },
+        {
+            "sender": "11558",
+            "message": "i am waiting for a password reset to finish my last 10 minutes."
+        },
+        {
+            "sender": "11559",
+            "message": "received in time! my payout was exactly $750 as requested."
+        },
+        {
+            "sender": "1",
+            "message": "payouts are 100% of your earnings. no hidden fees ever."
+        },
+        {
+            "sender": "11560",
+            "message": "i will report to support that i was banned for no reason at all."
+        },
+        {
+            "sender": "11561",
+            "message": "others just withdrew now and they are celebrating with a big dinner."
+        }
+    ]
+]
