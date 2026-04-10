@@ -556,7 +556,7 @@
                             <div class="rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm">
                                 <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Current
                                     status</p>
-                                <p class="mt-2 text-base font-semibold text-slate-900">{{ $data['currentStatus'] }}</p>
+                                <p class="mt-2 text-base font-semibold text-slate-900">{{ $data['currentStatusLabel'] }}</p>
                                 <p class="mt-1 text-sm text-slate-500">Latest payout state on file</p>
                             </div>
 

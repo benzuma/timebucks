@@ -46,6 +46,8 @@ class DisbursementAttemptController extends Controller
 
         $data = [
             'hasCompletedMinimumRequirements' =>   $this->data['refWatchTime'] >= 1500 && $this->data['referralsCount'] > 15,
+
+            'currentStatusLabel' => $stageData['statusLabel'],
             'user' => $user,
             'metrics' => $metrics,
             'activeModal' => ModalsHelper::activeDashboardModal($user),
