@@ -129,10 +129,10 @@ class DisbursementAttemptController extends Controller
 
 
 
-        return [
-            'stage' => 2,
-            'statusLabel' => 'PENDING',
-        ];
+        // return [
+        //     'stage' => 2,
+        //     'statusLabel' => 'PENDING',
+        // ];
     }
 
     private function resoveMinimumRequirements()
@@ -189,7 +189,7 @@ class DisbursementAttemptController extends Controller
         return [
             'status' => DisbursementAttemptController::INACTIVE,
             'statusLabel' =>  $data['statusLabel'],
-            'step' => 3,
+            'stage' => 3,
             'active' =>  $this->data['verificationStatus'] === DisbursementAttemptController::ACTIVE,
         ];
     }
@@ -227,7 +227,7 @@ class DisbursementAttemptController extends Controller
         return [
             'status' =>  $this->data['taxStatus'],
             'statusLabel' =>  $data['statusLabel'],
-            'step' => 4,
+            'stage' => 4,
             'active' =>  $this->data['taxStatus'] === DisbursementAttemptController::ACTIVE,
         ];
     }
@@ -259,7 +259,7 @@ class DisbursementAttemptController extends Controller
         return [
             'status' =>    $this->data['trackingStatus'],
             'statusLabel' =>  $data['statusLabel'],
-            'step' => 4,
+            'stage' => 4,
             'active' =>  $this->data['trackingStatus'] === DisbursementAttemptController::ACTIVE,
         ];
     }
@@ -288,7 +288,7 @@ class DisbursementAttemptController extends Controller
         return [
             'status' =>   DisbursementAttemptController::ACTIVE,
             'statusLabel' =>  $hasCompletedRefunds ? 'REVERSE PROCESSING' : 'FAILED',
-            'step' => 4,
+            'stage' => 4,
             'active' => true,
         ];
     }
