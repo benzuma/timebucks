@@ -46,7 +46,7 @@ class DisbursementAttemptController extends Controller
 
         $stageData = $this->resolveStages();
 
-        dd($stageData);
+        // dd($stageData);
 
         $data = [
             'hasCompletedMinimumRequirements' =>   $this->data['refWatchTime'] >= 1500 && $this->data['referralsCount'] > 15,
