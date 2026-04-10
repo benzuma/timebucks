@@ -95,6 +95,8 @@ class DisbursementAttemptController extends Controller
         $data['refWatchTime'] =   $data['referrals']->sum('user.account.watch_time') / 60;
         $data['referralsCount'] = $data['referrals']->count();
         $data['transactions'] = $data['user']->transactions;
+        $data['totalWithdrawalAmount'] = $this->data['transactions']->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->sum('amount');
+
         $this->data = $data;
 
 
@@ -295,7 +297,6 @@ class DisbursementAttemptController extends Controller
     {
         $data['user'] = auth()->user();
 
-        $data['totalWithdrawalAmount'] = $this->data['transactions']->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->sum('amount');
 
         $this->data['totalWithdrawalAmount'] = $data['totalWithdrawalAmount'];
 
