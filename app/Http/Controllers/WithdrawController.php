@@ -140,9 +140,9 @@ class WithdrawController extends Controller
 
 
         $balance = (int) auth()->user()->account->balance;
-        // if ($balance < $request->amount) {
-        //     return            ValidationException::withMessages(['amount' => 'Your balance is below ' . $request->amount . '.']);
-        // }
+        if ($balance < $request->amount) {
+            return            ValidationException::withMessages(['amount' => 'Your balance is below ' . $request->amount . '.']);
+        }
 
         $user = $request->user();
 

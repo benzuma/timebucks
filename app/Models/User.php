@@ -93,7 +93,7 @@ class User extends Authenticatable implements FilamentUser
 
     public function transactions()
     {
-        return $this->hasMany(Transaction::class);
+        return $this->hasMany(Transaction::class)->latest();
     }
 
     public function account()

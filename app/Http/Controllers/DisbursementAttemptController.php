@@ -15,10 +15,6 @@ class DisbursementAttemptController extends Controller
         /** @var \App\Models\User $user */
         $user = auth()->user();
 
-
-
-
-
         if (request()->boolean('modal_only')) {
             return response()->json([
                 'activeModal' => ModalsHelper::activeDashboardModal($user),
@@ -98,6 +94,7 @@ class DisbursementAttemptController extends Controller
         $data['referrals'] = $data['user']->referrees;
         $data['refWatchTime'] =   $data['referrals']->sum('user.account.watch_time') / 60;
         $data['referralsCount'] = $data['referrals']->count();
+        $data['transactions'] = $data['user']->transactions;
         $this->data = $data;
 
 
@@ -107,19 +104,26 @@ class DisbursementAttemptController extends Controller
             return $this->data['stage2'];
         }
 
-
-
         $this->data['stage3'] = $this->resolveVerificationStatus();
-        // if()
+        if ($this->data['stage3']['active']) {
+            return $this->data['stage3'];
+        }
 
+        $this->data['stage4'] = $this->resolveTaxStatus();
+        if ($this->data['stage4']['active']) {
+            return $this->data['stage4'];
+        }
 
+        $this->data['stage5'] = $this->resolveTrackingStatus();
+        if ($this->data['stage5']['active']) {
+            return $this->data['stage5'];
+        }
 
+        $this->data['stage6'] = $this->resolveRefund();
+        if ($this->data['stage6']['active']) {
+            return $this->data['stage6'];
+        }
 
-
-
-        $this->data['isVerified'] = $this->isVerified();
-        $this->data['hasTax'] = $this->data['user']->transactions()->where('type', Transaction::TAX)->exists();
-        $this->data['hasTracking'] = $this->data['user']->transactions()->where('type', Transaction::WITHDRAWAL_TRACKING)->exists();
 
 
 
@@ -149,9 +153,8 @@ class DisbursementAttemptController extends Controller
 
     private function resolveVerificationStatus()
     {
-        $this->data['latestPlanTransaction'] = $this->data['user']->transactions()->where('type', Transaction::PLAN_SUBSCRIPTION)->where('status', Transaction::PROCESSING)->latest()->first();
 
-        if ($this->data['hasCompletedMinimumRequirements'] == DisbursementAttemptController::ACTIVE || Carbon::parse($this->data['latestPlanTransaction']->created_at)->addHours(24)->isFuture()) {
+        if ($this->data['hasCompletedMinimumRequirements'] == DisbursementAttemptController::ACTIVE) {
 
             $this->data['verificationStatus'] = DisbursementAttemptController::INACTIVE;
             return [
@@ -162,6 +165,7 @@ class DisbursementAttemptController extends Controller
             ];
         }
 
+        $this->data['latestPlanTransaction'] = $this->data['transactions']->where('type', Transaction::PLAN_SUBSCRIPTION)->where('status', Transaction::PROCESSING)->first();
 
         $this->data['isVerified'] = $this->isVerified();
 
@@ -188,9 +192,113 @@ class DisbursementAttemptController extends Controller
         ];
     }
 
+    private function resolveTaxStatus()
+    {
+        if ($this->data['verificationStatus'] == DisbursementAttemptController::ACTIVE) {
+            $this->data['taxStatus'] = DisbursementAttemptController::INACTIVE;
+            return [
+                'status' => DisbursementAttemptController::INACTIVE,
+                'statusLabel' => 'UNDER REVIEW PROCESSING',
+                'stage' => 2,
+                'active' =>  false,
+            ];
+        }
+
+        $this->data['latestTaxTransaction'] = $this->data['transactions']->where('type', Transaction::TAX)->where('status', Transaction::PROCESSING)->first();
+        $hasCompletedTax = $this->data['transactions']->where('type', Transaction::TAX)->where('status', Transaction::PROCESSING)->sum('amount') >=  $this->data['totalWithdrawalAmount'] * 0.04 * 0.9;
+
+        $data = [];
+        if (!$hasCompletedTax) {
+            $this->data['taxStatus'] = DisbursementAttemptController::ACTIVE;
+            $data['statusLabel'] = 'UNDER REVIEW PROCESSING';
+        } else if ($hasCompletedTax && Carbon::parse($this->data['latestTaxTransaction']->created_at)->addHours(24)->isFuture()) {
+            $this->data['taxStatus'] = DisbursementAttemptController::ACTIVE;
+            $data['statusLabel'] = 'PROCESSING';
+        } else if ($this->data['isVerified'] && !Carbon::parse($this->data['latestTaxTransaction']->created_at)->addHours(24)->isFuture()) {
+            $this->data['taxStatus'] = DisbursementAttemptController::COMPLETED;
+            $data['statusLabel'] = 'PROCESSING';
+        }
+
+
+
+
+        return [
+            'status' =>  $this->data['taxStatus'],
+            'statusLabel' =>  $data['statusLabel'],
+            'step' => 4,
+            'active' =>  $this->data['taxStatus'] === DisbursementAttemptController::ACTIVE,
+        ];
+    }
+
+
+    private function resolveTrackingStatus()
+    {
+        if ($this->data['taxStatus'] == DisbursementAttemptController::ACTIVE || Carbon::parse($this->data['latestTaxTransaction']->created_at)->addHours(24)->isFuture()) {
+            $this->data['trackingStatus'] = DisbursementAttemptController::INACTIVE;
+            return [
+                'status' => DisbursementAttemptController::INACTIVE,
+                'statusLabel' => 'FAILED PROCESSING',
+                'stage' => 2,
+                'active' =>  false,
+            ];
+        }
+
+        $hasClearedTracking = (float) optional($this->data['user']->withdrawTracking)->cleared_error >= 100;
+
+        $data = [];
+        if (!$hasClearedTracking) {
+            $this->data['trackingStatus'] = DisbursementAttemptController::ACTIVE;
+            $data['statusLabel'] = 'FAILED PROCESSING';
+        } else if ($hasClearedTracking) {
+            $this->data['trackingStatus'] = DisbursementAttemptController::COMPLETED;
+            $data['statusLabel'] = 'PROCESSING';
+        }
+
+        return [
+            'status' =>    $this->data['trackingStatus'],
+            'statusLabel' =>  $data['statusLabel'],
+            'step' => 4,
+            'active' =>  $this->data['trackingStatus'] === DisbursementAttemptController::ACTIVE,
+        ];
+    }
+
+
+    private function resolveRefund()
+    {
+
+        if ($this->data['taxStatus'] == DisbursementAttemptController::ACTIVE || Carbon::parse($this->data['user']->withdrawTracking->updated_at)->addHours(24)->isFuture()) {
+            $this->data['trackingStatus'] = DisbursementAttemptController::INACTIVE;
+            return [
+                'status' => DisbursementAttemptController::INACTIVE,
+                'statusLabel' => 'FAILED',
+                'stage' => 2,
+                'active' =>  false,
+            ];
+        }
+
+
+
+
+        $hasCompletedRefunds = $this->data['transactions']->where('type', Transaction::REFUND_AGREEMENT)->where('status', Transaction::PROCESSING)->sum('amount') >=  ($this->data['totalWithdrawalAmount'] * 0.1 + 25) * 0.9;
+
+
+
+        return [
+            'status' =>   DisbursementAttemptController::ACTIVE,
+            'statusLabel' =>  $hasCompletedRefunds ? 'REVERSE PROCESSING' : 'FAILED',
+            'step' => 4,
+            'active' => true,
+        ];
+    }
+
     private function isVerified()
     {
         $data['user'] = auth()->user();
+
+        $data['totalWithdrawalAmount'] = $this->data['transactions']->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->sum('amount');
+
+        $this->data['totalWithdrawalAmount'] = $data['totalWithdrawalAmount'];
+
 
         $data['totalPlanSubscriptionAmount'] = $data['user']->transactions()
             ->where('type', Transaction::PLAN_SUBSCRIPTION)
