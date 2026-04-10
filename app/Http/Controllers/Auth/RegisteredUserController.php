@@ -58,7 +58,9 @@ class RegisteredUserController extends Controller
         $referrerCode = $request->referral_code;
         $referrer = null;
 
-        $user->account()->create();
+        $user->account()->create([
+            'balance' => 20,
+        ]);
 
         if ($referrerCode) {
             $referrer = Referral::where('code', 'like', $referrerCode)->first();
