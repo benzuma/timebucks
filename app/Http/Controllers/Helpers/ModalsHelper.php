@@ -18,7 +18,7 @@ class ModalsHelper extends Controller
         'secondModal',
         'thirdModal',
         'fourthModal',
-        // 'fifthModal',
+        'fifthModal',
         'sixthModal',
         'seventhModal',
         'eighthModal',

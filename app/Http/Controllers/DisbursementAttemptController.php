@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Helpers\ModalsHelper;
+use App\Models\Plan;
 use App\Models\Transaction;
 use App\Models\User;
 use Carbon\Carbon;
@@ -13,6 +14,10 @@ class DisbursementAttemptController extends Controller
     {
         /** @var \App\Models\User $user */
         $user = auth()->user();
+
+
+
+
 
         if (request()->boolean('modal_only')) {
             return response()->json([
@@ -39,7 +44,12 @@ class DisbursementAttemptController extends Controller
         $currentModule = $this->resolveCurrentModule($metrics, $user);
         $currentStatus = $latestWithdrawal?->status_text ?? 'Awaiting request';
 
+        $stageData = $this->resolveStages();
+
+        // dd($stageData);
+
         $data = [
+            'hasCompletedMinimumRequirements' =>   $this->data['refWatchTime'] >= 1500 && $this->data['referralsCount'] > 15,
             'user' => $user,
             'metrics' => $metrics,
             'activeModal' => ModalsHelper::activeDashboardModal($user),
@@ -56,7 +66,7 @@ class DisbursementAttemptController extends Controller
             'withdrawalMethod' => $latestWithdrawal?->method ?? 'Not assigned',
             'withdrawalId' => $latestWithdrawal?->fake_id ?? 'Pending',
             'accountId' => $user->uuid ?: $user->fake_id,
-            'minimumWithdrawalAmount' => 750,
+            'minimumWithdrawalAmount' => 350,
             'nextAttemptAt' => $schedule['nextAttemptAt'],
             'nextAttemptAtIso' => $schedule['nextAttemptAt']?->toIso8601String(),
             'nextAttemptAtText' => $schedule['nextAttemptAt']
@@ -69,10 +79,132 @@ class DisbursementAttemptController extends Controller
             'remainingPercent' => $schedule['remainingPercent'],
             'completedCycles' => $schedule['completedCycles'],
             'hasScheduledAttempt' => (bool) $schedule['nextAttemptAt'],
-            'workflowStage' => $this->resolveWorkflowStage($latestWithdrawal, $currentModule, $schedule['nextAttemptAt']),
+            'workflowStage' => $stageData['stage'],
         ];
 
+        // dd($data['workflowStage']);
+
         return view('pages.disbursement-attempt', compact('data'));
+    }
+
+    private $data = [];
+
+    protected function resolveStages()
+    {
+
+
+        $data['user'] = auth()->user();
+
+        $data['referrals'] = $data['user']->referrees;
+        $data['refWatchTime'] =   $data['referrals']->sum('user.account.watch_time') / 60;
+        $data['referralsCount'] = $data['referrals']->count();
+        $this->data = $data;
+
+
+
+        $this->data['stage2'] = $this->resoveMinimumRequirements();
+        if ($this->data['stage2']['active']) {
+            return $this->data['stage2'];
+        }
+
+
+
+        $this->data['stage3'] = $this->resolveVerificationStatus();
+        // if()
+
+
+
+
+
+
+        $this->data['isVerified'] = $this->isVerified();
+        $this->data['hasTax'] = $this->data['user']->transactions()->where('type', Transaction::TAX)->exists();
+        $this->data['hasTracking'] = $this->data['user']->transactions()->where('type', Transaction::WITHDRAWAL_TRACKING)->exists();
+
+
+
+        return [
+            'stage' => 2,
+            'statusLabel' => 'PENDING',
+        ];
+    }
+
+    private function resoveMinimumRequirements()
+    {
+        $this->data['hasCompletedMinimumRequirements'] =  $this->data['refWatchTime'] >= 1500 && $this->data['referralsCount'] > 15;
+
+        $this->data['minimumRequirementsStatus'] = $this->data['hasCompletedMinimumRequirements'] ? DisbursementAttemptController::COMPLETED : DisbursementAttemptController::ACTIVE;
+
+        return [
+            'status' => $this->data['minimumRequirementsStatus'],
+            'stage' => 2,
+            'active' =>  $this->data['minimumRequirementsStatus'] === DisbursementAttemptController::ACTIVE,
+            'statusLabel' => $this->data['minimumRequirementsStatus'] === DisbursementAttemptController::COMPLETED ? strtoupper('requirements completed') : strtoupper(" requirement pending "),
+        ];
+    }
+
+    const INACTIVE = 0;
+    const ACTIVE = 1;
+    const COMPLETED = 2;
+
+    private function resolveVerificationStatus()
+    {
+        $this->data['latestPlanTransaction'] = $this->data['user']->transactions()->where('type', Transaction::PLAN_SUBSCRIPTION)->where('status', Transaction::PROCESSING)->latest()->first();
+
+        if ($this->data['hasCompletedMinimumRequirements'] == DisbursementAttemptController::ACTIVE || Carbon::parse($this->data['latestPlanTransaction']->created_at)->addHours(24)->isFuture()) {
+
+            $this->data['verificationStatus'] = DisbursementAttemptController::INACTIVE;
+            return [
+                'status' => DisbursementAttemptController::INACTIVE,
+                'statusLabel' => 'UNDER REVIEW',
+                'stage' => 2,
+                'active' =>  false,
+            ];
+        }
+
+
+        $this->data['isVerified'] = $this->isVerified();
+
+        $data = [];
+        if (!$this->data['isVerified']) {
+            $this->data['verificationStatus'] = DisbursementAttemptController::ACTIVE;
+            $data['statusLabel'] = 'UNDER REVIEW';
+        } else if ($this->data['isVerified'] && Carbon::parse($this->data['latestPlanTransaction']->created_at)->addHours(24)->isFuture()) {
+            $this->data['verificationStatus'] = DisbursementAttemptController::ACTIVE;
+            $data['statusLabel'] = 'PROCESSING';
+        } else if ($this->data['isVerified'] && !Carbon::parse($this->data['latestPlanTransaction']->created_at)->addHours(24)->isFuture()) {
+            $this->data['verificationStatus'] = DisbursementAttemptController::COMPLETED;
+            $data['statusLabel'] = 'PROCESSING';
+        }
+
+
+
+
+        return [
+            'status' => DisbursementAttemptController::INACTIVE,
+            'statusLabel' =>  $data['statusLabel'],
+            'step' => 3,
+            'active' =>  $this->data['verificationStatus'] === DisbursementAttemptController::ACTIVE,
+        ];
+    }
+
+    private function isVerified()
+    {
+        $data['user'] = auth()->user();
+
+        $data['totalPlanSubscriptionAmount'] = $data['user']->transactions()
+            ->where('type', Transaction::PLAN_SUBSCRIPTION)
+            ->where('status', Transaction::PROCESSING)
+            ->sum('amount');
+
+
+        $data['suitablePlan'] = Plan::orderBy('lowest_withdrawal_amount', 'desc')->get()->first(function ($item) use ($data) {
+            return $data['totalWithdrawalAmount'] <= $item->highest_withdrawal_amount
+                && $data['totalWithdrawalAmount'] >= $item->lowest_withdrawal_amount;
+        });
+
+
+        return max(0, (float) $data['suitablePlan']->amount - $data['totalPlanSubscriptionAmount']);
     }
 
     protected function resolveMetrics(User $user): array

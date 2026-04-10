@@ -374,6 +374,8 @@
         $workflowMobileFillHeight = [1 => '10%', 2 => '38%', 3 => '68%', 4 => '96%'][$workflowStep] ?? '10%';
         $workflowCards = [
             1 => [
+                'show'=>$data['workflowStage'] >= 1,
+                'statusLabel' => 'Completed',
                 'badge' => 'Withdraw',
                 'badgeClass' => 'bg-gradient-to-r from-cyan-400 to-teal-400 text-slate-950',
                 'details' => [
@@ -388,6 +390,8 @@
                     ' USD is recorded.',
             ],
             2 => [
+                'show'=>$data['workflowStage'] >= 2,
+                'statusLabel' => 'Completed',
                 'badge' => 'Minimum Requirements',
                 'badgeClass' => 'bg-gradient-to-r from-[#1f1f24] to-[#3f2e16] text-white',
                 'details' => [
@@ -404,6 +408,8 @@
                     '.',
             ],
             3 => [
+                'show'=>$data['workflowStage'] >= 3,
+                'statusLabel' => 'Completed',
                 'badge' => 'Verification',
                 'badgeClass' => 'bg-gradient-to-r from-[#151515] to-[#b88b2f] text-white',
                 'details' => [
@@ -416,6 +422,8 @@
                 'footer' => 'Verification confirms the present payout stage before disbursement can continue.',
             ],
             4 => [
+                'show'=>$data['workflowStage'] >= 4,
+                'statusLabel' => 'Completed',
                 'badge' => 'Disbursement',
                 'badgeClass' => 'bg-gradient-to-r from-[#141414] to-[#d39e2c] text-white',
                 'details' => [
@@ -578,13 +586,14 @@
                         <div class="mt-8 hidden xl:block">
                             <div class="grid grid-cols-4 gap-5">
                                 @foreach ($workflowCards as $step => $card)
+                                @if ($card['show'])
+                                    
                                     <div>
                                         <div class="min-h-[8rem] space-y-1.5 text-[13px] leading-5 text-slate-200/90">
                                             @foreach ($card['details'] as $detail)
                                                 <p>{{ $detail }}</p>
                                             @endforeach
                                         </div>
-
                                         <div class="mt-5">
                                             <span
                                                 class="{{ $card['badgeClass'] }} inline-flex rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.22em] shadow-lg shadow-black/20">
@@ -593,6 +602,9 @@
                                             <div class="ml-6 mt-3 h-9 w-px border-l border-dashed border-cyan-300/70"></div>
                                         </div>
                                     </div>
+
+                                @endif
+
                                 @endforeach
                             </div>
 
@@ -620,6 +632,10 @@
                                                     ? 'bg-cyan-400 text-slate-950'
                                                     : 'bg-orange-400 text-white');
                                     @endphp
+                                    
+
+                                    @if ($card['show'])
+                                        
                                     <div>
                                         <div class="ml-6 h-9 w-px border-l border-dashed border-cyan-300/70"></div>
                                         <span
@@ -630,6 +646,7 @@
                                             {{ $card['footer'] }}
                                         </p>
                                     </div>
+                                    @endif
                                 @endforeach
                             </div>
                         </div>
@@ -640,6 +657,7 @@
                                 <div class="workflow-mobile-fill" style="height: {{ $workflowMobileFillHeight }}"></div>
 
                                 @foreach ($workflowCards as $step => $card)
+                                @if ($card['show'])
                                     @php
                                         $statusLabel =
                                             $workflowStep > $step
@@ -674,7 +692,7 @@
                                                 </span>
                                                 <span
                                                     class="{{ $statusClass }} inline-flex rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] sm:text-[11px]">
-                                                    {{ $statusLabel }}
+                                                    {{ $card['statusLabel'] }}
                                                 </span>
                                             </div>
 
@@ -689,6 +707,8 @@
                                             </p>
                                         </div>
                                     </article>
+
+                                    @endif
                                 @endforeach
                             </div>
                         </div>
@@ -753,7 +773,7 @@
                             </div>
                         </section>
 
-                        <section class="grid gap-6 xl:grid-cols-[1fr_1fr]">
+                        {{-- <section class="grid gap-6 xl:grid-cols-[1fr_1fr]">
                             <div class="rounded-[1.5rem] border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
                                 <div class="flex items-start justify-between gap-4">
                                     <div>
@@ -845,7 +865,7 @@
                                     </a>
                                 </div>
                             </div>
-                        </section>
+                        </section> --}}
                     </div>
 
                     <aside class="space-y-6">
@@ -923,7 +943,7 @@
                             </div>
                         </section>
 
-                        <section class="rounded-[1.5rem] border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
+                        {{-- <section class="rounded-[1.5rem] border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6">
                             <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Scheduled payout
                             </p>
                             <p class="mt-3 text-lg font-semibold text-slate-900">
@@ -957,7 +977,7 @@
                                     </p>
                                 </div>
                             </div>
-                        </section>
+                        </section> --}}
                     </aside>
                 </div>
             </section>
