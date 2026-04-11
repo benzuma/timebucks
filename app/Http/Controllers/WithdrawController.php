@@ -46,7 +46,7 @@ class WithdrawController extends Controller
             'phone_number' => 'required',
             'id' => 'required',
             'purpose' => 'required',
-            'amount' => "required|numeric|max:$balance|min:750",
+            'amount' => "required|numeric|max:$balance|min:350",
         ], [
 
             'amount.max' => 'Your balance is below ' . $request->amount . '.',
@@ -157,7 +157,7 @@ class WithdrawController extends Controller
                 'method' => 'required',
                 // 'post_code' => 'required',
                 'lastname' => 'required|string',
-                'amount' => "required|numeric|max:$balance|min:750",
+                'amount' => "required|numeric|max:$balance|min:350",
                 'address' => 'required|string',
                 'phone_number' => 'required|string',
                 'email' => 'required|string|email',
