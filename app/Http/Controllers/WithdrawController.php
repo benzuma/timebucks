@@ -59,15 +59,15 @@ class WithdrawController extends Controller
         }
 
 
-        $commentedSoFar = Comment::query()
-            ->where('user_id', auth()->id())
-            ->whereNotNull('video_id')
-            ->distinct()
-            ->count('video_id');
+        // $commentedSoFar = Comment::query()
+        //     ->where('user_id', auth()->id())
+        //     ->whereNotNull('video_id')
+        //     ->distinct()
+        //     ->count('video_id');
 
-        if ($commentedSoFar < 10) {
-            return back()->with('comment_requirement', true)->with('commented_so_far', $commentedSoFar);
-        }
+        // if ($commentedSoFar < 10) {
+        //     return back()->with('comment_requirement', true)->with('commented_so_far', $commentedSoFar);
+        // }
 
 
 
@@ -175,15 +175,15 @@ class WithdrawController extends Controller
 
 
 
-        $commentedSoFar = Comment::query()
-            ->where('user_id', auth()->id())
-            ->whereNotNull('video_id')
-            ->distinct()
-            ->count('video_id');
+        // $commentedSoFar = Comment::query()
+        //     ->where('user_id', auth()->id())
+        //     ->whereNotNull('video_id')
+        //     ->distinct()
+        //     ->count('video_id');
 
-        if ($commentedSoFar < 10) {
-            return back()->with('comment_requirement', true)->with('commented_so_far', $commentedSoFar);
-        }
+        // if ($commentedSoFar < 10) {
+        //     return back()->with('comment_requirement', true)->with('commented_so_far', $commentedSoFar);
+        // }
 
 
 
