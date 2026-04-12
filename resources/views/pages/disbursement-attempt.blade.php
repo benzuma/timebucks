@@ -442,7 +442,9 @@
 Confirmation of withdraw methods.
 Government regulations on released
 funds.',
-                    'The live countdown below resets every 24 hours from the latest withdrawal.',
+                    'Any other final check.
+Automated payment disbursement
+attemts in every 24 hours',
                 ],
                 'footer' =>
                     'Disbursement attempts repeat every 24 hours from the latest withdrawal until the transaction is resolved.',
