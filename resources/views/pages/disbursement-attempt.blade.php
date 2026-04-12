@@ -545,10 +545,10 @@ to be done at: ' . $data['nextAttemptAtText'],
                                     Payout Operations
                                 </span> --}}
 
-                                <span data-progress-status
+                                {{-- <span data-progress-status
                                     class="inline-flex rounded-full bg-[var(--attempt-accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--attempt-accent)]">
                                     {{ $progressStatus }}
-                                </span>
+                                </span> --}}
                             </div>
 
                             <h1
