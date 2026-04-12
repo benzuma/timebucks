@@ -800,12 +800,12 @@ class ModalsHelper extends Controller
     private function countdownHtml($countdownAt): string
     {
 
-        return   Carbon::parse($countdownAt)->diffInHours(now(), false) . ' hours';
 
         if (!$countdownAt || Carbon::parse($countdownAt)->isPast()) {
             return '24 hours';
         }
 
+        return   Carbon::parse($countdownAt)->diffInHours(now(), false) . ' hours';
         return "<span data-countdown=" . Carbon::parse($countdownAt)->toIso8601String() . "> </span>";
     }
 
