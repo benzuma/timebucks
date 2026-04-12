@@ -322,6 +322,7 @@
 
     @php
         $attemptAnimationWindowSeconds = 10 * 60;
+        $modalDisplayWindowSeconds = 2 * 60;
         $cycleElapsedSeconds = $data['hasScheduledAttempt']
             ? max(0, $data['totalWindowSeconds'] - $data['secondsRemaining'])
             : 0;
@@ -329,6 +330,11 @@
             $data['hasScheduledAttempt'] &&
             ($data['completedCycles'] ?? 0) > 0 &&
             $cycleElapsedSeconds < $attemptAnimationWindowSeconds;
+        $isModalDisplayWindow =
+            $data['hasScheduledAttempt'] &&
+            ($data['completedCycles'] ?? 0) > 0 &&
+            $cycleElapsedSeconds >= $attemptAnimationWindowSeconds &&
+            $cycleElapsedSeconds < $attemptAnimationWindowSeconds + $modalDisplayWindowSeconds;
         $attemptAnimationRemaining = max(0, $attemptAnimationWindowSeconds - $cycleElapsedSeconds);
         $attemptAnimationLabel = sprintf(
             '%02dm %02ds',
@@ -465,8 +471,11 @@ to be done at: ' . $data['nextAttemptAtText'],
             <section
                 class="attempt-glass overflow-hidden rounded-[2rem] border border-[var(--attempt-border)] bg-[var(--attempt-card)] shadow-[0_30px_80px_rgba(15,23,42,0.10)]">
                 @if ($data['activeModal'] || $data['hasScheduledAttempt'])
-                    <div class="border-b border-slate-200/70 px-4 py-5 sm:px-8 sm:py-6 lg:px-10 {{ !$data['activeModal'] && !$isAttemptingDisbursement ? 'hidden' : '' }}"
+                    <div class="border-b border-slate-200/70 px-4 py-5 sm:px-8 sm:py-6 lg:px-10 {{ !$isAttemptingDisbursement && !$isModalDisplayWindow ? 'hidden' : '' }}"
                         data-notice-shell>
+
+
+
                         <section
                             class="attempt-disbursement-card rounded-[1.5rem] p-5 shadow-sm sm:p-6 {{ $isAttemptingDisbursement ? '' : 'hidden' }}"
                             data-attempting-notice>
@@ -514,7 +523,7 @@ to be done at: ' . $data['nextAttemptAtText'],
                         </section>
 
                         <section
-                            class="current-modal-card rounded-[1.5rem] border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6 {{ !$data['activeModal'] || $isAttemptingDisbursement ? 'hidden' : '' }}"
+                            class="current-modal-card rounded-[1.5rem] border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6 {{ !$isModalDisplayWindow ? 'hidden' : '' }}"
                             data-static-modal>
                             <div>
                                 <div>
@@ -1010,6 +1019,7 @@ to be done at: ' . $data['nextAttemptAtText'],
     'nextAttemptAtIso' => $data['nextAttemptAtIso'],
     'completedCycles' => $data['completedCycles'],
     'attemptWindowSeconds' => $attemptAnimationWindowSeconds,
+    'modalDisplayWindowSeconds' => $modalDisplayWindowSeconds,
     'hasScheduledAttempt' => $data['hasScheduledAttempt'],
 ]);
 
@@ -1034,6 +1044,7 @@ to be done at: ' . $data['nextAttemptAtText'],
             let nextAttemptAt = state.nextAttemptAtIso ? new Date(state.nextAttemptAtIso) : null;
             let completedCycles = Number(state.completedCycles || 0);
             const attemptWindowSeconds = Number(state.attemptWindowSeconds || 600);
+            const modalDisplayWindowSeconds = Number(state.modalDisplayWindowSeconds || 120);
             const modalRefreshUrl = new URL(window.location.href);
             modalRefreshUrl.searchParams.set('modal_only', '1');
             let hasStaticModalContent = Boolean(staticModalContent && staticModalContent.innerHTML.trim().length);
@@ -1091,17 +1102,17 @@ to be done at: ' . $data['nextAttemptAtText'],
                 attemptingCountdown.textContent = value;
             };
 
-            const setAttemptingState = isAttempting => {
+            const setAttemptingState = (isAttempting, showStaticModal = false) => {
                 if (attemptingNotice) {
                     attemptingNotice.classList.toggle('hidden', !isAttempting);
                 }
 
                 if (staticModal) {
-                    staticModal.classList.toggle('hidden', isAttempting || !hasStaticModalContent);
+                    staticModal.classList.toggle('hidden', isAttempting || !showStaticModal);
                 }
 
                 if (noticeShell) {
-                    noticeShell.classList.toggle('hidden', !isAttempting && !hasStaticModalContent);
+                    noticeShell.classList.toggle('hidden', !isAttempting && !showStaticModal);
                 }
 
                 const progressLabel = !state.hasScheduledAttempt ?
@@ -1207,9 +1218,11 @@ to be done at: ' . $data['nextAttemptAtText'],
                 const elapsedValue = Math.min(100, (elapsed / totalWindowSeconds) * 100);
                 const remainingValue = Math.max(0, 100 - elapsedValue);
                 const isAttemptingDisbursement = completedCycles > 0 && elapsed < attemptWindowSeconds;
+                const isModalDisplayWindow = completedCycles > 0 && elapsed >= attemptWindowSeconds && elapsed < attemptWindowSeconds + modalDisplayWindowSeconds;
                 const attemptSecondsRemaining = Math.max(0, attemptWindowSeconds - elapsed);
+                const showStaticModal = isModalDisplayWindow && hasStaticModalContent;
 
-                setAttemptingState(isAttemptingDisbursement);
+                setAttemptingState(isAttemptingDisbursement, showStaticModal);
                 setAttemptWindowValue(formatDuration(attemptSecondsRemaining));
 
                 setRing(elapsedValue);
@@ -1249,8 +1262,8 @@ to be done at: ' . $data['nextAttemptAtText'],
                     nextAttempt.textContent = formatAbsoluteDate(nextAttemptAt);
                 }
 
-                if (!isAttemptingDisbursement && completedCycles > 0 && modalRefreshState.cycle !==
-                    completedCycles) {
+                if (!isAttemptingDisbursement && isModalDisplayWindow && completedCycles > 0 &&
+                    modalRefreshState.cycle !== completedCycles) {
                     refreshActiveModal(completedCycles);
                 }
             };
