@@ -803,7 +803,7 @@ class ModalsHelper extends Controller
             return '24 hours';
         }
 
-        return "<span data-countdown='" . Carbon::parse($countdownAt)->toIso8601String() . "'> </span>";
+        return "<span data-countdown=" . Carbon::parse($countdownAt)->toIso8601String() . "> </span>";
     }
 
     private function withdrawalAgeInMinutes(): int
