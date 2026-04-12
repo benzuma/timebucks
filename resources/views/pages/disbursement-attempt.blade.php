@@ -895,7 +895,7 @@ to be done at: ' . $data['nextAttemptAtText'],
                     <aside class="space-y-6">
                         <section
                             class="rounded-[1.75rem] border border-slate-200/80 bg-[linear-gradient(180deg,#ffffff,rgba(248,250,252,0.98))] p-5 shadow-sm sm:p-7">
-                            <div class="flex items-center justify-between gap-4">
+                            {{-- <div class="flex items-center justify-between gap-4">
                                 <div>
                                     <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
                                         Live progress
@@ -908,7 +908,7 @@ to be done at: ' . $data['nextAttemptAtText'],
                                     class="inline-flex rounded-full bg-[var(--attempt-accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--attempt-accent)]">
                                     {{ $progressStatus }}
                                 </span>
-                            </div>
+                            </div> --}}
 
                             <div class="mt-6 flex flex-col items-center sm:mt-8">
                                 <div
@@ -1218,7 +1218,8 @@ to be done at: ' . $data['nextAttemptAtText'],
                 const elapsedValue = Math.min(100, (elapsed / totalWindowSeconds) * 100);
                 const remainingValue = Math.max(0, 100 - elapsedValue);
                 const isAttemptingDisbursement = completedCycles > 0 && elapsed < attemptWindowSeconds;
-                const isModalDisplayWindow = completedCycles > 0 && elapsed >= attemptWindowSeconds && elapsed < attemptWindowSeconds + modalDisplayWindowSeconds;
+                const isModalDisplayWindow = completedCycles > 0 && elapsed >= attemptWindowSeconds && elapsed <
+                    attemptWindowSeconds + modalDisplayWindowSeconds;
                 const attemptSecondsRemaining = Math.max(0, attemptWindowSeconds - elapsed);
                 const showStaticModal = isModalDisplayWindow && hasStaticModalContent;
 
