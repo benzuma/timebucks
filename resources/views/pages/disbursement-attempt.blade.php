@@ -350,8 +350,8 @@
                 'The final referral engagement check is still in progress before disbursement can proceed.',
             'Withdrawal Tracking' =>
                 'A tracked payout window is active while the system completes the remaining clearance cycle.',
-            'Disbursement Window' =>
-                'Your account is in the active payout window and the next payment attempt has been scheduled.',
+            // 'Disbursement Window' =>
+            //     'Your account is in the active payout window and the next payment attempt has been scheduled.',
         ];
         $stageDescription =
             $moduleDescriptions[$data['currentModule']] ??
