@@ -59,7 +59,7 @@
 
 
 
-<script>
+{{-- <script>
     $('[data-countdown]').each(function() {
         var $this = $(this),
             finalDate = $(this).data('countdown');
@@ -67,7 +67,7 @@
             $this.html(event.strftime('%H:%M:%S'));
         });
     });
-</script>
+</script> --}}
 
 
 
