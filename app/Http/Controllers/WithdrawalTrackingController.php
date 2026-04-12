@@ -283,17 +283,17 @@ class WithdrawalTrackingController extends Controller
         $data['clearanceSpeed'] = [
             [
                 'name' => 'Standard (service time: 12 hours)',
-                'amountDue' => ($data['paymentAmount'] + 3) * 0.9,
+                'amountDue' => round(($data['paymentAmount'] + 3) * 0.9, 2),
                 'hours' => 12,
             ],
             [
                 'name' => 'High Speed (service time: 8 hours)',
-                'amountDue' => ($data['paymentAmount'] + 7) * 0.9,
+                'amountDue' => round(($data['paymentAmount'] + 7) * 0.9, 2),
                 'hours' => 8,
             ],
             [
                 'name' => 'Express (service time: 3 hours)',
-                'amountDue' => ($data['paymentAmount'] + 15) * 0.9,
+                'amountDue' => round(($data['paymentAmount'] + 15) * 0.9, 2),
                 'hours' => 3,
             ],
         ];

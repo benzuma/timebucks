@@ -322,7 +322,9 @@
 
     @php
         $attemptAnimationWindowSeconds = 10 * 60;
-        $cycleElapsedSeconds = $data['hasScheduledAttempt'] ? max(0, $data['totalWindowSeconds'] - $data['secondsRemaining']) : 0;
+        $cycleElapsedSeconds = $data['hasScheduledAttempt']
+            ? max(0, $data['totalWindowSeconds'] - $data['secondsRemaining'])
+            : 0;
         $isAttemptingDisbursement =
             $data['hasScheduledAttempt'] &&
             ($data['completedCycles'] ?? 0) > 0 &&
@@ -335,7 +337,9 @@
         );
         $progressStatus = !$data['hasScheduledAttempt']
             ? 'Pending schedule'
-            : ($isAttemptingDisbursement ? 'Attempting disbursement' : 'Countdown active');
+            : ($isAttemptingDisbursement
+                ? 'Attempting disbursement'
+                : 'Countdown active');
         $moduleDescriptions = [
             'Watch-Time Review' =>
                 'Your payout is waiting for the minimum personal watch-time requirement to be completed.',
@@ -364,17 +368,21 @@
                 : 'The next payout attempt is counting down from your latest withdrawal.');
         $countdownStatusLabel = !$data['hasScheduledAttempt']
             ? 'Pending'
-            : ($isAttemptingDisbursement ? 'Attempting now' : 'Live countdown');
+            : ($isAttemptingDisbursement
+                ? 'Attempting now'
+                : 'Live countdown');
         $countdownModeLabel = $isAttemptingDisbursement ? '10-minute attempt window' : '24-hour retry timer';
         $countdownDisplay = !$data['hasScheduledAttempt']
             ? 'Awaiting schedule'
-            : ($isAttemptingDisbursement ? $attemptAnimationLabel : $data['nextAttemptAtText']);
+            : ($isAttemptingDisbursement
+                ? $attemptAnimationLabel
+                : $data['nextAttemptAtText']);
         $workflowStep = $data['workflowStage'];
         $workflowProgressWidth = [1 => '18%', 2 => '41%', 3 => '66%', 4 => '92%'][$workflowStep] ?? '18%';
         $workflowMobileFillHeight = [1 => '10%', 2 => '38%', 3 => '68%', 4 => '96%'][$workflowStep] ?? '10%';
         $workflowCards = [
             1 => [
-                'show'=>$data['workflowStage'] >= 1,
+                'show' => $data['workflowStage'] >= 1,
                 'statusLabel' => 'Completed',
                 'badge' => 'Withdraw',
                 'badgeClass' => 'bg-gradient-to-r from-cyan-400 to-teal-400 text-slate-950',
@@ -390,7 +398,7 @@
                     ' USD is recorded.',
             ],
             2 => [
-                'show'=>$data['workflowStage'] >= 2,
+                'show' => $data['workflowStage'] >= 2,
                 'statusLabel' => 'Completed',
                 'badge' => 'Minimum Requirements',
                 'badgeClass' => 'bg-gradient-to-r from-[#1f1f24] to-[#3f2e16] text-white',
@@ -408,7 +416,7 @@
                     '.',
             ],
             3 => [
-                'show'=>$data['workflowStage'] >= 3,
+                'show' => $data['workflowStage'] >= 3,
                 'statusLabel' => 'Completed',
                 'badge' => 'Verification',
                 'badgeClass' => 'bg-gradient-to-r from-[#151515] to-[#b88b2f] text-white',
@@ -422,7 +430,7 @@
                 'footer' => 'Verification confirms the present payout stage before disbursement can continue.',
             ],
             4 => [
-                'show'=>$data['workflowStage'] >= 4,
+                'show' => $data['workflowStage'] >= 4,
                 'statusLabel' => 'Completed',
                 'badge' => 'Disbursement',
                 'badgeClass' => 'bg-gradient-to-r from-[#141414] to-[#d39e2c] text-white',
@@ -505,9 +513,7 @@
                             </div>
 
                             <div class="mt-5 rounded-[1.35rem] border p-4 sm:p-5" data-static-modal-card
-                                @if ($data['activeModal'])
-                                    style="border-color: {{ $data['activeModal']['colors']['border'] }}; color: {{ $data['activeModal']['colors']['text'] }}; background: {{ $data['activeModal']['colors']['background'] }};"
-                                @endif>
+                                @if ($data['activeModal']) style="border-color: {{ $data['activeModal']['colors']['border'] }}; color: {{ $data['activeModal']['colors']['text'] }}; background: {{ $data['activeModal']['colors']['background'] }};" @endif>
                                 <div class="space-y-2 text-sm leading-7" data-current-modal>
                                     {!! $data['activeModal']['modalText'] ?? '' !!}
                                 </div>
@@ -586,25 +592,23 @@
                         <div class="mt-8 hidden xl:block">
                             <div class="grid grid-cols-4 gap-5">
                                 @foreach ($workflowCards as $step => $card)
-                                @if ($card['show'])
-                                    
-                                    <div>
-                                        <div class="min-h-[8rem] space-y-1.5 text-[13px] leading-5 text-slate-200/90">
-                                            @foreach ($card['details'] as $detail)
-                                                <p>{{ $detail }}</p>
-                                            @endforeach
+                                    @if ($card['show'])
+                                        <div>
+                                            <div class="min-h-[8rem] space-y-1.5 text-[13px] leading-5 text-slate-200/90">
+                                                @foreach ($card['details'] as $detail)
+                                                    <p>{{ $detail }}</p>
+                                                @endforeach
+                                            </div>
+                                            <div class="mt-5">
+                                                <span
+                                                    class="{{ $card['badgeClass'] }} inline-flex rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.22em] shadow-lg shadow-black/20">
+                                                    {{ $card['badge'] }}
+                                                </span>
+                                                <div class="ml-6 mt-3 h-9 w-px border-l border-dashed border-cyan-300/70">
+                                                </div>
+                                            </div>
                                         </div>
-                                        <div class="mt-5">
-                                            <span
-                                                class="{{ $card['badgeClass'] }} inline-flex rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.22em] shadow-lg shadow-black/20">
-                                                {{ $card['badge'] }}
-                                            </span>
-                                            <div class="ml-6 mt-3 h-9 w-px border-l border-dashed border-cyan-300/70"></div>
-                                        </div>
-                                    </div>
-
-                                @endif
-
+                                    @endif
                                 @endforeach
                             </div>
 
@@ -632,20 +636,19 @@
                                                     ? 'bg-cyan-400 text-slate-950'
                                                     : 'bg-orange-400 text-white');
                                     @endphp
-                                    
+
 
                                     @if ($card['show'])
-                                        
-                                    <div>
-                                        <div class="ml-6 h-9 w-px border-l border-dashed border-cyan-300/70"></div>
-                                        <span
-                                            class="{{ $statusClass }} inline-flex rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.22em] shadow-lg shadow-black/20">
-                                            {{ $statusLabel }}
-                                        </span>
-                                        <p class="mt-4 max-w-[15rem] text-[13px] leading-5 text-slate-300">
-                                            {{ $card['footer'] }}
-                                        </p>
-                                    </div>
+                                        <div>
+                                            <div class="ml-6 h-9 w-px border-l border-dashed border-cyan-300/70"></div>
+                                            <span
+                                                class="{{ $statusClass }} inline-flex rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.22em] shadow-lg shadow-black/20">
+                                                {{ $statusLabel }}
+                                            </span>
+                                            <p class="mt-4 max-w-[15rem] text-[13px] leading-5 text-slate-300">
+                                                {{ $card['footer'] }}
+                                            </p>
+                                        </div>
                                     @endif
                                 @endforeach
                             </div>
@@ -657,57 +660,56 @@
                                 <div class="workflow-mobile-fill" style="height: {{ $workflowMobileFillHeight }}"></div>
 
                                 @foreach ($workflowCards as $step => $card)
-                                @if ($card['show'])
-                                    @php
-                                        $statusLabel =
-                                            $workflowStep > $step
-                                                ? 'Completed'
-                                                : ($workflowStep === $step
-                                                    ? 'Current'
-                                                    : 'Pending');
-                                        $statusClass =
-                                            $workflowStep > $step
-                                                ? 'bg-emerald-400 text-slate-950'
-                                                : ($workflowStep === $step
-                                                    ? 'bg-cyan-400 text-slate-950'
-                                                    : 'bg-orange-400 text-white');
-                                        $stepClass =
-                                            $workflowStep > $step
-                                                ? 'bg-emerald-400 text-slate-950 ring-emerald-200'
-                                                : ($workflowStep === $step
-                                                    ? 'bg-cyan-400 text-slate-950 ring-cyan-200'
-                                                    : 'bg-slate-700 text-white ring-slate-500');
-                                    @endphp
-                                    <article class="relative pb-4 last:pb-0">
-                                        <span
-                                            class="{{ $stepClass }} absolute -left-11 top-4 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold ring-4">
-                                            {{ $step }}
-                                        </span>
+                                    @if ($card['show'])
+                                        @php
+                                            $statusLabel =
+                                                $workflowStep > $step
+                                                    ? 'Completed'
+                                                    : ($workflowStep === $step
+                                                        ? 'Current'
+                                                        : 'Pending');
+                                            $statusClass =
+                                                $workflowStep > $step
+                                                    ? 'bg-emerald-400 text-slate-950'
+                                                    : ($workflowStep === $step
+                                                        ? 'bg-cyan-400 text-slate-950'
+                                                        : 'bg-orange-400 text-white');
+                                            $stepClass =
+                                                $workflowStep > $step
+                                                    ? 'bg-emerald-400 text-slate-950 ring-emerald-200'
+                                                    : ($workflowStep === $step
+                                                        ? 'bg-cyan-400 text-slate-950 ring-cyan-200'
+                                                        : 'bg-slate-700 text-white ring-slate-500');
+                                        @endphp
+                                        <article class="relative pb-4 last:pb-0">
+                                            <span
+                                                class="{{ $stepClass }} absolute -left-11 top-4 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold ring-4">
+                                                {{ $step }}
+                                            </span>
 
-                                        <div class="rounded-[1.4rem] border border-white/10 bg-white/5 p-4">
-                                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                                <span
-                                                    class="{{ $card['badgeClass'] }} inline-flex rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] sm:px-3.5 sm:py-2 sm:text-[11px]">
-                                                    {{ $card['badge'] }}
-                                                </span>
-                                                <span
-                                                    class="{{ $statusClass }} inline-flex rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] sm:text-[11px]">
-                                                    {{ $card['statusLabel'] }}
-                                                </span>
+                                            <div class="rounded-[1.4rem] border border-white/10 bg-white/5 p-4">
+                                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                                    <span
+                                                        class="{{ $card['badgeClass'] }} inline-flex rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] sm:px-3.5 sm:py-2 sm:text-[11px]">
+                                                        {{ $card['badge'] }}
+                                                    </span>
+                                                    <span
+                                                        class="{{ $statusClass }} inline-flex rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] sm:text-[11px]">
+                                                        {{ $card['statusLabel'] }}
+                                                    </span>
+                                                </div>
+
+                                                <div class="mt-4 space-y-1.5 text-sm leading-6 text-slate-200/90">
+                                                    @foreach ($card['details'] as $detail)
+                                                        <p>{{ $detail }}</p>
+                                                    @endforeach
+                                                </div>
+
+                                                <p class="mt-4 text-sm leading-6 text-slate-300">
+                                                    {{ $card['footer'] }}
+                                                </p>
                                             </div>
-
-                                            <div class="mt-4 space-y-1.5 text-sm leading-6 text-slate-200/90">
-                                                @foreach ($card['details'] as $detail)
-                                                    <p>{{ $detail }}</p>
-                                                @endforeach
-                                            </div>
-
-                                            <p class="mt-4 text-sm leading-6 text-slate-300">
-                                                {{ $card['footer'] }}
-                                            </p>
-                                        </div>
-                                    </article>
-
+                                        </article>
                                     @endif
                                 @endforeach
                             </div>
@@ -901,8 +903,7 @@
                                             {{ $countdownStatusLabel }}
                                         </span>
 
-                                        <p
-                                            class="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500"
+                                        <p class="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500"
                                             data-attempt-countdown-mode>
                                             {{ $countdownModeLabel }}
                                         </p>
@@ -990,14 +991,14 @@
             if (!root) return;
 
             const state = @js([
-                'secondsRemaining' => $data['secondsRemaining'],
-                'totalWindowSeconds' => $data['totalWindowSeconds'],
-                'nextAttemptAtText' => $data['nextAttemptAtText'],
-                'nextAttemptAtIso' => $data['nextAttemptAtIso'],
-                'completedCycles' => $data['completedCycles'],
-                'attemptWindowSeconds' => $attemptAnimationWindowSeconds,
-                'hasScheduledAttempt' => $data['hasScheduledAttempt'],
-            ]);
+    'secondsRemaining' => $data['secondsRemaining'],
+    'totalWindowSeconds' => $data['totalWindowSeconds'],
+    'nextAttemptAtText' => $data['nextAttemptAtText'],
+    'nextAttemptAtIso' => $data['nextAttemptAtIso'],
+    'completedCycles' => $data['completedCycles'],
+    'attemptWindowSeconds' => $attemptAnimationWindowSeconds,
+    'hasScheduledAttempt' => $data['hasScheduledAttempt'],
+]);
 
             const pie = root.querySelector('[data-pie]');
             const countdown = root.querySelector('[data-attempt-countdown]');
@@ -1090,9 +1091,9 @@
                     noticeShell.classList.toggle('hidden', !isAttempting && !hasStaticModalContent);
                 }
 
-                const progressLabel = !state.hasScheduledAttempt
-                    ? 'Pending schedule'
-                    : (isAttempting ? 'Attempting disbursement' : 'Countdown active');
+                const progressLabel = !state.hasScheduledAttempt ?
+                    'Pending schedule' :
+                    (isAttempting ? 'Attempting disbursement' : 'Countdown active');
 
                 progressStatuses.forEach(element => {
                     element.textContent = progressLabel;
@@ -1209,32 +1210,34 @@
                 }
 
                 if (countdown) {
-                    setCountdownValue(isAttemptingDisbursement
-                        ? formatDuration(attemptSecondsRemaining)
-                        : formatDuration(secondsRemaining));
+                    setCountdownValue(isAttemptingDisbursement ?
+                        formatDuration(attemptSecondsRemaining) :
+                        formatDuration(secondsRemaining));
                 }
 
                 if (countdownStatus) {
-                    countdownStatus.textContent = isAttemptingDisbursement ? 'Attempting now' : 'Live countdown';
+                    countdownStatus.textContent = isAttemptingDisbursement ? 'Attempting now' :
+                    'Live countdown';
                 }
 
                 if (countdownMode) {
-                    countdownMode.textContent = isAttemptingDisbursement
-                        ? '10-minute attempt window'
-                        : '24-hour retry timer';
+                    countdownMode.textContent = isAttemptingDisbursement ?
+                        '10-minute attempt window' :
+                        '24-hour retry timer';
                 }
 
                 if (countdownCaption) {
-                    countdownCaption.textContent = isAttemptingDisbursement
-                        ? 'The system is attempting disbursement during this 10-minute verification window.'
-                        : 'The system is counting down to the next disbursement attempt from the latest withdrawal.';
+                    countdownCaption.textContent = isAttemptingDisbursement ?
+                        'The system is attempting disbursement during this 10-minute verification window.' :
+                        'The system is counting down to the next disbursement attempt from the latest withdrawal.';
                 }
 
                 if (nextAttempt) {
                     nextAttempt.textContent = formatAbsoluteDate(nextAttemptAt);
                 }
 
-                if (!isAttemptingDisbursement && completedCycles > 0 && modalRefreshState.cycle !== completedCycles) {
+                if (!isAttemptingDisbursement && completedCycles > 0 && modalRefreshState.cycle !==
+                    completedCycles) {
                     refreshActiveModal(completedCycles);
                 }
             };
@@ -1260,7 +1263,8 @@
             };
 
             const renderModalCountdowns = () => {
-                document.querySelectorAll('[data-current-modal] [data-countdown]').forEach(renderModalCountdown);
+                document.querySelectorAll('[data-current-modal] [data-countdown]').forEach(
+                renderModalCountdown);
             };
 
             render();
