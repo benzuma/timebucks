@@ -219,6 +219,10 @@ if (!function_exists('hasWithdrawal')) {
     function hasWithdrawal($user = null)
     {
 
+        if (!auth()->check()) {
+            return false;
+        }
+
         $user = $user ?? auth()->user();
 
         return $user->transactions()->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])->exists();
