@@ -799,6 +799,9 @@ class ModalsHelper extends Controller
 
     private function countdownHtml($countdownAt): string
     {
+
+        return   Carbon::parse($countdownAt)->diffInHours(now(), false) . ' hours';
+
         if (!$countdownAt || Carbon::parse($countdownAt)->isPast()) {
             return '24 hours';
         }
