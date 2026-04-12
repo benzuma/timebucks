@@ -421,11 +421,15 @@
                 'badge' => 'Verification',
                 'badgeClass' => 'bg-gradient-to-r from-[#151515] to-[#b88b2f] text-white',
                 'details' => [
-                    'Current status: ' . $data['currentStatus'],
-                    'Module under review: ' . $data['currentModule'],
-                    'Latest request: ' . $latestWithdrawalLabel,
-                    'Schedule status: ' .
-                    ($data['hasScheduledAttempt'] ? 'Timed window assigned' : 'Awaiting payout window'),
+                    // 'Current status: ' . $data['currentStatus'],
+                    // 'Module under review: ' . $data['currentModule'],
+                    // 'Latest request: ' . $latestWithdrawalLabel,
+                    // 'Schedule status: ' .
+                    // ($data['hasScheduledAttempt'] ? 'Timed window assigned' : 'Awaiting payout window'),
+                    "Detail confirmations.
+Withdrawal class
+categorization.
+Withdrawal plan.",
                 ],
                 'footer' => 'Verification confirms the present payout stage before disbursement can continue.',
             ],
@@ -447,7 +451,11 @@ Automated payment disbursement
 attemts in every 24 hours',
                 ],
                 'footer' =>
-                    'Disbursement attempts repeat every 24 hours from the latest withdrawal until the transaction is resolved.',
+                    'The last stage aiming at
+release of funds to you.
+counter-check the
+information provided. Next disbursement trial
+to be done at: ' . $data['nextAttemptAtText'],
             ],
         ];
     @endphp
