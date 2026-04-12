@@ -83,8 +83,7 @@ Route::middleware(['auth', HandleDomains::class])->group(function () {
 
     require __DIR__ . '/tickets.php';
 });
-
-Route::get('/custom-domain', [DomainsController::class, 'index']);
+-Route::get('/custom-domain', [DomainsController::class, 'index']);
 
 require __DIR__ . '/auth.php';
 

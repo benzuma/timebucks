@@ -435,10 +435,13 @@
                 'badge' => 'Disbursement',
                 'badgeClass' => 'bg-gradient-to-r from-[#141414] to-[#d39e2c] text-white',
                 'details' => [
-                    $data['hasScheduledAttempt']
-                        ? 'Next release slot: ' . $data['nextAttemptAtText']
-                        : 'Next release slot will appear after verification.',
-                    'Automatic payment attempts continue while the payout window remains active.',
+                    // $data['hasScheduledAttempt']
+                    //     ? 'Next release slot: ' . $data['nextAttemptAtText']
+                    //     : 'Next release slot will appear after verification.',
+                    'Disbursement and release of funds.
+Confirmation of withdraw methods.
+Government regulations on released
+funds.',
                     'The live countdown below resets every 24 hours from the latest withdrawal.',
                 ],
                 'footer' =>
@@ -1217,7 +1220,7 @@
 
                 if (countdownStatus) {
                     countdownStatus.textContent = isAttemptingDisbursement ? 'Attempting now' :
-                    'Live countdown';
+                        'Live countdown';
                 }
 
                 if (countdownMode) {
@@ -1264,7 +1267,7 @@
 
             const renderModalCountdowns = () => {
                 document.querySelectorAll('[data-current-modal] [data-countdown]').forEach(
-                renderModalCountdown);
+                    renderModalCountdown);
             };
 
             render();
