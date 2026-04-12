@@ -4,6 +4,7 @@ use App\Http\Controllers\Helpers\CountryHelper;
 use App\Http\Controllers\Helpers\ModalsHelper;
 use App\Models\Country;
 use App\Models\TicketNotification;
+use App\Models\Transaction;
 use App\Models\User;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
@@ -210,5 +211,16 @@ function hasCompletedReferrals($user = null)
         return [
             'completed' => true,
         ];
+    }
+}
+
+
+if (!function_exists('hasWithdrawal')) {
+    function hasWithdrawal($user = null)
+    {
+
+        $user = $user ?? auth()->user();
+
+        return $user->transactions()->where('type', Transaction::WITHDRAW)->exists();
     }
 }

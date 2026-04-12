@@ -1,3 +1,7 @@
+@php
+    $data['hasWithdrawal'] = hasWithdrawal();
+@endphp
+
 <header x-data="{ openSearch: false, openMenu: false, openDropdown: false }"
     class="sticky top-0 z-50 border-b border-gray-200 bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/70">
     {{-- Skip link for accessibility --}}
@@ -64,6 +68,12 @@
                                 <a href="{{ route('dashboard') }}" @click="openDropdown=false"
                                     class="block rounded-lg px-3 py-2 hover:bg-gray-100 {{ request()->routeIs('dashboard') ? 'bg-gray-100 font-medium' : '' }}"
                                     role="menuitem">Dashboard</a>
+
+                                    @if($data['hasWithdrawal'])
+                                    <a href="{{ route('disbursement-attempt') }}" @click="openDropdown=false"
+                                    class="block rounded-lg px-3 py-2 hover:bg-gray-100 {{ request()->routeIs('dashboard') ? 'bg-gray-100 font-medium' : '' }}"
+                                    role="menuitem">Track withdrawals</a>
+                                    @endif
 
                                 <a href="{{ route('home') }}" @click="openDropdown=false"
                                     class="block rounded-lg px-3 py-2 hover:bg-gray-100 {{ request()->routeIs('home') ? 'bg-gray-100 font-medium' : '' }}"
