@@ -556,10 +556,10 @@ to be done at: ' . $data['nextAttemptAtText'],
                                 Disbursement Attempt
                             </h1>
 
-                            <p class="mt-3 max-w-2xl text-sm leading-7 text-[var(--attempt-muted)] sm:mt-4 sm:text-lg">
+                            {{-- <p class="mt-3 max-w-2xl text-sm leading-7 text-[var(--attempt-muted)] sm:mt-4 sm:text-lg">
                                 Track the current payout phase, review the module under consideration, and see the next
                                 scheduled disbursement time from one place.
-                            </p>
+                            </p> --}}
                         </div>
 
                         <div class="grid gap-3 sm:grid-cols-2 lg:min-w-[32rem] lg:grid-cols-3">
@@ -579,12 +579,12 @@ to be done at: ' . $data['nextAttemptAtText'],
                                 <p class="mt-1 text-sm text-slate-500">Latest payout state on file</p>
                             </div>
 
-                            <div class="rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm">
+                            {{-- <div class="rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-sm">
                                 <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">Latest
                                     request</p>
                                 <p class="mt-2 text-base font-semibold text-slate-900">{{ $latestWithdrawalLabel }}</p>
                                 <p class="mt-1 text-sm text-slate-500">Most recent withdrawal event</p>
-                            </div>
+                            </div> --}}
                         </div>
                     </div>
                 </div>
