@@ -513,7 +513,7 @@ to be done at: ' . $data['nextAttemptAtText'],
                             </div>
                         </section>
 
-                        <section
+                        {{-- <section
                             class="current-modal-card rounded-[1.5rem] border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6 {{ !$data['activeModal'] || $isAttemptingDisbursement ? 'hidden' : '' }}"
                             data-static-modal>
                             <div>
@@ -531,7 +531,7 @@ to be done at: ' . $data['nextAttemptAtText'],
                                     {!! $data['activeModal']['modalText'] ?? '' !!}
                                 </div>
                             </div>
-                        </section>
+                        </section> --}}
                     </div>
                 @endif
 
