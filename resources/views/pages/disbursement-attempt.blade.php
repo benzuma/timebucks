@@ -736,7 +736,7 @@ to be done at: ' . $data['nextAttemptAtText'],
                         <section
                             class="overflow-hidden rounded-[1.75rem] border border-[var(--attempt-border)] bg-gradient-to-br from-slate-950 via-slate-900 to-[#15293a] text-white shadow-[0_24px_60px_rgba(15,23,42,0.24)]">
                             <div class="grid gap-6 px-4 py-5 sm:px-8 sm:py-6 lg:grid-cols-[1.1fr_0.9fr] lg:py-8">
-                                <div>
+                                {{-- <div>
                                     <p class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-300">
                                         Active Module
                                     </p>
@@ -746,7 +746,7 @@ to be done at: ' . $data['nextAttemptAtText'],
                                     <p class="mt-4 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
                                         {{ $stageDescription }}
                                     </p>
-                                </div>
+                                </div> --}}
 
                                 <div class="grid gap-3">
                                     <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
@@ -759,15 +759,15 @@ to be done at: ' . $data['nextAttemptAtText'],
                                         </p>
                                     </div>
 
-                                    <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                                    {{-- <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
                                         <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-300">
                                             Guidance
                                         </p>
                                         <p class="mt-2 text-sm leading-6 text-slate-300">
                                             {{ $nextAttemptHeadline }}
                                         </p>
-                                    </div>
-
+                                    </div> --}}
+                                    {{--
                                     <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
                                         <p class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-300">
                                             Timer basis
@@ -783,7 +783,7 @@ to be done at: ' . $data['nextAttemptAtText'],
                                                 {{ $data['latestRetryTransactionAnchorAtText'] }}
                                             @endif
                                         </p>
-                                    </div>
+                                    </div> --}}
                                 </div>
                             </div>
                         </section>
@@ -910,15 +910,15 @@ to be done at: ' . $data['nextAttemptAtText'],
 
                                     <div
                                         class="absolute inset-[2.65rem] z-10 flex flex-col items-center justify-center px-2 text-center sm:inset-[3.4rem]">
-                                        <span
+                                        {{-- <span
                                             class="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500"
                                             data-attempt-countdown-status>
                                             {{ $countdownStatusLabel }}
-                                        </span>
+                                        </span> --}}
 
-                                        <p class="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500"
-                                            data-attempt-countdown-mode>
-                                            {{ $countdownModeLabel }}
+                                        <p
+                                            class="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+                                            Next disbursement attempt in
                                         </p>
 
                                         <p class="mt-2 break-words text-xl font-semibold tracking-tight text-slate-900 sm:text-3xl"
@@ -926,10 +926,10 @@ to be done at: ' . $data['nextAttemptAtText'],
                                             {{ $countdownDisplay }}
                                         </p>
 
-                                        <p class="mt-3 text-xs leading-5 text-slate-500 sm:text-sm sm:leading-6"
+                                        {{-- <p class="mt-3 text-xs leading-5 text-slate-500 sm:text-sm sm:leading-6"
                                             data-attempt-countdown-caption>
                                             {{ $nextAttemptHeadline }}
-                                        </p>
+                                        </p> --}}
                                     </div>
                                 </div>
 
