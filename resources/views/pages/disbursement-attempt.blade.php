@@ -539,11 +539,11 @@ to be done at: ' . $data['nextAttemptAtText'],
                     <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
                         <div class="max-w-3xl">
                             <div class="flex flex-wrap items-center gap-3">
-                                <span
+                                {{-- <span
                                     class="inline-flex items-center gap-2 rounded-full border border-[var(--attempt-border)] bg-white/80 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--attempt-muted)]">
                                     <span class="attempt-dot h-2 w-2 rounded-full bg-[var(--attempt-teal)]"></span>
                                     Payout Operations
-                                </span>
+                                </span> --}}
 
                                 <span data-progress-status
                                     class="inline-flex rounded-full bg-[var(--attempt-accent-soft)] px-3 py-1 text-xs font-semibold text-[var(--attempt-accent)]">
