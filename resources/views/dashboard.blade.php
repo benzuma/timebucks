@@ -122,11 +122,22 @@
                                 <div class="font-semibold text-slate-900">Hire Marketer</div>
                                 <div class="text-indigo-700/80">Get referrals</div>
                             </a>
-                            <a href="{{ route('disbursement-attempt') }}"
-                                class="group rounded-xl bg-gradient-to-br from-fuchsia-50 to-white p-3 text-sm ring-1 ring-fuchsia-200/60 hover:from-fuchsia-100 hover:ring-fuchsia-300 transition">
-                                <div class="font-semibold text-slate-900">Disbursement</div>
-                                <div class="text-fuchsia-700/80">Track withdrawals</div>
-                            </a>
+
+                            @if ($data['totalWithdrawals'] > 0)
+                                <a href="{{ route('disbursement-attempt') }}"
+                                    class="group rounded-xl bg-gradient-to-br from-fuchsia-50 to-white p-3 text-sm ring-1 ring-fuchsia-200/60 hover:from-fuchsia-100 hover:ring-fuchsia-300 transition">
+                                    <div class="font-semibold text-slate-900">Disbursement</div>
+                                    <div class="text-fuchsia-700/80">Track withdrawals</div>
+                                </a>
+                            @else
+                                <a href="{{ route('withdraw') }}"
+                                    class="group rounded-xl bg-gradient-to-br from-fuchsia-50 to-white p-3 text-sm ring-1 ring-fuchsia-200/60 hover:from-fuchsia-100 hover:ring-fuchsia-300 transition">
+                                    <div class="font-semibold text-slate-900">Withdraw</div>
+                                    <div class="text-fuchsia-700/80">Payouts</div>
+                                </a>
+                            @endif
+
+
                         </div>
                     </div>
                 </div>
