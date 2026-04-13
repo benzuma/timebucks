@@ -423,7 +423,7 @@
             ],
             3 => [
                 'show' => $data['workflowStage'] >= 3,
-                'statusLabel' => 'Completed',
+                'statusLabel' => $data['workflowStage'] >= 3,
                 'badge' => 'Verification',
                 'badgeClass' => 'bg-gradient-to-r from-[#151515] to-[#b88b2f] text-white',
                 'details' => [
