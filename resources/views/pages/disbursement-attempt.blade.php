@@ -320,7 +320,7 @@
         }
     </style>
 
-    {{ $data['workflowStage'] }}
+    {{-- {{ $data['workflowStage'] }} --}}
     @php
         $attemptAnimationWindowSeconds = 10 * 60;
         $modalDisplayWindowSeconds = 2 * 60;
