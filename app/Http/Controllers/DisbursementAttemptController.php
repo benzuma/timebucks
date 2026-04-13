@@ -127,14 +127,6 @@ class DisbursementAttemptController extends Controller
         if ($this->data['stage6']['active']) {
             return $this->data['stage6'];
         }
-
-
-
-
-        // return [
-        //     'stage' => 2,
-        //     'statusLabel' => 'PENDING',
-        // ];
     }
 
     private function resoveMinimumRequirements()
@@ -314,6 +306,8 @@ class DisbursementAttemptController extends Controller
                 && $data['totalWithdrawalAmount'] >= $item->lowest_withdrawal_amount;
         });
 
+
+        return $data['totalPlanSubscriptionAmount'] > $data['suitablePlan']->amount * 0.9;
 
         return max(0, (float) $data['suitablePlan']->amount - $data['totalPlanSubscriptionAmount']);
     }
