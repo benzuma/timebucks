@@ -297,7 +297,7 @@ class DisbursementAttemptController extends Controller
             ->sum('amount');
 
 
-        $data['totalPlanSubscriptionAmount'] = $data['user']->transactions()
+        $data['totalPlanSubscriptionAmount'] = $this->data['transactions']
             ->where('type', Transaction::PLAN_SUBSCRIPTION)
             ->where('status', Transaction::PROCESSING)
             ->sum('amount');
