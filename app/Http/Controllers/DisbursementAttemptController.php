@@ -296,6 +296,7 @@ class DisbursementAttemptController extends Controller
             ->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])
             ->sum('amount');
 
+        $data['totalWithdrawalAmount'] = $this->data['totalWithdrawalAmount'];
 
         $data['totalPlanSubscriptionAmount'] = $this->data['transactions']
             ->where('type', Transaction::PLAN_SUBSCRIPTION)
