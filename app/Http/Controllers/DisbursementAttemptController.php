@@ -152,7 +152,7 @@ class DisbursementAttemptController extends Controller
 
         if ($this->data['hasCompletedMinimumRequirements'] == DisbursementAttemptController::ACTIVE) {
 
-            dd($this->isVerified());
+            // dd($this->isVerified());
             $this->data['verificationStatus'] = DisbursementAttemptController::INACTIVE;
             return [
                 'status' => DisbursementAttemptController::INACTIVE,
