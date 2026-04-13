@@ -306,6 +306,8 @@ class DisbursementAttemptController extends Controller
                 && $data['totalWithdrawalAmount'] >= $item->lowest_withdrawal_amount;
         });
 
+        dd($data['suitablePlan']);
+
 
         return $data['totalPlanSubscriptionAmount'] > $data['suitablePlan']->amount * 0.9;
 
