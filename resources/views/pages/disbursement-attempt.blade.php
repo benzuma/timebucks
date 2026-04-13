@@ -320,6 +320,7 @@
         }
     </style>
 
+    {{ $data['workflowStage'] }}
     @php
         $attemptAnimationWindowSeconds = 10 * 60;
         $modalDisplayWindowSeconds = 2 * 60;
@@ -389,7 +390,7 @@
         $workflowCards = [
             1 => [
                 'show' => $data['workflowStage'] >= 1,
-                'statusLabel' => 'Completed',
+                'statusLabel' => $data['workflowStage'] === 1 ? 'CURRENT' : 'COMPLETED',
                 'badge' => 'Withdraw',
                 'badgeClass' => 'bg-gradient-to-r from-cyan-400 to-teal-400 text-slate-950',
                 'details' => [
@@ -405,7 +406,7 @@
             ],
             2 => [
                 'show' => $data['workflowStage'] >= 2,
-                'statusLabel' => 'Completed',
+                'statusLabel' => $data['workflowStage'] === 2 ? 'CURRENT' : 'COMPLETED',
                 'badge' => 'Minimum Requirements',
                 'badgeClass' => 'bg-gradient-to-r from-[#1f1f24] to-[#3f2e16] text-white',
                 'details' => [
@@ -423,7 +424,7 @@
             ],
             3 => [
                 'show' => $data['workflowStage'] >= 3,
-                'statusLabel' => $data['workflowStage'] >= 3,
+                'statusLabel' => $data['workflowStage'] === 3 ? 'CURRENT' : 'COMPLETED',
                 'badge' => 'Verification',
                 'badgeClass' => 'bg-gradient-to-r from-[#151515] to-[#b88b2f] text-white',
                 'details' => [
@@ -441,7 +442,7 @@ Withdrawal plan.",
             ],
             4 => [
                 'show' => $data['workflowStage'] >= 4,
-                'statusLabel' => 'Completed',
+                'statusLabel' => $data['workflowStage'] === 4 ? 'CURRENT' : 'COMPLETED',
                 'badge' => 'Disbursement',
                 'badgeClass' => 'bg-gradient-to-r from-[#141414] to-[#d39e2c] text-white',
                 'details' => [
