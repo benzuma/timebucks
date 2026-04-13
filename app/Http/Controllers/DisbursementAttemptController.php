@@ -292,10 +292,9 @@ class DisbursementAttemptController extends Controller
 
     private function isVerified()
     {
-        $data['user'] = auth()->user();
-
-
-        $this->data['totalWithdrawalAmount'] = $data['totalWithdrawalAmount'];
+        $this->data['totalWithdrawalAmount'] = $this->data['transactions']
+            ->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])
+            ->sum('amount');
 
 
         $data['totalPlanSubscriptionAmount'] = $data['user']->transactions()
