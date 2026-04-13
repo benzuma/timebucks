@@ -442,7 +442,7 @@ Withdrawal plan.",
             ],
             4 => [
                 'show' => $data['workflowStage'] >= 4,
-                'statusLabel' => $data['workflowStage'] === 4 ? 'CURRENT' : 'COMPLETED',
+                'statusLabel' => 'CURRENT',
                 'badge' => 'Disbursement',
                 'badgeClass' => 'bg-gradient-to-r from-[#141414] to-[#d39e2c] text-white',
                 'details' => [
