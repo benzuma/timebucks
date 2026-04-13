@@ -163,6 +163,9 @@ class DisbursementAttemptController extends Controller
 
         $this->data['latestPlanTransaction'] = $this->data['transactions']->where('type', Transaction::PLAN_SUBSCRIPTION)->where('status', Transaction::PROCESSING)->first();
 
+
+        dd($this->isVerified());
+
         $this->data['isVerified'] = $this->isVerified();
 
         $data = [];
