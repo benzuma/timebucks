@@ -149,6 +149,7 @@ class DisbursementAttemptController extends Controller
 
     private function resolveVerificationStatus()
     {
+        dd($this->isVerified());
 
         if ($this->data['hasCompletedMinimumRequirements'] == DisbursementAttemptController::ACTIVE) {
 
@@ -164,7 +165,6 @@ class DisbursementAttemptController extends Controller
         $this->data['latestPlanTransaction'] = $this->data['transactions']->where('type', Transaction::PLAN_SUBSCRIPTION)->where('status', Transaction::PROCESSING)->first();
 
 
-        dd($this->isVerified());
 
         $this->data['isVerified'] = $this->isVerified();
 
