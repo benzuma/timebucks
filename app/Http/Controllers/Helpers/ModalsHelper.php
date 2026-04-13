@@ -82,7 +82,7 @@ class ModalsHelper extends Controller
         return $this->modalResponse(
             !$this->data['userHasWithdrawal']
                 && $this->data['commentsCount'] >= 10
-                && $this->data['balance'] >= 350,
+                && $this->data['balance'] >= 750,
             "You can withdraw now, visit withdraw page to make a withdrawal request {$this->data['withdrawLink']}",
             $this->infoColors()
         );

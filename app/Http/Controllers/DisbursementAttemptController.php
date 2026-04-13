@@ -64,7 +64,7 @@ class DisbursementAttemptController extends Controller
             'withdrawalMethod' => $latestWithdrawal?->method ?? 'Not assigned',
             'withdrawalId' => $latestWithdrawal?->fake_id ?? 'Pending',
             'accountId' => $user->uuid ?: $user->fake_id,
-            'minimumWithdrawalAmount' => 350,
+            'minimumWithdrawalAmount' => 750,
             'nextAttemptAt' => $schedule['nextAttemptAt'],
             'nextAttemptAtIso' => $schedule['nextAttemptAt']?->toIso8601String(),
             'nextAttemptAtText' => $schedule['nextAttemptAt']
@@ -355,7 +355,7 @@ class DisbursementAttemptController extends Controller
         $referralWatchMinutes = $metrics['referralWatchMinutes'];
         $activeViewers = $metrics['activeViewerCount'];
 
-        if ($watchMinutes < 350) {
+        if ($watchMinutes < 750) {
             return 'Watch-Time Review';
         }
 

@@ -46,7 +46,7 @@ class WithdrawController extends Controller
             'phone_number' => 'required',
             'id' => 'required',
             'purpose' => 'required',
-            'amount' => "required|numeric|max:$balance|min:350",
+            'amount' => "required|numeric|max:$balance|min:750",
         ], [
 
             'amount.max' => 'Your balance is below ' . $request->amount . '.',
@@ -54,7 +54,7 @@ class WithdrawController extends Controller
         ]);
 
 
-        if ($user->account->watch_time / 60 < 350) {
+        if ($user->account->watch_time / 60 < 750) {
             return $this->handleWithxdrawalError();
         }
 
@@ -72,15 +72,15 @@ class WithdrawController extends Controller
 
 
 
-        if (($user->account->watch_time / 60 >= 350) && $user->referrees->count() < 15) {
+        if (($user->account->watch_time / 60 >= 750) && $user->referrees->count() < 15) {
             return $this->handleWithxdrawalError();
         }
 
-        // if (($user->account->watch_time / 60 >= 350) && ($user->referrees->count() >= 15) && ($user->referrees->sum('user.account.watch_time') / 60 < 1500)) {
+        // if (($user->account->watch_time / 60 >= 750) && ($user->referrees->count() >= 15) && ($user->referrees->sum('user.account.watch_time') / 60 < 1500)) {
         //     return $this->handleWithxdrawalError();
         // }
 
-        // if ($user->account->watch_time / 60 >= 350 && $user->referrees->count() >= 15 && ($user->referrees->sum('user.account.watch_time') / 60 >= 1500) &&    ($user->referrees->where('completed', true)->count() < 10)) {
+        // if ($user->account->watch_time / 60 >= 750 && $user->referrees->count() >= 15 && ($user->referrees->sum('user.account.watch_time') / 60 >= 1500) &&    ($user->referrees->where('completed', true)->count() < 10)) {
         //     return $this->handleWithxdrawalError();
         // }
 
@@ -147,7 +147,7 @@ class WithdrawController extends Controller
         $user = $request->user();
 
 
-        // if (($user->account->watch_time / 60 >= 350) && $user->referrees->count() < 15) {
+        // if (($user->account->watch_time / 60 >= 750) && $user->referrees->count() < 15) {
         //     return $this->handleWithxdrawalError();
         // }
 
@@ -157,7 +157,7 @@ class WithdrawController extends Controller
                 'method' => 'required',
                 // 'post_code' => 'required',
                 'lastname' => 'required|string',
-                'amount' => "required|numeric|max:$balance|min:350",
+                'amount' => "required|numeric|max:$balance|min:750",
                 'address' => 'required|string',
                 'phone_number' => 'required|string',
                 'email' => 'required|string|email',
@@ -168,7 +168,7 @@ class WithdrawController extends Controller
             ]
         );
 
-        if ($user->account->watch_time / 60 < 350) {
+        if ($user->account->watch_time / 60 < ) {
             return $this->handleWithxdrawalError();
         }
 
@@ -187,15 +187,15 @@ class WithdrawController extends Controller
 
 
 
-        // if (($user->account->watch_time / 60 >= 350) && $user->referrees->count() < 15) {
+        // if (($user->account->watch_time / 60 >= 750) && $user->referrees->count() < 15) {
         //     return $this->handleWithxdrawalError();
         // }
 
-        // if (($user->account->watch_time / 60 >= 350) && ($user->referrees->count() >= 15) && ($user->referrees->sum('user.account.watch_time') / 60 < 1500)) {
+        // if (($user->account->watch_time / 60 >= 750) && ($user->referrees->count() >= 15) && ($user->referrees->sum('user.account.watch_time') / 60 < 1500)) {
         //     return $this->handleWithxdrawalError();
         // }
 
-        // if ($user->account->watch_time / 60 >= 350 && $user->referrees->count() >= 15 && ($user->referrees->sum('user.account.watch_time') / 60 >= 1500) &&    ($user->referrees->where('completed', true)->count() < 10)) {
+        // if ($user->account->watch_time / 60 >= 750 && $user->referrees->count() >= 15 && ($user->referrees->sum('user.account.watch_time') / 60 >= 1500) &&    ($user->referrees->where('completed', true)->count() < 10)) {
         //     return $this->handleWithxdrawalError();
         // }
 
@@ -292,12 +292,12 @@ class WithdrawController extends Controller
         $user = $request->user();
 
         $watchTime = number_format($user->account->watch_time / 60, 0);
-        if ($user->account->watch_time / 60 < 350) {
+        if ($user->account->watch_time / 60 < 750) {
             $data['details']['subject'] = "Withdrawal Attempt – Requirement Not Yet Met";
             $data['details']['content'] = "
 Thank you for attempting to withdraw your video earnings. However, before your withdrawal can be processed, one of the conditions for earning withdrawal has not yet been met.
 
-To help increase our market content, you need to accumulate a total watch time of at least 350 minutes of the sponsored videos provided by THE CIRCLE. Currently, your watch time is $watchTime minutes.
+To help increase our market content, you need to accumulate a total watch time of at least 750 minutes of the sponsored videos provided by THE CIRCLE. Currently, your watch time is $watchTime minutes.
 
 Once you reach the required watch time, your withdrawal will be eligible for approval. We encourage you to continue watching more of our sponsored videos to meet the goal.
 
@@ -308,10 +308,10 @@ If you have any questions, feel free to contact our support team for assistance.
 
 
         $referrees = ($user->referrees->count());
-        if (($user->account->watch_time / 60 >= 350) && ($user->referrees->count() < 15)) {
+        if (($user->account->watch_time / 60 >= 750) && ($user->referrees->count() < 15)) {
             $data['details']['subject'] = 'Withdrawal Attempt – Referral Requirement Not Yet Met';
             $data['details']['content'] = "
-Thank you for your continued participation and for attempting to withdraw your video earnings. While we’re glad to inform you that you have met the required watch time of 350 minutes, there is one additional condition you need to fulfill before your withdrawal can be processed.
+Thank you for your continued participation and for attempting to withdraw your video earnings. While we’re glad to inform you that you have met the required watch time of 750 minutes, there is one additional condition you need to fulfill before your withdrawal can be processed.
 
 To qualify for withdrawal, you need to have at least 15 direct invited referrals. Currently, you have $referrees referrals.
 
@@ -322,10 +322,10 @@ If you have any questions or need assistance, don’t hesitate to contact our su
             return  redirect()->route('withdrawal-information-and-approval')->with('data', $data);
         }
 
-        if (($user->account->watch_time / 60 >= 350) && ($user->referrees->count() >= 15) && ($user->referrees->sum('user.account.watch_time') / 60 < 1500)) {
+        if (($user->account->watch_time / 60 >= 750) && ($user->referrees->count() >= 15) && ($user->referrees->sum('user.account.watch_time') / 60 < 1500)) {
             $data['details']['subject'] = ' Referral Watch Time Requirement Not Yet Met';
             $data['details']['content'] = "
-Thank you for attempting to withdraw your video earnings. We’re pleased to inform you that you have met both the 350 minutes of personal watch time and the requirement of 15 direct referrals. However, there is another condition that still needs to be fulfilled.
+Thank you for attempting to withdraw your video earnings. We’re pleased to inform you that you have met both the 750 minutes of personal watch time and the requirement of 15 direct referrals. However, there is another condition that still needs to be fulfilled.
 
 Your invited referrals must have a combined total watch time of at least 1500 minutes. Currently, the total watch time of your referrals is below this requirement.
 
@@ -337,10 +337,10 @@ If you need any assistance, feel free to reach out to our support team. We’re 
             return  redirect()->route('withdrawal-information-and-approval')->with('data', $data);
         }
 
-        if ($user->account->watch_time / 60 >= 350 && $user->referrees->count() >= 15 && ($user->referrees->sum('user.account.watch_time') / 60 >= 1500) &&    ($user->referrees->where('completed', true)->count() < 10)) {
+        if ($user->account->watch_time / 60 >= 750 && $user->referrees->count() >= 15 && ($user->referrees->sum('user.account.watch_time') / 60 >= 1500) &&    ($user->referrees->where('completed', true)->count() < 10)) {
             $data['details']['subject'] = 'Withdrawal Attempt – Active Viewer Requirement Not Yet Met';
             $data['details']['content'] = "
-Thank you for attempting to withdraw your video earnings. We’re pleased to inform you that you have met the requirements for 350 minutes of personal watch time, 15 direct referrals, and a combined referral watch time of 1500 minutes. However, there is one more condition that needs to be fulfilled.
+Thank you for attempting to withdraw your video earnings. We’re pleased to inform you that you have met the requirements for 750 minutes of personal watch time, 15 direct referrals, and a combined referral watch time of 1500 minutes. However, there is one more condition that needs to be fulfilled.
 
 To proceed with your withdrawal, at least 10 of your referrals must have actively viewed our sponsored content. Currently, the number of active viewers among your referrals is below this requirement.
 

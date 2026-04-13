@@ -293,7 +293,7 @@
                             <h3 class="text-sm font-semibold uppercase tracking-wide text-orange-900">Trust Score</h3>
                         </div>
                         <p class="mt-2 text-sm text-orange-900/80">Your personal total watch time should be at least
-                            <strong>350 minutes</strong>.
+                            <strong>750 minutes</strong>.
                         </p>
                     </div>
                 </div>

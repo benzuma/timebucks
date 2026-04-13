@@ -412,7 +412,7 @@
                 'details' => [
                     'Minimum invites: 15',
                     'Current invites: ' . number_format($data['metrics']['referralCount']),
-                    'Minimum watch-time: 350 minutes',
+                    'Minimum watch-time: 750 minutes',
                     'Current watch-time: ' . number_format($data['metrics']['watchMinutes']) . ' minutes',
                 ],
                 'footer' =>
