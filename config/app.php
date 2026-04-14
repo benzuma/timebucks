@@ -87,7 +87,7 @@ return [
 
     'timezone' => env('APP_TIMEZONE', 'UTC'),
 
-    'activeDomain' => "https://thecircleviews.com",
+    'activeDomain' => "https://timebucksad.com",
 
     'domains' => [
         // [
@@ -95,7 +95,7 @@ return [
         //     'probability' => 0.9,
         // ],
         [
-            'domain' => 'https://thecircleviews.com',
+            'domain' => 'https://timebucksad.com',
             'probability' => 1,
         ]
     ],

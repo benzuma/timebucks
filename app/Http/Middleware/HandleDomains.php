@@ -17,7 +17,7 @@ class HandleDomains
      */
     public function handle(Request $request, Closure $next): Response
     {
-        return $next($request);
+        // return $next($request);
 
 
         if (config('app.debug')) {
