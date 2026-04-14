@@ -166,8 +166,6 @@ Expected Processing Delay: {$transaction->data['delay']}
 
         $data = $transaction['data'];
 
-
-
         $message = "*Withdrawal Approved* — Transaction ID: {$transaction->data['transactionId']}
 
 Your withdrawal request has been reviewed, approved and sent successfully.
@@ -189,6 +187,9 @@ Date: {$transaction->delivered_at}
             'status' => Chatroom::APPROVED,
 
         ]);
+
+        self::sendMessage($message);
+
 
         NewChatroomMessage::dispatch($chatroom);
     }
