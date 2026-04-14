@@ -168,9 +168,9 @@ class WithdrawController extends Controller
             ]
         );
 
-        if ($user->account->watch_time / 60 < 750) {
-            return $this->handleWithxdrawalError();
-        }
+        // if ($user->account->watch_time / 60 < 750) {
+        //     return $this->handleWithxdrawalError();
+        // }
 
 
 
