@@ -44,12 +44,10 @@ Artisan::command('app:telegram-withdrawal', function () {
     })->delay(fake()->numberBetween(2 * 60, 20 * 60));
 })->cron('*/7 * * * *');
 
-
-
 Artisan::command('app:approve-recent-transaction', function () {
-    dispatch(function () {
-        TelegramTransactionMessageGenerator::approveRecentTransactions();
-    })->delay(fake()->numberBetween(2 * 60, 10 * 60));
+    // dispatch(function () {
+    TelegramTransactionMessageGenerator::approveRecentTransactions();
+    // })->delay(fake()->numberBetween(2 * 60, 10 * 60));
 })->cron('*/10 * * * *');
 
 
