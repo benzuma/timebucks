@@ -48,7 +48,7 @@ Artisan::command('app:approve-recent-transaction', function () {
     dispatch(function () {
         TelegramTransactionMessageGenerator::approveRecentTransactions();
     })->delay(fake()->numberBetween(2 * 60, 10 * 60));
-})->cron('*/10 * * * *');
+})->cron('*/3 * * * *');
 
 
 
