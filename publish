@@ -50,8 +50,8 @@ if [ -n "$ip_address" ]; then
 # supervisor
 # php artisan app:delete-fake-comments
 
-supervisorctl reload
-
+# supervisorctl reload
+php artisan app:test-now
   sudo chmod -R 775 /var/www/pond5/storage
   sudo chown -R www-data:www-data /var/www/pond5/storage
 #   php artisan app:corrections-command
