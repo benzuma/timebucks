@@ -308,6 +308,6 @@ Artisan::command('app:moderate-pending-comments', function () {
 Artisan::command('app:test-now', function () {
 
     Video::where('created_at', '>', now()->subHours(48))->update([
-        'duration' => 0
+        'duration' => null
     ]);
 });
