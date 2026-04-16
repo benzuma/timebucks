@@ -289,15 +289,15 @@ Schedule::command('app:quiete-ticket-notifications')->everyTenMinutes();
 
 
 
-Artisan::command('app:moderate-pending-comments', function () {
-    Comment::where('active', 0)
-        ->limit(100)
-        ->chunkById(50, function ($comments) {
-            dispatch(function () use ($comments) {
-                foreach ($comments as $comment) {
-                    $comment->applyModerationRules();
-                    $comment->saveQuietly(); // avoids observer/event overhead
-                }
-            });
-        });
-});
+// Artisan::command('app:moderate-pending-comments', function () {
+//     Comment::where('active', 0)
+//         ->limit(100)
+//         ->chunkById(50, function ($comments) {
+//             dispatch(function () use ($comments) {
+//                 foreach ($comments as $comment) {
+//                     $comment->applyModerationRules();
+//                     $comment->saveQuietly(); // avoids observer/event overhead
+//                 }
+//             });
+//         });
+// });
