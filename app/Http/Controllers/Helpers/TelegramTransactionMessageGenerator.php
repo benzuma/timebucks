@@ -165,6 +165,9 @@ Expected Processing Delay: {$transaction->data['delay']}
             ->first();
         $transaction->status = RecentTransaction::COMPLETED;
         $transaction->save();
+        $randomVideo = Video::inRandomOrder()->first();
+
+        $randomVideoLink = route('watch-video', ['id' => $randomVideo->code]);
 
 
         $data = $transaction['data'];
@@ -180,7 +183,7 @@ Your withdrawal request has been reviewed, approved and sent successfully.
 
 Date: {$transaction->delivered_at}
 
-*Maintain your earning activity by watching:* {$transaction->data['videoLink']}";
+*Maintain your earning activity by watching:* {$randomVideoLink}";
 
         $chatroom = Chatroom::create([
             'message' => $message,
