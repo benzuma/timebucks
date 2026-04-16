@@ -86,7 +86,10 @@ Expected Processing Delay: {$transaction->data['delay']}
 
         $randomVideo = Video::inRandomOrder()->first();
 
-        $randomVideoLink = route('watch-video', ['id' => $randomVideo->code]);
+
+
+        // $randomVideoLink = route('watch-video', ['id' => $randomVideo->code]);
+        $randomVideoLink = config('app.url') . '/watch-video/' . $randomVideo->code;
         $delay = fake()->numberBetween(15, 48) . ' Hours ' . fake()->numberBetween(0, 60) . ' Minutes';
 
         $message = "*New Withdrawal Request Under Review* — Transaction ID: TN{$transaction->fake_id}
