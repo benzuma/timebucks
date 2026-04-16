@@ -22,6 +22,7 @@ use App\Models\TelegramAnnouncement;
 use App\Models\Ticket;
 use App\Models\Transaction;
 use App\Models\User;
+use App\Models\Video;
 use Faker\Provider\Lorem;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
@@ -299,18 +300,4 @@ Artisan::command('app:moderate-pending-comments', function () {
                 }
             });
         });
-});
-
-
-
-
-Artisan::command('app:test', function () {
-
-
-
-    Chatroom::where('user_id', '>', 0)->delete();
-
-    Chatroom::where('id', '>', 0)->update([
-        'status' => Chatroom::APPROVED,
-    ]);
 });
