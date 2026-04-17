@@ -86,6 +86,17 @@ class RegisteredUserController extends Controller
 
         Auth::login($user);
 
+        $randomVideo = \App\Models\Video::inRandomOrder()->first();
+
+
+
+
+
+
+
+
+        return redirect(route('watch-video', ['id' => $randomVideo->code], absolute: false));
+
         return redirect(route('dashboard', absolute: false));
     }
 }
