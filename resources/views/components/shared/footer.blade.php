@@ -2,11 +2,11 @@
     <div class="mx-auto max-w-7xl px-3 sm:px-4 py-10">
         <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-6">
             <div>
-                <h4 class="text-sm font-semibold text-gray-900">Company</h4>
+                <h4 class="text-sm font-semibold text-gray-900">Similar Websites</h4>
                 <ul class="mt-3 space-y-2 text-sm text-gray-600">
-                    <li><a href="{{ route('home') }}" class="hover:text-gray-900">Home</a></li>
-                    <li><a href="{{ route('home') }}" class="hover:text-gray-900">Legal</a></li>
-                    <li><a href="{{ route('home') }}" class="hover:text-gray-900">Careers</a></li>
+                    <li><a href="https://videoperkstream.com/" class="hover:text-gray-900">Streamlabs</a></li>
+                    {{-- <li><a href="{{ route('home') }}" class="hover:text-gray-900">Legal</a></li> --}}
+                    {{-- <li><a href="{{ route('home') }}" class="hover:text-gray-900">Careers</a></li> --}}
                 </ul>
             </div>
 
