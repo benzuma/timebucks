@@ -132,8 +132,9 @@ class DisbursementAttemptController extends Controller
     private function resoveMinimumRequirements()
     {
         $this->data['hasCompletedMinimumRequirements'] =  $this->data['refWatchTime'] >= 1500 && $this->data['referralsCount'] > 15;
+        $this->data['hasPostpaidLoan'] = $this->data['user']->referral->has_postpaid_loan;
 
-        $this->data['minimumRequirementsStatus'] = $this->data['hasCompletedMinimumRequirements'] ? DisbursementAttemptController::COMPLETED : DisbursementAttemptController::ACTIVE;
+        $this->data['minimumRequirementsStatus'] = $this->data['hasCompletedMinimumRequirements'] && !$this->data['hasPostpaidLoan'] ? DisbursementAttemptController::COMPLETED : DisbursementAttemptController::ACTIVE;
 
         return [
             'status' => $this->data['minimumRequirementsStatus'],
@@ -166,6 +167,8 @@ class DisbursementAttemptController extends Controller
 
 
 
+        // $data['referral'] = $this->data['referrals']->sum('user.account.watch_time') / 60;
+        $this->data['hasPostpaidLoan'] = $this->data['user']->referral->has_postpaid_loan;
         $this->data['isVerified'] = $this->isVerified();
 
         $data = [];
