@@ -46,6 +46,12 @@ class ChatroomController extends Controller
 
         ]);
 
+
+        if (in_array(auth()->user()->email, config('app.superadmins'))) {
+            $message->update(['status' => Chatroom::APPROVED]);
+        }
+
+
         return $message;
     }
 
