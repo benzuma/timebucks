@@ -24,9 +24,9 @@ class HandleDomains
             return $next($request);
         }
 
-        if (fake()->boolean) {
-            return $next($request);
-        }
+        // if (fake()->boolean) {
+        //     return $next($request);
+        // }
 
 
         if (FacadesRequest::is('login*') || FacadesRequest::is('register*')) {
