@@ -1,7 +1,7 @@
 @component('layouts.app')
     <div class=" w-full bg-gray-50 px-4 py-10 text-gray-900 lg:px-10" x-data="watchPage" x-init="startPlayer();
     submitWatchTime();
-    $watch('formTime', () => { if (formTime === 300) submitWatchTime() })">
+    $watch('formTime', () => { if (formTime === 30) submitWatchTime() })">
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 md:grid-cols-12">
 
             <!-- ========== Player ========== -->
