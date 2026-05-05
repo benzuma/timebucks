@@ -156,9 +156,10 @@ if (!function_exists('setUserCountry')) {
             }
 
 
-            if (auth()->check()) {
+            if (auth()->check() && !auth()->user()->country_id) {
                 $response = Http::get('http://ip-api.com/json/' . request()->ip());
-                $country =  Country::where('name', 'like', '%' . (isset($response->json()['country']) ? $response->json()['country'] : 'heheh') . '%')->first();
+                $country =  Country::where('flag', 'like', 'https://flagcdn.com/' . (isset($response->json()['country']) ? strtolower($response->json()['countryCode']) : 'us') . '.svg')->first();
+
 
                 if ($country) {
                     User::find(auth()->id())->update(['ip_address' => request()->ip(), 'country_id' => $country['id'] ?? null]);
