@@ -42,7 +42,7 @@ class ChatroomController extends Controller
             'message' => $request->message,
             'type' => Chatroom::USER,
             'sender_name' => auth()->user()->name,
-            'status' => Chatroom::PENDING,
+            'status' => Chatroom::FLAGGED,
 
         ]);
 

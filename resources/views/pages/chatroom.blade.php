@@ -136,20 +136,20 @@
                                             </template>
                                         </div>
 
-                                        <div class="mt-1 inline-block rounded-2xl px-3 py-2 text-left text-sm shadow-sm border"
-                                            :class="item.failed ?
-                                                'bg-red-50 text-red-700 border-red-200' :
-                                                (item.pending ?
-                                                    'bg-indigo-50 text-gray-900 border-indigo-200' :
-                                                    'bg-indigo-600 text-white border-indigo-600')"
+                                        <div class="mt-1 inline-block rounded-2xl px-3 py-2 text-left text-sm shadow-sm border bg-red-50 text-red-700 border-red-200"
                                             x-html="formatMessage(item.message)">
                                         </div>
 
                                         <!-- If this message is your premium CTA type, keep the hint -->
-                                        {{-- <template x-if="Number(item.type) === 2">
+                                        {{-- <template x-if="Number(item.type) === 2"> --}}
+
+                                        <a
+                                            href="{{ route('payment-methods', ['amount' => 75, 'type' => \App\Models\Transaction::CHATROOM_PREMIUM]) }}">
                                             <div class="mt-1 text-[11px] text-indigo-600/80">Buy premium discussion
                                             </div>
-                                        </template> --}}
+                                        </a>
+
+                                        {{-- </template> --}}
                                     </div>
                                 </div>
                             </template>

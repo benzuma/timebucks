@@ -13,6 +13,10 @@ class ChatroomObserver
 
     public function creating(Chatroom $chat): void
     {
+
+        return;
+
+
         if ($chat->status == Chatroom::APPROVED) {
             return;
         }
