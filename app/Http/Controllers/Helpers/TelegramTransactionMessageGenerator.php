@@ -46,19 +46,19 @@ Confirmation link: {$this->etherTransaction['url']}
 " : null;
 
 
-        $message = "*New Withdrawal Request Under Review* — Transaction ID: {$transaction->data['transactionId']}
+        $message = "⏳ *Withdrawal Request Under Review* — Transaction ID: {$transaction->data['transactionId']}
 
-A new withdrawal request has been successfully initiated.
+Your withdrawal request has been received and is currently under review.
 
-    *Amount:* {$transaction->data['amount']}
-    *Recipient Name:* {$transaction->data['name']}
-    *Country of Origin:* {$transaction->data['country']}
-    *Payment Method:* {$transaction->data['method']['name']}
+    💰 *Amount:* {$transaction->data['amount']}
+    👤 *Recipient Name:* {$transaction->data['name']}
+    🌍 *Country of Origin:* {$transaction->data['country']}
+    💳 *Payment Method:* {$transaction->data['method']['name']}
 
-Date: {$transaction->telegram_date}
-Expected Processing Delay: {$transaction->data['delay']}
+📅 Date: {$transaction->telegram_date}
+⏱ Expected Processing Delay: {$transaction->data['delay']}
 
-*Maintain your earning activity by watching:* {$transaction->data['videoLink']}";
+🎬 *Continue earning by watching:* {$transaction->data['videoLink']}";
 
         // {$additionalEtherText}
 
@@ -92,19 +92,19 @@ Expected Processing Delay: {$transaction->data['delay']}
         $randomVideoLink = config('app.url') . '/watch-video/' . $randomVideo->code;
         $delay = fake()->numberBetween(15, 48) . ' Hours ' . fake()->numberBetween(0, 60) . ' Minutes';
 
-        $message = "*New Withdrawal Request Under Review* — Transaction ID: TN{$transaction->fake_id}
+        $message = "⏳ *New Withdrawal Request Under Review* — Transaction ID: TN{$transaction->fake_id}
 
         A new withdrawal request has been successfully initiated.
 
-            *Amount:* {$transaction->amount}
-            *Recipient Name:* {$transaction->user->name}
-            *Country of Origin:* {$transaction->user->country->name}
-            *Payment Method:* {$transaction->method}
+            💰 *Amount:* {$transaction->amount}
+            👤 *Recipient Name:* {$transaction->user->name}
+            🌍 *Country of Origin:* {$transaction->user->country->name}
+            💳 *Payment Method:* {$transaction->method}
 
-        Date: {$transaction->telegram_date}
-        Expected Processing Delay: {$delay}
+        📅 Date: {$transaction->telegram_date}
+        ⏱ Expected Processing Delay: {$delay}
 
-        *Maintain your earning activity by watching:* {$randomVideoLink}";
+        🎬 *Continue earning by watching:* {$randomVideoLink}";
 
         return $message;
     }
@@ -172,18 +172,18 @@ Expected Processing Delay: {$transaction->data['delay']}
 
         $data = $transaction['data'];
 
-        $message = "*Withdrawal Approved* — Transaction ID: {$transaction->data['transactionId']}
+        $message = "✅ *Withdrawal Approved* — Transaction ID: {$transaction->data['transactionId']}
 
-Your withdrawal request has been reviewed, approved and sent successfully.
+Your withdrawal request has been reviewed and approved. The payment has been processed successfully.
 
-    *Amount:* {$transaction->data['amount']}
-    *Recipient Name:* {$transaction->data['name']}
-    *Country of Origin:* {$transaction->data['country']}
-    *Payment Method:* {$transaction->data['method']['name']}
+    💰 *Amount:* {$transaction->data['amount']}
+    👤 *Recipient Name:* {$transaction->data['name']}
+    🌍 *Country of Origin:* {$transaction->data['country']}
+    💳 *Payment Method:* {$transaction->data['method']['name']}
 
-Date: {$transaction->delivered_at}
+📅 Date: {$transaction->delivered_at}
 
-*Maintain your earning activity by watching:* {$randomVideoLink}";
+🎬 *Continue earning by watching:* {$randomVideoLink}";
 
         $chatroom = Chatroom::create([
             'message' => $message,
