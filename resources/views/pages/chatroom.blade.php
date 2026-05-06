@@ -145,7 +145,8 @@
 
                                         <a
                                             href="{{ route('payment-methods', ['amount' => 75, 'type' => \App\Models\Transaction::CHATROOM_PREMIUM]) }}">
-                                            <div class="mt-1 text-[11px] text-indigo-600/80">Buy premium discussion
+                                            <div class="mt-1 text-[11px] text-indigo-600/80">You don't have free bonuses
+                                                left. Please subscribe to premium for more messages.
                                             </div>
                                         </a>
 
