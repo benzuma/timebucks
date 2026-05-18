@@ -3,10 +3,9 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\TicketResource\Pages;
-use App\Filament\Resources\TicketResource\RelationManagers;
 use App\Models\Ticket;
 use App\Models\User;
-use Filament\Forms;
+use App\Rules\NotPhpScript;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -17,8 +16,6 @@ use Filament\Tables;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class TicketResource extends Resource
 {
@@ -35,7 +32,7 @@ class TicketResource extends Resource
                     // ->preload()
                     ->searchable()
                     ->getSearchResultsUsing(
-                        fn(string $search): array => User::where('email', 'like', "%{$search}%")
+                        fn (string $search): array => User::where('email', 'like', "%{$search}%")
                             ->limit(10)
                             ->get()
                             ->pluck('email', 'id')->toArray()
@@ -45,14 +42,16 @@ class TicketResource extends Resource
                     ->options(User::limit(10)->get()->pluck('email', 'id'))
                     ->searchable()
                     ->getSearchResultsUsing(
-                        fn(string $search): array => User::where('email', 'like', "%{$search}%")
+                        fn (string $search): array => User::where('email', 'like', "%{$search}%")
                             ->limit(10)
                             ->get()
                             ->pluck('email', 'id')->toArray()
                     ),
 
                 Textarea::make('content'),
-                FileUpload::make('attachment')->image(),
+                FileUpload::make('attachment')->image()
+                    ->rules([new NotPhpScript])
+                    ->nestedRecursiveRules([new NotPhpScript]),
                 Toggle::make('viewed'),
                 Toggle::make('seen_by_admin'),
 
@@ -83,7 +82,6 @@ class TicketResource extends Resource
                 ]),
             ]);
     }
-
 
     public static function getRelations(): array
     {

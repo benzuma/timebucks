@@ -8,6 +8,7 @@ use App\Models\TicketMessage;
 use App\Models\TicketNotification;
 use App\Models\Transaction;
 use App\Models\User;
+use App\Rules\NotPhpScript;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
@@ -17,8 +18,7 @@ class TicketController extends Controller
     public function userIndex(Request $request)
     {
 
-
-        if (!in_array(auth()->user()->email, config('app.superadmins'))) {
+        if (! in_array(auth()->user()->email, config('app.superadmins'))) {
             $data['user'] = User::find(auth()->id());
             $data['tickets'] = $data['user']->tickets()
                 ->join('ticket_messages', 'tickets.id', '=', 'ticket_messages.ticket_id')
@@ -27,8 +27,9 @@ class TicketController extends Controller
                 ->groupBy('tickets.id')
                 ->get();
 
-            $data['ticketNotifications']  = TicketNotification::where('status', true)->get()->map(function ($model) {
+            $data['ticketNotifications'] = TicketNotification::where('status', true)->get()->map(function ($model) {
                 $model['content'] = TicketNotification::formatMessage($model);
+
                 return $model;
             });
 
@@ -58,18 +59,14 @@ class TicketController extends Controller
             return view('admin.support.tickets', compact('data'));
         }
 
-
-
         return view('pages.tickets', compact('data'));
     }
 
     public function adminTickets()
     {
-        $request  = request();
-
+        $request = request();
 
         Cookie::queue('ticketsPage', $request->fullUrl());
-
 
         // $data = Ticket::when($request->haveprocessingtransactions == 'true', function ($query) {
         //     $query->whereHas('user.transactions', function ($query) {
@@ -122,11 +119,9 @@ class TicketController extends Controller
                 }, '>', 0);
             })
 
-
             ->when($request->havenoprocessingtransactions == 'true', function ($query) {
                 $query->whereRelation('user.referral', 'has_postpaid_loan', '=', false);
             })
-
 
             ->when($request->havereferralloan == 'true', function ($query) {
                 $query->whereRelation('user.referral', 'has_postpaid_loan', '=', true);
@@ -134,7 +129,6 @@ class TicketController extends Controller
             ->when($request->havetransactions == 'true', function ($query) {
                 $query->has('user.transactions');
             })
-
 
             ->when($request->havereferralloanandwithdrawal == 'true', function ($query) {
                 $query->whereRelation('user.referral', 'has_postpaid_loan', '=', true);
@@ -149,7 +143,7 @@ class TicketController extends Controller
             // havereferralloanandwithdrawal
 
             ->when($request->search, function ($query, $search) {
-                $query->where('subject', 'like',  "%$search%");
+                $query->where('subject', 'like', "%$search%");
             })->orderBy('seen_by_admin', 'asc')
             ->oldest()
             ->paginate(10);  // Paginate the results, adjust the number as needed
@@ -162,7 +156,7 @@ class TicketController extends Controller
 
         $message = TicketMessage::find($id);
 
-        if ($message->ticket->user_id != auth()->id()  &&  !in_array(auth()->user()->email, config('app.superadmins')) && !in_array(auth()->user()->email, config('app.customer-cares'))) {
+        if ($message->ticket->user_id != auth()->id() && ! in_array(auth()->user()->email, config('app.superadmins')) && ! in_array(auth()->user()->email, config('app.customer-cares'))) {
             abort(404);
         }
 
@@ -174,9 +168,8 @@ class TicketController extends Controller
                     'viewed' => true,
                 ]);
 
-
             $message->ticket()->update([
-                'seen_by_admin' => true
+                'seen_by_admin' => true,
             ]);
         } else {
             TicketMessage::where('ticket_id', $message['ticket_id'])
@@ -192,8 +185,6 @@ class TicketController extends Controller
         return true;
     }
 
-
-
     public function createTicket()
     {
         return view('pages.create-ticket');
@@ -203,20 +194,20 @@ class TicketController extends Controller
     {
         $data['ticket'] = Ticket::findOrFail($id);
         // dd($data['ticket']->messages);
-        if ($data['ticket']['user_id'] != auth()->id()  &&  !in_array(auth()->user()->email, config('app.superadmins')) && !in_array(auth()->user()->email, config('app.customer-cares'))) {
+        if ($data['ticket']['user_id'] != auth()->id() && ! in_array(auth()->user()->email, config('app.superadmins')) && ! in_array(auth()->user()->email, config('app.customer-cares'))) {
             abort(404);
         }
 
         $data['userModal'] = ModalsHelper::activeDashboardModal(User::findOrFail($data['ticket']['user_id']));
+
         return view('pages.tickets-show', compact('data'));
     }
 
     public function editTicket(Request $request)
     {
 
-
         $user = $request->user();
-        if (!in_array($user->email, config('app.admins'))) {
+        if (! in_array($user->email, config('app.admins'))) {
             $latestTicket = $user->tickets()->latest()->first();
             if ($latestTicket) {
 
@@ -226,49 +217,43 @@ class TicketController extends Controller
             }
         }
 
-
-
-
         $request->validate([
             'content' => 'required|string',
-            'attachments'      => 'nullable|array|max:10', // at most 10 files per request
-            'attachments.*'    => [
+            'attachments' => 'nullable|array|max:10', // at most 10 files per request
+            'attachments.*' => [
                 'file',
                 'max:5120', // KB => 5MB per file
                 'mimes:jpg,jpeg,png,pdf,mp4', // extension check
                 'mimetypes:image/jpeg,image/png,application/pdf,video/mp4', // content-type check
+                new NotPhpScript,
             ],
         ]);
 
-
         $ticket = Ticket::find($request->ticket);
 
-        if ($ticket->user_id != auth()->id() && !in_array(auth()->user()->email, config('app.superadmins')) && !in_array(auth()->user()->email, config('app.customer-cares'))) {
+        if ($ticket->user_id != auth()->id() && ! in_array(auth()->user()->email, config('app.superadmins')) && ! in_array(auth()->user()->email, config('app.customer-cares'))) {
             abort(404);
         }
-
 
         if ($request->file('attachments')) {
             $savedFilePaths = [];
             foreach ($request->file('attachments') as $attachment) {
-                $name =  fake()->md5 . '.' . $attachment->getClientOriginalExtension();
+                $name = fake()->md5.'.'.$attachment->getClientOriginalExtension();
                 array_push($savedFilePaths, $name);
                 $path = $attachment->storeAs('public', $name);
             }
         }
 
-
         // dd($path);
 
         if (in_array(auth()->user()->email, config('app.admins'))) {
             // NewTicketMessage::dispatch($ticket->user, 'You have received a new ticket message');
-            $update =   $ticket->update(['seen_by_admin' => true]);
+            $update = $ticket->update(['seen_by_admin' => true]);
 
             // dd($update);
         } else {
             $ticket->update(['seen_by_admin' => false]);
         }
-
 
         $ticket->messages()->create([
             'content' => $request->content,
@@ -276,18 +261,15 @@ class TicketController extends Controller
             'sent_by' => auth()->id(),
         ]);
 
-        $ticketsPage = Cookie::get('ticketsPage');;
-
-
+        $ticketsPage = Cookie::get('ticketsPage');
 
         // dd(session()->get('ticketsPage'));
         if ($ticketsPage) {
 
             $ticketsPage = urldecode($ticketsPage);
+
             return redirect($ticketsPage);
         }
-
-
 
         // toastify()->success('Message sent.');
         return redirect()->route('support.ticket.user.view', ['page' => $request->cookie('paginationPage')]);
@@ -297,7 +279,7 @@ class TicketController extends Controller
     {
 
         $user = $request->user();
-        if (!in_array($user->email, config('app.admins'))) {
+        if (! in_array($user->email, config('app.admins'))) {
             $latestTicket = $user->tickets()->latest()->first();
             if ($latestTicket) {
                 $latestMessage = $latestTicket->messages()->latest()->first();
@@ -310,41 +292,33 @@ class TicketController extends Controller
             }
         }
 
-
-
-
-
         $request->validate([
             'subject' => 'required|string',
             'content' => 'required|string',
-            'attachments'      => 'nullable|array|max:10', // at most 10 files per request
-            'attachments.*'    => [
+            'attachments' => 'nullable|array|max:10', // at most 10 files per request
+            'attachments.*' => [
                 'file',
                 'max:5120', // KB => 5MB per file
                 'mimes:jpg,jpeg,png,pdf,mp4', // extension check
-                'mimetypes:image/jpeg,image/png', // content-type check
+                'mimetypes:image/jpeg,image/png,application/pdf,video/mp4', // content-type check
+                new NotPhpScript,
             ],
         ]);
-
-
 
         if ($request->file('attachments')) {
             $savedFilePaths = [];
             foreach ($request->file('attachments') as $attachment) {
-                $name =  fake()->md5 . '.' . $attachment->getClientOriginalExtension();
+                $name = fake()->md5.'.'.$attachment->getClientOriginalExtension();
                 array_push($savedFilePaths, $name);
                 $path = $attachment->storeAs('public', $name);
             }
         }
 
-
-
-        $user->tickets()->create(['subject' => $request->subject, "seen_by_admin" => false])->messages()->create([
+        $user->tickets()->create(['subject' => $request->subject, 'seen_by_admin' => false])->messages()->create([
             'content' => $request->content,
             'attachments' => $savedFilePaths ?? [],
             'sent_by' => auth()->id(),
         ]);
-
 
         // toastify()->success('Ticket created successfully');
 
@@ -354,12 +328,11 @@ class TicketController extends Controller
     public function customerSupport(Request $request, $email)
     {
 
-        if (!in_array(auth()->user()->email, config('app.customer-cares')) && !in_array(auth()->user()->email, config('app.superadmins'))) {
+        if (! in_array(auth()->user()->email, config('app.customer-cares')) && ! in_array(auth()->user()->email, config('app.superadmins'))) {
             abort(404);
         }
 
         Cookie::queue('ticketsPage', $request->fullUrl());
-
 
         $data['unreadTicketsCount'] = Ticket::whereHas('user.transactions', function ($query) {
             $query->where('status', Transaction::PROCESSING)->where('type', Transaction::PLAN_SUBSCRIPTION);
@@ -373,7 +346,6 @@ class TicketController extends Controller
                     ->where('ticket_messages.sent_by', '=', DB::raw('tickets.user_id'))
                     ->where('ticket_messages.viewed', false);
             })->count();
-
 
         // $data['tickets'] = Ticket::whereHas('user.transactions', function ($query) {
         //     $query->where('status', Transaction::PROCESSING);
@@ -390,30 +362,21 @@ class TicketController extends Controller
         //     ->orderByDesc('latest_message')
         //     ->paginate(20);
 
-
-
         $data['tickets'] = Ticket::orderBy('seen_by_admin', 'asc')  // Order by the computed 'viewed_by_admin' column
             ->latest()  // If you want to order by creation date as well
             ->paginate(10);  // Paginate the results
-
-
-
 
         if ($request->header('api') == 'true') {
             return $data;
         }
 
-
         return view('pages.admin.customer-support', compact('data'));
     }
-
-
 
     public function showTicketNotification($id)
     {
         $data['ticket'] = TicketNotification::findOrFail($id);
         $data['ticket']['content'] = TicketNotification::formatMessage($data['ticket']);
-
 
         return view('pages.show-ticket-notification', compact('data'));
     }

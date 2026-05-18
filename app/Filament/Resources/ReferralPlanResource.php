@@ -3,9 +3,8 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\ReferralPlanResource\Pages;
-use App\Filament\Resources\ReferralPlanResource\RelationManagers;
 use App\Models\ReferralPlan;
-use Filament\Forms;
+use App\Rules\NotPhpScript;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -17,8 +16,6 @@ use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class ReferralPlanResource extends Resource
 {
@@ -35,7 +32,9 @@ class ReferralPlanResource extends Resource
                 Textarea::make('specs')->rules('required'),
                 TextInput::make('count')->rules('required|numeric'),
                 TextInput::make('watch_time')->rules('required|numeric'),
-                FileUpload::make('image')->image()->imageEditor(),
+                FileUpload::make('image')->image()->imageEditor()
+                    ->rules([new NotPhpScript])
+                    ->nestedRecursiveRules([new NotPhpScript]),
                 Toggle::make('postpaid'),
                 TextInput::make('postpaid_amount'),
             ]);
@@ -52,7 +51,7 @@ class ReferralPlanResource extends Resource
                 TextColumn::make('count'),
                 TextColumn::make('specs'),
                 TextColumn::make('postpaid_amount'),
-                ToggleColumn::make('postpaid')
+                ToggleColumn::make('postpaid'),
             ])
             ->filters([
                 //
@@ -66,7 +65,6 @@ class ReferralPlanResource extends Resource
                 ]),
             ]);
     }
-
 
     public static function getRelations(): array
     {

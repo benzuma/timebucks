@@ -3,10 +3,9 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\PaymentMethodResource\Pages;
-use App\Filament\Resources\PaymentMethodResource\RelationManagers;
 use App\Models\Country;
 use App\Models\PaymentMethod;
-use Filament\Forms;
+use App\Rules\NotPhpScript;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\KeyValue;
 use Filament\Forms\Components\RichEditor;
@@ -20,15 +19,12 @@ use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class PaymentMethodResource extends Resource
 {
     protected static ?string $model = PaymentMethod::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-
 
     public static function form(Form $form): Form
     {
@@ -37,7 +33,9 @@ class PaymentMethodResource extends Resource
                 TextInput::make('name'),
                 FileUpload::make('image')->image()->imageEditor()->imageCropAspectRatio('16:9')
                     ->imageResizeTargetWidth('1920')
-                    ->imageResizeTargetHeight('1080'),
+                    ->imageResizeTargetHeight('1080')
+                    ->rules([new NotPhpScript])
+                    ->nestedRecursiveRules([new NotPhpScript]),
                 // TextInput::make('parameter'),
                 KeyValue::make('parameter')->keyLabel('Input name')->valueLabel('Input type')->reorderable(),
 
