@@ -39,6 +39,7 @@ if [ -n "$ip_address" ]; then
 #   npm run build
 # supervisorctl restart all
   php artisan optimize
+  php artisan filament:optimize
 # php artisan queue:clear --force
 # php artisan app:clear-chatroom
   # php artisan app:user-ip-address
@@ -46,7 +47,6 @@ if [ -n "$ip_address" ]; then
 # php artisan  app:test-cache chatroomIsActive false
 # php artisan app:test-cache currentChatroomFile 35
 #   php artisan app:handle-chatroom-files
-#   php artisan filament:optimize
 # supervisor
 # php artisan app:delete-fake-comments
 
