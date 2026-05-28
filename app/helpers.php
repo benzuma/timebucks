@@ -177,7 +177,7 @@ if (!function_exists('setUserCountry')) {
                 }
             }
         } catch (Exception $e) {
-            return false;
+            report($e);
         }
     }
 }
