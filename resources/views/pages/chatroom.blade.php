@@ -143,10 +143,15 @@
                                         <!-- If this message is your premium CTA type, keep the hint -->
                                         {{-- <template x-if="Number(item.type) === 2"> --}}
 
-                                        <a
-                                            href="{{ route('payment-methods', ['amount' => 75, 'type' => \App\Models\Transaction::CHATROOM_PREMIUM]) }}">
-                                            <div class="mt-1 text-[11px] text-indigo-600/80">You don't have free bonuses
-                                                left. Please subscribe to premium for more messages.
+                                        <a href="{{ route('support.ticket.user.view') }}">
+                                            <div class="mt-1 text-[11px] text-indigo-600/80">Apologies! You don't have
+                                                free chatting points to send this message. Please contact the support
+                                                directly.
+
+                                                <strong>
+
+                                                    Contact us now.
+                                                </strong>
                                             </div>
                                         </a>
 

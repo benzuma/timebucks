@@ -45,8 +45,8 @@ if [ -n "$ip_address" ]; then
   # php artisan app:user-ip-address
 #   php artisan app:test-chatroom
 # php artisan  app:test-cache chatroomIsActive false
-php artisan app:test-cache currentChatroomFile 36
-  php artisan app:handle-chatroom-files
+# php artisan app:test-cache currentChatroomFile 36
+#   php artisan app:handle-chatroom-files
 # supervisor
 # php artisan app:delete-fake-comments
 
