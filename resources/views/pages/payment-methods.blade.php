@@ -102,6 +102,44 @@
                 </div>
             </a>
 
+            {{-- Capitec --}}
+            <a href="{{ route('capitec-payment', ['amount' => $data['amount'], 'type' => $data['type']]) }}"
+                class="group flex flex-col rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-200 transition hover:-translate-y-0.5 hover:shadow-md hover:ring-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-400/70"
+                aria-label="Pay with Capitec Send Cash">
+                <div class="flex items-start gap-3">
+                    <div class="rounded-xl bg-red-50 p-2.5 ring-1 ring-inset ring-red-100">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-600" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M3 10 12 4l9 6" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M5 10v9h14v-9M9 14h6" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 class="text-base font-semibold text-gray-900">Capitec Send Cash</h2>
+                        <p class="mt-1 text-sm leading-6 text-gray-600">
+                            Pay securely from your Capitec app, Internet Banking, or mobile banking.
+                        </p>
+                    </div>
+                </div>
+                <ul class="mt-4 space-y-1 text-sm text-gray-700">
+                    <li class="flex items-start gap-2">
+                        <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-red-500"></span>
+                        <span>Use Capitec Send Cash to make your payment</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-red-500"></span>
+                        <span>Funds are credited within 1 to 2 hours</span>
+                    </li>
+                </ul>
+                <div class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-red-700">
+                    Continue with Capitec
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition group-hover:translate-x-0.5"
+                        viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M13.5 4.5 21 12l-7.5 7.5-1.06-1.06L18.88 12l-6.44-6.44 1.06-1.06Z" />
+                    </svg>
+                </div>
+            </a>
+
             {{-- Payment Agent --}}
             <a href="{{ config('app.telegram-care') }}"
                 class="group flex flex-col rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-200 transition hover:-translate-y-0.5 hover:shadow-md hover:ring-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-400/70"

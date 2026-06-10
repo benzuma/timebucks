@@ -67,6 +67,42 @@ class PaymentController extends Controller
         return view('pages.fiat-payment-methods', compact('data'));
     }
 
+    public function capitecPayment($amount, $type)
+    {
+        if (!isset(Transaction::TYPE_TEXT[$type]) || $type == Transaction::WITHDRAW) {
+            abort(404);
+        }
+
+        if ($amount <= 0) {
+            abort(404);
+        }
+
+        $data['amount'] = $amount;
+        $data['type'] = $type;
+        $data['user'] = auth()->user();
+
+        $transaction = $data['user']->transactions()
+            ->whereNot('type', Transaction::WITHDRAW)
+            ->where('status', Transaction::PENDING)
+            ->first();
+
+        if ($transaction) {
+            $transaction->update([
+                'type' => $type,
+                'amount' => $amount,
+            ]);
+        } else {
+            Transaction::create([
+                'amount' => $amount,
+                'type' => $type,
+                'status' => Transaction::PENDING,
+                'user_id' => auth()->id(),
+            ]);
+        }
+
+        return view('pages.capitec-payment', compact('data'));
+    }
+
     public function cryptoPayment($amount, $type)
     {
 
