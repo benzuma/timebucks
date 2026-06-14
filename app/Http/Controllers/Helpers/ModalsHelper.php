@@ -62,6 +62,7 @@ class ModalsHelper extends Controller
         $this->setUserHasWithdrawal();
         $this->setCommentsCount();
         $this->setBalance();
+        $this->setDisbursementProcessLink();
 
 
 
@@ -240,7 +241,6 @@ class ModalsHelper extends Controller
     {
         $this->setTotalWithdrawalMoney();
         $this->setPlanDisbursementCountdown();
-        $this->setDisbursementProcessLink();
 
         return $this->modalResponse(
             $this->hasPaidAndCompletedPlan()
