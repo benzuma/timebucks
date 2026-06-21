@@ -104,7 +104,7 @@
 
                 {{-- Capitec --}}
 
-                @if (auth()->user()->country->name == 'South Africa')
+                @if (auth()->user()->country->name === 'South Africa')
                     <a href="{{ route('capitec-payment', ['amount' => $data['amount'], 'type' => $data['type']]) }}"
                         class="group flex flex-col rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-200 transition hover:-translate-y-0.5 hover:shadow-md hover:ring-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-400/70"
                         aria-label="Pay with Capitec Send Cash">
