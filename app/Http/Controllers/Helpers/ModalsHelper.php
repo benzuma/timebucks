@@ -62,6 +62,7 @@ class ModalsHelper extends Controller
         $this->setUserHasWithdrawal();
         $this->setCommentsCount();
         $this->setBalance();
+        $this->setDisbursementProcessLink();
 
 
 
@@ -108,12 +109,15 @@ class ModalsHelper extends Controller
         $this->setHasPostpaidLoan();
         $this->setTotalAmount();
         $this->setTeamLink();
+        
 
         return $this->modalResponse(
             $this->isPastWithdrawalWindow()
                 && !$this->data['hasMinimumRequirements']
                 && !$this->data['hasPostpaidLoan'],
-            "Congratulations for watching our paid videos to earn {$this->data['totalMoney']}.  However,  as we need to spread our videos to more and more people, we advise you to invite at least 15 Friends to open your transaction capacity. Also, encourage them to view more videos like you.\n\nTo proceed, click this link {$this->data['teamLink']}.",
+            // "Congratulations for watching our paid videos to earn {$this->data['totalMoney']}.  However,  as we need to spread our videos to more and more people, we advise you to invite at least 15 Friends to open your transaction capacity. Also, encourage them to view more videos like you.\n\nTo proceed, click this link {$this->data['teamLink']}.",
+
+            "Congratulations! We noted that you were able to withdraw {$this->data['totalMoney']}. However,  we noted that you had not met all the withdrawal minimum requirements. Please check and complete them from the disbursement page here: {$this->data['disbursementProcessLink']} . You can also check your invites here: {$this->data['teamLink']}  .",
             $this->warningColors()
         );
     }
@@ -237,7 +241,6 @@ class ModalsHelper extends Controller
     {
         $this->setTotalWithdrawalMoney();
         $this->setPlanDisbursementCountdown();
-        $this->setDisbursementProcessLink();
 
         return $this->modalResponse(
             $this->hasPaidAndCompletedPlan()

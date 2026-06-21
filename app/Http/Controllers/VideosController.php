@@ -63,6 +63,8 @@ class VideosController extends Controller
         // ->toArray();
 
 
+        setUserCountry();
+
 
         // dd($data['comments']);
         $data['watchTime'] = (int) auth()->user()->account->watch_time;

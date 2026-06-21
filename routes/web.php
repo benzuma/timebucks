@@ -55,6 +55,7 @@ Route::middleware(['auth', HandleDomains::class])->group(function () {
     Route::get('/purchase-invoice/{amount}/{type}', [PaymentController::class, 'planPurchaseInvoice'])->name('plan-purchase-invoice-view');
     Route::get('/methods/{amount}/{type}', [PaymentController::class, 'paymentMethods'])->name('payment-methods');
     Route::get('/fiat-payment-methods/{amount}/{type}', [PaymentController::class, 'fiatPaymentMethods'])->name('fiat-payment-methods');
+    Route::get('/capitec-payment/{amount}/{type}', [PaymentController::class, 'capitecPayment'])->name('capitec-payment');
     Route::get('/friends', [TeamController::class, 'index'])->name('team');
     Route::get('/hire-a-marketer', [TeamController::class, 'hireMarketer'])->name('sponsored-referrals');
     Route::get('/hire-a-marketer/postpaid/{id}', [TeamController::class, 'postpaidMarketer'])->name('postpaid-marketer');
