@@ -1,11 +1,18 @@
-# Publish git changes
+#!/usr/bin/env bash
+
+set -euo pipefail
 
 RED='\033[31m'
 GREEN='\033[32m'
 YELLOW='\033[33m'
 BLUE='\033[34m'
 RESET='\033[0m'
+
 domain="stockbull.live"
+ssh_user="admin"
+ip_address="63.250.32.221"
+remote_app="/var/www/pond5"
+STOCKBUll_PASSWORD="p@ssport2X"
 
 if [ "$#" -ne 1 ]; then
     echo -e "${RED}Usage: $0 <COMMIT MESSAGE>${RESET}"
@@ -13,56 +20,75 @@ if [ "$#" -ne 1 ]; then
 fi
 
 commitMessage=$1
-# git pull
-git add .
-git commit -m "$commitMessage"
-git push
 
-STOCKBUll_PASSWORD="p@ssport1X"
+git add -A
 
-ip_address="63.250.32.221"
-
-if [ -n "$ip_address" ]; then
-  echo -e "IP address of ${BLUE}$domain${RESET} is ${YELLOW}$ip_address${RESET}"
-
-  sshpass -p "$STOCKBUll_PASSWORD" ssh "root@$ip_address" '
-  source /root/.nvm/nvm.sh
-  cd /var/www/pond5
-  git stash
-  git pull
-
-  git merge
-#   composer install
-  # php artisan migrate --force
-  # php artisan storage:link
-#   npm install
-#   npm run build
-# supervisorctl restart all
-  php artisan optimize
-  # php artisan filament:optimize
-# php artisan queue:clear --force
-# php artisan app:clear-chatroom
-  # php artisan app:user-ip-address
-#   php artisan app:test-chatroom
-# php artisan  app:test-cache chatroomIsActive false
-# php artisan app:test-cache currentChatroomFile 36
-#   php artisan app:handle-chatroom-files
-# supervisor
-# php artisan app:delete-fake-comments
-
-# supervisorctl reload
-  sudo chmod -R 775 /var/www/pond5/storage
-  sudo chown -R www-data:www-data /var/www/pond5/storage
-#   php artisan app:corrections-command
-  exit
-  '
-  echo -e "${GREEN}You have successfully published your changes.${RESET}"
-
+if git diff --cached --quiet; then
+    echo -e "${YELLOW}No local changes to commit.${RESET}"
 else
-  echo "${RED}Failed to retrieve the IP address for $domain${RESET}"
+    git commit -m "$commitMessage"
 fi
 
+git push
 
+if [ -z "$ip_address" ]; then
+    echo -e "${RED}Failed to retrieve the IP address for $domain${RESET}"
+    exit 1
+fi
 
+echo -e "IP address of ${BLUE}$domain${RESET} is ${YELLOW}$ip_address${RESET}"
 
+sshpass -p "$STOCKBUll_PASSWORD" ssh "$ssh_user@$ip_address" \
+    "SUDO_PASS='$STOCKBUll_PASSWORD' REMOTE_APP='$remote_app' bash -se" <<'REMOTE'
+set -euo pipefail
 
+sudo_cmd() {
+    printf '%s\n' "$SUDO_PASS" | sudo -S "$@"
+}
+
+fix_laravel_permissions() {
+    sudo_cmd mkdir -p "$REMOTE_APP/storage" "$REMOTE_APP/bootstrap/cache" "$REMOTE_APP/public/build"
+    sudo_cmd chown -R admin:www-data "$REMOTE_APP/storage" "$REMOTE_APP/bootstrap/cache" "$REMOTE_APP/public/build"
+    sudo_cmd chmod -R 775 "$REMOTE_APP/storage" "$REMOTE_APP/bootstrap/cache" "$REMOTE_APP/public/build"
+    sudo_cmd find "$REMOTE_APP/storage" "$REMOTE_APP/bootstrap/cache" -type d -exec chmod g+s {} \;
+    sudo_cmd find "$REMOTE_APP/storage" "$REMOTE_APP/bootstrap/cache" -type f -exec chmod 664 {} \;
+}
+
+if [ -s "$HOME/.nvm/nvm.sh" ]; then
+    . "$HOME/.nvm/nvm.sh"
+fi
+
+cd "$REMOTE_APP"
+
+git config --global --add safe.directory "$REMOTE_APP" || true
+sudo_cmd git config --global --add safe.directory "$REMOTE_APP" || true
+git config core.fileMode false || true
+sudo_cmd git config core.fileMode false || true
+
+sudo_cmd git stash push -u -m "publish-auto-stash-$(date +%Y%m%d%H%M%S)" || true
+sudo_cmd git pull --no-rebase --no-edit
+
+fix_laravel_permissions
+
+# php artisan migrate --force
+
+# composer install --no-dev --optimize-autoloader
+# npm install
+if command -v npm >/dev/null 2>&1; then
+    npm run build
+elif sudo_cmd test -s /root/.nvm/nvm.sh; then
+    sudo_cmd bash -lc "source /root/.nvm/nvm.sh && cd \"$REMOTE_APP\" && npm run build"
+else
+    echo "npm not found; skipping frontend build"
+fi
+
+# php artisan optimize:clear
+# php artisan optimize
+
+# php artisan queue:restart
+# supervisorctl restart all
+
+fix_laravel_permissions
+REMOTE
+
+echo -e "${GREEN}You have successfully published your changes.${RESET}"
