@@ -37,7 +37,9 @@ class Account extends Model
     }
     protected $casts = [
         'payment_wallets' => 'array',
-        'withdraw_tracking_countdown_date' => 'datetime'
+        'withdraw_tracking_countdown_date' => 'datetime',
+        'uncategorized_watch_window_started_at' => 'datetime',
+        'uncategorized_watch_limited_until' => 'datetime',
 
     ];
 

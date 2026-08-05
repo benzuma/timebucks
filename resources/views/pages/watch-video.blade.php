@@ -282,6 +282,12 @@
                         axios.post('/watch-time', {
                             time,
                             videoId: "{{ request()->id }}"
+                        }).then((response) => {
+                            if (response.data?.watchLimited) {
+                                this.stopTimer();
+                                this.pause();
+                                window.location.href = @js(route('dashboard'));
+                            }
                         });
                     },
                     async submitVideoDuration(seconds) {

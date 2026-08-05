@@ -20,7 +20,39 @@
 @endphp
 
 <div x-data x-id="['wp-title']">
-    <template x-if="$store.dashboard.data.activeModal">
+    <template
+        x-if="$store.dashboard.data.activeModal && $store.dashboard.data.activeModal.modalPresentation === 'dialog'">
+        <div x-cloak>
+            <div class="fixed inset-0 z-50 bg-black/60"></div>
+
+            <div class="fixed inset-0 z-50 flex items-center justify-center p-4">
+                <div class="w-full max-w-lg rounded-xl bg-white shadow-2xl ring-1 ring-black/10" role="dialog"
+                    aria-modal="true" @click.stop>
+                    <div class="border-b border-slate-200 px-5 py-4">
+                        <h2 class="text-base font-semibold text-slate-950">Attention</h2>
+                    </div>
+
+                    <div class="px-5 py-4 text-sm leading-6 text-slate-700"
+                        x-html="$store.dashboard.data.activeModal.modalText"></div>
+
+                    <div class="flex flex-col gap-2 border-t border-slate-200 px-5 py-4 sm:flex-row sm:justify-end">
+                        <template x-for="button in ($store.dashboard.data.activeModal.buttons || [])"
+                            :key="button.label">
+                            <a :href="button.url" x-text="button.label"
+                                :class="button.style === 'primary'
+                                    ?
+                                    'inline-flex items-center justify-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400' :
+                                    'inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-300'">
+                            </a>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template
+        x-if="$store.dashboard.data.activeModal && $store.dashboard.data.activeModal.modalPresentation !== 'dialog'">
         <div class="mb-6 rounded-xl border p-4 shadow-sm"
             :style="`
                                                                 --tw-shadow-color: ${$store.dashboard.data.activeModal.colors.border};
@@ -32,6 +64,39 @@
             <div class="text-sm leading-6 space-y-2" x-html="$store.dashboard.data.activeModal.modalText"></div>
         </div>
     </template>
+
+    <script>
+        (() => {
+            const formatCountdown = seconds => {
+                const safeSeconds = Math.max(0, Math.floor(seconds));
+                const hours = Math.floor(safeSeconds / 3600);
+                const minutes = Math.floor((safeSeconds % 3600) / 60);
+                const secs = safeSeconds % 60;
+                const pad = value => String(value).padStart(2, '0');
+
+                return `${pad(hours)}H ${pad(minutes)}M ${pad(secs)}S`;
+            };
+
+            const tickCountdowns = () => {
+                document.querySelectorAll('[data-countdown]').forEach(element => {
+                    const target = new Date(element.dataset.countdown).getTime();
+
+                    if (!target) return;
+
+                    const seconds = (target - Date.now()) / 1000;
+                    element.textContent = formatCountdown(seconds);
+
+                    if (seconds <= 0 && element.dataset.countdownReload === '1' && !element.dataset.reloading) {
+                        element.dataset.reloading = '1';
+                        window.location.reload();
+                    }
+                });
+            };
+
+            tickCountdowns();
+            setInterval(tickCountdowns, 1000);
+        })();
+    </script>
 
     @if (!$data['hasWebPush'])
         {{-- Web Push Modal --}}

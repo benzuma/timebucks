@@ -13,6 +13,10 @@
                     this.webPushModal = true;
                 },
                 init() {
+                    if (this.data.activeModal?.modalPresentation === 'dialog') {
+                        return;
+                    }
+
                     setTimeout(() => {
                         this.openWebPushModal();
                     }, 4000);

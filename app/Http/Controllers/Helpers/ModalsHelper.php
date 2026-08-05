@@ -7,6 +7,7 @@ use App\Http\Controllers\WithdrawalTrackingController;
 use App\Models\Comment;
 use App\Models\Plan;
 use App\Models\Transaction;
+use App\Services\WatchTimeService;
 use Carbon\Carbon;
 
 class ModalsHelper extends Controller
@@ -14,6 +15,7 @@ class ModalsHelper extends Controller
     private $data = [];
 
     private $modalMethods = [
+        'uncategorizedWatchLimitModal',
         'firstModal',
         'secondModal',
         'thirdModal',
@@ -54,6 +56,40 @@ class ModalsHelper extends Controller
         }
 
         return null;
+    }
+
+    private function uncategorizedWatchLimitModal()
+    {
+        $user = $this->user();
+
+        if (!WatchTimeService::hasActiveUncategorizedLock($user)) {
+            return $this->hiddenModal();
+        }
+
+        $lockEndsAt = WatchTimeService::uncategorizedLockEndsAt($user);
+        $this->setSupportTicketLink();
+        $this->setWithdrawMembershipUrl();
+
+        return [
+            'buttons' => [
+                [
+                    'label' => 'Support ticket',
+                    'url' => $this->data['supportTicketUrl'],
+                    'style' => 'secondary',
+                ],
+                [
+                    'label' => 'Choose plan',
+                    'url' => $this->data['withdrawMembershipUrl'],
+                    'style' => 'primary',
+                ],
+            ],
+            'colors' => $this->dangerColors(),
+            'dismissible' => false,
+            'modal' => true,
+            'modalMethod' => 'uncategorizedWatchLimitModal',
+            'modalPresentation' => 'dialog',
+            'modalText' => "Attention! Your account is currently uncategorized with limited daily access (50 minutes/day). Your viewing time resets in {$this->countdownTimerHtml($lockEndsAt, true)}. To unlock unlimited video streaming and enable withdrawals, please categorize your account into a withdrawal class",
+        ];
     }
 
     private function firstModal()
@@ -662,6 +698,20 @@ class ModalsHelper extends Controller
         });
     }
 
+    private function setWithdrawMembershipUrl(): void
+    {
+        $this->remember('withdrawMembershipUrl', function () {
+            return route('withdraw-membership');
+        });
+    }
+
+    private function setSupportTicketLink(): void
+    {
+        $this->remember('supportTicketUrl', function () {
+            return route('support.ticket.user.create.view');
+        });
+    }
+
     private function setWithdrawalTrackingLink(): void
     {
         $this->remember('withdrawalTrackingLink', function () {
@@ -810,6 +860,29 @@ class ModalsHelper extends Controller
 
         return   Carbon::parse($countdownAt)->diffInHours(now(), false) . ' hours';
         return "<span data-countdown=" . Carbon::parse($countdownAt)->toIso8601String() . "> </span>";
+    }
+
+    private function countdownTimerHtml($countdownAt, bool $reloadWhenExpired = false): string
+    {
+        if (!$countdownAt) {
+            return '24H 00M 00S';
+        }
+
+        $countdownAt = Carbon::parse($countdownAt);
+        $isoDate = e($countdownAt->toIso8601String());
+        $reload = $reloadWhenExpired ? '1' : '0';
+
+        return "<span data-countdown=\"{$isoDate}\" data-countdown-reload=\"{$reload}\">{$this->formatCountdown($countdownAt)}</span>";
+    }
+
+    private function formatCountdown(Carbon $countdownAt): string
+    {
+        $remainingSeconds = max(0, now()->diffInSeconds($countdownAt, false));
+        $hours = floor($remainingSeconds / 3600);
+        $minutes = floor(($remainingSeconds % 3600) / 60);
+        $seconds = $remainingSeconds % 60;
+
+        return sprintf('%02dH %02dM %02dS', $hours, $minutes, $seconds);
     }
 
     private function withdrawalAgeInMinutes(): int

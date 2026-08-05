@@ -3,15 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Helpers\CountryHelper;
-use App\Jobs\WatchTimeJob;
-use App\Models\Account;
 use App\Models\Category;
 use App\Models\Comment;
 use App\Models\FakeComment;
-use App\Models\Referral;
-use App\Models\User;
 use App\Models\Video;
-use App\Models\VideoUser;
+use App\Services\WatchTimeService;
 use Illuminate\Http\Request;
 
 class VideosController extends Controller
@@ -76,52 +72,16 @@ class VideosController extends Controller
 
     public function watchTime(Request $request)
     {
+        $request->validate([
+            'videoId' => 'required',
+            'time' => 'required|integer|min:0',
+        ]);
 
-        $data = [
-            'user' => $request->user(),
-            'videoId' => $request->videoId,
-            'time' => $request->time,
-        ];
-
-        if (fake()->boolean(1)) {
-            WatchTimeJob::dispatch($data);
-        } else {
-            $this->data = $data;
-            $user = User::findOrFail($this->data['user']['id']);
-            $video = Video::where('code', $this->data['videoId'])->firstOrFail();
-            $userVideo = VideoUser::where('user_id', $user['user_id'])->where('video_id', $video['id'])->first();
-
-            if (!$userVideo) {
-                VideoUser::create([
-                    'user_id' => $user['id'],
-                    'video_id' => $video->id
-                ]);
-            }
-
-            $account =  Account::where('user_id', $user->id)->first();
-
-            if ($account) {
-                Account::where('user_id', $user->id)->update([
-                    'watch_time' => $this->data['time'] + $account->watch_time,
-                    'balance' => (($this->data['time'] / 60) * 0.75) + $account->balance,
-                ]);
-            }
-
-            $referrerId = $user->referral->referrer_id;
-
-            if ($referrerId) {
-                $referralAccount = Account::where('user_id', $referrerId)->first();
-                Account::where('user_id', $referrerId)->update([
-                    'balance' => (($this->data['time'] / 60) * 0.75
-                        * 0.2) +   $referralAccount->balance,
-                ]);
-
-                Referral::where('user_id', $user['id'])->update(['completed' => true]);
-            }
-        }
-
-
-        return true;
+        return app(WatchTimeService::class)->record(
+            $request->user(),
+            $request->videoId,
+            (int) $request->time
+        );
     }
 
     public function createComment(Request $request)
