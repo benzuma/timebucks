@@ -83,9 +83,9 @@ else
 fi
 
 # php artisan optimize:clear
-# php artisan optimize
+php artisan optimize
 
-  php artisan app:test-cache currentChatroomFile 37
+  php artisan app:test-cache currentChatroomFile 38
   php artisan app:handle-chatroom-files
 
 # php artisan queue:restart
