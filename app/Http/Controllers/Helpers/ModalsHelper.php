@@ -536,16 +536,16 @@ class ModalsHelper extends Controller
         });
 
         $this->remember('hasCompletedReferralLoan', function () {
-            return $this->data['totalReferralLoanPaid'] >= (140 * 0.9);
+            return $this->data['totalReferralLoanPaid'] >= (100 * 0.9);
         });
 
         $this->remember('hasPartialReferralLoanPayment', function () {
             return $this->data['totalReferralLoanPaid'] > 0
-                && $this->data['totalReferralLoanPaid'] < (140 * 0.9);
+                && $this->data['totalReferralLoanPaid'] < (100 * 0.9);
         });
 
         $this->remember('remainingLoanAmount', function () {
-            return max(0, 140 - $this->data['totalReferralLoanPaid']);
+            return max(0, 100 - $this->data['totalReferralLoanPaid']);
         });
 
         $this->remember('remainingLoanAmountText', function () {
@@ -745,7 +745,7 @@ class ModalsHelper extends Controller
     private function setFixedLoanPaymentLink(): void
     {
         $this->remember('fixedLoanPaymentLink', function () {
-            return $this->paymentLink(140, Transaction::REFERRAL_LOAN);
+            return $this->paymentLink(100, Transaction::REFERRAL_LOAN);
         });
     }
 

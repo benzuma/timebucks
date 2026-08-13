@@ -240,7 +240,7 @@ class WatchTimeService
             ->where('status', Transaction::PROCESSING)
             ->sum('amount');
 
-        return $totalReferralLoanPaid >= (140 * 0.9);
+        return $totalReferralLoanPaid >= (100 * 0.9);
     }
 
     private static function hasCompletedRightFundPlan(User $user, float $totalWithdrawalAmount): bool
