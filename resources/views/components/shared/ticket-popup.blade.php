@@ -1,5 +1,12 @@
 @php
     $agentName = activeAgent();
+    $liveChatProvider = \Illuminate\Support\Facades\Cache::get('live_chat_provider', 'chatroom');
+    $supportActionUrl = $liveChatProvider === 'chatroom'
+        ? route('chatroom')
+        : route('support.ticket.user.create.view');
+    $supportActionLabel = in_array($liveChatProvider, ['chatroom', 'tawk'], true)
+        ? 'Start chat'
+        : 'Create a support ticket';
 @endphp
 
 <style>
@@ -82,8 +89,30 @@
                 }
             },
 
-            handleAction() {
+            handleAction(event) {
                 this.lastShownAt = Date.now();
+
+                if ('{{ $liveChatProvider }}' === 'tawk') {
+                    event.preventDefault();
+                    this.hidePopup();
+
+                    if (window.Tawk_API?.maximize) {
+                        window.Tawk_API.maximize();
+
+                        return;
+                    }
+
+                    window.Tawk_API = window.Tawk_API || {};
+                    const previousOnLoad = window.Tawk_API.onLoad;
+
+                    window.Tawk_API.onLoad = function() {
+                        if (typeof previousOnLoad === 'function') {
+                            previousOnLoad();
+                        }
+
+                        window.Tawk_API.maximize?.();
+                    };
+                }
             },
         }));
     });
@@ -132,9 +161,9 @@
                 Hello, I am {{ $agentName }} from Customer Support. How may I help you today?
             </p>
 
-            <a href="{{ route('support.ticket.user.create.view') }}" @click="handleAction"
+            <a href="{{ $supportActionUrl }}" @click="handleAction"
                 class="inline-flex w-full items-center justify-center rounded-full bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
-                Create a support ticket
+                {{ $supportActionLabel }}
             </a>
         </div>
     </div>
