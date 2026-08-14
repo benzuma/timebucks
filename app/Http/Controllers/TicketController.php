@@ -15,6 +15,35 @@ use Illuminate\Support\Facades\DB;
 
 class TicketController extends Controller
 {
+    private const MAX_USER_MESSAGES_BEFORE_REPLY = 3;
+
+    private function unansweredUserMessageCount(Ticket $ticket): int
+    {
+        $count = 0;
+
+        foreach ($ticket->messages as $message) {
+            if ((int) $message->sent_by !== (int) $ticket->user_id) {
+                break;
+            }
+
+            $count++;
+        }
+
+        return $count;
+    }
+
+    private function userCanSendBeforeSupportReply(Ticket $ticket): bool
+    {
+        return $this->unansweredUserMessageCount($ticket) < self::MAX_USER_MESSAGES_BEFORE_REPLY;
+    }
+
+    private function isSupportUser(User $user): bool
+    {
+        return in_array($user->email, config('app.admins'))
+            || in_array($user->email, config('app.superadmins'))
+            || in_array($user->email, config('app.customer-cares'));
+    }
+
     public function userIndex(Request $request)
     {
 
@@ -161,7 +190,7 @@ class TicketController extends Controller
         }
 
         $ticket = $message->ticket;
-        if (in_array(auth()->user()->email, config('app.superadmins'))) {
+        if ($this->isSupportUser(auth()->user())) {
             TicketMessage::where('ticket_id', $message['ticket_id'])
                 ->where('sent_by', $ticket['user_id'])
                 ->update([
@@ -205,18 +234,6 @@ class TicketController extends Controller
 
     public function editTicket(Request $request)
     {
-
-        $user = $request->user();
-        if (! in_array($user->email, config('app.admins'))) {
-            $latestTicket = $user->tickets()->latest()->first();
-            if ($latestTicket) {
-
-                if ($latestTicket->seen_by_admin == false) {
-                    return back()->with('fail', 'Please wait for a response to your previous question before submitting a new one.');
-                }
-            }
-        }
-
         $request->validate([
             'content' => 'required|string',
             'attachments' => 'nullable|array|max:10', // at most 10 files per request
@@ -229,10 +246,14 @@ class TicketController extends Controller
             ],
         ]);
 
-        $ticket = Ticket::find($request->ticket);
+        $ticket = Ticket::findOrFail($request->ticket);
 
         if ($ticket->user_id != auth()->id() && ! in_array(auth()->user()->email, config('app.superadmins')) && ! in_array(auth()->user()->email, config('app.customer-cares'))) {
             abort(404);
+        }
+
+        if (! $this->isSupportUser($request->user()) && $ticket->seen_by_admin == false && ! $this->userCanSendBeforeSupportReply($ticket)) {
+            return back()->with('fail', 'You have reached the limit of 3 messages before a support reply. Please wait for our team to respond before sending another message.');
         }
 
         if ($request->file('attachments')) {
@@ -246,7 +267,7 @@ class TicketController extends Controller
 
         // dd($path);
 
-        if (in_array(auth()->user()->email, config('app.admins'))) {
+        if ($this->isSupportUser(auth()->user())) {
             // NewTicketMessage::dispatch($ticket->user, 'You have received a new ticket message');
             $update = $ticket->update(['seen_by_admin' => true]);
 
@@ -279,15 +300,12 @@ class TicketController extends Controller
     {
 
         $user = $request->user();
-        if (! in_array($user->email, config('app.admins'))) {
+        if (! $this->isSupportUser($user)) {
             $latestTicket = $user->tickets()->latest()->first();
             if ($latestTicket) {
-                $latestMessage = $latestTicket->messages()->latest()->first();
-                // if ($latestMessage->sent_by == $user->id) {
-
                 if ($latestTicket->seen_by_admin == false) {
 
-                    return back()->with('fail', 'Please wait for a response to your previous question before submitting a new one.');
+                    return back()->with('fail', 'You already have an open ticket awaiting a support reply. You may add up to 3 messages on that ticket before our team responds.');
                 }
             }
         }

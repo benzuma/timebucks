@@ -45,6 +45,8 @@
     {{-- Floating tickets icon (as-is) --}}
     @include('components.shared.tickets-icon')
 
+    @include('components.shared.ticket-popup')
+
 
     @include('components.scripts')
 
