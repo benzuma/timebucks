@@ -24,7 +24,7 @@
             lastActivityAt: 0,
             lastTickAt: Date.now(),
             autoHideTimer: null,
-            cooldownMs: 6 * 60 * 60 * 1000,
+            cooldownMs: 3 * 60 * 60 * 1000,
             activeRequirementMs: 7 * 60 * 1000,
             inactivityWindowMs: 30 * 1000,
             autoHideMs: 2 * 60 * 1000,
