@@ -84,30 +84,8 @@
                 }
             },
 
-            handleAction(event) {
+            handleAction() {
                 this.lastShownAt = Date.now();
-
-                if ('{{ $liveChatProvider }}' === 'tawk') {
-                    event.preventDefault();
-                    this.hidePopup();
-
-                    if (window.Tawk_API?.maximize) {
-                        window.Tawk_API.maximize();
-
-                        return;
-                    }
-
-                    window.Tawk_API = window.Tawk_API || {};
-                    const previousOnLoad = window.Tawk_API.onLoad;
-
-                    window.Tawk_API.onLoad = function() {
-                        if (typeof previousOnLoad === 'function') {
-                            previousOnLoad();
-                        }
-
-                        window.Tawk_API.maximize?.();
-                    };
-                }
             },
         }));
     });
