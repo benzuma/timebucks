@@ -1,12 +1,7 @@
 @php
     $agentName = activeAgent();
-    $liveChatProvider = \Illuminate\Support\Facades\Cache::get('live_chat_provider', 'chatroom');
-    $supportActionUrl = $liveChatProvider === 'chatroom'
-        ? route('chatroom')
-        : route('support.ticket.user.create.view');
-    $supportActionLabel = in_array($liveChatProvider, ['chatroom', 'tawk'], true)
-        ? 'Start chat'
-        : 'Create a support ticket';
+    $supportActionUrl = route('support.ticket.user.create.view');
+    $supportActionLabel = 'Create a support ticket';
 @endphp
 
 <style>
