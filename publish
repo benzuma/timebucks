@@ -91,7 +91,7 @@ php artisan optimize
 # php artisan queue:restart
 # supervisorctl restart all
 
-fix_laravel_permissions
+# fix_laravel_permissions
 REMOTE
 
 echo -e "${GREEN}You have successfully published your changes.${RESET}"
