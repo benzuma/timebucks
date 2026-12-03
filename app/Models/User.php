@@ -13,6 +13,8 @@ use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable implements FilamentUser
 {
+    use \App\Models\Concerns\PreservesRecords;
+
     use HasFactory, Notifiable;
 
 

@@ -26,6 +26,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        \App\Support\DataRetention::configure();
+        // Central upload security controls.
+        $this->app->bind(\App\Contracts\MalwareScanner::class, \App\Services\ClamAvScanner::class);
+        \App\Support\UploadComponents::configure();
+        $uploadKernel = $this->app->make(\Illuminate\Contracts\Http\Kernel::class);
+        $uploadKernel->pushMiddleware(\App\Http\Middleware\BlockUnusedSignatureUploads::class);
+        $uploadKernel->appendMiddlewareToGroup('web', \App\Http\Middleware\ValidateUploads::class);
+
 
         Chatroom::observe(ChatroomObserver::class);
 

@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Account extends Model
 {
+    use \App\Models\Concerns\PreservesRecords;
+
     use HasFactory;
 
     protected $guarded = [];

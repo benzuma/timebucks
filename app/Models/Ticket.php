@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Ticket extends Model
 {
+    use \App\Models\Concerns\PreservesRecords;
+
     use HasFactory;
 
     protected $guarded = [];

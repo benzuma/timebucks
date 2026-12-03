@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Cache;
 
 class FacebookAdvert extends Model
 {
+    use \App\Models\Concerns\PreservesRecords;
+
     use HasFactory;
 
     protected $guarded = [];

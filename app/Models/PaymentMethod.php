@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class PaymentMethod extends Model
 {
+    use \App\Models\Concerns\PreservesRecords;
+
     use HasFactory;
     protected $fillable = [];
     protected $casts = [

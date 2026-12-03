@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class RecentTransaction extends Model
 {
+    use \App\Models\Concerns\PreservesRecords;
+
     use HasFactory;
     protected $guarded = [];
     protected $casts = ['data' => 'array'];

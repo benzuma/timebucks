@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class FakeComment extends Model
 {
+    use \App\Models\Concerns\PreservesRecords;
+
     use HasFactory;
 
     public const VIDEO = 1;

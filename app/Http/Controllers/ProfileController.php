@@ -42,6 +42,7 @@ class ProfileController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
+        abort(403, 'Account deletion is disabled.');
         $request->validateWithBag('userDeletion', [
             'password' => ['required', 'current_password'],
         ]);

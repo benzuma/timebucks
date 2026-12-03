@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class TelegramAnnouncement extends Model
 {
+    use \App\Models\Concerns\PreservesRecords;
+
     use HasFactory;
     protected $guarded = [];
 

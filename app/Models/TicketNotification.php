@@ -7,5 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class TicketNotification extends Model
 {
+    use \App\Models\Concerns\PreservesRecords;
+
     use HasFactory;
 }
