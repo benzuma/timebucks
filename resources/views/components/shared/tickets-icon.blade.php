@@ -1,6 +1,11 @@
 @php
     $ticketNotifications = ticketNotifications();
     $liveChatProvider = \Illuminate\Support\Facades\Cache::get('live_chat_provider', 'chatroom');
+
+    // The chatroom bubble sits on the right of every page. While the member has
+    // a support conversation open it is put away: two ways into a chat at once
+    // read as one too many, and the conversation already has the floor.
+    $hideChatroomIcon = request()->routeIs('support.ticket.user.show');
 @endphp
 
 <a href="{{ route('support.ticket.user.view') }}" class="fixed     bottom-32 left-5 h-16 w-16">
@@ -53,7 +58,7 @@
         })();
     </script>
     <!--End of Tawk.to Script-->
-@elseif ($liveChatProvider === 'chatroom')
+@elseif ($liveChatProvider === 'chatroom' && ! $hideChatroomIcon)
     <a href="{{ route('chatroom') }}" id="cursor" class="fixed     bottom-32 right-5 h-14 w-14">
         <div class="relative">
             <img src="{{ asset('chatroom-icon.webp') }}" class=" rounded-full absolute    -z-10" alt="">

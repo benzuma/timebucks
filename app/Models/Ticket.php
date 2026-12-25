@@ -35,7 +35,12 @@ class Ticket extends Model
 
     public function messages()
     {
-        return $this->hasMany(TicketMessage::class)->latest();
+        // Newest first, and — when a message and the assistant's own reply
+        // land in the same second — the later row wins, decided by id. Without
+        // the id tie-break the two order arbitrarily, and the assistant's
+        // "looking it up" line stops reading as the newest word, so the typing
+        // indicator it drives is swallowed.
+        return $this->hasMany(TicketMessage::class)->latest()->latest('id');
     }
 
     // public function getViewedByAdminAttribute()
