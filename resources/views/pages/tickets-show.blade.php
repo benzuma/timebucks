@@ -220,6 +220,17 @@
 
     </div>
 
+    {{-- The assistant's typing dots. Defined here rather than relying on the
+         compiled utilities, so the three dots keep their gentle rise-and-fall
+         wherever a "typing" line is shown. --}}
+    <style>
+        @keyframes tb-typing {
+            0%, 60%, 100% { transform: translateY(0); opacity: .4; }
+            30% { transform: translateY(-4px); opacity: 1; }
+        }
+        .tb-typing-dot { animation: tb-typing 1.2s infinite ease-in-out; }
+    </style>
+
     <script>
         function copy(value) {
             navigator.clipboard.writeText(value)
@@ -318,26 +329,40 @@
                 var previous = document.getElementById('chat-latest');
                 if (previous) previous.removeAttribute('id');
 
-                var bubble = document.createElement('article');
-                bubble.className = 'scroll-mt-24 rounded-2xl border border-white/10 bg-white/[0.04] p-4';
+                // The member's own words, shown exactly like a landed message.
+                var bubble = document.createElement('div');
+                bubble.className = 'flex w-full scroll-mt-24 justify-start';
                 var inner = document.createElement('div');
-                inner.className = 'min-w-0';
+                inner.className = 'max-w-[90%] w-full sm:max-w-[70%]';
+                var card = document.createElement('div');
+                card.className = 'rounded-2xl border border-gray-200 bg-white p-4 shadow-sm';
                 var pre = document.createElement('pre');
-                pre.className = 'font-sans break-words whitespace-pre-wrap';
+                pre.className = 'whitespace-pre-wrap break-words font-sans text-sm text-gray-800';
                 pre.textContent = content;
-                inner.appendChild(pre);
+                card.appendChild(pre);
+                inner.appendChild(card);
                 bubble.appendChild(inner);
                 thread.appendChild(bubble);
 
+                // The stand-in for the answer to come: a typing indicator that
+                // the real reply replaces through the refresh above.
                 var note = document.createElement('div');
                 note.id = 'chat-latest';
-                note.className =
-                    'scroll-mt-24 flex items-center gap-2 rounded-2xl border border-indigo-200 bg-white/[0.04] p-4 text-sm text-gray-500';
-                note.innerHTML =
-                    '<svg class="h-4 w-4 shrink-0 animate-spin text-indigo-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">' +
-                    '<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>' +
-                    '<path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8V0C5.373 0 0 5.373 0 12h4z"></path>' +
-                    '</svg><span>Searching for an answer…</span>';
+                note.className = 'flex w-full scroll-mt-24 justify-end';
+                var noteInner = document.createElement('div');
+                noteInner.className = 'max-w-[90%] w-full sm:max-w-[70%]';
+                var noteCard = document.createElement('div');
+                noteCard.className =
+                    'flex items-center gap-2 rounded-2xl border border-indigo-200 bg-indigo-50 p-4 text-sm text-indigo-900';
+                noteCard.innerHTML =
+                    '<span>typing</span>' +
+                    '<span style="display:inline-flex;align-items:center;gap:4px" aria-hidden="true">' +
+                    '<span class="tb-typing-dot" style="width:6px;height:6px;border-radius:9999px;background:#6366f1;display:inline-block;animation-delay:-0.3s"></span>' +
+                    '<span class="tb-typing-dot" style="width:6px;height:6px;border-radius:9999px;background:#6366f1;display:inline-block;animation-delay:-0.15s"></span>' +
+                    '<span class="tb-typing-dot" style="width:6px;height:6px;border-radius:9999px;background:#6366f1;display:inline-block"></span>' +
+                    '</span>';
+                noteInner.appendChild(noteCard);
+                note.appendChild(noteInner);
                 thread.appendChild(note);
 
                 scrollToLatest();

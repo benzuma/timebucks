@@ -51,6 +51,9 @@
             // way this marks the latest word, where the viewer is taken on a
             // refresh.
             $isLatest = $viewerIsSupport ? $loop->first : $loop->last;
+            // The assistant's "one moment" line while it writes a fresh answer:
+            // it reads as a typing indicator, not as a finished reply.
+            $isLookingUp = $isBot && $message->bot_topic === 'looking_up';
 
             // The user reads admin replies in their own language.
             $translatedForViewer = null;
@@ -75,6 +78,42 @@
                 }
             }
         @endphp
+
+        @if ($isLookingUp)
+            {{-- The assistant is writing this answer. It shows as a typing
+                 indicator while it is the newest word; once the answer lands
+                 beneath it, this line drops away, so it reads as replaced by the
+                 answer rather than left standing. --}}
+            @if ($isLatest)
+                <div id="chat-latest" class="flex w-full scroll-mt-24 justify-end">
+                    <div class="max-w-[90%] w-full sm:max-w-[70%]">
+                        <div class="rounded-2xl border border-indigo-200 bg-indigo-50 p-4 shadow-sm">
+                            <div class="mb-2 flex items-center gap-2">
+                                <span class="text-sm font-semibold text-indigo-900">
+                                    {{ strtolower($senderName) }}
+                                </span>
+                                <span
+                                    class="rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-indigo-700">
+                                    {{ __('Assistant') }}
+                                </span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm text-indigo-900">
+                                <span>{{ __('typing') }}</span>
+                                <span style="display:inline-flex;align-items:center;gap:4px" aria-hidden="true">
+                                    <span class="tb-typing-dot"
+                                        style="width:6px;height:6px;border-radius:9999px;background:#6366f1;display:inline-block;animation-delay:-0.3s"></span>
+                                    <span class="tb-typing-dot"
+                                        style="width:6px;height:6px;border-radius:9999px;background:#6366f1;display:inline-block;animation-delay:-0.15s"></span>
+                                    <span class="tb-typing-dot"
+                                        style="width:6px;height:6px;border-radius:9999px;background:#6366f1;display:inline-block"></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endif
+            @continue
+        @endif
 
         <div @if ($isLatest) id="chat-latest" @endif
             class="flex w-full scroll-mt-24 {{ $isUser ? 'justify-start' : 'justify-end' }}">
