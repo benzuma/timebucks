@@ -26,7 +26,10 @@
 @endphp
 
 <div class="space-y-4">
-    @foreach ($threadTicket->messages as $message)
+    {{-- The desk reads newest first, with the latest word at the top of the
+         thread. A member reads oldest first, so the newest word sits at the
+         bottom of the thread — right next to the box they write in. --}}
+    @foreach ($viewerIsSupport ? $threadTicket->messages : $threadTicket->messages->reverse() as $message)
         @php
             $isUser = $message->sent_by == $threadTicket->user_id;
             // The assistant's own replies are marked as such and shown under the
@@ -43,9 +46,11 @@
             $messageLang = $message->lang;
             $messageLangDisplay = $messageLang;
             $hasText = trim((string) $rawOriginal) !== '';
-            // The thread is listed newest first, so the top row is the latest word
-            // and where the viewer is taken on a refresh.
-            $isLatest = $loop->first;
+            // The desk reads newest first, so its top row is the latest word;
+            // the member reads oldest first, so theirs is the bottom row. Either
+            // way this marks the latest word, where the viewer is taken on a
+            // refresh.
+            $isLatest = $viewerIsSupport ? $loop->first : $loop->last;
 
             // The user reads admin replies in their own language.
             $translatedForViewer = null;

@@ -130,6 +130,15 @@
         @endif
 
 
+        {{-- A member reads the conversation first and writes underneath it, so
+             the newest word sits just above the box. The desk keeps the box on
+             top with the conversation beneath it. --}}
+        @if (! $isSupportViewer)
+            <div id="ticket-thread" class="mb-8">
+                @include('components.ticket-thread', ['viewerIsSupport' => $isSupportViewer])
+            </div>
+        @endif
+
         <form action="{{ route('support.ticket.user.edit') }}" method="post" enctype="multipart/form-data"
             data-ticket-composer
             class="mb-8 rounded-2xl border border-gray-200 bg-white shadow-sm">
@@ -200,12 +209,14 @@
             @endif
         @endif
 
-        {{-- Message thread — rendered on its own and refreshed in place by the
-             poll below, so a reply that arrives a moment later appears on its
-             own, without a reload. --}}
-        <div id="ticket-thread">
-            @include('components.ticket-thread', ['viewerIsSupport' => $isSupportViewer])
-        </div>
+        {{-- Desk view: the thread stays beneath the composer. The member's copy
+             is rendered above, so only one #ticket-thread is ever on the page —
+             the one the poll below refreshes in place. --}}
+        @if ($isSupportViewer)
+            <div id="ticket-thread">
+                @include('components.ticket-thread', ['viewerIsSupport' => $isSupportViewer])
+            </div>
+        @endif
 
     </div>
 
@@ -290,6 +301,9 @@
             document.addEventListener('visibilitychange', function() {
                 if (!document.hidden) poll();
             });
+
+            // A member opens on the newest word, with the box right beneath it.
+            if (!viewerIsSupport) scrollToLatest();
 
             // Writing in the chat: sent in the background so the page never
             // reloads and the member never leaves the conversation they have
