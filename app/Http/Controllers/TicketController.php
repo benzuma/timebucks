@@ -106,9 +106,22 @@ class TicketController extends Controller
 
     public function adminTickets()
     {
-        $request = request();
+        Cookie::queue('ticketsPage', request()->fullUrl());
 
-        Cookie::queue('ticketsPage', $request->fullUrl());
+        return $this->adminTicketsQuery()->paginate(10);
+    }
+
+    /**
+     * The desk's ticket query: the ordinary desk filters, plus the live and bot
+     * ones, applied from whatever the list URL carries. It is shared by the list
+     * itself and by the "next chat" step in a thread, so both read the same set
+     * of chats in the same order. A live chat is not pulled out of the ordinary
+     * filters — it carries its own filter as well, so nothing the desk already
+     * works is ever hidden.
+     */
+    private function adminTicketsQuery()
+    {
+        $request = request();
 
         // $data = Ticket::when($request->haveprocessingtransactions == 'true', function ($query) {
         //     $query->whereHas('user.transactions', function ($query) {
@@ -144,7 +157,7 @@ class TicketController extends Controller
         //     ->orderByDesc('latest_message')
         //     ->paginate(10);
 
-        $data = Ticket::when($request->haveprocessingtransactions == 'true', function ($query) {
+        return Ticket::when($request->haveprocessingtransactions == 'true', function ($query) {
             $query->whereHas('user.transactions', function ($query) {
                 $query->where('status', Transaction::PROCESSING);
             }, '>', 0);
@@ -183,6 +196,14 @@ class TicketController extends Controller
             })
 
             // havereferralloanandwithdrawal
+
+            // Live chats: a person holds the chat. A member asked for one, or an
+            // agent has just written and the quiet window has not yet closed.
+            // The stamp is lifted only once the assistant takes the chat back, so
+            // this set is exactly the chats the desk should watch.
+            ->when($request->livechats == 'true', function ($query) {
+                $query->whereNotNull('live_support_requested_at');
+            })
 
             // Bot chats: the assistant, not a person, has the last word, so its
             // newest message is the one the member is waiting on. The unread set
@@ -223,10 +244,7 @@ class TicketController extends Controller
             ->when($request->search, function ($query, $search) {
                 $query->where('subject', 'like', "%$search%");
             })->orderBy('seen_by_admin', 'asc')
-            ->oldest()
-            ->paginate(10);  // Paginate the results, adjust the number as needed
-
-        return $data;
+            ->oldest();
     }
 
     public function messageViewed($id)
@@ -284,7 +302,35 @@ class TicketController extends Controller
 
         $data['userModal'] = ModalsHelper::activeDashboardModal(User::findOrFail($data['ticket']['user_id']));
 
+        // The desk works a filtered list and walks it chat by chat: work out the
+        // next chat under the same filter, so the thread can offer a step straight
+        // on without going back to the list. Only the desk gets this.
+        $viewerIsDesk = in_array(auth()->user()->email, config('app.superadmins'))
+            || in_array(auth()->user()->email, config('app.customer-cares'));
+
+        $data['nextTicketId'] = $viewerIsDesk
+            ? $this->nextTicketIdInFilter((int) $data['ticket']->id)
+            : null;
+
         return view('pages.tickets-show', compact('data'));
+    }
+
+    /**
+     * The id of the chat that follows the given one in the desk's list, under
+     * whatever filter the request carries. Null when the chat is not in that set
+     * or is the last of it, so a thread simply shows no next step.
+     */
+    private function nextTicketIdInFilter(int $id): ?int
+    {
+        $ids = $this->adminTicketsQuery()->pluck('id')->map(fn ($value) => (int) $value)->all();
+
+        $position = array_search($id, $ids, true);
+
+        if ($position === false) {
+            return null;
+        }
+
+        return $ids[$position + 1] ?? null;
     }
 
     /**
@@ -376,7 +422,11 @@ class TicketController extends Controller
 
         if ($this->isSupportUser(auth()->user())) {
             // NewTicketMessage::dispatch($ticket->user, 'You have received a new ticket message');
-            $update = $ticket->update(['seen_by_admin' => true]);
+            // An agent writing makes the chat live: the desk now holds it, and
+            // the assistant stands down until the agent has been quiet for the
+            // full two-hour window. The stamp is what the LIVE filter and the
+            // assistant's own quiet rule both read.
+            $ticket->update(['seen_by_admin' => true, 'live_support_requested_at' => now()]);
 
             // dd($update);
         } else {

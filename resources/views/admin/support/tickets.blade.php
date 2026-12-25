@@ -9,6 +9,10 @@
                     unreadTicketsCount: @js($data['unreadTicketsCount']),
                     tickets: @js($data['tickets']),
                     filters: [{
+                            label: 'LIVE CHATS',
+                            name: 'livechats'
+                        },
+                        {
                             label: 'NO REFERRALS',
                             name: 'noreferrals'
                         },
@@ -51,6 +55,21 @@
                             const db = new Date(b.created_at || b.date || 0);
                             return db > da ? b : a;
                         });
+                    },
+
+                    // A chat is unread while the member's own newest word has not
+                    // been opened by the desk. Read and unread are told apart by
+                    // colour on the card itself, so a waiting chat stands out at a
+                    // glance without reading a badge.
+                    isUnread(ticket) {
+                        const m = this.latestMsg(ticket);
+                        return !!(m && m.sent_by == ticket.user_id && !m.viewed);
+                    },
+
+                    // Open a chat carrying the filter the list is showing, so the
+                    // thread can offer the next chat under that same filter.
+                    showUrl(ticket) {
+                        return '{{ route('support.ticket.user.show') }}/' + ticket.id + window.location.search;
                     },
 
                     fetchTickets(url) {
@@ -158,18 +177,26 @@
         <!-- Tickets -->
         <div class="space-y-3 pb-8">
             <template x-for="ticket in tickets.data" :key="ticket.id">
-                <a :href="'{{ route('support.ticket.user.show') }}/' + ticket.id"
-                    class="block rounded-2xl border border-gray-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                <a :href="showUrl(ticket)"
+                    class="block rounded-2xl border p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                    :class="isUnread(ticket) ? 'border-rose-200 bg-rose-50' : 'border-gray-200 bg-white'">
                     <div class="flex items-start justify-between gap-4">
                         <div class="min-w-0">
                             <div class="flex items-center gap-2">
                                 <h3 class="truncate text-sm font-semibold text-gray-900" x-text="ticket.subject"></h3>
 
-                                <!-- UNREAD badge uses latest message -->
-                                <template x-init="lm = latestMsg(ticket)"
-                                    x-if="(lm = latestMsg(ticket)) && lm['sent_by'] == ticket['user_id'] && !lm['viewed']">
+                                <!-- LIVE badge: a person holds this chat -->
+                                <template x-if="ticket.live_support_requested_at">
                                     <span
-                                        class="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700 ring-1 ring-inset ring-indigo-200">
+                                        class="inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] font-semibold text-white">
+                                        • Live
+                                    </span>
+                                </template>
+
+                                <!-- UNREAD badge uses latest message -->
+                                <template x-if="isUnread(ticket)">
+                                    <span
+                                        class="inline-flex items-center gap-1 rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-semibold text-white">
                                         • Unread
                                     </span>
                                 </template>
@@ -185,17 +212,15 @@
                                 x-text="latestMsg(ticket)?.date || latestMsg(ticket)?.created_at"></div>
 
                             <!-- Chevron color based on unread (latest) -->
-                            <template
-                                x-if="(latestMsg(ticket)?.sent_by == ticket['user_id']) && !(latestMsg(ticket)?.viewed)">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="ml-auto mt-2 h-5 w-5 text-indigo-600"
+                            <template x-if="isUnread(ticket)">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="ml-auto mt-2 h-5 w-5 text-rose-600"
                                     viewBox="0 0 24 24" fill="currentColor">
                                     <path fill-rule="evenodd"
                                         d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm4.28 10.28a.75.75 0 0 0 0-1.06l-3-3a.75.75 0 1 0-1.06 1.06l1.72 1.72H8.25a.75.75 0 0 0 0 1.5h5.69l-1.72 1.72a.75.75 0 1 0 1.06 1.06l3-3Z"
                                         clip-rule="evenodd" />
                                 </svg>
                             </template>
-                            <template
-                                x-if="!((latestMsg(ticket)?.sent_by == ticket['user_id']) && !(latestMsg(ticket)?.viewed))">
+                            <template x-if="!isUnread(ticket)">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="ml-auto mt-2 h-5 w-5 text-gray-400"
                                     viewBox="0 0 24 24" fill="currentColor">
                                     <path fill-rule="evenodd"

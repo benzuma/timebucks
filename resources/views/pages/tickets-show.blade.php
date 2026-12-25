@@ -43,10 +43,26 @@
                 </p>
             </div>
 
-            <a href="{{ route('support.ticket.user.create.view') }}"
-                class="inline-flex items-center rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
-                New message
-            </a>
+            <div class="flex items-center gap-2">
+                @if ($isSupportViewer && !empty($data['nextTicketId']))
+                    {{-- The desk walks the list without going back to it: this opens
+                         the next chat under the same filter the list was showing. --}}
+                    <a href="{{ route('support.ticket.user.show', ['id' => $data['nextTicketId']]) }}{{ request()->getQueryString() ? '?' . request()->getQueryString() : '' }}"
+                        class="inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-semibold text-indigo-700 ring-1 ring-indigo-300 hover:bg-indigo-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+                        Next
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd"
+                                d="M10.293 15.707a1 1 0 010-1.414L13.586 11H4a1 1 0 110-2h9.586l-3.293-3.293A1 1 0 0111.707 4.293l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </a>
+                @endif
+
+                <a href="{{ route('support.ticket.user.create.view') }}"
+                    class="inline-flex items-center rounded-full bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500">
+                    New message
+                </a>
+            </div>
         </div>
 
         {{-- Admin / Support panel: ticket owner details --}}

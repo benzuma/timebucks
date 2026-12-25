@@ -74,7 +74,7 @@
 
                     <a href="{{ route('support.ticket.user.show', ['id' => $ticket['id']]) }}"
                         class="group block rounded-xl border bg-white p-4 ring-1 ring-gray-200 transition hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500
-                              {{ $isUnread ? 'border-indigo-200 ring-indigo-200' : '' }}">
+                              {{ $isUnread ? 'border-indigo-300 bg-indigo-50 ring-indigo-200' : '' }}">
                         <div class="flex items-start justify-between gap-4">
                             <div class="min-w-0">
                                 <div class="flex items-center gap-2">

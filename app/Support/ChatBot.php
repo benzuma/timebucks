@@ -2167,18 +2167,24 @@ class ChatBot
             ? Carbon::parse($ticket->live_support_requested_at)
             : null;
 
-        // A person was asked for and has not answered yet: the assistant
-        // stands down and lets the request be picked up. The hold is not for
-        // good, though — it lapses after the same two-hour window the desk
-        // gets on any human reply, so a request that is never answered does
-        // not leave the member in silence for good.
-        if ($requestedAt
-            && (! $lastHumanAt || $lastHumanAt->lt($requestedAt))
-            && $requestedAt->gt(now()->subMinutes(self::HUMAN_QUIET_MINUTES))) {
-            return false;
+        // The chat is live — a person holds it. A member asked for someone, or
+        // an agent has just written. The assistant stands down and waits: it
+        // does not take the chat back until a person has answered and then gone
+        // quiet for the full two-hour window. A request no one ever answers
+        // leaves the assistant silent for good, so the member is never answered
+        // over the head of the person they are waiting on.
+        if ($requestedAt) {
+            if (! $lastHumanAt || $lastHumanAt->gt(now()->subMinutes(self::HUMAN_QUIET_MINUTES))) {
+                return false;
+            }
+
+            // A person's last word is now more than two hours old: the desk has
+            // gone away, so the chat is the assistant's once more.
+            return true;
         }
 
-        // A person wrote recently: the desk has the floor for two hours.
+        // Not live, but a person wrote recently: the desk has the floor for two
+        // hours after their last word.
         if ($lastHumanAt && $lastHumanAt->gt(now()->subMinutes(self::HUMAN_QUIET_MINUTES))) {
             return false;
         }
