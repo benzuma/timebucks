@@ -164,6 +164,7 @@
                         Attachments (optional)
                     </label>
                     <input id="attachments" type="file" name="attachments[]" multiple
+                        accept="image/jpeg,image/png,application/pdf,video/mp4"
                         class="mt-1 block w-full cursor-pointer rounded-lg border border-dashed border-gray-300 bg-white p-3 text-sm text-gray-700 file:mr-4 file:rounded-md file:border-0 file:bg-indigo-600 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-indigo-500 focus:border-indigo-500 focus:ring-indigo-500">
                     <x-input-error :messages="$errors->get('attachments[]')" class="mt-2" />
                 </div>
