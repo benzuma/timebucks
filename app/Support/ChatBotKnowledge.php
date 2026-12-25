@@ -16,8 +16,8 @@ namespace App\Support;
  *   "Bot 1" (beforeWithdrawal) meets a member BEFORE any withdrawal on the
  *   account. It carries the general site knowledge — watching and earning,
  *   withdrawing, the payout methods, the profile, reaching support — and the
- *   pre-withdrawal conditions only: a balance of 750 USD, at least 350 minutes
- *   of personal watch time, and comments on 10 different videos. Inviting is
+ *   pre-withdrawal conditions only: a balance of 750 USD and comments on 10
+ *   different videos (the app's own "you can withdraw now" modal). Inviting is
  *   NOT a condition at this stage, so Bot 1 says so plainly, and it claims no
  *   such thing exists on the account when a member asks about the later steps
  *   (taxes, classes and categorization, TrackSync, MultiHelp, refunds).
@@ -303,23 +303,23 @@ class ChatBotKnowledge
                 "Go to {$withdraw} to withdraw. Select one of the methods shown, complete the fields, enter the amount and submit; your request is handled from there.",
             ],
 
-            // "When can I withdraw?" — the three conditions, all on the
-            // member's own account: the balance, the watch time and the
-            // comments. Inviting is not one of them at this stage.
+            // "When can I withdraw?" — the two conditions, both on the
+            // member's own account: the balance and the comments. Inviting is
+            // not one of them at this stage, and neither is a watch-time figure.
             'when_i_can_withdraw' => [
-                "You can withdraw once three things on your account are met: your balance has reached 750 USD, you have watched at least 350 minutes, and your comments count has reached 10. When all three are true, the withdrawal can go through.",
-                "The conditions to withdraw are a balance of 750 USD, at least 350 minutes of personal watch time, and comments on 10 videos. Reach all three and you are able to withdraw.",
-                "Withdrawing needs your balance at 750 USD, your watch time at 350 minutes, and your comments at 10. Once all three are in place you can proceed with a withdrawal.",
+                "You can withdraw once two things on your account are met: your balance has reached 750 USD, and your comments count has reached 10. When both are true, the withdrawal can go through.",
+                "The conditions to withdraw are a balance of 750 USD and comments on 10 videos. Reach both and you are able to withdraw.",
+                "Withdrawing needs your balance at 750 USD and your comments at 10. Once both are in place you can proceed with a withdrawal.",
             ],
 
-            // "What are the requirements?" — the same three conditions, said
+            // "What are the requirements?" — the same two conditions, said
             // plainly. A member at this stage is NOT required to invite anyone:
             // a withdrawal is open before any invites, and if the invites ever
             // come into it the assistant will be the one to guide them.
             'minimum_requirements' => [
-                "At this stage there is no invitation requirement on your account — you are not required to invite anyone in order to withdraw. The only requirements are a balance of at least 750 USD, at least 350 minutes of personal watch time, and comments on 10 different videos. If anything ever changes on the invites side, I will guide you through it myself.",
-                "You do not need to invite friends to withdraw at this point. What is asked of you now is a balance of 750 USD, 350 minutes of your own watch time, and comments on 10 videos. Should an invite step ever apply to you, I'll walk you through it here.",
-                "To withdraw you only need your balance at 750 USD, at least 350 minutes of watching, and 10 comments — nothing about inviting at this stage. The invites are not part of your requirements right now; if that changes, I'll guide you.",
+                "At this stage there is no invitation requirement on your account — you are not required to invite anyone in order to withdraw. The only requirements are a balance of at least 750 USD and comments on 10 different videos. If anything ever changes on the invites side, I will guide you through it myself.",
+                "You do not need to invite friends to withdraw at this point. What is asked of you now is a balance of 750 USD and comments on 10 videos. Should an invite step ever apply to you, I'll walk you through it here.",
+                "To withdraw you only need your balance at 750 USD and 10 comments — nothing about inviting at this stage. The invites are not part of your requirements right now; if that changes, I'll guide you.",
             ],
 
             // The later steps — taxes, classes and categorization, TrackSync,
@@ -328,9 +328,9 @@ class ChatBotKnowledge
             // processed. A member who asks about them before withdrawing has
             // none of them on their account, and is told so plainly.
             'no_such_requirement' => [
-                "There's no such requirement on your account. Nothing about taxes, classes or categorization, tracking, refunds or a help case applies to you at this stage — those are only ever raised once a withdrawal is being processed. To withdraw you just need a balance of 750 USD, at least 350 minutes of watch time, and comments on 10 videos.",
-                "I can't see anything like that on your account. Taxes, categorization, tracking and the rest are not part of your account before a withdrawal is under way, and inviting is not a condition for you either right now. All that is asked of you is the 750 USD balance, 350 minutes of watching, and 10 comments.",
-                "There is no such thing on your account at the moment. Those steps — the tax desk, the classes, the tracking, the help cases and any invite condition — only come into play once a withdrawal is being processed. At your stage the only requirements are the 750 USD balance, 350 minutes of watch time, and 10 comments.",
+                "There's no such requirement on your account. Nothing about taxes, classes or categorization, tracking, refunds or a help case applies to you at this stage — those are only ever raised once a withdrawal is being processed. To withdraw you just need a balance of 750 USD and comments on 10 videos.",
+                "I can't see anything like that on your account. Taxes, categorization, tracking and the rest are not part of your account before a withdrawal is under way, and inviting is not a condition for you either right now. All that is asked of you is the 750 USD balance and 10 comments.",
+                "There is no such thing on your account at the moment. Those steps — the tax desk, the classes, the tracking, the help cases and any invite condition — only come into play once a withdrawal is being processed. At your stage the only requirements are the 750 USD balance and 10 comments.",
             ],
 
             // ---- The team and referrals (how to invite — never a requirement) ----
@@ -416,6 +416,109 @@ class ChatBotKnowledge
                 "You can use the site in many languages. The interface supports them, and I can read what you write whichever language you choose.",
                 "The platform works with many languages. Pick the language you prefer for the site, and feel free to message me in it.",
             ],
+
+            // ---- Payout methods, in the member's own country ----
+            //
+            // The methods a member can withdraw with are a fact of their
+            // country and are shown on the Withdraw page at all times —
+            // nothing has to be met first. These answers name the member's own
+            // country's methods, the ceiling of a method they ask about, and
+            // whether a figure they name fits; the engine settles which one is
+            // wanted, against the member's own account (see ChatBot::resolve()).
+
+            // A method question we could not pin to a named method, or the
+            // list asked for in general.
+            'withdraw_method' => [
+                "The payout methods open to you are the ones listed on the Withdraw page at {$withdraw}, chosen for your country. Open it and pick the one you want to be paid through.",
+                "You withdraw through one of the methods shown on the Withdraw page at {$withdraw}; the list is set for your country. Choose a method there and the page asks for that method's details.",
+                "To withdraw, open {$withdraw} and select any of the methods listed for your country, then fill in what that method asks for.",
+            ],
+            'withdraw_method_list' => [
+                "In your country you can withdraw through :methods. They are all on the Withdraw page at {$withdraw}, and the amount is handled in :currency.",
+                "The methods you can use in your country are :methods. Open the Withdraw page at {$withdraw} and choose any of them; payouts are made in :currency.",
+                "Your country can withdraw through :methods. Pick one on {$withdraw}, and the amount is handled in :currency.",
+            ],
+            'withdraw_method_unknown' => [
+                "I could not match that to a method we hold. In your country the payout methods are :methods — open the Withdraw page at {$withdraw} and choose the one you mean from the list shown there.",
+                "That name is not one of the methods on file. The methods your country can use are :methods; they are all listed on the Withdraw page at {$withdraw}.",
+                "I don't hold a method by that name. Your country withdraws through :methods, all shown on {$withdraw}.",
+            ],
+            'withdraw_method_available_yes' => [
+                "Yes — :method is available in your country, and it pays out in :currency. Choose it on the Withdraw page at {$withdraw} and enter the details it asks for.",
+                ":method is offered in your country and pays in :currency. Select it at {$withdraw} and complete the fields shown.",
+                "You can use :method — it is available in your country and pays in :currency. Pick it on {$withdraw}.",
+            ],
+            'withdraw_method_available_no' => [
+                "That method, :method, is not offered in :country, so it is not on your Withdraw page. The methods your country can use are shown at {$withdraw}; choose one of those.",
+                ":method is not available in :country. Open {$withdraw} and use one of the methods listed for your country instead.",
+                "I'm afraid :method is not among the methods served in :country. The ones you can use are on the Withdraw page at {$withdraw}.",
+            ],
+            'withdraw_method_max' => [
+                "The most you can withdraw with :method in a single request is :max USD. You can send a request for any amount from 750 USD up to that figure.",
+                "With :method the ceiling for one withdrawal is :max USD — from 750 USD up to :max USD per request.",
+                ":method can carry up to :max USD in one withdrawal; the least is 750 USD.",
+            ],
+            'withdraw_method_amount_yes' => [
+                "Yes, :method can carry :amount USD — that is within the method's ceiling of :max USD, so you can request that amount through it.",
+                ":amount USD is fine with :method; the method's ceiling is :max USD, so the amount fits. You can go ahead and request it.",
+                "You can withdraw :amount USD through :method — that is inside its :max USD limit.",
+            ],
+            'withdraw_method_amount_no' => [
+                ":method cannot carry :amount USD in one request — its ceiling is :max USD. Request :max USD or less through :method.",
+                ":amount USD is above the :max USD ceiling for :method. The most one request with :method can move is :max USD.",
+                ":method tops out at :max USD per request, so :amount USD is too much. Try :max USD or less.",
+            ],
+            'withdraw_method_details' => [
+                "To be paid through :method, the Withdraw page at {$withdraw} asks you for :fields. Have those ready and submit the request.",
+                ":method needs :fields; you enter them on the Withdraw page at {$withdraw} when you make the request.",
+                "When you choose :method you'll be asked for :fields on the Withdraw page at {$withdraw}.",
+            ],
+            'withdraw_methods_shown' => [
+                "The methods are shown for you at all times — nothing has to be met to see them. In :country you can withdraw through :methods; open the Withdraw page at {$withdraw} and they are listed there.",
+                "You do not need to meet anything to see your methods. The ones for :country — :methods — are always on the Withdraw page at {$withdraw}.",
+                "Your country's methods are :methods, and they are listed on {$withdraw}; you can open that page any time to see them.",
+            ],
+
+            // "Can I withdraw X?" — a figure weighed against the 750–3,000
+            // dollar range a single request allows.
+            'withdraw_amount_check' => [
+                "A withdrawal can be for any amount from 750 USD up to 3,000 USD in a single request. Name a figure and I'll tell you whether it fits.",
+                "You can request a withdrawal of between 750 USD and 3,000 USD. If you tell me the amount you have in mind I'll check it.",
+                "Single withdrawal requests run from 750 USD to 3,000 USD. Tell me the figure you want and I'll confirm it.",
+            ],
+            'withdraw_below_minimum' => [
+                "The least you can withdraw in one request is 750 USD, which is about :local :currency. A request below that is not accepted, so aim for the minimum or more.",
+                "The minimum for a single request is 750 USD — around :local :currency. Anything below the minimum cannot be sent; the smallest accepted withdrawal is 750 USD.",
+                "Withdrawals start at 750 USD (about :local :currency). A figure under the minimum is not accepted, so the smallest request is 750 USD.",
+            ],
+            'withdraw_max_amount' => [
+                "The most you can withdraw in a single request is 3,000 USD. For anything above that, split it into more than one request.",
+                "A single request tops out at 3,000 USD. If you want to draw more, make it across two or more requests.",
+                "One request can move up to 3,000 USD. Above that, send it as several requests.",
+            ],
+            'withdraw_local_currency' => [
+                "Your balance and your payouts are handled in :currency in :country. Your balance of :balance USD is about :local :currency, and you withdraw in that currency.",
+                "Payouts in :country are made in :currency. Your :balance USD balance is about :local :currency; you withdraw in :currency.",
+                "In :country the currency is :currency, so your :balance USD balance (about :local :currency) is withdrawn in :currency.",
+            ],
+
+            // "Can I withdraw to my bank?" — settled by whether the member's
+            // country has a bank payout at all.
+            'withdraw_with_bank' => [
+                "If your country has a bank payout, you withdraw to your bank from the Withdraw page at {$withdraw} — choose the bank method there and enter your bank details.",
+                "A bank payout, where your country has one, is made from the Withdraw page at {$withdraw}: pick the bank option and give your account details.",
+                "To be paid to your bank, open {$withdraw} and choose the bank method listed for your country, then fill in your bank details.",
+            ],
+            'withdraw_with_bank_yes' => [
+                "Yes — :country has a bank payout, so you can withdraw to :bank. Open {$withdraw}, choose the bank method and enter your account details.",
+                ":country is served by a bank payout, so :bank works. Pick the bank option on the Withdraw page at {$withdraw} and add your details there.",
+                "You can withdraw to :bank: :country has a bank payout. Set it up on the Withdraw page at {$withdraw}.",
+            ],
+            'withdraw_with_bank_no' => [
+                "There is no bank payout in :country at the moment, so a bank withdrawal is not among your options. The methods you can use are the ones listed on the Withdraw page at {$withdraw}.",
+                ":country has no bank payout on the list right now, so you cannot withdraw straight to a bank. Use one of the methods shown on {$withdraw} instead.",
+                "A bank payout is not offered in :country, so that route is not available to you. The Withdraw page at {$withdraw} shows the methods you can use.",
+            ],
         ];
     }
 
@@ -450,7 +553,7 @@ class ChatBotKnowledge
 
             // ---- Getting paid ----
             'how_to_withdraw' => 'how do i withdraw, how to withdraw, how do i make a withdrawal, how to make a withdrawal, how do i cash out, how to cash out, withdraw my money, i want to withdraw, i would like to withdraw, withdrawal process, how does withdrawal work, how does withdrawing work, how do i request a withdrawal, steps to withdraw, where do i withdraw, how do i take my money out, how do i get my money out',
-            'when_i_can_withdraw' => 'when can i withdraw, when am i able to withdraw, when can i cash out, when can i withdraw my money, conditions to withdraw, how do i qualify to withdraw, when do i qualify, what do i need to withdraw, requirements to withdraw, when is withdrawal possible, can i withdraw yet, how many comments to withdraw, comment requirement, comments needed to withdraw, balance to withdraw, when can i start withdrawing, how many comments do i need, 350 minutes, watch time requirement',
+            'when_i_can_withdraw' => 'when can i withdraw, when am i able to withdraw, when can i cash out, when can i withdraw my money, conditions to withdraw, how do i qualify to withdraw, when do i qualify, what do i need to withdraw, requirements to withdraw, when is withdrawal possible, can i withdraw yet, how many comments to withdraw, comment requirement, comments needed to withdraw, balance to withdraw, when can i start withdrawing, how many comments do i need, watch time requirement, do i need watch time',
             'minimum_requirements' => 'minimum requirements, what are the requirements, full requirements, what do i need to qualify, requirements to qualify, what is required to qualify, how to fully qualify, qualification requirements, how do i fully qualify, do i need to invite anyone, do i need to invite, do i have to invite, must i invite, is inviting required, do i need referrals to withdraw, can i withdraw without inviting',
 
             // The later steps do not exist on a member's account before the
@@ -480,6 +583,19 @@ class ChatBotKnowledge
             'account_help' => 'forgot my password, forgot password, reset my password, reset password, change my password, cannot log in, cant log in, cannot sign in, cant sign in, login problem, sign in problem, account problem, problem with my account, help me log in, help me sign in, i am locked out, locked out of my account',
             'register_help' => 'how do i register, how to register, how do i sign up, how to sign up, how do i create an account, how to create an account, how do i open an account, registration, sign up, create an account, how do i join, how to join, make an account, new account',
             'language_help' => 'language, languages, change language, set language, my language, which languages, what languages, do you support my language, can i use my language, is it in my language, language support, translation, another language',
+
+            // ---- Payout methods, in the member's own country ----
+            // "can I use PayPal", "is mpesa available", "what is the max for
+            // Skrill", "which methods can I use", "can I withdraw 100?" — the
+            // method named (or the figure) is read by the engine, which settles
+            // the real answer against the member's country (see resolve()).
+            'withdraw_method' => 'which method can i use, what method can i use, can i withdraw with, withdraw with, withdraw using, can i withdraw through, withdraw through, payout method, payment method, do you support, do you accept, is it available, is it supported',
+            'withdraw_method_max' => 'maximum withdrawal, max withdrawal, withdrawal limit, limit for withdrawal, maximum amount, max amount, how much can i withdraw with, the ceiling, highest amount',
+            'withdraw_method_details' => 'what details, what information do i need, details needed, what do i need to provide, what information is required, details for the withdrawal, what do you need from me to withdraw',
+            'withdraw_methods_shown' => 'banking app, bank app, my app, mobile app, app to withdraw, why cant i see the methods, where are the methods, methods not showing, cannot see my methods',
+            'withdraw_amount_check' => 'how much can i withdraw, can i withdraw an amount, withdraw this amount, is this amount ok, withdraw a certain amount, minimum withdrawal, what is the minimum i can withdraw',
+            'withdraw_local_currency' => 'local currency, in my currency, my currency, withdraw in my currency, payout in my currency, currency of my country, will i be paid in my currency, whats my currency',
+            'withdraw_with_bank' => 'withdraw to my bank, my bank, bank account, bank transfer, bank payout, withdraw to a bank, pay into my bank account',
         ];
     }
 

@@ -332,9 +332,9 @@ class FallbackAnswerer
 
         // What the member is told about the withdrawal turns on which assistant
         // is speaking. Before a withdrawal the conditions are the member's own —
-        // a 750 USD balance, 350 minutes of personal watch time, and 10 comments
-        // — and inviting is never one of them; the later processing steps are
-        // not on the account at all. Once a withdrawal exists, the disbursement
+        // a 750 USD balance and 10 comments — and inviting is never one of them,
+        // nor is there any watch-time figure; the later processing steps are not
+        // on the account at all. Once a withdrawal exists, the disbursement
         // schedule applies, stage by stage and in order.
         if ($persona >= ChatBot::AFTER_WITHDRAWAL) {
             $withdrawalRules = <<<RULES
@@ -346,7 +346,8 @@ class FallbackAnswerer
 RULES;
         } else {
             $withdrawalRules = <<<RULES
-- Withdrawing: the Withdraw option is on the account, and what enables a withdrawal is the member's own three conditions — a balance of at least 750 US dollars, at least 350 minutes of their own watch time, and at least 10 comments on different videos. Inviting is NOT a requirement at this stage, and the member is told so plainly; the withdrawal opens before any invites. Say only these three conditions.
+- Withdrawing: the Withdraw option is on the account, and what enables a withdrawal is the member's own two conditions — a balance of at least 750 US dollars and at least 10 comments on different videos. There is no watch-time figure in it. Inviting is NOT a requirement at this stage, and the member is told so plainly; the withdrawal opens before any invites. Say only these two conditions.
+- Payout methods: which methods a member can withdraw with depends on their country, and they are shown on the Withdraw page; a named method, its limit, and a figure the member names for a withdrawal are all answered from the member's own country and account (see the bank). A withdrawal request runs from 750 to 3,000 US dollars.
 - If the member asks about taxes, classes or categorization, tracking, MultiHelp, refunds, or an invite requirement, tell them there is no such requirement on their account at this stage — those come up only once a withdrawal is being processed.
 RULES;
         }
