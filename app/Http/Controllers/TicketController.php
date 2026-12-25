@@ -15,6 +15,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 
 class TicketController extends Controller
 {
@@ -474,7 +475,6 @@ class TicketController extends Controller
         }
 
         $request->validate([
-            'subject' => 'required|string',
             'content' => 'required|string',
             'attachments' => 'nullable|array|max:10', // at most 10 files per request
             'attachments.*' => [
@@ -497,7 +497,17 @@ class TicketController extends Controller
 
         $translation = $this->resolveMessageTranslation($request->content, $this->isSupportUser($user));
 
-        $user->tickets()->create(['subject' => $request->subject, 'seen_by_admin' => false])->messages()->create([
+        // The title field has been taken off the form, so the desk is given a
+        // short heading drawn from the message itself — the English admins read
+        // where the member wrote in another language, otherwise their own words.
+        // Collapsed to a single line and cut to a readable length.
+        $subject = Str::limit(
+            trim(preg_replace('/\s+/', ' ', (string) ($translation['translated_content'] ?: $request->content))),
+            60,
+            ''
+        );
+
+        $user->tickets()->create(['subject' => $subject, 'seen_by_admin' => false])->messages()->create([
             'content' => $request->content,
             'attachments' => $savedFilePaths ?? [],
             'sent_by' => auth()->id(),

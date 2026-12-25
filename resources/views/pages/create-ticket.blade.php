@@ -24,15 +24,6 @@
 
             {{-- Form body --}}
             <div class="space-y-5 px-5 pb-6">
-                {{-- Subject --}}
-                <div>
-                    <label for="subject" class="block text-sm font-medium text-gray-900">Title</label>
-                    <input id="subject" type="text" name="subject" placeholder="e.g., Problem withdrawing funds"
-                        value="{{ old('subject') }}"
-                        class="mt-1 block w-full rounded-lg border-gray-300 text-gray-900 placeholder:text-gray-400 focus:border-indigo-500 focus:ring-indigo-500">
-                    <x-input-error :messages="$errors->get('subject')" class="mt-2" />
-                </div>
-
                 {{-- Message --}}
                 <div>
                     <label for="content" class="block text-sm font-medium text-gray-900">Message</label>
