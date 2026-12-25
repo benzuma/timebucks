@@ -500,7 +500,9 @@ class TicketController extends Controller
             ''
         );
 
-        $user->tickets()->create(['subject' => $subject, 'seen_by_admin' => false])->messages()->create([
+        $ticket = $user->tickets()->create(['subject' => $subject, 'seen_by_admin' => false]);
+
+        $ticket->messages()->create([
             'content' => $request->content,
             'attachments' => $savedFilePaths ?? [],
             'sent_by' => auth()->id(),
@@ -509,9 +511,14 @@ class TicketController extends Controller
             'agent_name' => $this->isSupportUser($user) ? activeAgent() : null,
         ]);
 
-        // toastify()->success('Ticket created successfully');
+        // A member stays in the conversation they just started, so they can keep
+        // typing there instead of being dropped back to the ticket list. The
+        // desk still returns to its working list to pick up the next chat.
+        if ($this->isSupportUser($user)) {
+            return redirect()->route('support.ticket.user.view');
+        }
 
-        return redirect()->route('support.ticket.user.view');
+        return redirect()->route('support.ticket.user.show', ['id' => $ticket->id]);
     }
 
     public function customerSupport(Request $request, $email)
