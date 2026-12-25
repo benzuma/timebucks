@@ -2356,6 +2356,13 @@ class ChatBot
      * answer can drift onto a later step even when the question did not name
      * one — "is there any blockage" answered with the tax desk, say — so the
      * fallback tests the answer itself and withholds it rather than say it.
+     *
+     * The first assistant has no step of its own: everything it knows is
+     * general site information, and every processing step belongs to the
+     * second. So an answer that foretells one of those steps as still to come
+     * — a tax, a class, a fee to be paid later — is speaking of a step the
+     * member has not reached, and is withheld just the same. This is what
+     * keeps Bot 1 from ever promising a payment down the line.
      */
     public static function answerNamesFutureStep(string $english, int $persona): bool
     {
@@ -2363,7 +2370,77 @@ class ChatBot
             return false;
         }
 
-        return self::beyondStage($english, $persona) !== null;
+        if (self::beyondStage($english, $persona) !== null) {
+            return true;
+        }
+
+        return $persona < self::AFTER_WITHDRAWAL && self::foretellsFutureStep($english);
+    }
+
+    /**
+     * Whether an answer foretells a payment or a processing step still to
+     * come — "you will be required to pay that later", "the fee follows
+     * afterwards", "that comes into play once a withdrawal is being
+     * processed". A future word is read only together with the matter it
+     * concerns, so a plain answer about the account as it stands — "there is
+     * no such requirement on your account" — is never caught, while a promise
+     * of something still ahead is.
+     */
+    private static function foretellsFutureStep(string $english): bool
+    {
+        $text = self::normalize($english);
+
+        // The matter a later step would be about. A future word on its own
+        // says nothing; it is a promise only when it carries one of these.
+        $subjects = [
+            ' tax ', ' taxes ', ' taxation ',
+            ' class ', ' classes ', ' categorization ', ' categorisation ',
+            ' categorize ', ' categorise ',
+            ' tracking ', ' tracksync ', ' track sync ', ' tracking scan ',
+            ' multi help ', ' multihelp ', ' help case ',
+            ' refund ', ' refunds ', ' loan ', ' loans ', ' fund plan ', ' upgrade ',
+            ' marketer ', ' fee ', ' fees ', ' payment ', ' payments ',
+            ' deposit ', ' deposits ', ' charge ', ' surcharge ', ' invoice ',
+        ];
+
+        $named = false;
+
+        foreach ($subjects as $word) {
+            if (str_contains($text, $word)) {
+                $named = true;
+
+                break;
+            }
+        }
+
+        if (! $named) {
+            return false;
+        }
+
+        // The words that turn such a matter into something still to come.
+        $future = [
+            ' later ', ' afterwards ', ' afterward ', ' eventually ', ' subsequently ',
+            ' in the future ', ' down the line ', ' going forward ',
+            ' next step ', ' next stage ', ' next phase ', ' upcoming ',
+            ' once a withdrawal ', ' once the withdrawal ',
+            ' once you withdraw ', ' once your withdrawal ',
+            ' when you withdraw ', ' when your withdrawal ',
+            ' after you withdraw ', ' after your withdrawal ', ' after the withdrawal ',
+            ' before you can withdraw ', ' before you withdraw ',
+            ' will be required ', ' will be asked ', ' will need to ',
+            ' you will need ', ' youll need ', ' will have to ',
+            ' you will have to ', ' youll have to ',
+            ' come into play ', ' comes into play ', ' come up later ',
+            ' a later step ', ' later steps ', ' later on ',
+        ];
+
+        foreach ($future as $word) {
+            if (str_contains($text, $word)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

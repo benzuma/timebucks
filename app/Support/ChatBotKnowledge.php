@@ -314,23 +314,26 @@ class ChatBotKnowledge
 
             // "What are the requirements?" — the same two conditions, said
             // plainly. A member at this stage is NOT required to invite anyone:
-            // a withdrawal is open before any invites, and if the invites ever
-            // come into it the assistant will be the one to guide them.
+            // a withdrawal is open before any invites. Nothing is said about an
+            // invite step ever coming later, so no future requirement is
+            // promised in either direction.
             'minimum_requirements' => [
-                "At this stage there is no invitation requirement on your account — you are not required to invite anyone in order to withdraw. The only requirements are a balance of at least 750 USD and comments on 10 different videos. If anything ever changes on the invites side, I will guide you through it myself.",
-                "You do not need to invite friends to withdraw at this point. What is asked of you now is a balance of 750 USD and comments on 10 videos. Should an invite step ever apply to you, I'll walk you through it here.",
-                "To withdraw you only need your balance at 750 USD and 10 comments — nothing about inviting at this stage. The invites are not part of your requirements right now; if that changes, I'll guide you.",
+                "There is no invitation requirement on your account — you are not required to invite anyone in order to withdraw. The only requirements are a balance of at least 750 USD and comments on 10 different videos.",
+                "You do not need to invite friends to withdraw. What is asked of you is a balance of 750 USD and comments on 10 videos.",
+                "To withdraw you only need your balance at 750 USD and 10 comments — nothing about inviting. The invites are not part of your requirements.",
             ],
 
             // The later steps — taxes, classes and categorization, TrackSync,
             // MultiHelp, refunds, and any invite condition on the account —
-            // belong to Bot 2 and are raised only once a withdrawal is being
-            // processed. A member who asks about them before withdrawing has
-            // none of them on their account, and is told so plainly.
+            // belong to Bot 2. A member who asks about them before withdrawing
+            // has none of them on their account, and is told so plainly: the
+            // account carries no such requirement, and nothing is said about
+            // when or whether such a thing might ever apply, so no later
+            // payment is ever promised.
             'no_such_requirement' => [
-                "There's no such requirement on your account. Nothing about taxes, classes or categorization, tracking, refunds or a help case applies to you at this stage — those are only ever raised once a withdrawal is being processed. To withdraw you just need a balance of 750 USD and comments on 10 videos.",
-                "I can't see anything like that on your account. Taxes, categorization, tracking and the rest are not part of your account before a withdrawal is under way, and inviting is not a condition for you either right now. All that is asked of you is the 750 USD balance and 10 comments.",
-                "There is no such thing on your account at the moment. Those steps — the tax desk, the classes, the tracking, the help cases and any invite condition — only come into play once a withdrawal is being processed. At your stage the only requirements are the 750 USD balance and 10 comments.",
+                "There's no such requirement on your account. Nothing about taxes, classes or categorization, tracking, refunds or a help case applies to your account. To withdraw you just need a balance of 750 USD and comments on 10 videos.",
+                "I can't see anything like that on your account. Taxes, categorization, tracking and the rest are not part of your account, and inviting is not a condition for you. All that is asked of you is the 750 USD balance and 10 comments.",
+                "There is no such thing on your account. The tax desk, the classes, the tracking, the help cases and any invite condition are not part of your account. The only requirements are the 750 USD balance and 10 comments.",
             ],
 
             // ---- The team and referrals (how to invite — never a requirement) ----
@@ -968,9 +971,9 @@ class ChatBotKnowledge
             ],
 
             'withdraw_no_deposit' => [
-                "A deposit is never required to withdraw — it is not part of the process. Any payment at a later step, such as a class or a marketer's fee, is for that step itself, not a deposit to unlock the withdrawal.",
-                "You do not need to deposit anything to withdraw. Where a later step asks for a payment, it is the fee for that step alone, never a deposit required for the payout.",
-                "No deposit is ever needed to withdraw. Any amount asked for at a step is that step's own fee, not a deposit toward the withdrawal.",
+                "A deposit is never required to withdraw — it is not part of the process, and nothing has to be paid in to unlock it.",
+                "You do not need to deposit anything to withdraw. No money is asked for up front.",
+                "No deposit is ever needed to withdraw. There is nothing to pay in before the withdrawal goes through.",
             ],
 
             'withdraw_now' => [

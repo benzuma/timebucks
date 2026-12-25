@@ -346,9 +346,9 @@ class FallbackAnswerer
 RULES;
         } else {
             $withdrawalRules = <<<RULES
-- Withdrawing: the Withdraw option is on the account, and what enables a withdrawal is the member's own two conditions — a balance of at least 750 US dollars and at least 10 comments on different videos. There is no watch-time figure in it. Inviting is NOT a requirement at this stage, and the member is told so plainly; the withdrawal opens before any invites. Say only these two conditions.
+- Withdrawing: the Withdraw option is on the account, and what enables a withdrawal is the member's own two conditions — a balance of at least 750 US dollars and at least 10 comments on different videos. There is no watch-time figure in it. Inviting is NOT a requirement, and the member is told so plainly; the withdrawal opens before any invites. Say only these two conditions.
 - Payout methods: which methods a member can withdraw with depends on their country, and they are shown on the Withdraw page; a named method, its limit, and a figure the member names for a withdrawal are all answered from the member's own country and account (see the bank). A withdrawal request runs from 750 to 3,000 US dollars.
-- If the member asks about taxes, classes or categorization, tracking, MultiHelp, refunds, or an invite requirement, tell them there is no such requirement on their account at this stage — those come up only once a withdrawal is being processed.
+- If the member asks about taxes, classes or categorization, tracking, MultiHelp, refunds, or an invite requirement, say only that there is no such requirement on their account, and then restate the two conditions. Never say that anything of the sort comes later, once a withdrawal is being processed, or at a later step, and never tell the member they will be required to do or pay anything in the future — promise nothing about what is ahead.
 RULES;
         }
 
@@ -366,6 +366,7 @@ Rules:
 - Write in the member's own language when the member wrote in a language other than English; otherwise write in English.
 - Give at least two paraphrases of the SAME answer, worded naturally and differently, so the assistant does not repeat one wording.
 - Be truthful to how the site really works. Never invent figures, fees, timelines or steps, and never contradict the approved answer above when one is given.
+- Speak only of the account as it is now and the step the member is on. Never foretell a step, a fee or a requirement that will come later: do not tell the member they will have to do or pay something in the future, and do not describe a step that is still ahead of them. If they ask about what is still to come, say only that it cannot be seen on their account yet.
 - Where the answer tells the member to do something, name the page AND attach its exact link from the list below. Do not attach a link where none applies, and never stack unrelated links in one line.
 - Use only the links listed below. Never invent a URL, and keep every link on timebucksad.com (the two care desks are the only exception).
 {$guideBlock}{$knowledgeBlock}
