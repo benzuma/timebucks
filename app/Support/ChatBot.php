@@ -187,7 +187,7 @@ class ChatBot
     public const PAYMENT_ADDRESS_TOPIC = 'payment_address_ask';
 
     /** How many assistant replies before the "request a person" button. */
-    private const CHATS_BEFORE_HUMAN_OFFER = 5;
+    private const CHATS_BEFORE_HUMAN_OFFER = 10;
 
     /** How long the assistant keeps quiet after a person's last word. */
     private const HUMAN_QUIET_MINUTES = 120;

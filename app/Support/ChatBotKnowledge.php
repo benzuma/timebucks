@@ -129,19 +129,19 @@ class ChatBotKnowledge
                 "You've reached support already. I'm the support assistant and I deal with every issue myself in this chat. Send me your question and I'll take care of it.",
             ],
 
-            // Appended on and after the fifth assistant reply, alongside the
+            // Appended on and after the tenth assistant reply, alongside the
             // button that hands the conversation to a person.
             'human_offer' => [
-                "If you'd rather speak with a person, tap the button below and a support agent will take over.",
-                "Prefer a human? Use the button below and one of our agents will step in.",
-                "You can also ask for a human agent, and the button below brings one in.",
+                "If you'd rather talk to a real person, press the button below and a support agent will take over.",
+                "Need a hand from someone on our team? Tap the button below and an agent will step in for you.",
+                "You can bring a human into this chat whenever you like — just use the button below and an agent will join.",
             ],
 
             // The label on that button.
             'human_button' => [
-                "Request human support",
-                "Talk to a person",
-                "Ask for a human agent",
+                "Talk to our team",
+                "Get human help",
+                "Connect with an agent",
             ],
 
             // Recorded as the member's own message when they press the button.
