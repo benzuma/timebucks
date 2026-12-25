@@ -349,7 +349,15 @@ class TicketController extends Controller
         }
 
         if (! $this->isSupportUser($request->user()) && $ticket->seen_by_admin == false && ! $this->userCanSendBeforeSupportReply($ticket)) {
-            return back()->with('fail', 'You have reached the limit of 3 messages before a support reply. Please wait for our team to respond before sending another message.');
+            $limitMessage = 'You have reached the limit of 3 messages before a support reply. Please wait for our team to respond before sending another message.';
+
+            // Sent from the chat itself: hand the refusal back as JSON so the
+            // member's page shows it in place, without leaving the conversation.
+            if ($request->expectsJson() || $request->ajax()) {
+                return response()->json(['ok' => false, 'message' => $limitMessage], 422);
+            }
+
+            return back()->with('fail', $limitMessage);
         }
 
         if ($request->file('attachments')) {
@@ -407,18 +415,24 @@ class TicketController extends Controller
             return response()->json(array_merge(['ok' => true], $this->threadPayload($ticket)));
         }
 
-        $ticketsPage = Cookie::get('ticketsPage');
+        // The desk works a queue, so a reply returns them to the list to pick up
+        // the next chat. A member stays in the conversation they are writing in,
+        // so the chat never disappears from under them.
+        if ($this->isSupportUser(auth()->user())) {
+            $ticketsPage = Cookie::get('ticketsPage');
 
-        // dd(session()->get('ticketsPage'));
-        if ($ticketsPage) {
+            if ($ticketsPage) {
 
-            $ticketsPage = urldecode($ticketsPage);
+                $ticketsPage = urldecode($ticketsPage);
 
-            return redirect($ticketsPage);
+                return redirect($ticketsPage);
+            }
+
+            // toastify()->success('Message sent.');
+            return redirect()->route('support.ticket.user.view', ['page' => $request->cookie('paginationPage')]);
         }
 
-        // toastify()->success('Message sent.');
-        return redirect()->route('support.ticket.user.view', ['page' => $request->cookie('paginationPage')]);
+        return redirect()->route('support.ticket.user.show', ['id' => $ticket->id]);
     }
 
     /**

@@ -291,12 +291,58 @@
             });
 
             // Writing in the chat: sent in the background so the page never
-            // reloads. The answer then lands through the same refresh above.
+            // reloads and the member never leaves the conversation they have
+            // open. Their own words and a "hold on" note go up at once, and the
+            // answer then replaces that note through the same refresh above.
             // Only the member's side does this; the desk keeps its own
             // send-and-return.
+            function appendPending(content) {
+                content = (content || '').trim();
+                if (!content) return null;
+
+                var previous = document.getElementById('chat-latest');
+                if (previous) previous.removeAttribute('id');
+
+                var bubble = document.createElement('article');
+                bubble.className = 'scroll-mt-24 rounded-2xl border border-white/10 bg-white/[0.04] p-4';
+                var inner = document.createElement('div');
+                inner.className = 'min-w-0';
+                var pre = document.createElement('pre');
+                pre.className = 'font-sans break-words whitespace-pre-wrap';
+                pre.textContent = content;
+                inner.appendChild(pre);
+                bubble.appendChild(inner);
+                thread.appendChild(bubble);
+
+                var note = document.createElement('div');
+                note.id = 'chat-latest';
+                note.className =
+                    'scroll-mt-24 flex items-center gap-2 rounded-2xl border border-indigo-200 bg-white/[0.04] p-4 text-sm text-gray-500';
+                note.innerHTML =
+                    '<svg class="h-4 w-4 shrink-0 animate-spin text-indigo-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">' +
+                    '<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>' +
+                    '<path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8V0C5.373 0 0 5.373 0 12h4z"></path>' +
+                    '</svg><span>Searching for an answer…</span>';
+                thread.appendChild(note);
+
+                scrollToLatest();
+                return { bubble: bubble, note: note };
+            }
+
             var form = document.querySelector('form[data-ticket-composer]');
 
             if (!viewerIsSupport && form && window.FormData && window.fetch) {
+                function showComposerError(message) {
+                    var existing = form.querySelector('[data-composer-error]');
+                    if (existing) existing.remove();
+
+                    var box = document.createElement('div');
+                    box.setAttribute('data-composer-error', '');
+                    box.className = 'mx-5 mt-5 rounded-lg bg-red-50 p-3 text-sm text-red-700 ring-1 ring-red-200';
+                    box.textContent = message || 'Your message could not be sent. Please try again.';
+                    form.insertBefore(box, form.firstChild);
+                }
+
                 form.addEventListener('submit', function(event) {
                     event.preventDefault();
 
@@ -306,6 +352,12 @@
                     var button = form.querySelector('button[type="submit"]');
                     if (button) button.disabled = true;
 
+                    var existingError = form.querySelector('[data-composer-error]');
+                    if (existingError) existingError.remove();
+
+                    var contentEl = form.querySelector('[name="content"]');
+                    var pending = appendPending(contentEl ? contentEl.value : '');
+
                     fetch(form.action, {
                         method: 'POST',
                         body: new FormData(form),
@@ -314,17 +366,31 @@
                             'Accept': 'application/json'
                         }
                     }).then(function(r) {
-                        return r.ok ? r.json() : Promise.reject(r);
+                        return r.json().catch(function() {
+                            return {};
+                        });
                     }).then(function(payload) {
+                        // A reply that landed always carries the refreshed
+                        // thread; anything else means the send did not land.
+                        if (!payload || !payload.fingerprint) {
+                            return Promise.reject(payload);
+                        }
+
                         applyPayload(payload);
                         form.reset();
                         form.dataset.sending = '0';
                         if (button) button.disabled = false;
-                    }).catch(function() {
-                        // Never lose the member's words: if the quiet send
-                        // fails, fall back to the plain form post.
+                    }).catch(function(payload) {
+                        // Stay in the conversation: take the stand-in back down,
+                        // keep the member's words in the box, and say what went
+                        // wrong in place. The chat never navigates away.
                         form.dataset.sending = '0';
-                        form.submit();
+                        if (button) button.disabled = false;
+                        if (pending) {
+                            if (pending.bubble && pending.bubble.parentNode) pending.bubble.remove();
+                            if (pending.note && pending.note.parentNode) pending.note.remove();
+                        }
+                        showComposerError(payload && payload.message ? payload.message : '');
                     });
                 });
             }
