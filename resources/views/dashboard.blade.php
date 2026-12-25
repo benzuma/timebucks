@@ -13,7 +13,9 @@
                     this.webPushModal = true;
                 },
                 init() {
-                    if (this.data.activeModal?.modalPresentation === 'dialog') {
+                    // Never stack the web-push prompt on top of an
+                    // active modal pop-up.
+                    if (this.data.activeModal) {
                         return;
                     }
 

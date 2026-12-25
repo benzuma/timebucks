@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Comment;
 use App\Models\FakeComment;
 use App\Models\Video;
+use App\Services\FakeCommentGenerator;
 use App\Services\WatchTimeService;
 use Illuminate\Http\Request;
 
@@ -36,6 +37,8 @@ class VideosController extends Controller
 
                 ];
             });
+
+        $data['fakeComments'] = $this->withGeneratedComments($data['fakeComments'], (int) $data['video']->id);
 
         $data['comments'] = Comment::where('video_id', $data['video']['id'])->where(function ($query) {
             $query->where('active', true)->orWhere('user_id', auth()->id());
@@ -111,6 +114,8 @@ class VideosController extends Controller
                 ];
             });
 
+        $data['fakeComments'] = $this->withGeneratedComments($data['fakeComments'], (int) $video->id);
+
         $video = Video::where('code', $request->video)->firstOrFail();
         $data['realComments'] =  $video->comments()->where(function ($query) {
             return $query->where('active', true)->orWhere('user_id', auth()->id());
@@ -132,7 +137,49 @@ class VideosController extends Controller
             ->toArray();
     }
 
+    /**
+     * Make sure a video always shows a lively, language-matched set of
+     * general (non-withdrawal) comments, composed on the fly and stable for a
+     * given day, so the comment section is never empty and never repeats while
+     * it is visible. Nothing is written to the database.
+     */
+    private function withGeneratedComments($comments, int $videoId)
+    {
+        $days = max(1, (int) config('fake_comments.history_days', 30));
+        $minPerDay = max(1, (int) config('fake_comments.per_video_min', 1));
+        $maxPerDay = max($minPerDay, (int) config('fake_comments.per_video_max', 2));
 
+        $generator = app(FakeCommentGenerator::class);
+
+        for ($i = 0; $i < $days; $i++) {
+            $day = now()->startOfDay()->subDays($i);
+            $daySeed = 'video:' . $videoId . ':' . $day->toDateString();
+
+            // Deterministically pick 1 or 2 comments for this video on this day.
+            $span = $maxPerDay - $minPerDay + 1;
+            $perDay = $minPerDay + (crc32('count:' . $daySeed) % $span);
+
+            for ($k = 0; $k < $perDay; $k++) {
+                $seed = $daySeed . ':' . $k;
+                $generated = $generator->generateDeterministic($seed);
+
+                if (!$generated) {
+                    continue;
+                }
+
+                $postedAt = $day->copy()->addMinutes(crc32($seed) % 1440);
+
+                $comments->push([
+                    'name' => $generated['name'],
+                    'content' => $generated['content'],
+                    'created_at' => $postedAt,
+                    'date' => $postedAt->format('M d, Y g:i A'),
+                ]);
+            }
+        }
+
+        return $comments;
+    }
 
     public static function addFakeComment()
     {

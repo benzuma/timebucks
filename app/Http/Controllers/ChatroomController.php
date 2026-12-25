@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Events\NewChatroomMessage;
 use App\Models\Chatroom;
 use App\Models\Country;
+use App\Support\Translation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 
@@ -43,6 +44,7 @@ class ChatroomController extends Controller
             'type' => Chatroom::USER,
             'sender_name' => auth()->user()->name,
             'status' => Chatroom::FLAGGED,
+            'lang' => auth()->user()->language ?: detectLanguageFromRequest() ?: 'en',
 
         ]);
 
@@ -53,6 +55,39 @@ class ChatroomController extends Controller
 
 
         return $message;
+    }
+
+    /**
+     * Translate a batch of chatroom messages into the current viewer's language
+     * so users read every message in their own language while the original is
+     * still available on demand.
+     */
+    public function translate(Request $request)
+    {
+        $request->validate([
+            'ids' => 'required|array|max:50',
+            'ids.*' => 'integer',
+        ]);
+
+        $viewerLang = auth()->user()->language ?: 'en';
+
+        if (Translation::isEnglish($viewerLang)) {
+            return ['translations' => []];
+        }
+
+        $translations = [];
+
+        foreach (Chatroom::whereIn('id', $request->ids)->get() as $message) {
+            if ($message->lang && ! Translation::isEnglish($message->lang)) {
+                $result = Translation::translateIfDifferent($message->getRawOriginal('message'), $viewerLang);
+
+                if ($result) {
+                    $translations[$message->id] = $result['text'];
+                }
+            }
+        }
+
+        return ['translations' => $translations];
     }
 
     public static function handleChats()
@@ -81,30 +116,49 @@ class ChatroomController extends Controller
             foreach ($conversation as $index => $item) {
 
                 dispatch(function () use ($item, $conversationId, $index, $lastIndex, $chatIndex, $lastChat) {
+                    $item['sender'] = (int) $item['sender'];
+
                     $latestUserChat = Chatroom::where('conversation_id', $conversationId)
                         ->where('sender_id', $item['sender'])
                         ->first();
 
-                    $item['sender'] = (int) $item['sender'];
+                    // Prefer the name written in the script so a user's name and
+                    // language always match. Fall back to a previous message in
+                    // this conversation, then to a random name for legacy files.
+                    $senderName = $item['name']
+                        ?? ($latestUserChat ? $latestUserChat['sender_name'] : null)
+                        ?? self::getRandomName();
+
+                    // The script authors each line in the speaker's own
+                    // language; "base" is the same line in canonical English,
+                    // which is what the viewer UI translates on the fly.
+                    $native = $item['message'];
+                    $base = $item['base'] ?? $native;
 
                     $chatRoom = Chatroom::create([
-                        'message' => $item['message'],
+                        'message' => $base,
+                        'original' => $native,
+                        'lang' => $item['lang'] ?? null,
                         'sender_id' => $item['sender'],
                         'type' => Chatroom::SYSTEM,
-                        'sender_name' => $latestUserChat ? $latestUserChat['sender_name'] : self::getRandomName(),
+                        'sender_name' => $senderName,
                         'conversation_id' => $conversationId,
                         'status' => Chatroom::APPROVED,
 
                     ]);
 
-                    NewChatroomMessage::dispatch($chatRoom->fresh());
-
+                    // Flip the "script finished" flag before broadcasting so a
+                    // broadcast failure can never wedge the player and stop all
+                    // future scripts from starting.
                     if ($index === $lastIndex && $chatIndex === $lastChat) {
                         Cache::forever('chatroomIsActive', false);
                     }
+
+                    NewChatroomMessage::dispatch($chatRoom->fresh());
                 })->delay($delay);
 
-                $delay += fake()->numberBetween(60 * 2, 15 * 60);
+                // Space messages 1 to 10 minutes apart (rule 1).
+                $delay += fake()->numberBetween(60, 10 * 60);
             }
         }
     }

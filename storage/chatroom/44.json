@@ -1,0 +1,601 @@
+[
+    [
+        {
+            "sender": 13,
+            "name": "Elif Demir",
+            "country": "TR",
+            "lang": "tr",
+            "base": "My earnings froze after I paused, why?",
+            "message": "Duraklattıktan sonra kazancım dondu, neden?"
+        },
+        {
+            "sender": 15,
+            "name": "Fatou Diallo",
+            "country": "SN",
+            "lang": "fr",
+            "base": "If I pause the video, does the timer stop?",
+            "message": "Si je mets la vidéo en pause, le minuteur s'arrête-t-il ?"
+        },
+        {
+            "sender": 11,
+            "name": "Sarah Nakato",
+            "country": "UG",
+            "lang": "en",
+            "base": "Does pausing stop my earnings?",
+            "message": "Does pausing stop my earnings?"
+        },
+        {
+            "sender": 3,
+            "name": "Sarah Nakato",
+            "country": "UG",
+            "lang": "en",
+            "base": "Earnings only move while the video is playing.",
+            "message": "Earnings only move while the video is playing."
+        }
+    ],
+    [
+        {
+            "sender": 16,
+            "name": "Hanna Tesfaye",
+            "country": "ET",
+            "lang": "am",
+            "base": "I forgot my password, what do I do?",
+            "message": "የይለፍ ቃሌን ረሳሁት, ምን አደርጋለሁ?"
+        },
+        {
+            "sender": 20,
+            "name": "Émile Laurent",
+            "country": "FR",
+            "lang": "fr",
+            "base": "Is the same wifi for two accounts risky?",
+            "message": "Le même wifi pour deux comptes est-il risqué ?"
+        },
+        {
+            "sender": 17,
+            "name": "Carlos Souza",
+            "country": "BR",
+            "lang": "pt",
+            "base": "Can a banned account be unbanned?",
+            "message": "Uma conta banida pode ser desbanida?"
+        },
+        {
+            "sender": 15,
+            "name": "Fatou Diallo",
+            "country": "SN",
+            "lang": "fr",
+            "base": "Will I get banned for two accounts?",
+            "message": "Vais-je être banni pour deux comptes ?"
+        },
+        {
+            "sender": 10,
+            "name": "Dewi Lestari",
+            "country": "ID",
+            "lang": "en",
+            "base": "Do I need KYC to withdraw?",
+            "message": "Do I need KYC to withdraw?"
+        },
+        {
+            "sender": 1,
+            "name": "Customer Support",
+            "country": "AE",
+            "lang": "en",
+            "base": "Hi — bans can be reviewed. Please open a ticket from support with the account details and the team will look into an unban. Once your account is restored it returns to good standing and future withdrawals proceed normally, provided all minimum withdrawal requirements are met.",
+            "message": "Hi — bans can be reviewed. Please open a ticket from support with the account details and the team will look into an unban. Once your account is restored it returns to good standing and future withdrawals proceed normally, provided all minimum withdrawal requirements are met."
+        }
+    ],
+    [
+        {
+            "sender": 11,
+            "name": "Sarah Nakato",
+            "country": "UG",
+            "lang": "en",
+            "base": "How much is a marketer?",
+            "message": "How much is a marketer?"
+        },
+        {
+            "sender": 10,
+            "name": "Dewi Lestari",
+            "country": "ID",
+            "lang": "en",
+            "base": "How do I hire a marketer?",
+            "message": "How do I hire a marketer?"
+        },
+        {
+            "sender": 13,
+            "name": "Elif Demir",
+            "country": "TR",
+            "lang": "tr",
+            "base": "Can I pay with crypto?",
+            "message": "Kripto ile ödeme yapabilir miyim?"
+        },
+        {
+            "sender": 4,
+            "name": "Burak Celik",
+            "country": "TR",
+            "lang": "en",
+            "base": "Marketers start around $70.",
+            "message": "Marketers start around $70."
+        }
+    ],
+    [
+        {
+            "sender": 50,
+            "name": "Marek Kowalski",
+            "country": "PL",
+            "lang": "pl",
+            "base": "Withdrew last week, arrived fine.",
+            "message": "Wycofał się w zeszłym tygodniu, dotarł w porządku."
+        }
+    ],
+    [
+        {
+            "sender": 20,
+            "name": "Émile Laurent",
+            "country": "FR",
+            "lang": "fr",
+            "base": "Where do I find my invite link?",
+            "message": "Où puis-je trouver mon lien d'invitation ?"
+        },
+        {
+            "sender": 15,
+            "name": "Fatou Diallo",
+            "country": "SN",
+            "lang": "fr",
+            "base": "Is 15 people really required?",
+            "message": "Faut-il vraiment 15 personnes ?"
+        },
+        {
+            "sender": 18,
+            "name": "Chidi Nwosu",
+            "country": "NG",
+            "lang": "ig",
+            "base": "Do I need 15 invites to withdraw?",
+            "message": "Achọrọ m ịkpọ oku iri na ise ka m wepụrụ?"
+        },
+        {
+            "sender": 16,
+            "name": "Hanna Tesfaye",
+            "country": "ET",
+            "lang": "am",
+            "base": "Must all my invites watch videos?",
+            "message": "ሁሉም የእኔ ግብዣዎች ቪዲዮዎችን ማየት አለባቸው?"
+        },
+        {
+            "sender": 4,
+            "name": "Burak Celik",
+            "country": "TR",
+            "lang": "en",
+            "base": "15 invites, and your team must pass 1,500 minutes.",
+            "message": "15 invites, and your team must pass 1,500 minutes."
+        }
+    ],
+    [
+        {
+            "sender": 14,
+            "name": "Hana Kim",
+            "country": "KR",
+            "lang": "en",
+            "base": "What if my team watches less than 1,500?",
+            "message": "What if my team watches less than 1,500?"
+        },
+        {
+            "sender": 12,
+            "name": "Tanvir Hasan",
+            "country": "BD",
+            "lang": "en",
+            "base": "Do my friends have to watch 1,500 minutes?",
+            "message": "Do my friends have to watch 1,500 minutes?"
+        },
+        {
+            "sender": 11,
+            "name": "Sarah Nakato",
+            "country": "UG",
+            "lang": "en",
+            "base": "Is it 1,500 minutes for the whole team?",
+            "message": "Is it 1,500 minutes for the whole team?"
+        },
+        {
+            "sender": 2,
+            "name": "João Silva",
+            "country": "BR",
+            "lang": "pt",
+            "base": "Yes, 1,500 minutes across your team.",
+            "message": "Sim, 1.500 minutos para toda a sua equipe."
+        }
+    ],
+    [
+        {
+            "sender": 21,
+            "name": "Sarah Nakato",
+            "country": "UG",
+            "lang": "en",
+            "base": "How do I cancel the sponsored invites?",
+            "message": "How do I cancel the sponsored invites?"
+        },
+        {
+            "sender": 14,
+            "name": "Hana Kim",
+            "country": "KR",
+            "lang": "en",
+            "base": "Can I cancel the postpaid service?",
+            "message": "Can I cancel the postpaid service?"
+        },
+        {
+            "sender": 15,
+            "name": "Fatou Diallo",
+            "country": "SN",
+            "lang": "fr",
+            "base": "Can I stop the $100 request?",
+            "message": "Puis-je arrêter la demande de 100 $ ?"
+        },
+        {
+            "sender": 2,
+            "name": "João Silva",
+            "country": "BR",
+            "lang": "pt",
+            "base": "Cancel all withdrawal requests and the option unlocks.",
+            "message": "Cancele todos os pedidos de saque e a opção será desbloqueada."
+        }
+    ],
+    [
+        {
+            "sender": 21,
+            "name": "Sarah Nakato",
+            "country": "UG",
+            "lang": "en",
+            "base": "How much is the postpaid option?",
+            "message": "How much is the postpaid option?"
+        },
+        {
+            "sender": 14,
+            "name": "Hana Kim",
+            "country": "KR",
+            "lang": "en",
+            "base": "When do I pay the $100?",
+            "message": "When do I pay the $100?"
+        },
+        {
+            "sender": 2,
+            "name": "João Silva",
+            "country": "BR",
+            "lang": "pt",
+            "base": "It is $100, paid when your withdrawal is pending.",
+            "message": "São $ 100, pagos quando seu saque estiver pendente."
+        }
+    ],
+    [
+        {
+            "sender": 15,
+            "name": "Fatou Diallo",
+            "country": "SN",
+            "lang": "fr",
+            "base": "Is bank transfer supported?",
+            "message": "Le virement bancaire est-il pris en charge ?"
+        },
+        {
+            "sender": 11,
+            "name": "Sarah Nakato",
+            "country": "UG",
+            "lang": "en",
+            "base": "Which withdrawal methods are available?",
+            "message": "Which withdrawal methods are available?"
+        },
+        {
+            "sender": 16,
+            "name": "Hanna Tesfaye",
+            "country": "ET",
+            "lang": "am",
+            "base": "Do you support Binance?",
+            "message": "Binance ትደግፋለህ?"
+        },
+        {
+            "sender": 4,
+            "name": "Burak Celik",
+            "country": "TR",
+            "lang": "en",
+            "base": "The payout page only shows methods for your country.",
+            "message": "The payout page only shows methods for your country."
+        }
+    ],
+    [
+        {
+            "sender": 44,
+            "name": "Carlos Souza",
+            "country": "BR",
+            "lang": "pt",
+            "base": "keep going guys, all the best",
+            "message": "continuem pessoal, tudo de bom"
+        },
+        {
+            "sender": 41,
+            "name": "Thabo Mokoena",
+            "country": "ZA",
+            "lang": "en",
+            "base": "anyone here from Nairobi?",
+            "message": "anyone here from Nairobi?"
+        }
+    ],
+    [
+        {
+            "sender": 15,
+            "name": "Fatou Diallo",
+            "country": "SN",
+            "lang": "fr",
+            "base": "Do I need KYC to withdraw?",
+            "message": "Ai-je besoin de KYC pour me retirer ?"
+        },
+        {
+            "sender": 20,
+            "name": "Émile Laurent",
+            "country": "FR",
+            "lang": "fr",
+            "base": "I forgot my password, what do I do?",
+            "message": "J'ai oublié mon mot de passe, que dois-je faire ?"
+        },
+        {
+            "sender": 3,
+            "name": "Sarah Nakato",
+            "country": "UG",
+            "lang": "en",
+            "base": "One device or IP for many accounts is risky.",
+            "message": "One device or IP for many accounts is risky."
+        }
+    ],
+    [
+        {
+            "sender": 21,
+            "name": "Sarah Nakato",
+            "country": "UG",
+            "lang": "en",
+            "base": "Do paused minutes still count?",
+            "message": "Do paused minutes still count?"
+        },
+        {
+            "sender": 12,
+            "name": "Tanvir Hasan",
+            "country": "BD",
+            "lang": "en",
+            "base": "If I pause the video, does the timer stop?",
+            "message": "If I pause the video, does the timer stop?"
+        },
+        {
+            "sender": 19,
+            "name": "João Silva",
+            "country": "BR",
+            "lang": "pt",
+            "base": "Does pausing stop my earnings?",
+            "message": "A pausa interrompe meus ganhos?"
+        },
+        {
+            "sender": 2,
+            "name": "João Silva",
+            "country": "BR",
+            "lang": "pt",
+            "base": "Yes, pausing stops the count.",
+            "message": "Sim, a pausa interrompe a contagem."
+        }
+    ],
+    [
+        {
+            "sender": 21,
+            "name": "Sarah Nakato",
+            "country": "UG",
+            "lang": "en",
+            "base": "Is 15 people really required?",
+            "message": "Is 15 people really required?"
+        },
+        {
+            "sender": 11,
+            "name": "Sarah Nakato",
+            "country": "UG",
+            "lang": "en",
+            "base": "Where do I find my invite link?",
+            "message": "Where do I find my invite link?"
+        },
+        {
+            "sender": 17,
+            "name": "Carlos Souza",
+            "country": "BR",
+            "lang": "pt",
+            "base": "Must all my invites watch videos?",
+            "message": "Todos os meus convites devem assistir a vídeos?"
+        },
+        {
+            "sender": 18,
+            "name": "Chidi Nwosu",
+            "country": "NG",
+            "lang": "ig",
+            "base": "Do I need 15 invites to withdraw?",
+            "message": "Achọrọ m ịkpọ oku iri na ise ka m wepụrụ?"
+        },
+        {
+            "sender": 4,
+            "name": "Burak Celik",
+            "country": "TR",
+            "lang": "en",
+            "base": "Not all must watch, but the group total counts.",
+            "message": "Not all must watch, but the group total counts."
+        }
+    ],
+    [
+        {
+            "sender": 11,
+            "name": "Sarah Nakato",
+            "country": "UG",
+            "lang": "en",
+            "base": "Can I stop the $100 request?",
+            "message": "Can I stop the $100 request?"
+        },
+        {
+            "sender": 18,
+            "name": "Chidi Nwosu",
+            "country": "NG",
+            "lang": "ig",
+            "base": "Can I cancel the postpaid service?",
+            "message": "Enwere m ike ịkagbu ọrụ nkwụghachi ụgwọ?"
+        },
+        {
+            "sender": 19,
+            "name": "João Silva",
+            "country": "BR",
+            "lang": "pt",
+            "base": "How do I cancel the sponsored invites?",
+            "message": "Como cancelo os convites patrocinados?"
+        },
+        {
+            "sender": 3,
+            "name": "Sarah Nakato",
+            "country": "UG",
+            "lang": "en",
+            "base": "Yes, once you invite 15 yourself and clear your withdrawals.",
+            "message": "Yes, once you invite 15 yourself and clear your withdrawals."
+        }
+    ],
+    [
+        {
+            "sender": 19,
+            "name": "João Silva",
+            "country": "BR",
+            "lang": "pt",
+            "base": "Is bank transfer supported?",
+            "message": "A transferência bancária é suportada?"
+        },
+        {
+            "sender": 12,
+            "name": "Tanvir Hasan",
+            "country": "BD",
+            "lang": "en",
+            "base": "Which withdrawal methods are available?",
+            "message": "Which withdrawal methods are available?"
+        },
+        {
+            "sender": 3,
+            "name": "Sarah Nakato",
+            "country": "UG",
+            "lang": "en",
+            "base": "Binance and other crypto wallets are supported.",
+            "message": "Binance and other crypto wallets are supported."
+        }
+    ],
+    [
+        {
+            "sender": 16,
+            "name": "Hanna Tesfaye",
+            "country": "ET",
+            "lang": "am",
+            "base": "How much is a marketer?",
+            "message": "ገበያተኛ ስንት ነው?"
+        },
+        {
+            "sender": 18,
+            "name": "Chidi Nwosu",
+            "country": "NG",
+            "lang": "ig",
+            "base": "Can I pay with crypto?",
+            "message": "Enwere m ike iji crypto kwụọ ụgwọ?"
+        },
+        {
+            "sender": 20,
+            "name": "Émile Laurent",
+            "country": "FR",
+            "lang": "fr",
+            "base": "How do I hire a marketer?",
+            "message": "Comment embaucher un marketeur ?"
+        },
+        {
+            "sender": 11,
+            "name": "Sarah Nakato",
+            "country": "UG",
+            "lang": "en",
+            "base": "Do I pay before or after the invites?",
+            "message": "Do I pay before or after the invites?"
+        },
+        {
+            "sender": 4,
+            "name": "Burak Celik",
+            "country": "TR",
+            "lang": "en",
+            "base": "You pay first, then your invites are promoted.",
+            "message": "You pay first, then your invites are promoted."
+        }
+    ],
+    [
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "BD",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Bangladesh\n*⏳Status:* PENDING\n*💰Amount:* $1,330.00\n*Ⓜ️Method:* Card\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 1330,
+            "method": "Card",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Bangladesh\n*⏳Status:* PENDING\n*💰Amount:* $1,330.00\n*Ⓜ️Method:* Card\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "MA",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Morocco\n*⏳Status:* PENDING\n*💰Amount:* $840.00\n*Ⓜ️Method:* Binance\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 840,
+            "method": "Binance",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Morocco\n*⏳Status:* PENDING\n*💰Amount:* $840.00\n*Ⓜ️Method:* Binance\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "ZA",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* South Africa\n*⏳Status:* PENDING\n*💰Amount:* $2,880.00\n*Ⓜ️Method:* Bitcoin\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 2880,
+            "method": "Bitcoin",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* South Africa\n*⏳Status:* PENDING\n*💰Amount:* $2,880.00\n*Ⓜ️Method:* Bitcoin\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "MX",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Mexico\n*⏳Status:* PENDING\n*💰Amount:* $1,270.00\n*Ⓜ️Method:* PayPal\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 1270,
+            "method": "PayPal",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Mexico\n*⏳Status:* PENDING\n*💰Amount:* $1,270.00\n*Ⓜ️Method:* PayPal\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "VN",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Vietnam\n*⏳Status:* PROCESSING\n*💰Amount:* $2,040.00\n*Ⓜ️Method:* Ethereum\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 2040,
+            "method": "Ethereum",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Vietnam\n*⏳Status:* PROCESSING\n*💰Amount:* $2,040.00\n*Ⓜ️Method:* Ethereum\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "VN",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Vietnam\n*⏳Status:* PROCESSING\n*💰Amount:* $2,910.00\n*Ⓜ️Method:* Card\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 2910,
+            "method": "Card",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Vietnam\n*⏳Status:* PROCESSING\n*💰Amount:* $2,910.00\n*Ⓜ️Method:* Card\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "SN",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Senegal\n*⏳Status:* PENDING\n*💰Amount:* $1,580.00\n*Ⓜ️Method:* USDT (ERC20)\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 1580,
+            "method": "USDT (ERC20)",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Senegal\n*⏳Status:* PENDING\n*💰Amount:* $1,580.00\n*Ⓜ️Method:* USDT (ERC20)\n*⚠️Account Status:* VERIFIED"
+        }
+    ]
+]

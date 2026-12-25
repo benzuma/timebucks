@@ -1,4 +1,35 @@
 @component('layouts.app')
+    @php
+        $isSupportViewer =
+            in_array(auth()->user()->email, config('app.superadmins')) ||
+            in_array(auth()->user()->email, config('app.customer-cares'));
+
+        // Support staff get the reply clipboard (saved shortcuts) on the composer.
+        $canUseClips =
+            in_array(auth()->user()->email, config('app.admins')) ||
+            in_array(auth()->user()->email, config('app.superadmins')) ||
+            in_array(auth()->user()->email, config('app.customer-cares'));
+
+        // Determine the ticket owner's language. Prefer their saved profile language,
+        // otherwise detect it from their most recent message so tickets created before
+        // language tracking still resolve to the correct language.
+        $requesterLang = $data['ticket']->user->language;
+        if (!$requesterLang) {
+            $lastUserMessage = $data['ticket']->messages
+                ->filter(
+                    fn($m) => $m->sent_by == $data['ticket']['user_id'] &&
+                        trim((string) $m->getRawOriginal('content')) !== '',
+                )
+                ->last();
+            if ($lastUserMessage) {
+                $detected = \App\Support\Translation::translate($lastUserMessage->getRawOriginal('content'), 'en');
+                $requesterLang = $detected['source'] ?? null;
+            }
+        }
+
+        $viewerLang = auth()->user()->language ?: ($requesterLang ?: 'en');
+    @endphp
+
     <div class="mx-auto max-w-4xl px-4 py-10">
 
         {{-- Page header --}}
@@ -44,6 +75,12 @@
                     <div class="flex items-center gap-2">
                         <dt class="text-gray-600">Country:</dt>
                         <dd class="text-gray-900">{{ $data['ticket']->user->country->name ?? '' }}</dd>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <dt class="text-gray-600">Language:</dt>
+                        <dd class="text-gray-900">
+                            {{ $requesterLang ? strtoupper($requesterLang) : 'Unknown' }}
+                        </dd>
                     </div>
                     <div class="flex items-center gap-2">
                         <dt class="text-gray-600">Created:</dt>
@@ -98,8 +135,13 @@
             @csrf
             <input type="hidden" name="ticket" value="{{ $data['ticket']['id'] }}">
 
-            <div class="border-b border-gray-200 px-5 py-4">
+            <div class="flex items-center justify-between border-b border-gray-200 px-5 py-4">
                 <h2 class="text-base font-semibold text-gray-900">Add new message</h2>
+
+                @if ($canUseClips)
+                    <button type="button" data-clips-btn class="cc-clips-btn"
+                        title="Saved reply shortcuts">Clips</button>
+                @endif
 
                 @session('fail')
                     <div class="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-700 ring-1 ring-red-200">
@@ -161,9 +203,37 @@
             @foreach ($data['ticket']->messages as $message)
                 @php
                     $isUser = $message->sent_by == $data['ticket']['user_id'];
+                    // Support replies keep the agent who was on duty when the
+                    // message was sent; legacy rows fall back to the generic name.
                     $senderName = $isUser
                         ? $data['ticket']['user']['name'] ?? 'User'
-                        : config('app.ticket-support-name') ?? 'Support';
+                        : ($message->agent_name ?: config('app.ticket-support-name') ?: 'Support');
+                    $rawOriginal = $message->getRawOriginal('content');
+                    $messageLang = $message->lang;
+                    $messageLangDisplay = $messageLang;
+                    $hasText = trim((string) $rawOriginal) !== '';
+
+                    // The user reads admin replies in their own language.
+                    $translatedForViewer = null;
+                    if (!$isSupportViewer && !$isUser && !\App\Support\Translation::isEnglish($viewerLang) && $hasText) {
+                        $res = \App\Support\Translation::translateIfDifferent($rawOriginal, $viewerLang);
+                        $translatedForViewer = $res['text'] ?? null;
+                    }
+
+                    // Admins read the user's message together with its English translation.
+                    // New messages have it stored; legacy messages are translated on the fly.
+                    $englishForAdmin = null;
+                    if ($isSupportViewer && $isUser && $hasText) {
+                        if ($message->translated_content) {
+                            $englishForAdmin = $message->translated_content;
+                        } else {
+                            $res = \App\Support\Translation::translateIfDifferent($rawOriginal, 'en');
+                            if ($res) {
+                                $englishForAdmin = $res['text'];
+                                $messageLangDisplay = $messageLang ?: ($res['source'] ?? null);
+                            }
+                        }
+                    }
                 @endphp
 
                 <div class="flex w-full  {{ $isUser ? 'justify-start' : 'justify-end' }}">
@@ -179,7 +249,7 @@
 
                                 @if (in_array(auth()->user()->email, config('app.superadmins')))
                                     <button type="button" class="rounded-md p-1 text-gray-500 hover:bg-gray-100"
-                                        onclick="copy(`{{ $message['content'] }}`)" title="Copy message">
+                                        onclick="copy(@js($rawOriginal))" title="Copy message">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24"
                                             fill="currentColor">
                                             <path fill-rule="evenodd"
@@ -195,7 +265,45 @@
 
                             {{-- Content --}}
                             <div class="text-sm {{ $isUser ? 'text-gray-800' : 'text-indigo-900' }}">
-                                <pre class="whitespace-pre-wrap break-words font-sans">{!! $message['content'] !!}</pre>
+                                @if ($messageLangDisplay && strtolower(substr($messageLangDisplay, 0, 2)) !== 'en')
+                                    <div class="mb-1 text-[11px] font-medium uppercase tracking-wide text-gray-400">
+                                        {{ strtoupper($messageLangDisplay) }}
+                                    </div>
+                                @endif
+
+                                @if ($isSupportViewer)
+                                    {{-- Admin view: user's original text + English translation side by side --}}
+                                    <pre class="whitespace-pre-wrap break-words font-sans">{!! $message['content'] !!}</pre>
+
+                                    @if ($englishForAdmin)
+                                        <div class="mt-3 rounded-lg border border-indigo-100 bg-white/70 p-3">
+                                            <div
+                                                class="mb-1 text-[11px] font-semibold uppercase tracking-wide text-indigo-500">
+                                                {{ __('English translation') }}
+                                            </div>
+                                            <pre class="whitespace-pre-wrap break-words font-sans">{!! convertUrlsToLinks($englishForAdmin) !!}</pre>
+                                        </div>
+                                    @endif
+                                @elseif ($translatedForViewer)
+                                    {{-- User view: admin reply shown in the user's language, original on demand --}}
+                                    <div x-data="{ showOriginal: false }">
+                                        <pre x-show="!showOriginal" class="whitespace-pre-wrap break-words font-sans">{!! convertUrlsToLinks($translatedForViewer) !!}</pre>
+                                        <pre x-show="showOriginal" x-cloak class="whitespace-pre-wrap break-words font-sans">{!! $message['content'] !!}</pre>
+                                        <button type="button" @click="showOriginal = !showOriginal"
+                                            class="mt-2 inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-800">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none"
+                                                viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                                    d="M2.036 12.322a1.012 1.012 0 010-.644C3.423 7.51 7.36 5 12 5c4.64 0 8.577 2.51 9.964 6.678.07.205.07.436 0 .644C20.577 16.49 16.64 19 12 19s-8.577-2.51-9.964-6.678z" />
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                            </svg>
+                                            <span x-text="showOriginal ? '{{ __('Hide original') }}' : '{{ __('View original') }}'"></span>
+                                        </button>
+                                    </div>
+                                @else
+                                    <pre class="whitespace-pre-wrap break-words font-sans">{!! $message['content'] !!}</pre>
+                                @endif
                             </div>
 
                             {{-- Attachments --}}
@@ -239,4 +347,8 @@
                 });
         }
     </script>
+
+    @if ($canUseClips)
+        @include('components.clips')
+    @endif
 @endcomponent

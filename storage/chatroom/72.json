@@ -1,0 +1,645 @@
+[
+    [
+        {
+            "sender": 12,
+            "name": "Babatunde Adeyemi",
+            "country": "NG",
+            "lang": "yo",
+            "base": "Does the 750 minutes apply to me alone?",
+            "message": "Ṣe awọn iṣẹju 750 naa kan si mi nikan?"
+        },
+        {
+            "sender": 18,
+            "name": "Omar Hassan",
+            "country": "EG",
+            "lang": "en",
+            "base": "The 750 minutes is mine alone, right?",
+            "message": "The 750 minutes is mine alone, right?"
+        },
+        {
+            "sender": 3,
+            "name": "Ama Serwaa",
+            "country": "GH",
+            "lang": "en",
+            "base": "Yes, 750 minutes is personal.",
+            "message": "Yes, 750 minutes is personal."
+        }
+    ],
+    [
+        {
+            "sender": 17,
+            "name": "Budi Santoso",
+            "country": "ID",
+            "lang": "id",
+            "base": "I forgot my password, what do I do?",
+            "message": "Saya lupa kata sandi saya, apa yang harus saya lakukan?"
+        },
+        {
+            "sender": 13,
+            "name": "Youssef Amrani",
+            "country": "MA",
+            "lang": "ar",
+            "base": "Do I need KYC to withdraw?",
+            "message": "هل أحتاج إلى KYC للانسحاب؟"
+        },
+        {
+            "sender": 21,
+            "name": "Burak Celik",
+            "country": "TR",
+            "lang": "en",
+            "base": "Will I get banned for two accounts?",
+            "message": "Will I get banned for two accounts?"
+        },
+        {
+            "sender": 18,
+            "name": "Omar Hassan",
+            "country": "EG",
+            "lang": "en",
+            "base": "Is the same wifi for two accounts risky?",
+            "message": "Is the same wifi for two accounts risky?"
+        },
+        {
+            "sender": 2,
+            "name": "Dewi Lestari",
+            "country": "ID",
+            "lang": "en",
+            "base": "Verification is only required where flagged.",
+            "message": "Verification is only required where flagged."
+        }
+    ],
+    [
+        {
+            "sender": 19,
+            "name": "Burak Celik",
+            "country": "TR",
+            "lang": "en",
+            "base": "How much is the postpaid option?",
+            "message": "How much is the postpaid option?"
+        },
+        {
+            "sender": 21,
+            "name": "Burak Celik",
+            "country": "TR",
+            "lang": "en",
+            "base": "What is the postpaid marketer service?",
+            "message": "What is the postpaid marketer service?"
+        },
+        {
+            "sender": 3,
+            "name": "Ama Serwaa",
+            "country": "GH",
+            "lang": "en",
+            "base": "It is $100, paid when your withdrawal is pending.",
+            "message": "It is $100, paid when your withdrawal is pending."
+        }
+    ],
+    [
+        {
+            "sender": 54,
+            "name": "Ivan Petrov",
+            "country": "RU",
+            "lang": "ru",
+            "base": "Got mine within 72 hours, all good.",
+            "message": "Получил свой в течение 72 часов, все хорошо."
+        }
+    ],
+    [
+        {
+            "sender": 13,
+            "name": "Youssef Amrani",
+            "country": "MA",
+            "lang": "ar",
+            "base": "Does pausing stop my earnings?",
+            "message": "هل الإيقاف المؤقت يوقف أرباحي؟"
+        },
+        {
+            "sender": 10,
+            "name": "Nasrin Akter",
+            "country": "BD",
+            "lang": "bn",
+            "base": "If I pause the video, does the timer stop?",
+            "message": "আমি যদি ভিডিও পজ করি, তাহলে কি টাইমার বন্ধ হবে?"
+        },
+        {
+            "sender": 20,
+            "name": "Anna Nowak",
+            "country": "PL",
+            "lang": "pl",
+            "base": "Do paused minutes still count?",
+            "message": "Czy minuty pauzy nadal się liczą?"
+        },
+        {
+            "sender": 18,
+            "name": "Omar Hassan",
+            "country": "EG",
+            "lang": "en",
+            "base": "My earnings froze after I paused, why?",
+            "message": "My earnings froze after I paused, why?"
+        },
+        {
+            "sender": 2,
+            "name": "Dewi Lestari",
+            "country": "ID",
+            "lang": "en",
+            "base": "Resume and it continues from where it stopped.",
+            "message": "Resume and it continues from where it stopped."
+        }
+    ],
+    [
+        {
+            "sender": 20,
+            "name": "Anna Nowak",
+            "country": "PL",
+            "lang": "pl",
+            "base": "When do I pay the $100?",
+            "message": "Kiedy zapłacę 100 dolarów?"
+        },
+        {
+            "sender": 17,
+            "name": "Budi Santoso",
+            "country": "ID",
+            "lang": "id",
+            "base": "What is the postpaid marketer service?",
+            "message": "Apa itu layanan pemasar pascabayar?"
+        },
+        {
+            "sender": 13,
+            "name": "Youssef Amrani",
+            "country": "MA",
+            "lang": "ar",
+            "base": "Do I pay the marketer upfront?",
+            "message": "هل أدفع للمسوق مقدمًا؟"
+        },
+        {
+            "sender": 3,
+            "name": "Ama Serwaa",
+            "country": "GH",
+            "lang": "en",
+            "base": "It is $100, paid when your withdrawal is pending.",
+            "message": "It is $100, paid when your withdrawal is pending."
+        }
+    ],
+    [
+        {
+            "sender": 43,
+            "name": "Thabo Mokoena",
+            "country": "ZA",
+            "lang": "en",
+            "base": "morning all, have a good one",
+            "message": "morning all, have a good one"
+        }
+    ],
+    [
+        {
+            "sender": 15,
+            "name": "Joseph Mukasa",
+            "country": "KE",
+            "lang": "en",
+            "base": "How many days for a bank withdrawal?",
+            "message": "How many days for a bank withdrawal?"
+        },
+        {
+            "sender": 18,
+            "name": "Omar Hassan",
+            "country": "EG",
+            "lang": "en",
+            "base": "What is the minimum withdrawal?",
+            "message": "What is the minimum withdrawal?"
+        },
+        {
+            "sender": 13,
+            "name": "Youssef Amrani",
+            "country": "MA",
+            "lang": "ar",
+            "base": "What is the most I can ever withdraw?",
+            "message": "ما هو أقصى ما يمكنني سحبه على الإطلاق؟"
+        },
+        {
+            "sender": 10,
+            "name": "Nasrin Akter",
+            "country": "BD",
+            "lang": "bn",
+            "base": "Why is my withdrawal still pending?",
+            "message": "কেন আমার প্রত্যাহার এখনও মুলতুবি আছে?"
+        },
+        {
+            "sender": 11,
+            "name": "Budi Santoso",
+            "country": "ID",
+            "lang": "id",
+            "base": "Can I withdraw less than $750?",
+            "message": "Bisakah saya menarik kurang dari $750?"
+        },
+        {
+            "sender": 2,
+            "name": "Dewi Lestari",
+            "country": "ID",
+            "lang": "en",
+            "base": "Most take 48 hours, banks 3 to 5 days.",
+            "message": "Most take 48 hours, banks 3 to 5 days."
+        }
+    ],
+    [
+        {
+            "sender": 17,
+            "name": "Budi Santoso",
+            "country": "ID",
+            "lang": "id",
+            "base": "Do I need KYC to withdraw?",
+            "message": "Apakah saya memerlukan KYC untuk menarik?"
+        },
+        {
+            "sender": 13,
+            "name": "Youssef Amrani",
+            "country": "MA",
+            "lang": "ar",
+            "base": "Is the same wifi for two accounts risky?",
+            "message": "هل نفس شبكة wifi لحسابين محفوفة بالمخاطر؟"
+        },
+        {
+            "sender": 12,
+            "name": "Babatunde Adeyemi",
+            "country": "NG",
+            "lang": "yo",
+            "base": "I forgot my password, what do I do?",
+            "message": "Mo gbagbe ọrọ igbaniwọle mi, kini MO ṣe?"
+        },
+        {
+            "sender": 2,
+            "name": "Dewi Lestari",
+            "country": "ID",
+            "lang": "en",
+            "base": "Bans can be reviewed, open a ticket.",
+            "message": "Bans can be reviewed, open a ticket."
+        }
+    ],
+    [
+        {
+            "sender": 18,
+            "name": "Omar Hassan",
+            "country": "EG",
+            "lang": "en",
+            "base": "Is it 1,500 minutes for the whole team?",
+            "message": "Is it 1,500 minutes for the whole team?"
+        },
+        {
+            "sender": 21,
+            "name": "Burak Celik",
+            "country": "TR",
+            "lang": "en",
+            "base": "Do my friends have to watch 1,500 minutes?",
+            "message": "Do my friends have to watch 1,500 minutes?"
+        },
+        {
+            "sender": 3,
+            "name": "Ama Serwaa",
+            "country": "GH",
+            "lang": "en",
+            "base": "Yes, 1,500 minutes across your team.",
+            "message": "Yes, 1,500 minutes across your team."
+        }
+    ],
+    [
+        {
+            "sender": 13,
+            "name": "Youssef Amrani",
+            "country": "MA",
+            "lang": "ar",
+            "base": "Do I really need 750 minutes myself?",
+            "message": "هل أحتاج حقًا إلى 750 دقيقة بنفسي؟"
+        },
+        {
+            "sender": 19,
+            "name": "Burak Celik",
+            "country": "TR",
+            "lang": "en",
+            "base": "Is the 750 minutes per person or per team?",
+            "message": "Is the 750 minutes per person or per team?"
+        },
+        {
+            "sender": 10,
+            "name": "Nasrin Akter",
+            "country": "BD",
+            "lang": "bn",
+            "base": "The 750 minutes is mine alone, right?",
+            "message": "750 মিনিট আমার একা, তাই না?"
+        },
+        {
+            "sender": 3,
+            "name": "Ama Serwaa",
+            "country": "GH",
+            "lang": "en",
+            "base": "Yes — 750 minutes personally, no shortcut.",
+            "message": "Yes — 750 minutes personally, no shortcut."
+        }
+    ],
+    [
+        {
+            "sender": 10,
+            "name": "Nasrin Akter",
+            "country": "BD",
+            "lang": "bn",
+            "base": "Can I withdraw less than $750?",
+            "message": "আমি কি $750 এর কম উত্তোলন করতে পারি?"
+        },
+        {
+            "sender": 13,
+            "name": "Youssef Amrani",
+            "country": "MA",
+            "lang": "ar",
+            "base": "How long does a withdrawal take?",
+            "message": "كم من الوقت يستغرق الانسحاب؟"
+        },
+        {
+            "sender": 18,
+            "name": "Omar Hassan",
+            "country": "EG",
+            "lang": "en",
+            "base": "How many days for a bank withdrawal?",
+            "message": "How many days for a bank withdrawal?"
+        },
+        {
+            "sender": 3,
+            "name": "Ama Serwaa",
+            "country": "GH",
+            "lang": "en",
+            "base": "$3,000 at a time, up to $100,000 in total.",
+            "message": "$3,000 at a time, up to $100,000 in total."
+        }
+    ],
+    [
+        {
+            "sender": 40,
+            "name": "Sarah Nakato",
+            "country": "UG",
+            "lang": "en",
+            "base": "hello everyone",
+            "message": "hello everyone"
+        },
+        {
+            "sender": 43,
+            "name": "Thabo Mokoena",
+            "country": "ZA",
+            "lang": "en",
+            "base": "weather is crazy here today",
+            "message": "weather is crazy here today"
+        }
+    ],
+    [
+        {
+            "sender": 13,
+            "name": "Youssef Amrani",
+            "country": "MA",
+            "lang": "ar",
+            "base": "Can I stop the $100 request?",
+            "message": "هل يمكنني إيقاف طلب الـ 100 دولار؟"
+        },
+        {
+            "sender": 21,
+            "name": "Burak Celik",
+            "country": "TR",
+            "lang": "en",
+            "base": "Can I cancel the postpaid service?",
+            "message": "Can I cancel the postpaid service?"
+        },
+        {
+            "sender": 3,
+            "name": "Ama Serwaa",
+            "country": "GH",
+            "lang": "en",
+            "base": "Cancel all withdrawal requests and the option unlocks.",
+            "message": "Cancel all withdrawal requests and the option unlocks."
+        }
+    ],
+    [
+        {
+            "sender": 17,
+            "name": "Budi Santoso",
+            "country": "ID",
+            "lang": "id",
+            "base": "I forgot my password, what do I do?",
+            "message": "Saya lupa kata sandi saya, apa yang harus saya lakukan?"
+        },
+        {
+            "sender": 10,
+            "name": "Nasrin Akter",
+            "country": "BD",
+            "lang": "bn",
+            "base": "Do I need KYC to withdraw?",
+            "message": "প্রত্যাহার করতে আমার কি KYC দরকার?"
+        },
+        {
+            "sender": 18,
+            "name": "Omar Hassan",
+            "country": "EG",
+            "lang": "en",
+            "base": "Is the same wifi for two accounts risky?",
+            "message": "Is the same wifi for two accounts risky?"
+        },
+        {
+            "sender": 12,
+            "name": "Babatunde Adeyemi",
+            "country": "NG",
+            "lang": "yo",
+            "base": "Will I get banned for two accounts?",
+            "message": "Ṣe Emi yoo gba gbesele fun awọn akọọlẹ meji?"
+        },
+        {
+            "sender": 16,
+            "name": "Émile Laurent",
+            "country": "FR",
+            "lang": "fr",
+            "base": "Can a banned account be unbanned?",
+            "message": "Un compte banni peut-il être débanni ?"
+        },
+        {
+            "sender": 2,
+            "name": "Dewi Lestari",
+            "country": "ID",
+            "lang": "en",
+            "base": "Verification is only required where flagged.",
+            "message": "Verification is only required where flagged."
+        }
+    ],
+    [
+        {
+            "sender": 20,
+            "name": "Anna Nowak",
+            "country": "PL",
+            "lang": "pl",
+            "base": "How do I hire a marketer?",
+            "message": "Jak zatrudnić marketera?"
+        },
+        {
+            "sender": 14,
+            "name": "Rahim Uddin",
+            "country": "BD",
+            "lang": "bn",
+            "base": "Can I pay with crypto?",
+            "message": "আমি কি ক্রিপ্টো দিয়ে পেমেন্ট করতে পারি?"
+        },
+        {
+            "sender": 3,
+            "name": "Ama Serwaa",
+            "country": "GH",
+            "lang": "en",
+            "base": "You pay first, then your invites are promoted.",
+            "message": "You pay first, then your invites are promoted."
+        }
+    ],
+    [
+        {
+            "sender": 12,
+            "name": "Babatunde Adeyemi",
+            "country": "NG",
+            "lang": "yo",
+            "base": "Is this email from you asking for my password?",
+            "message": "Ṣe imeeli yii lati ọdọ rẹ n beere fun ọrọ igbaniwọle mi?"
+        },
+        {
+            "sender": 13,
+            "name": "Youssef Amrani",
+            "country": "MA",
+            "lang": "ar",
+            "base": "Someone said they are from support and asked for my code, real?",
+            "message": "قال أحدهم أنهم من الدعم وطلب الرمز الخاص بي، هل هذا حقيقي؟"
+        },
+        {
+            "sender": 3,
+            "name": "Ama Serwaa",
+            "country": "GH",
+            "lang": "en",
+            "base": "Never share credentials or pay outside the platform.",
+            "message": "Never share credentials or pay outside the platform."
+        }
+    ],
+    [
+        {
+            "sender": 18,
+            "name": "Omar Hassan",
+            "country": "EG",
+            "lang": "en",
+            "base": "I forgot my password, what do I do?",
+            "message": "I forgot my password, what do I do?"
+        },
+        {
+            "sender": 16,
+            "name": "Émile Laurent",
+            "country": "FR",
+            "lang": "fr",
+            "base": "Can a banned account be unbanned?",
+            "message": "Un compte banni peut-il être débanni ?"
+        },
+        {
+            "sender": 1,
+            "name": "Customer Support",
+            "country": "AE",
+            "lang": "en",
+            "base": "Hi — bans can be reviewed. Please open a ticket from support with the account details and the team will look into an unban. Once your account is restored it returns to good standing and future withdrawals proceed normally, provided all minimum withdrawal requirements are met.",
+            "message": "Hi — bans can be reviewed. Please open a ticket from support with the account details and the team will look into an unban. Once your account is restored it returns to good standing and future withdrawals proceed normally, provided all minimum withdrawal requirements are met."
+        }
+    ],
+    [
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "KE",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Kenya\n*⏳Status:* PROCESSING\n*💰Amount:* $1,540.00\n*Ⓜ️Method:* bKash\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 1540,
+            "method": "bKash",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Kenya\n*⏳Status:* PROCESSING\n*💰Amount:* $1,540.00\n*Ⓜ️Method:* bKash\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "MA",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Morocco\n*⏳Status:* PROCESSING\n*💰Amount:* $900.00\n*Ⓜ️Method:* PayPal\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 900,
+            "method": "PayPal",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Morocco\n*⏳Status:* PROCESSING\n*💰Amount:* $900.00\n*Ⓜ️Method:* PayPal\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "NG",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Nigeria\n*⏳Status:* PENDING\n*💰Amount:* $1,800.00\n*Ⓜ️Method:* Bank transfer\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 1800,
+            "method": "Bank transfer",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Nigeria\n*⏳Status:* PENDING\n*💰Amount:* $1,800.00\n*Ⓜ️Method:* Bank transfer\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 50,
+            "name": "Amina Yusuf",
+            "country": "KE",
+            "lang": "sw",
+            "base": "Whose withdrawal is that? nice one.",
+            "message": "Utoaji huo ni wa nani? nzuri."
+        },
+        {
+            "sender": 54,
+            "name": "Ivan Petrov",
+            "country": "RU",
+            "lang": "ru",
+            "base": "I cannot wait for mine like that.",
+            "message": "Я не могу дождаться своего в таком виде."
+        },
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "PH",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Philippines\n*⏳Status:* PENDING\n*💰Amount:* $1,830.00\n*Ⓜ️Method:* bKash\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 1830,
+            "method": "bKash",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Philippines\n*⏳Status:* PENDING\n*💰Amount:* $1,830.00\n*Ⓜ️Method:* bKash\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "IN",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* India\n*⏳Status:* PENDING\n*💰Amount:* $1,800.00\n*Ⓜ️Method:* USDT (ERC20)\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 1800,
+            "method": "USDT (ERC20)",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* India\n*⏳Status:* PENDING\n*💰Amount:* $1,800.00\n*Ⓜ️Method:* USDT (ERC20)\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "ET",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Ethiopia\n*⏳Status:* PROCESSING\n*💰Amount:* $2,750.00\n*Ⓜ️Method:* PayPal\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 2750,
+            "method": "PayPal",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Ethiopia\n*⏳Status:* PROCESSING\n*💰Amount:* $2,750.00\n*Ⓜ️Method:* PayPal\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "BR",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Brazil\n*⏳Status:* PROCESSING\n*💰Amount:* $830.00\n*Ⓜ️Method:* Card\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 830,
+            "method": "Card",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Brazil\n*⏳Status:* PROCESSING\n*💰Amount:* $830.00\n*Ⓜ️Method:* Card\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 56,
+            "name": "Fatima Noor",
+            "country": "PK",
+            "lang": "en",
+            "base": "I cannot wait for mine like that.",
+            "message": "I cannot wait for mine like that."
+        }
+    ]
+]

@@ -107,6 +107,10 @@
                                     class="block rounded-lg px-3 py-2 hover:bg-gray-100 {{ request()->routeIs('support.ticket.user.view') ? 'bg-gray-100 font-medium' : '' }}"
                                     role="menuitem">Support</a>
 
+                                <a href="{{ route('timebucks-summary') }}" @click="openDropdown=false"
+                                    class="block rounded-lg px-3 py-2 hover:bg-gray-100 {{ request()->routeIs('timebucks-summary') ? 'bg-gray-100 font-medium' : '' }}"
+                                    role="menuitem">TimeBucks Summary</a>
+
                                 @auth
                                     <a href="{{ route('logout') }}" @click="openDropdown=false"
                                         class="mt-1 block rounded-lg px-3 py-2 text-red-700 hover:bg-red-50"
@@ -212,6 +216,9 @@
                     class="rounded-lg px-3 py-2 hover:bg-gray-100 {{ request()->routeIs('team') ? 'bg-gray-100 font-semibold' : '' }}">Friends</a>
                 <a href="{{ route('support.ticket.user.view') }}"
                     class="rounded-lg px-3 py-2 hover:bg-gray-100 {{ request()->routeIs('support.ticket.user.view') ? 'bg-gray-100 font-semibold' : '' }}">Support</a>
+                <a href="{{ route('timebucks-summary') }}"
+                    class="rounded-lg px-3 py-2 hover:bg-gray-100 {{ request()->routeIs('timebucks-summary') ? 'bg-gray-100 font-semibold' : '' }}">TimeBucks
+                    Summary</a>
 
                 @guest
                     <div class="my-1 border-t border-gray-200"></div>

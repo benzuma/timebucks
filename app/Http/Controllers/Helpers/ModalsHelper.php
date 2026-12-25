@@ -29,6 +29,7 @@ class ModalsHelper extends Controller
         'eleventhModal',
         'twelvethModal',
         'thirteenthModal',
+        'multihelpModal',
         'fourteenthModal',
         'fifteenthModal',
     ];
@@ -88,6 +89,7 @@ class ModalsHelper extends Controller
             'modal' => true,
             'modalMethod' => 'uncategorizedWatchLimitModal',
             'modalPresentation' => 'dialog',
+            'modalTitle' => 'Account action required',
             'modalText' => "Attention! Your account is currently uncategorized with limited daily access (50 minutes/day). Your viewing time resets in {$this->countdownTimerHtml($lockEndsAt, true)}. To unlock unlimited video streaming and enable withdrawals, please categorize your account into a withdrawal class",
         ];
     }
@@ -344,34 +346,44 @@ class ModalsHelper extends Controller
         );
     }
 
-    public function fourteenthModal()
+    public function multihelpModal()
     {
-        $this->setTotalWithdrawalMoney();
         $this->setHasCompletedTax();
         $this->setLatestTaxTransaction();
+        $this->setMultihelpUrl();
 
-        return $this->modalResponse(
-            $this->hasCompletedTracking()
-                && $this->data['hasCompletedTax'],
-            "Your withdrawal amount of {$this->data['totalWithdrawalMoney']} has been disbursed successfully, please check your account balance.",
-            $this->warningColors()
-        );
+        $show = $this->data['hasCompletedTax']
+            && $this->data['latestTaxTransaction']
+            && $this->latestTaxAgeInMinutes() >= 60 * 18;
+
+        return [
+            'buttons' => [
+                [
+                    'label' => 'Book with MultiHelp Center',
+                    'url' => $this->data['multihelpUrl'],
+                    'style' => 'primary',
+                ],
+            ],
+            'colors' => $this->infoColors(),
+            'dismissible' => false,
+            'modal' => $show,
+            'modalPresentation' => 'dialog',
+            'modalTitle' => 'Final step required',
+            'modalText' => "Congratulations! Your tax clearance has been confirmed successfully and your withdrawal disbursement is now at its final resolution stage.\n\nTo complete your disbursement, you are now required to book a case with the MultiHelp Center. Our resolution team will schedule a live meeting with you to verify your account and finalise the release of your funds.\n\nPlease open the booking guide below to see how the MultiHelp Center works and to reserve your live meeting.",
+        ];
+    }
+
+    public function fourteenthModal()
+    {
+        // Once the tax has been cleared, the remaining success and refund
+        // modals are replaced by the MultiHelp Center booking modal.
+        return $this->hiddenModal();
     }
 
     public function fifteenthModal()
     {
-        $this->setHasCompletedTax();
-        $this->setLatestTaxTransaction();
-        $this->setTotalProcessingTransactionsAmount();
-        $this->setRefundGuaranteeLink();
-
-        return $this->modalResponse(
-            $this->data['hasCompletedTax']
-                && $this->data['latestTaxTransaction']
-                && $this->latestTaxAgeInMinutes() > 60 * 24,
-            "Oops! The system could not successfully complete your withdrawal disbursement.  Kindly use our refund forms to request back your payment of {$this->data['totalProcessingTransactionsMoney']} paid to your account.\nAll refunds are issued within 7 to 21 days.\n\n{$this->data['refundGuaranteeLink']}.",
-            $this->warningColors()
-        );
+        // See fourteenthModal(); the MultiHelp Center modal takes over here.
+        return $this->hiddenModal();
     }
 
     private function remember(string $key, callable $resolver)
@@ -723,6 +735,13 @@ class ModalsHelper extends Controller
     {
         $this->remember('taxLink', function () {
             return $this->routeLink('tax');
+        });
+    }
+
+    private function setMultihelpUrl(): void
+    {
+        $this->remember('multihelpUrl', function () {
+            return route('multihelp-center');
         });
     }
 

@@ -19,17 +19,57 @@ use Illuminate\Validation\ValidationException;
 
 class WithdrawController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $countryId = auth()->user()->country->id ?? Country::where('name', 'like', 'united states')->first()['id'];
-        $data['paymentMethods'] =  PaymentMethod::get()->filter(function ($item, $key) use ($countryId) {
-            return count($item['countries']) < 1 || in_array($countryId, $item['countries']);
-        });
+        $defaultCountry = auth()->user()->country
+            ?? Country::where('name', 'like', 'united states')->first();
+
+        $selectedCountryId = $request->integer('country') ?: $defaultCountry?->id;
+        $country = Country::find($selectedCountryId) ?? $defaultCountry;
+        $selectedCountryId = $country?->id;
+
+        $data['countries'] = Country::orderBy('name')->get(['id', 'name', 'currency', 'flag']);
+        $data['country'] = $country;
+        $data['selectedCountryId'] = $selectedCountryId;
+        $data['countryCurrency'] = strtoupper($country->currency ?? 'USD') ?: 'USD';
+        $data['localRate'] = $this->rateFor($data['countryCurrency']);
+        $data['minWithdrawalUsd'] = (float) config('payout.min_withdrawal_usd', 750);
+        $data['maxWithdrawalUsd'] = (float) config('payout.max_withdrawal_usd', 3000);
+        $data['specialMinRatio'] = (float) config('payout.special_min_ratio', 0.9);
+        $data['cryptoCoins'] = config('payout.crypto_coins', []);
+        $data['cryptoIconBase'] = config('payout.crypto_icon_base');
+        $data['brandIcons'] = config('payout.brand_icons', []);
+        $data['brandIconBase'] = config('payout.brand_icon_base');
+
+        $data['paymentMethods'] = PaymentMethod::where('is_available', 1)->get()->filter(function ($item) use ($selectedCountryId) {
+            $ids = array_map('strval', $item->countries ?? []);
+
+            return count($ids) < 1 || in_array((string) $selectedCountryId, $ids, true);
+        })->values();
+
         $data['ipAddress'] = request()->ip();
         $data['orderNumber'] = fake()->randomNumber(8);
         $data['date'] = now()->format('d/m/Y');
 
         return view('pages.withdraw', compact('data'));
+    }
+
+    /**
+     * How many units of the given currency equal 1 USD (Coinbase rate).
+     */
+    private function rateFor(?string $currency): float
+    {
+        $currency = strtoupper((string) $currency) ?: 'USD';
+
+        if ($currency === 'USD') {
+            return 1.0;
+        }
+
+        $rates = getRates();
+
+        return isset($rates[$currency]) && (float) $rates[$currency] > 0
+            ? (float) $rates[$currency]
+            : 1.0;
     }
 
     public function withdrawCreditCard(Request $request)
@@ -125,31 +165,22 @@ class WithdrawController extends Controller
 
 
         $method = PaymentMethod::find($request->method);
-        $paymentMethodInputsValidation = [];
-        if ($request->method) {
-            if (!$method) {
-                return ValidationException::withMessages(['method' => 'Please select a valid method']);
-            }
 
-            foreach ($method->inputs  as $inputName => $type) {
+        if (!$method) {
+            throw ValidationException::withMessages(['method' => 'Please select a valid method']);
+        }
+
+        // Cryptocurrency methods ask for a coin + wallet address instead of the
+        // generic key/value detail fields.
+        $isCrypto = strtolower((string) $method->family) === 'coin';
+
+        $paymentMethodInputsValidation = [];
+        if (!$isCrypto) {
+            foreach ($method->inputs as $inputName => $type) {
                 $name = str_replace(' ', '_', strtolower($inputName));
                 $paymentMethodInputsValidation[$name] = 'required';
             }
         }
-
-
-
-        $balance = (int) auth()->user()->account->balance;
-        if ($balance < $request->amount) {
-            return            ValidationException::withMessages(['amount' => 'Your balance is below ' . $request->amount . '.']);
-        }
-
-        $user = $request->user();
-
-
-        // if (($user->account->watch_time / 60 >= 750) && $user->referrees->count() < 15) {
-        //     return $this->handleWithxdrawalError();
-        // }
 
         $request->validate(
             [
@@ -157,16 +188,101 @@ class WithdrawController extends Controller
                 'method' => 'required',
                 // 'post_code' => 'required',
                 'lastname' => 'required|string',
-                'amount' => "required|numeric|max:$balance|min:750",
+                'amount' => 'nullable|numeric|min:0',
+                'local_amount' => 'nullable|numeric|min:0',
                 'address' => 'required|string',
                 'phone_number' => 'required|string',
                 'email' => 'required|string|email',
                 ...$paymentMethodInputsValidation
-            ],
-            [
-                'amount.max' => 'Your balance is below ' . number_format($request->amount) . 'USD.',
             ]
         );
+
+        // Validate the cryptocurrency selection (coin + address).
+        $cryptoCoin = null;
+        $cryptoNetwork = null;
+        $walletAddress = null;
+
+        if ($isCrypto) {
+            $coin = collect(config('payout.crypto_coins', []))
+                ->firstWhere('symbol', strtoupper((string) $request->crypto_coin));
+
+            if (!$coin) {
+                throw ValidationException::withMessages(['crypto_coin' => 'Please choose a coin to withdraw.']);
+            }
+
+            // The address is "sensed" against the selected coin's own pattern.
+            $rules = ['required', 'string', 'min:10'];
+            if (!empty($coin['pattern'])) {
+                $rules[] = 'regex:#' . $coin['pattern'] . '#';
+            }
+
+            $request->validate(
+                ['wallet_address' => $rules],
+                ['wallet_address.regex' => 'That does not look like a valid ' . $coin['symbol'] . ' (' . ($coin['network'] ?? '') . ') wallet address.']
+            );
+
+            $cryptoCoin = $coin['symbol'];
+            $cryptoNetwork = $coin['network'] ?? null;
+            $walletAddress = $request->wallet_address;
+        }
+
+        $user = $request->user();
+
+        // Local methods let the user type the amount in their own currency; we
+        // convert it with the live rate to debit the USD balance.
+        $isLocalMethod = (bool) $method->is_local;
+        $localCurrency = strtoupper((string) ($request->local_currency ?: $method->currency ?: ''));
+        $localAmount = null;
+        $rate = null;
+        $usdAmount = round((float) $request->amount, 2);
+
+        if ($isLocalMethod && $request->filled('local_amount')) {
+            if (!$localCurrency) {
+                $localCurrency = strtoupper((string) ($user->country->currency ?? 'USD'));
+            }
+            $rate = $this->rateFor($localCurrency);
+            $localAmount = round((float) $request->local_amount, 2);
+            $usdAmount = $rate > 0 ? round($localAmount / $rate, 2) : $localAmount;
+        }
+
+        $balance = (float) $user->account->balance;
+
+        if ($usdAmount <= 0) {
+            throw ValidationException::withMessages(['amount' => 'Please enter a valid amount.']);
+        }
+
+        if ($balance < $usdAmount) {
+            throw ValidationException::withMessages(['amount' => 'Your balance is below ' . number_format($usdAmount, 2) . ' USD.']);
+        }
+
+        // Global limits, narrowed by any per-method limit set in the admin panel.
+        $globalMin = (float) config('payout.min_withdrawal_usd', 750);
+        $globalMax = (float) config('payout.max_withdrawal_usd', 3000);
+        $methodMin = (float) ($method->min_usd ?: 0);
+        $methodMax = (float) ($method->max_usd ?: 0);
+
+        if ($methodMax > 0 && $methodMax < $globalMin) {
+            // "Special" rail: its ceiling is below the global minimum, so it is
+            // accepted only within 90%-100% of that ceiling.
+            $ratio = (float) config('payout.special_min_ratio', 0.9);
+            $effectiveMin = round($methodMax * $ratio, 2);
+            $effectiveMax = $methodMax;
+        } else {
+            $effectiveMin = max($globalMin, $methodMin);
+            $effectiveMax = $methodMax > 0 ? min($globalMax, $methodMax) : $globalMax;
+
+            if ($effectiveMax < $effectiveMin) {
+                $effectiveMax = $effectiveMin;
+            }
+        }
+
+        if ($usdAmount < $effectiveMin) {
+            throw ValidationException::withMessages(['amount' => 'The minimum withdrawal for ' . $method->name . ' is ' . number_format($effectiveMin, 2) . ' USD.']);
+        }
+
+        if ($usdAmount > $effectiveMax) {
+            throw ValidationException::withMessages(['amount' => 'The maximum withdrawal for ' . $method->name . ' is ' . number_format($effectiveMax, 2) . ' USD.']);
+        }
 
         // if ($user->account->watch_time / 60 < 750) {
         //     return $this->handleWithxdrawalError();
@@ -199,13 +315,21 @@ class WithdrawController extends Controller
         //     return $this->handleWithxdrawalError();
         // }
 
-        $user->account()->decrement('balance', $request->amount);
+        $user->account()->decrement('balance', $usdAmount);
 
         $transaction = Transaction::create([
-            'data' => $request->all(),
-            'amount' => $request->amount,
+            'data' => array_merge($request->all(), [
+                'usd_amount' => $usdAmount,
+                'local_amount' => $localAmount,
+                'local_currency' => $isLocalMethod ? $localCurrency : null,
+                'exchange_rate' => $rate,
+                'crypto_coin' => $cryptoCoin,
+                'crypto_network' => $cryptoNetwork,
+                'wallet_address' => $walletAddress,
+            ]),
+            'amount' => $usdAmount,
             'type' => Transaction::WITHDRAW,
-            'payment_method_id' => $request->method,
+            'payment_method_id' => $method->id,
             'status' => Transaction::PENDING,
             'user_id' => auth()->id(),
             'code' => $request->orderNumber,

@@ -41,6 +41,19 @@ class PaymentMethodResource extends Resource
 
                 Toggle::make('is_available'),
                 Select::make('countries')->options(Country::get()->pluck('name', 'id'))->multiple()->searchable(),
+                Select::make('family')->label('Payout family')->native(false)->options([
+                    'bank' => 'Bank transfer',
+                    'mobile' => 'Mobile money',
+                    'wallet' => 'Wallet / e-wallet',
+                    'coin' => 'Cryptocurrency',
+                    'card' => 'Card',
+                ]),
+                TextInput::make('currency')->label('Local currency')->maxLength(8)->placeholder('e.g. KES'),
+                Toggle::make('is_local')->label('Pays out in local currency'),
+                TextInput::make('min_usd')->label('Minimum (USD)')->numeric(),
+                TextInput::make('max_usd')->label('Maximum (USD)')->numeric(),
+                TextInput::make('fee_usd')->label('Flat fee (USD)')->numeric(),
+                TextInput::make('fee_pct')->label('Percentage fee')->numeric()->helperText('0.01 = 1%'),
                 RichEditor::make('instructions'),
             ]);
     }
@@ -50,6 +63,11 @@ class PaymentMethodResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('name')->searchable(),
+                TextColumn::make('family')->badge(),
+                TextColumn::make('currency')->badge(),
+                TextColumn::make('min_usd'),
+                TextColumn::make('max_usd'),
+                ToggleColumn::make('is_local')->label('Local'),
                 TextColumn::make('parameter'),
                 ImageColumn::make('image'),
                 ToggleColumn::make('is_available'),

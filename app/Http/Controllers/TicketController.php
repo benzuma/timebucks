@@ -9,6 +9,7 @@ use App\Models\TicketNotification;
 use App\Models\Transaction;
 use App\Models\User;
 use App\Rules\NotPhpScript;
+use App\Support\Translation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
@@ -16,6 +17,37 @@ use Illuminate\Support\Facades\DB;
 class TicketController extends Controller
 {
     private const MAX_USER_MESSAGES_BEFORE_REPLY = 3;
+
+    /**
+     * Work out the language a ticket message was written in and, when it is not
+     * English, produce the English translation that admins read alongside the
+     * original. Support replies are always English.
+     *
+     * @return array{lang: ?string, translated_content: ?string}
+     */
+    private function resolveMessageTranslation(string $content, bool $isSupport): array
+    {
+        if ($isSupport) {
+            return ['lang' => 'en', 'translated_content' => null];
+        }
+
+        $userLang = auth()->user()->language ?: detectLanguageFromRequest() ?: 'en';
+
+        if (Translation::isEnglish($userLang)) {
+            return ['lang' => $userLang, 'translated_content' => null];
+        }
+
+        $result = Translation::translateIfDifferent($content, 'en');
+
+        if ($result === null) {
+            return ['lang' => $userLang, 'translated_content' => null];
+        }
+
+        return [
+            'lang' => $result['source'] ?: $userLang,
+            'translated_content' => $result['text'],
+        ];
+    }
 
     private function unansweredUserMessageCount(Ticket $ticket): int
     {
@@ -227,6 +259,12 @@ class TicketController extends Controller
             abort(404);
         }
 
+        // For the ticket owner, detect and persist their language if it is
+        // still missing (e.g. they registered before it was captured).
+        if (! $this->isSupportUser(auth()->user())) {
+            setUserLanguage();
+        }
+
         $data['userModal'] = ModalsHelper::activeDashboardModal(User::findOrFail($data['ticket']['user_id']));
 
         return view('pages.tickets-show', compact('data'));
@@ -276,10 +314,17 @@ class TicketController extends Controller
             $ticket->update(['seen_by_admin' => false]);
         }
 
+        $translation = $this->resolveMessageTranslation($request->content, $this->isSupportUser(auth()->user()));
+
         $ticket->messages()->create([
             'content' => $request->content,
             'attachments' => $savedFilePaths ?? [],
             'sent_by' => auth()->id(),
+            'lang' => $translation['lang'],
+            'translated_content' => $translation['translated_content'],
+            // Freeze the on-duty agent to this reply so older messages keep the
+            // agent that sent them even after the rota rotates.
+            'agent_name' => $this->isSupportUser(auth()->user()) ? activeAgent() : null,
         ]);
 
         $ticketsPage = Cookie::get('ticketsPage');
@@ -332,10 +377,15 @@ class TicketController extends Controller
             }
         }
 
+        $translation = $this->resolveMessageTranslation($request->content, $this->isSupportUser($user));
+
         $user->tickets()->create(['subject' => $request->subject, 'seen_by_admin' => false])->messages()->create([
             'content' => $request->content,
             'attachments' => $savedFilePaths ?? [],
             'sent_by' => auth()->id(),
+            'lang' => $translation['lang'],
+            'translated_content' => $translation['translated_content'],
+            'agent_name' => $this->isSupportUser($user) ? activeAgent() : null,
         ]);
 
         // toastify()->success('Ticket created successfully');

@@ -28,6 +28,8 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+        setUserLanguage();
+
         return redirect()->intended(route('dashboard', absolute: false));
     }
 

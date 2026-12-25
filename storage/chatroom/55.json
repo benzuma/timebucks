@@ -1,0 +1,655 @@
+[
+    [
+        {
+            "sender": 21,
+            "name": "Wanjiru Kamau",
+            "country": "KE",
+            "lang": "sw",
+            "base": "What is the most I can ever withdraw?",
+            "message": "Ni nini zaidi ninachoweza kujiondoa?"
+        },
+        {
+            "sender": 19,
+            "name": "Ama Serwaa",
+            "country": "GH",
+            "lang": "en",
+            "base": "What is the minimum withdrawal?",
+            "message": "What is the minimum withdrawal?"
+        },
+        {
+            "sender": 2,
+            "name": "Blessing Adeyemi",
+            "country": "NG",
+            "lang": "en",
+            "base": "$3,000 at a time, up to $100,000 in total.",
+            "message": "$3,000 at a time, up to $100,000 in total."
+        }
+    ],
+    [
+        {
+            "sender": 44,
+            "name": "Piotr Zielinski",
+            "country": "PL",
+            "lang": "en",
+            "base": "morning all, have a good one",
+            "message": "morning all, have a good one"
+        },
+        {
+            "sender": 42,
+            "name": "Nadia El Fassi",
+            "country": "MA",
+            "lang": "fr",
+            "base": "just passing",
+            "message": "je passe juste"
+        }
+    ],
+    [
+        {
+            "sender": 15,
+            "name": "Nadia El Fassi",
+            "country": "MA",
+            "lang": "fr",
+            "base": "What if my team watches less than 1,500?",
+            "message": "Que se passe-t-il si mon équipe regarde moins de 1 500 ?"
+        },
+        {
+            "sender": 12,
+            "name": "Maria Santos",
+            "country": "PH",
+            "lang": "tl",
+            "base": "Is it 1,500 minutes for the whole team?",
+            "message": "Ito ba ay 1,500 minuto para sa buong koponan?"
+        },
+        {
+            "sender": 10,
+            "name": "Elena Ivanova",
+            "country": "RU",
+            "lang": "ru",
+            "base": "Do my friends have to watch 1,500 minutes?",
+            "message": "Должны ли мои друзья смотреть 1500 минут?"
+        },
+        {
+            "sender": 3,
+            "name": "Youssef Amrani",
+            "country": "MA",
+            "lang": "ar",
+            "base": "It is the total across all your referrals.",
+            "message": "هذا هو المجموع عبر جميع الإحالات الخاصة بك."
+        }
+    ],
+    [
+        {
+            "sender": 13,
+            "name": "Nasrin Akter",
+            "country": "BD",
+            "lang": "bn",
+            "base": "Do I need KYC to withdraw?",
+            "message": "প্রত্যাহার করতে আমার কি KYC দরকার?"
+        },
+        {
+            "sender": 21,
+            "name": "Wanjiru Kamau",
+            "country": "KE",
+            "lang": "sw",
+            "base": "Will I get banned for two accounts?",
+            "message": "Je, nitapigwa marufuku kwa akaunti mbili?"
+        },
+        {
+            "sender": 2,
+            "name": "Blessing Adeyemi",
+            "country": "NG",
+            "lang": "en",
+            "base": "One device or IP for many accounts is risky.",
+            "message": "One device or IP for many accounts is risky."
+        }
+    ],
+    [
+        {
+            "sender": 12,
+            "name": "Maria Santos",
+            "country": "PH",
+            "lang": "tl",
+            "base": "Do I pay the marketer upfront?",
+            "message": "Magbabayad ba ako sa nagmemerkado nang maaga?"
+        },
+        {
+            "sender": 13,
+            "name": "Nasrin Akter",
+            "country": "BD",
+            "lang": "bn",
+            "base": "How much is the postpaid option?",
+            "message": "পোস্টপেইড বিকল্প কত?"
+        },
+        {
+            "sender": 14,
+            "name": "Bilal Ahmed",
+            "country": "PK",
+            "lang": "ur",
+            "base": "What is the postpaid marketer service?",
+            "message": "پوسٹ پیڈ مارکیٹر سروس کیا ہے؟"
+        },
+        {
+            "sender": 17,
+            "name": "Marek Kowalski",
+            "country": "PL",
+            "lang": "pl",
+            "base": "When do I pay the $100?",
+            "message": "Kiedy zapłacę 100 dolarów?"
+        },
+        {
+            "sender": 2,
+            "name": "Blessing Adeyemi",
+            "country": "NG",
+            "lang": "en",
+            "base": "You pay only once your withdrawal is processing.",
+            "message": "You pay only once your withdrawal is processing."
+        }
+    ],
+    [
+        {
+            "sender": 10,
+            "name": "Elena Ivanova",
+            "country": "RU",
+            "lang": "ru",
+            "base": "Is bank transfer supported?",
+            "message": "Поддерживается ли банковский перевод?"
+        },
+        {
+            "sender": 17,
+            "name": "Marek Kowalski",
+            "country": "PL",
+            "lang": "pl",
+            "base": "Which method is the fastest?",
+            "message": "Która metoda jest najszybsza?"
+        },
+        {
+            "sender": 12,
+            "name": "Maria Santos",
+            "country": "PH",
+            "lang": "tl",
+            "base": "Which withdrawal methods are available?",
+            "message": "Aling mga paraan ng pag-withdraw ang magagamit?"
+        },
+        {
+            "sender": 2,
+            "name": "Blessing Adeyemi",
+            "country": "NG",
+            "lang": "en",
+            "base": "Your country methods plus the common ones.",
+            "message": "Your country methods plus the common ones."
+        }
+    ],
+    [
+        {
+            "sender": 43,
+            "name": "Pedro Alves",
+            "country": "PT",
+            "lang": "pt",
+            "base": "anyone here from Nairobi?",
+            "message": "alguém aqui de Nairóbi?"
+        },
+        {
+            "sender": 41,
+            "name": "Sergey Volkov",
+            "country": "RU",
+            "lang": "en",
+            "base": "hope you are all winning today",
+            "message": "hope you are all winning today"
+        }
+    ],
+    [
+        {
+            "sender": 13,
+            "name": "Nasrin Akter",
+            "country": "BD",
+            "lang": "bn",
+            "base": "Why is my withdrawal still pending?",
+            "message": "কেন আমার প্রত্যাহার এখনও মুলতুবি আছে?"
+        },
+        {
+            "sender": 10,
+            "name": "Elena Ivanova",
+            "country": "RU",
+            "lang": "ru",
+            "base": "What is the most I can ever withdraw?",
+            "message": "Какую максимальную сумму я могу снять?"
+        },
+        {
+            "sender": 12,
+            "name": "Maria Santos",
+            "country": "PH",
+            "lang": "tl",
+            "base": "How long does a withdrawal take?",
+            "message": "Gaano katagal ang isang withdrawal?"
+        },
+        {
+            "sender": 21,
+            "name": "Wanjiru Kamau",
+            "country": "KE",
+            "lang": "sw",
+            "base": "Can I withdraw less than $750?",
+            "message": "Je, ninaweza kutoa chini ya $750?"
+        },
+        {
+            "sender": 17,
+            "name": "Marek Kowalski",
+            "country": "PL",
+            "lang": "pl",
+            "base": "What is the minimum withdrawal?",
+            "message": "Jaka jest minimalna wypłata?"
+        },
+        {
+            "sender": 3,
+            "name": "Youssef Amrani",
+            "country": "MA",
+            "lang": "ar",
+            "base": "There is a disbursement attempt every 6 hours.",
+            "message": "هناك محاولة صرف كل 6 ساعات."
+        }
+    ],
+    [
+        {
+            "sender": 54,
+            "name": "Marek Kowalski",
+            "country": "PL",
+            "lang": "pl",
+            "base": "Used mine to pay school fees.",
+            "message": "Użyłem mojego, żeby opłacić czesne."
+        }
+    ],
+    [
+        {
+            "sender": 42,
+            "name": "Nadia El Fassi",
+            "country": "MA",
+            "lang": "fr",
+            "base": "good evening from my side",
+            "message": "bonsoir de ma part"
+        },
+        {
+            "sender": 41,
+            "name": "Sergey Volkov",
+            "country": "RU",
+            "lang": "en",
+            "base": "good morning",
+            "message": "good morning"
+        }
+    ],
+    [
+        {
+            "sender": 50,
+            "name": "Sarah Nakato",
+            "country": "UG",
+            "lang": "en",
+            "base": "Withdrew last week, arrived fine.",
+            "message": "Withdrew last week, arrived fine."
+        },
+        {
+            "sender": 52,
+            "name": "Pedro Alves",
+            "country": "PT",
+            "lang": "pt",
+            "base": "Mine landed in 12 hours, crypto is really fast.",
+            "message": "O meu pousou em 12 horas, a criptografia é muito rápida."
+        }
+    ],
+    [
+        {
+            "sender": 50,
+            "name": "Sarah Nakato",
+            "country": "UG",
+            "lang": "en",
+            "base": "Started a small business with my payout.",
+            "message": "Started a small business with my payout."
+        }
+    ],
+    [
+        {
+            "sender": 15,
+            "name": "Nadia El Fassi",
+            "country": "MA",
+            "lang": "fr",
+            "base": "Can I stop the $100 request?",
+            "message": "Puis-je arrêter la demande de 100 $ ?"
+        },
+        {
+            "sender": 12,
+            "name": "Maria Santos",
+            "country": "PH",
+            "lang": "tl",
+            "base": "How do I cancel the sponsored invites?",
+            "message": "Paano ko kakanselahin ang mga naka-sponsor na imbitasyon?"
+        },
+        {
+            "sender": 17,
+            "name": "Marek Kowalski",
+            "country": "PL",
+            "lang": "pl",
+            "base": "Can I cancel the postpaid service?",
+            "message": "Czy mogę zrezygnować z usługi abonamentowej?"
+        },
+        {
+            "sender": 3,
+            "name": "Youssef Amrani",
+            "country": "MA",
+            "lang": "ar",
+            "base": "Invite 15 people yourself first, then cancel.",
+            "message": "قم بدعوة 15 شخصًا بنفسك أولاً، ثم قم بإلغاء الأمر."
+        }
+    ],
+    [
+        {
+            "sender": 43,
+            "name": "Pedro Alves",
+            "country": "PT",
+            "lang": "pt",
+            "base": "anyone watching the game tonight?",
+            "message": "alguém assistindo o jogo hoje à noite?"
+        },
+        {
+            "sender": 40,
+            "name": "Omar Haddad",
+            "country": "JO",
+            "lang": "ar",
+            "base": "morning all, have a good one",
+            "message": "صباح الخير جميعا، أتمنى لكم فكرة جيدة"
+        }
+    ],
+    [
+        {
+            "sender": 14,
+            "name": "Bilal Ahmed",
+            "country": "PK",
+            "lang": "ur",
+            "base": "How much is a marketer?",
+            "message": "ایک مارکیٹر کتنا ہے؟"
+        },
+        {
+            "sender": 18,
+            "name": "Nguyen Van An",
+            "country": "VN",
+            "lang": "vi",
+            "base": "How do I hire a marketer?",
+            "message": "Làm thế nào để tôi thuê một nhà tiếp thị?"
+        },
+        {
+            "sender": 2,
+            "name": "Blessing Adeyemi",
+            "country": "NG",
+            "lang": "en",
+            "base": "Yes, crypto and card.",
+            "message": "Yes, crypto and card."
+        }
+    ],
+    [
+        {
+            "sender": 19,
+            "name": "Ama Serwaa",
+            "country": "GH",
+            "lang": "en",
+            "base": "Must all my invites watch videos?",
+            "message": "Must all my invites watch videos?"
+        },
+        {
+            "sender": 20,
+            "name": "Inês Costa",
+            "country": "PT",
+            "lang": "pt",
+            "base": "Is 15 people really required?",
+            "message": "São realmente necessárias 15 pessoas?"
+        },
+        {
+            "sender": 17,
+            "name": "Marek Kowalski",
+            "country": "PL",
+            "lang": "pl",
+            "base": "Do I need 15 invites to withdraw?",
+            "message": "Czy potrzebuję 15 zaproszeń, aby dokonać wypłaty?"
+        },
+        {
+            "sender": 14,
+            "name": "Bilal Ahmed",
+            "country": "PK",
+            "lang": "ur",
+            "base": "Where do I find my invite link?",
+            "message": "مجھے دعوت کا لنک کہاں سے ملے گا؟"
+        },
+        {
+            "sender": 3,
+            "name": "Youssef Amrani",
+            "country": "MA",
+            "lang": "ar",
+            "base": "On your dashboard — copy the link and share it.",
+            "message": "على لوحة التحكم الخاصة بك - انسخ الرابط وشاركه."
+        }
+    ],
+    [
+        {
+            "sender": 18,
+            "name": "Nguyen Van An",
+            "country": "VN",
+            "lang": "vi",
+            "base": "Do I pay the marketer upfront?",
+            "message": "Tôi có trả trước cho nhà tiếp thị không?"
+        },
+        {
+            "sender": 10,
+            "name": "Elena Ivanova",
+            "country": "RU",
+            "lang": "ru",
+            "base": "When do I pay the $100?",
+            "message": "Когда я заплачу 100 долларов?"
+        },
+        {
+            "sender": 19,
+            "name": "Ama Serwaa",
+            "country": "GH",
+            "lang": "en",
+            "base": "What is the postpaid marketer service?",
+            "message": "What is the postpaid marketer service?"
+        },
+        {
+            "sender": 12,
+            "name": "Maria Santos",
+            "country": "PH",
+            "lang": "tl",
+            "base": "How much is the postpaid option?",
+            "message": "Magkano ang postpaid option?"
+        },
+        {
+            "sender": 2,
+            "name": "Blessing Adeyemi",
+            "country": "NG",
+            "lang": "en",
+            "base": "You pay only once your withdrawal is processing.",
+            "message": "You pay only once your withdrawal is processing."
+        }
+    ],
+    [
+        {
+            "sender": 55,
+            "name": "Nomvula Dlamini",
+            "country": "ZA",
+            "lang": "zu",
+            "base": "Just got my payout, thank you team 🙏",
+            "message": "Ngisanda kuthola inkokhelo yami, ngiyabonga ithimba 🙏"
+        }
+    ],
+    [
+        {
+            "sender": 16,
+            "name": "Dawit Alemu",
+            "country": "ET",
+            "lang": "en",
+            "base": "How do I cancel the sponsored invites?",
+            "message": "How do I cancel the sponsored invites?"
+        },
+        {
+            "sender": 21,
+            "name": "Wanjiru Kamau",
+            "country": "KE",
+            "lang": "sw",
+            "base": "Can I stop the $100 request?",
+            "message": "Je, ninaweza kusimamisha ombi la $100?"
+        },
+        {
+            "sender": 2,
+            "name": "Blessing Adeyemi",
+            "country": "NG",
+            "lang": "en",
+            "base": "Cancel all withdrawal requests and the option unlocks.",
+            "message": "Cancel all withdrawal requests and the option unlocks."
+        }
+    ],
+    [
+        {
+            "sender": 42,
+            "name": "Nadia El Fassi",
+            "country": "MA",
+            "lang": "fr",
+            "base": "anyone watching the game tonight?",
+            "message": "quelqu'un regarde le match ce soir ?"
+        },
+        {
+            "sender": 41,
+            "name": "Sergey Volkov",
+            "country": "RU",
+            "lang": "en",
+            "base": "how is everyone doing today?",
+            "message": "how is everyone doing today?"
+        }
+    ],
+    [
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "CZ",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Czechia\n*⏳Status:* PROCESSING\n*💰Amount:* $1,290.00\n*Ⓜ️Method:* Binance\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 1290,
+            "method": "Binance",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Czechia\n*⏳Status:* PROCESSING\n*💰Amount:* $1,290.00\n*Ⓜ️Method:* Binance\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 57,
+            "name": "Wanjiru Kamau",
+            "country": "KE",
+            "lang": "sw",
+            "base": "That is a serious payout, well done.",
+            "message": "Hayo ni malipo makubwa, umefanya vizuri."
+        },
+        {
+            "sender": 50,
+            "name": "Sarah Nakato",
+            "country": "UG",
+            "lang": "en",
+            "base": "Binance again, that one lands fast.",
+            "message": "Binance again, that one lands fast."
+        },
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "PH",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Philippines\n*⏳Status:* PROCESSING\n*💰Amount:* $2,940.00\n*Ⓜ️Method:* USDT (TRC20)\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 2940,
+            "method": "USDT (TRC20)",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Philippines\n*⏳Status:* PROCESSING\n*💰Amount:* $2,940.00\n*Ⓜ️Method:* USDT (TRC20)\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "ZA",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* South Africa\n*⏳Status:* PROCESSING\n*💰Amount:* $1,970.00\n*Ⓜ️Method:* PayPal\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 1970,
+            "method": "PayPal",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* South Africa\n*⏳Status:* PROCESSING\n*💰Amount:* $1,970.00\n*Ⓜ️Method:* PayPal\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "RU",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Russia\n*⏳Status:* PROCESSING\n*💰Amount:* $1,030.00\n*Ⓜ️Method:* USDT (ERC20)\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 1030,
+            "method": "USDT (ERC20)",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Russia\n*⏳Status:* PROCESSING\n*💰Amount:* $1,030.00\n*Ⓜ️Method:* USDT (ERC20)\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "IN",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* India\n*⏳Status:* PENDING\n*💰Amount:* $1,860.00\n*Ⓜ️Method:* bKash\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 1860,
+            "method": "bKash",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* India\n*⏳Status:* PENDING\n*💰Amount:* $1,860.00\n*Ⓜ️Method:* bKash\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "PK",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Pakistan\n*⏳Status:* PROCESSING\n*💰Amount:* $2,050.00\n*Ⓜ️Method:* Card\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 2050,
+            "method": "Card",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Pakistan\n*⏳Status:* PROCESSING\n*💰Amount:* $2,050.00\n*Ⓜ️Method:* Card\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "TR",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Turkey\n*⏳Status:* PROCESSING\n*💰Amount:* $2,670.00\n*Ⓜ️Method:* bKash\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 2670,
+            "method": "bKash",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Turkey\n*⏳Status:* PROCESSING\n*💰Amount:* $2,670.00\n*Ⓜ️Method:* bKash\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 53,
+            "name": "Kwabena Boateng",
+            "country": "GH",
+            "lang": "en",
+            "base": "$2,670 in one go, respect.",
+            "message": "$2,670 in one go, respect."
+        },
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "CZ",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Czechia\n*⏳Status:* PENDING\n*💰Amount:* $1,000.00\n*Ⓜ️Method:* Bank transfer\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 1000,
+            "method": "Bank transfer",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Czechia\n*⏳Status:* PENDING\n*💰Amount:* $1,000.00\n*Ⓜ️Method:* Bank transfer\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 55,
+            "name": "Nomvula Dlamini",
+            "country": "ZA",
+            "lang": "zu",
+            "base": "Whose withdrawal is that? nice one.",
+            "message": "Ukuhoxa kukabani lokho? yayinhle."
+        },
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "ET",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Ethiopia\n*⏳Status:* PROCESSING\n*💰Amount:* $1,570.00\n*Ⓜ️Method:* Card\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 1570,
+            "method": "Card",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Ethiopia\n*⏳Status:* PROCESSING\n*💰Amount:* $1,570.00\n*Ⓜ️Method:* Card\n*⚠️Account Status:* VERIFIED"
+        }
+    ]
+]

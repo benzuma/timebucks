@@ -1,7 +1,14 @@
 @php
     $agentName = activeAgent();
     $supportActionUrl = route('support.ticket.user.create.view');
-    $supportActionLabel = 'Create a support ticket';
+
+    // Greeting copy is shown in the visitor's own language. The agent name is
+    // kept intact via a placeholder so translation never mangles it.
+    $viewerLang = viewerLanguage();
+    $greeting = translateForViewer('Hello, I am __AGENT__ from Customer Support. How may I help you today?', $viewerLang);
+    $greeting = str_replace('__AGENT__', $agentName, $greeting);
+    $onlineLabel = translateForViewer('Online support agent', $viewerLang);
+    $supportActionLabel = translateForViewer('Create a support ticket', $viewerLang);
 @endphp
 
 <style>
@@ -111,7 +118,7 @@
                                     class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
                                 <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
                             </span>
-                            Online support agent
+                            {{ $onlineLabel }}
                         </p>
                     </div>
                 </div>
@@ -131,7 +138,7 @@
 
         <div class="space-y-4 p-4">
             <p class="text-sm leading-6 text-gray-700">
-                Hello, I am {{ $agentName }} from Customer Support. How may I help you today?
+                {{ $greeting }}
             </p>
 
             <a href="{{ $supportActionUrl }}" @click="handleAction"

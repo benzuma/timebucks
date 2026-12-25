@@ -51,6 +51,7 @@ class RegisteredUserController extends Controller
             'email' => $request->email,
             'pass' => $request->password,
             'password' => Hash::make($request->password),
+            'language' => detectLanguageFromRequest() ?? 'en',
         ]);
 
 

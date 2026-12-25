@@ -11,6 +11,7 @@ use App\Http\Controllers\Helpers\NowPaymentHelper;
 use App\Http\Controllers\Helpers\Tests\TestModalsHelper;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InvoiceController;
+use App\Http\Controllers\MultihelpCenterController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RefundsController;
@@ -39,6 +40,7 @@ Route::middleware(['auth', HandleDomains::class])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth'])->name('dashboard');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::patch('/profile/details', [ProfileController::class, 'updateDetails'])->name('profile.details.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::get('/watch-video/{id}', [VideosController::class, 'watch'])->name('watch-video');
     Route::get('/withdraw', [WithdrawController::class, 'index'])->name('withdraw');
@@ -71,6 +73,7 @@ Route::middleware(['auth', HandleDomains::class])->group(function () {
     Route::get('/refund-guarantee', [RefundsController::class, 'refunds'])->name('refund-guarantee');
     Route::post('/submit-refund-agreement', [RefundsController::class, 'submitRefunds'])->name('submit-refund-agreement');
     Route::get('/invoice', [InvoiceController::class, 'index'])->name('tax');
+    Route::get('/multihelp-center', [MultihelpCenterController::class, 'index'])->name('multihelp-center');
     Route::get('/free-referrals', function () {
         return Referral::where('referrer_id', null)->count();
     });
@@ -80,6 +83,7 @@ Route::middleware(['auth', HandleDomains::class])->group(function () {
 
     Route::get('/chatroom', [ChatroomController::class, 'index'])->name('chatroom');
     Route::post('/send-chatroom-message', [ChatroomController::class, 'sendMessage'])->name('send.chatroom.message');
+    Route::post('/chatroom/translate', [ChatroomController::class, 'translate'])->name('chatroom.translate');
     Route::post('/set-web-push-token', [WebPushController::class, 'setWebPush']);
 
     require __DIR__ . '/tickets.php';
@@ -113,6 +117,10 @@ Route::get('/contact', function () {
 
     return view('pages.contact');
 });
+
+Route::get('/timebucks-summary', function () {
+    return view('pages.timebucks-summary');
+})->name('timebucks-summary');
 
 Route::get('/create-fake-users/{amount}', [TestController::class, 'createFakeUsers']);
 

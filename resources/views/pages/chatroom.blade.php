@@ -171,8 +171,21 @@
                                                 x-text="item.sender_name ?? 'User'"></span>
                                             • <time x-text="getTime(item.datetime)"></time>
                                         </div>
-                                        <div class="mt-1 rounded-2xl bg-gray-100 px-3 py-2 text-sm text-gray-900"
-                                            x-html="formatMessage(item.message)"></div>
+                                        <div class="mt-1 rounded-2xl bg-gray-100 px-3 py-2 text-sm text-gray-900">
+                                            <div x-html="formatMessage(item.translated ?? item.message)"></div>
+
+                                            <template x-if="item.translated">
+                                                <div>
+                                                    <button type="button"
+                                                        @click="item.showOriginal = !item.showOriginal"
+                                                        class="mt-1 text-[11px] font-medium text-indigo-600 hover:text-indigo-800"
+                                                        x-text="item.showOriginal ? '{{ __('Show translation') }}' : '{{ __('View original') }}'"></button>
+                                                    <div x-show="item.showOriginal" x-cloak
+                                                        class="mt-1 border-t border-gray-200 pt-1 text-[11px] italic text-gray-500"
+                                                        x-html="formatMessage(item.original || item.message)"></div>
+                                                </div>
+                                            </template>
+                                        </div>
                                     </div>
                                 </div>
                             </template>
@@ -226,6 +239,7 @@
             Alpine.data('chatroom', () => ({
                 data: @js($data),
                 authId: @js(auth()->id()),
+                viewerLang: @js(auth()->user()->language ?: 'en'),
                 messages: [],
                 message: '',
                 onlineUsers: @js($data['onlineUsers'] ?? 0),
@@ -251,6 +265,9 @@
                     const initial = (@js($data).items?.data ?? []);
                     this.messages = [...initial].reverse();
 
+                    // show every message in the viewer's own language
+                    this.loadTranslations();
+
                     // IMPORTANT: keep Alpine context by using arrow fn here
                     this.onScroll = debounce(() => this._handleScroll(), 120);
 
@@ -273,6 +290,7 @@
                                 return;
 
                             this.messages.push(incoming);
+                            this.loadTranslations();
                             await this.$nextTick();
                             this.scrollToBottom(true);
                         })
@@ -293,6 +311,36 @@
                     };
 
                     tick();
+                },
+
+                needsTranslation(item) {
+                    const lang = item?.lang;
+                    if (!lang) return false;
+                    return String(lang).slice(0, 2).toLowerCase() !== String(this.viewerLang).slice(0, 2)
+                        .toLowerCase();
+                },
+
+                async loadTranslations() {
+                    // English viewers already read the original text.
+                    if (String(this.viewerLang).slice(0, 2).toLowerCase() === 'en') return;
+
+                    const ids = this.messages
+                        .filter(m => m.id && this.needsTranslation(m) && !m.translated)
+                        .map(m => m.id);
+
+                    if (!ids.length) return;
+
+                    try {
+                        const res = await axios.post("{{ route('chatroom.translate') }}", {
+                            ids
+                        });
+                        const map = res.data.translations ?? {};
+                        this.messages.forEach(m => {
+                            if (map[m.id]) m.translated = map[m.id];
+                        });
+                    } catch (e) {
+                        console.error('Failed to translate messages:', e);
+                    }
                 },
 
                 escapeHtml(str) {
@@ -422,6 +470,7 @@
                         const older = (page?.data ?? []).reverse();
                         this.messages.unshift(...older);
                         this.data.items = page;
+                        this.loadTranslations();
 
                         await this.$nextTick();
 

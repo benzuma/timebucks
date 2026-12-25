@@ -1,0 +1,691 @@
+[
+    [
+        {
+            "sender": 14,
+            "name": "Grace Mwangi",
+            "country": "KE",
+            "lang": "en",
+            "base": "Is 15 people really required?",
+            "message": "Is 15 people really required?"
+        },
+        {
+            "sender": 19,
+            "name": "Omar Hassan",
+            "country": "EG",
+            "lang": "en",
+            "base": "Must all my invites watch videos?",
+            "message": "Must all my invites watch videos?"
+        },
+        {
+            "sender": 11,
+            "name": "Grace Mwangi",
+            "country": "KE",
+            "lang": "en",
+            "base": "Do I need 15 invites to withdraw?",
+            "message": "Do I need 15 invites to withdraw?"
+        },
+        {
+            "sender": 13,
+            "name": "Mehmet Yılmaz",
+            "country": "TR",
+            "lang": "tr",
+            "base": "Where do I find my invite link?",
+            "message": "Davet bağlantımı nerede bulabilirim?"
+        },
+        {
+            "sender": 3,
+            "name": "Burak Celik",
+            "country": "TR",
+            "lang": "en",
+            "base": "Not all must watch, but the group total counts.",
+            "message": "Not all must watch, but the group total counts."
+        }
+    ],
+    [
+        {
+            "sender": 19,
+            "name": "Omar Hassan",
+            "country": "EG",
+            "lang": "en",
+            "base": "Can I withdraw less than $750?",
+            "message": "Can I withdraw less than $750?"
+        },
+        {
+            "sender": 12,
+            "name": "Nasrin Akter",
+            "country": "BD",
+            "lang": "bn",
+            "base": "How many days for a bank withdrawal?",
+            "message": "ব্যাংক থেকে টাকা তোলার জন্য কত দিন?"
+        },
+        {
+            "sender": 17,
+            "name": "Grace Mwangi",
+            "country": "KE",
+            "lang": "en",
+            "base": "What is the minimum withdrawal?",
+            "message": "What is the minimum withdrawal?"
+        },
+        {
+            "sender": 3,
+            "name": "Burak Celik",
+            "country": "TR",
+            "lang": "en",
+            "base": "Crypto is fastest, sometimes 12 hours.",
+            "message": "Crypto is fastest, sometimes 12 hours."
+        }
+    ],
+    [
+        {
+            "sender": 42,
+            "name": "Youssef Amrani",
+            "country": "MA",
+            "lang": "ar",
+            "base": "morning all, have a good one",
+            "message": "صباح الخير جميعا، أتمنى لكم فكرة جيدة"
+        },
+        {
+            "sender": 44,
+            "name": "Budi Santoso",
+            "country": "ID",
+            "lang": "id",
+            "base": "hope you are all winning today",
+            "message": "semoga kalian semua menang hari ini"
+        }
+    ],
+    [
+        {
+            "sender": 17,
+            "name": "Grace Mwangi",
+            "country": "KE",
+            "lang": "en",
+            "base": "Can I pay with crypto?",
+            "message": "Can I pay with crypto?"
+        },
+        {
+            "sender": 15,
+            "name": "Burak Celik",
+            "country": "TR",
+            "lang": "en",
+            "base": "How much is a marketer?",
+            "message": "How much is a marketer?"
+        },
+        {
+            "sender": 21,
+            "name": "Fatima Noor",
+            "country": "PK",
+            "lang": "en",
+            "base": "How do I hire a marketer?",
+            "message": "How do I hire a marketer?"
+        },
+        {
+            "sender": 13,
+            "name": "Mehmet Yılmaz",
+            "country": "TR",
+            "lang": "tr",
+            "base": "Do I pay before or after the invites?",
+            "message": "Davetiyeden önce mi yoksa sonra mı ödeme yapacağım?"
+        },
+        {
+            "sender": 3,
+            "name": "Burak Celik",
+            "country": "TR",
+            "lang": "en",
+            "base": "You pay first, then your invites are promoted.",
+            "message": "You pay first, then your invites are promoted."
+        }
+    ],
+    [
+        {
+            "sender": 57,
+            "name": "Daniela Popa",
+            "country": "RO",
+            "lang": "ro",
+            "base": "Just got my payout, thank you team 🙏",
+            "message": "Tocmai am primit plata, mulțumesc echipă 🙏"
+        },
+        {
+            "sender": 54,
+            "name": "Tran Thi Mai",
+            "country": "VN",
+            "lang": "vi",
+            "base": "Used mine to pay school fees.",
+            "message": "Dùng tiền của tôi để trả học phí."
+        }
+    ],
+    [
+        {
+            "sender": 15,
+            "name": "Burak Celik",
+            "country": "TR",
+            "lang": "en",
+            "base": "Is the 750 minutes per person or per team?",
+            "message": "Is the 750 minutes per person or per team?"
+        },
+        {
+            "sender": 20,
+            "name": "Lina Nassar",
+            "country": "JO",
+            "lang": "ar",
+            "base": "Do I really need 750 minutes myself?",
+            "message": "هل أحتاج حقًا إلى 750 دقيقة بنفسي؟"
+        },
+        {
+            "sender": 3,
+            "name": "Burak Celik",
+            "country": "TR",
+            "lang": "en",
+            "base": "Yes — 750 minutes personally, no shortcut.",
+            "message": "Yes — 750 minutes personally, no shortcut."
+        }
+    ],
+    [
+        {
+            "sender": 10,
+            "name": "Ahmed Mostafa",
+            "country": "EG",
+            "lang": "ar",
+            "base": "What is the postpaid marketer service?",
+            "message": "ما هي خدمة تسويق الدفع الآجل؟"
+        },
+        {
+            "sender": 12,
+            "name": "Nasrin Akter",
+            "country": "BD",
+            "lang": "bn",
+            "base": "How much is the postpaid option?",
+            "message": "পোস্টপেইড বিকল্প কত?"
+        },
+        {
+            "sender": 14,
+            "name": "Grace Mwangi",
+            "country": "KE",
+            "lang": "en",
+            "base": "When do I pay the $100?",
+            "message": "When do I pay the $100?"
+        },
+        {
+            "sender": 11,
+            "name": "Grace Mwangi",
+            "country": "KE",
+            "lang": "en",
+            "base": "Do I pay the marketer upfront?",
+            "message": "Do I pay the marketer upfront?"
+        },
+        {
+            "sender": 3,
+            "name": "Burak Celik",
+            "country": "TR",
+            "lang": "en",
+            "base": "It is $100, paid when your withdrawal is pending.",
+            "message": "It is $100, paid when your withdrawal is pending."
+        }
+    ],
+    [
+        {
+            "sender": 13,
+            "name": "Mehmet Yılmaz",
+            "country": "TR",
+            "lang": "tr",
+            "base": "Is 15 people really required?",
+            "message": "15 kişi gerçekten gerekli mi?"
+        },
+        {
+            "sender": 21,
+            "name": "Fatima Noor",
+            "country": "PK",
+            "lang": "en",
+            "base": "Where do I find my invite link?",
+            "message": "Where do I find my invite link?"
+        },
+        {
+            "sender": 16,
+            "name": "Anna Cruz",
+            "country": "PH",
+            "lang": "en",
+            "base": "Must all my invites watch videos?",
+            "message": "Must all my invites watch videos?"
+        },
+        {
+            "sender": 10,
+            "name": "Ahmed Mostafa",
+            "country": "EG",
+            "lang": "ar",
+            "base": "Do I need 15 invites to withdraw?",
+            "message": "هل أحتاج إلى 15 دعوة للانسحاب؟"
+        },
+        {
+            "sender": 2,
+            "name": "Elif Demir",
+            "country": "TR",
+            "lang": "tr",
+            "base": "Not all must watch, but the group total counts.",
+            "message": "Herkes izlememeli ama grup toplamı önemli."
+        }
+    ],
+    [
+        {
+            "sender": 16,
+            "name": "Anna Cruz",
+            "country": "PH",
+            "lang": "en",
+            "base": "Is the 750 minutes per person or per team?",
+            "message": "Is the 750 minutes per person or per team?"
+        },
+        {
+            "sender": 13,
+            "name": "Mehmet Yılmaz",
+            "country": "TR",
+            "lang": "tr",
+            "base": "Do I really need 750 minutes myself?",
+            "message": "Benim gerçekten 750 dakikaya ihtiyacım var mı?"
+        },
+        {
+            "sender": 3,
+            "name": "Burak Celik",
+            "country": "TR",
+            "lang": "en",
+            "base": "Yes — 750 minutes personally, no shortcut.",
+            "message": "Yes — 750 minutes personally, no shortcut."
+        }
+    ],
+    [
+        {
+            "sender": 10,
+            "name": "Ahmed Mostafa",
+            "country": "EG",
+            "lang": "ar",
+            "base": "What is the postpaid marketer service?",
+            "message": "ما هي خدمة تسويق الدفع الآجل؟"
+        },
+        {
+            "sender": 11,
+            "name": "Grace Mwangi",
+            "country": "KE",
+            "lang": "en",
+            "base": "When do I pay the $100?",
+            "message": "When do I pay the $100?"
+        },
+        {
+            "sender": 21,
+            "name": "Fatima Noor",
+            "country": "PK",
+            "lang": "en",
+            "base": "How much is the postpaid option?",
+            "message": "How much is the postpaid option?"
+        },
+        {
+            "sender": 3,
+            "name": "Burak Celik",
+            "country": "TR",
+            "lang": "en",
+            "base": "You pay only once your withdrawal is processing.",
+            "message": "You pay only once your withdrawal is processing."
+        }
+    ],
+    [
+        {
+            "sender": 18,
+            "name": "Dawit Alemu",
+            "country": "ET",
+            "lang": "en",
+            "base": "How long does a withdrawal take?",
+            "message": "How long does a withdrawal take?"
+        },
+        {
+            "sender": 19,
+            "name": "Omar Hassan",
+            "country": "EG",
+            "lang": "en",
+            "base": "What is the minimum withdrawal?",
+            "message": "What is the minimum withdrawal?"
+        },
+        {
+            "sender": 14,
+            "name": "Grace Mwangi",
+            "country": "KE",
+            "lang": "en",
+            "base": "How many days for a bank withdrawal?",
+            "message": "How many days for a bank withdrawal?"
+        },
+        {
+            "sender": 13,
+            "name": "Mehmet Yılmaz",
+            "country": "TR",
+            "lang": "tr",
+            "base": "What is the most I can ever withdraw?",
+            "message": "Çekebileceğim en fazla ne kadar?"
+        },
+        {
+            "sender": 3,
+            "name": "Burak Celik",
+            "country": "TR",
+            "lang": "en",
+            "base": "Most take 48 hours, banks 3 to 5 days.",
+            "message": "Most take 48 hours, banks 3 to 5 days."
+        }
+    ],
+    [
+        {
+            "sender": 18,
+            "name": "Dawit Alemu",
+            "country": "ET",
+            "lang": "en",
+            "base": "Which method is the fastest?",
+            "message": "Which method is the fastest?"
+        },
+        {
+            "sender": 21,
+            "name": "Fatima Noor",
+            "country": "PK",
+            "lang": "en",
+            "base": "Is bank transfer supported?",
+            "message": "Is bank transfer supported?"
+        },
+        {
+            "sender": 13,
+            "name": "Mehmet Yılmaz",
+            "country": "TR",
+            "lang": "tr",
+            "base": "Do you support Binance?",
+            "message": "Binance'i destekliyor musunuz?"
+        },
+        {
+            "sender": 2,
+            "name": "Elif Demir",
+            "country": "TR",
+            "lang": "tr",
+            "base": "The payout page only shows methods for your country.",
+            "message": "Ödeme sayfası yalnızca ülkenize yönelik yöntemleri gösterir."
+        }
+    ],
+    [
+        {
+            "sender": 11,
+            "name": "Grace Mwangi",
+            "country": "KE",
+            "lang": "en",
+            "base": "Does pausing stop my earnings?",
+            "message": "Does pausing stop my earnings?"
+        },
+        {
+            "sender": 12,
+            "name": "Nasrin Akter",
+            "country": "BD",
+            "lang": "bn",
+            "base": "Do paused minutes still count?",
+            "message": "বিরাম দেওয়া মিনিট এখনও গণনা?"
+        },
+        {
+            "sender": 3,
+            "name": "Burak Celik",
+            "country": "TR",
+            "lang": "en",
+            "base": "Yes, pausing stops the count.",
+            "message": "Yes, pausing stops the count."
+        }
+    ],
+    [
+        {
+            "sender": 19,
+            "name": "Omar Hassan",
+            "country": "EG",
+            "lang": "en",
+            "base": "Where do I find my invite link?",
+            "message": "Where do I find my invite link?"
+        },
+        {
+            "sender": 11,
+            "name": "Grace Mwangi",
+            "country": "KE",
+            "lang": "en",
+            "base": "Must all my invites watch videos?",
+            "message": "Must all my invites watch videos?"
+        },
+        {
+            "sender": 15,
+            "name": "Burak Celik",
+            "country": "TR",
+            "lang": "en",
+            "base": "Is 15 people really required?",
+            "message": "Is 15 people really required?"
+        },
+        {
+            "sender": 12,
+            "name": "Nasrin Akter",
+            "country": "BD",
+            "lang": "bn",
+            "base": "Do I need 15 invites to withdraw?",
+            "message": "প্রত্যাহার করার জন্য আমার কি 15টি আমন্ত্রণ দরকার?"
+        },
+        {
+            "sender": 2,
+            "name": "Elif Demir",
+            "country": "TR",
+            "lang": "tr",
+            "base": "Yes, 15 invites.",
+            "message": "Evet, 15 davetiye."
+        }
+    ],
+    [
+        {
+            "sender": 16,
+            "name": "Anna Cruz",
+            "country": "PH",
+            "lang": "en",
+            "base": "Is bank transfer supported?",
+            "message": "Is bank transfer supported?"
+        },
+        {
+            "sender": 11,
+            "name": "Grace Mwangi",
+            "country": "KE",
+            "lang": "en",
+            "base": "Do you support Binance?",
+            "message": "Do you support Binance?"
+        },
+        {
+            "sender": 13,
+            "name": "Mehmet Yılmaz",
+            "country": "TR",
+            "lang": "tr",
+            "base": "Which method is the fastest?",
+            "message": "Hangi yöntem en hızlıdır?"
+        },
+        {
+            "sender": 20,
+            "name": "Lina Nassar",
+            "country": "JO",
+            "lang": "ar",
+            "base": "Which withdrawal methods are available?",
+            "message": "ما هي طرق السحب المتاحة؟"
+        },
+        {
+            "sender": 3,
+            "name": "Burak Celik",
+            "country": "TR",
+            "lang": "en",
+            "base": "Binance and other crypto wallets are supported.",
+            "message": "Binance and other crypto wallets are supported."
+        }
+    ],
+    [
+        {
+            "sender": 52,
+            "name": "Joseph Mukasa",
+            "country": "UG",
+            "lang": "en",
+            "base": "Still waiting but I trust the process.",
+            "message": "Still waiting but I trust the process."
+        }
+    ],
+    [
+        {
+            "sender": 20,
+            "name": "Lina Nassar",
+            "country": "JO",
+            "lang": "ar",
+            "base": "What is the minimum withdrawal?",
+            "message": "ما هو الحد الأدنى للسحب؟"
+        },
+        {
+            "sender": 13,
+            "name": "Mehmet Yılmaz",
+            "country": "TR",
+            "lang": "tr",
+            "base": "Can I withdraw less than $750?",
+            "message": "750$'ın altında para çekebilir miyim?"
+        },
+        {
+            "sender": 18,
+            "name": "Dawit Alemu",
+            "country": "ET",
+            "lang": "en",
+            "base": "What is the most I can ever withdraw?",
+            "message": "What is the most I can ever withdraw?"
+        },
+        {
+            "sender": 19,
+            "name": "Omar Hassan",
+            "country": "EG",
+            "lang": "en",
+            "base": "How long does a withdrawal take?",
+            "message": "How long does a withdrawal take?"
+        },
+        {
+            "sender": 17,
+            "name": "Grace Mwangi",
+            "country": "KE",
+            "lang": "en",
+            "base": "How many days for a bank withdrawal?",
+            "message": "How many days for a bank withdrawal?"
+        },
+        {
+            "sender": 2,
+            "name": "Elif Demir",
+            "country": "TR",
+            "lang": "tr",
+            "base": "Crypto is fastest, sometimes 12 hours.",
+            "message": "Kripto en hızlısıdır, bazen 12 saat sürer."
+        }
+    ],
+    [
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "UG",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Uganda\n*⏳Status:* PENDING\n*💰Amount:* $2,880.00\n*Ⓜ️Method:* M-Pesa\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 2880,
+            "method": "M-Pesa",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Uganda\n*⏳Status:* PENDING\n*💰Amount:* $2,880.00\n*Ⓜ️Method:* M-Pesa\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "VN",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Vietnam\n*⏳Status:* PENDING\n*💰Amount:* $1,890.00\n*Ⓜ️Method:* Ethereum\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 1890,
+            "method": "Ethereum",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Vietnam\n*⏳Status:* PENDING\n*💰Amount:* $1,890.00\n*Ⓜ️Method:* Ethereum\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 56,
+            "name": "Hana Kim",
+            "country": "KR",
+            "lang": "en",
+            "base": "I cannot wait for mine like that.",
+            "message": "I cannot wait for mine like that."
+        },
+        {
+            "sender": 53,
+            "name": "Kwame Mensah",
+            "country": "GH",
+            "lang": "en",
+            "base": "Seeing withdrawals like this gives me hope 🙏",
+            "message": "Seeing withdrawals like this gives me hope 🙏"
+        },
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "BR",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Brazil\n*⏳Status:* PENDING\n*💰Amount:* $1,820.00\n*Ⓜ️Method:* M-Pesa\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 1820,
+            "method": "M-Pesa",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Brazil\n*⏳Status:* PENDING\n*💰Amount:* $1,820.00\n*Ⓜ️Method:* M-Pesa\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "GH",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Ghana\n*⏳Status:* PROCESSING\n*💰Amount:* $2,780.00\n*Ⓜ️Method:* M-Pesa\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 2780,
+            "method": "M-Pesa",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Ghana\n*⏳Status:* PROCESSING\n*💰Amount:* $2,780.00\n*Ⓜ️Method:* M-Pesa\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 52,
+            "name": "Joseph Mukasa",
+            "country": "UG",
+            "lang": "en",
+            "base": "Whose withdrawal is that? nice one.",
+            "message": "Whose withdrawal is that? nice one."
+        },
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "PK",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Pakistan\n*⏳Status:* PROCESSING\n*💰Amount:* $2,660.00\n*Ⓜ️Method:* Bitcoin\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 2660,
+            "method": "Bitcoin",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Pakistan\n*⏳Status:* PROCESSING\n*💰Amount:* $2,660.00\n*Ⓜ️Method:* Bitcoin\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "TR",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Turkey\n*⏳Status:* PENDING\n*💰Amount:* $2,680.00\n*Ⓜ️Method:* PayPal\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 2680,
+            "method": "PayPal",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Turkey\n*⏳Status:* PENDING\n*💰Amount:* $2,680.00\n*Ⓜ️Method:* PayPal\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 1000,
+            "name": "Withdrawal",
+            "country": "UG",
+            "lang": "en",
+            "base": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Uganda\n*⏳Status:* PENDING\n*💰Amount:* $2,710.00\n*Ⓜ️Method:* Bitcoin\n*⚠️Account Status:* VERIFIED",
+            "type": "withdrawal",
+            "amount": 2710,
+            "method": "Bitcoin",
+            "message": "*NEW PENDING WITHDRAWAL*\n\n*🏳️Country:* Uganda\n*⏳Status:* PENDING\n*💰Amount:* $2,710.00\n*Ⓜ️Method:* Bitcoin\n*⚠️Account Status:* VERIFIED"
+        },
+        {
+            "sender": 50,
+            "name": "Emeka Obi",
+            "country": "NG",
+            "lang": "pcm",
+            "base": "Bitcoin again, I need to switch.",
+            "message": "Bitcoin again, I need to switch."
+        },
+        {
+            "sender": 56,
+            "name": "Hana Kim",
+            "country": "KR",
+            "lang": "en",
+            "base": "$2,710 in one go, respect.",
+            "message": "$2,710 in one go, respect."
+        }
+    ]
+]
