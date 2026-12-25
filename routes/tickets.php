@@ -13,6 +13,7 @@ Route::prefix('/support')->name('support.ticket.user.')->group(function () {
     Route::get('/tickets/show/{id?}', [TicketController::class, 'showTicket'])->name('show');
     Route::get('/tickets/messages/{id}', [TicketController::class, 'ticketMessages'])->name('messages');
     Route::post('/tickets/edit', [TicketController::class, 'editTicket'])->name('edit');
+    Route::post('/tickets/request-human', [TicketController::class, 'requestHuman'])->name('request.human');
     Route::post('/tickets/message/viewed/{id}', [TicketController::class, 'messageViewed'])->name('message.viewed');
 
     // Shared desk clipboard: saved reply shortcuts for the support team.

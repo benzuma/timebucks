@@ -143,6 +143,7 @@ return [
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
     'ticket-support-name' => "Customer Support",
+    'ticket-bot-name' => "Support Assistant",
 
     'ticket-agent-names' => [
         "Jackson Miller",

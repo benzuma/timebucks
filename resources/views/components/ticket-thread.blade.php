@@ -29,11 +29,16 @@
     @foreach ($threadTicket->messages as $message)
         @php
             $isUser = $message->sent_by == $threadTicket->user_id;
-            // Support replies keep the agent who was on duty when the message was
-            // sent; legacy rows fall back to the generic name.
+            // The assistant's own replies are marked as such and shown under the
+            // assistant's name rather than an agent's; support replies keep the
+            // agent who was on duty when the message was sent, and legacy rows
+            // fall back to the generic name.
+            $isBot = (bool) $message->is_bot;
             $senderName = $isUser
                 ? $threadTicket->user->name ?? 'User'
-                : ($message->agent_name ?: config('app.ticket-support-name') ?: 'Support');
+                : ($isBot
+                    ? (config('app.ticket-bot-name') ?: 'Support Assistant')
+                    : ($message->agent_name ?: config('app.ticket-support-name') ?: 'Support'));
             $rawOriginal = $message->getRawOriginal('content');
             $messageLang = $message->lang;
             $messageLangDisplay = $messageLang;
@@ -44,7 +49,7 @@
 
             // The user reads admin replies in their own language.
             $translatedForViewer = null;
-            if (! $viewerIsSupport && ! $isUser && ! \App\Support\Translation::isEnglish($viewerLang) && $hasText) {
+            if (! $viewerIsSupport && ! $isUser && ! $isBot && ! \App\Support\Translation::isEnglish($viewerLang) && $hasText) {
                 $res = \App\Support\Translation::translateIfDifferent($rawOriginal, $viewerLang);
                 $translatedForViewer = $res['text'] ?? null;
             }
@@ -74,8 +79,16 @@
                         ? 'rounded-2xl border border-gray-200 bg-white'
                         : 'rounded-2xl border border-indigo-200 bg-indigo-50' }} p-4 shadow-sm">
                     <div class="mb-2 flex items-center justify-between">
-                        <span class="text-sm font-semibold {{ $isUser ? 'text-gray-900' : 'text-indigo-900' }}">
-                            {{ strtolower($senderName) }}
+                        <span class="flex items-center gap-2">
+                            <span class="text-sm font-semibold {{ $isUser ? 'text-gray-900' : 'text-indigo-900' }}">
+                                {{ strtolower($senderName) }}
+                            </span>
+                            @if ($isBot)
+                                <span
+                                    class="rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-indigo-700">
+                                    {{ __('Assistant') }}
+                                </span>
+                            @endif
                         </span>
 
                         @if (in_array(auth()->user()->email, config('app.superadmins')))
@@ -154,6 +167,17 @@
                                 @endforeach
                             </div>
                         </div>
+                    @endif
+
+                    @if ($isBot && $message->bot_offer_human && ! $viewerIsSupport)
+                        <form method="POST" action="{{ route('support.ticket.user.request.human') }}" class="mt-3">
+                            @csrf
+                            <input type="hidden" name="ticket" value="{{ $threadTicket->id }}">
+                            <button type="submit"
+                                class="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700">
+                                {{ \App\Support\ChatBot::phrase('human_button', auth()->user()->language ?? null, (string) auth()->id()) }}
+                            </button>
+                        </form>
                     @endif
 
                     <div class="mt-3 text-right text-xs text-gray-500">

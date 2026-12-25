@@ -9,10 +9,12 @@ use App\Models\TicketNotification;
 use App\Models\Transaction;
 use App\Models\User;
 use App\Rules\NotPhpScript;
+use App\Support\ChatBot;
 use App\Support\Translation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class TicketController extends Controller
 {
@@ -383,6 +385,20 @@ class TicketController extends Controller
             'agent_name' => $this->isSupportUser(auth()->user()) ? activeAgent() : null,
         ]);
 
+        // A member's own message is answered by the assistant while no person is
+        // around, under the same rules the desk has always used: the assistant
+        // checks its knowledge bank, and where no bank line covers the question
+        // it writes a fresh answer. Its reply (and any "looking it up" line)
+        // lands in the thread and shows on the member's next refresh. Anything
+        // the assistant throws must never stop the member's own message landing.
+        if (! $this->isSupportUser(auth()->user())) {
+            try {
+                ChatBot::handleIncoming($ticket, (string) $request->content);
+            } catch (\Throwable $e) {
+                Log::warning('Support assistant failed to answer: '.$e->getMessage());
+            }
+        }
+
         // Sent from the chat itself: hand back the conversation as it now
         // stands, so the page can redraw it in place with no reload.
         if ($request->expectsJson() || $request->ajax()) {
@@ -403,6 +419,30 @@ class TicketController extends Controller
 
         // toastify()->success('Message sent.');
         return redirect()->route('support.ticket.user.view', ['page' => $request->cookie('paginationPage')]);
+    }
+
+    /**
+     * The member pressed the assistant's "talk to a person" button: record the
+     * request as the member's own words, acknowledge it, and hold the assistant
+     * back until a person answers.
+     */
+    public function requestHuman(Request $request)
+    {
+        $ticket = Ticket::findOrFail($request->ticket);
+
+        if ($ticket->user_id != auth()->id()) {
+            abort(404);
+        }
+
+        ChatBot::requestHuman($ticket, auth()->user());
+
+        if ($request->expectsJson() || $request->ajax()) {
+            $ticket->load('messages');
+
+            return response()->json(array_merge(['ok' => true], $this->threadPayload($ticket)));
+        }
+
+        return redirect()->route('support.ticket.user.show', $ticket->id);
     }
 
     public function create(Request $request)

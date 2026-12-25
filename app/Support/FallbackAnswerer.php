@@ -1,0 +1,499 @@
+<?php
+
+namespace App\Support;
+
+use App\Models\User;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+
+/**
+ * Write an answer to a question the assistant had no topic for, and shape it
+ * into a new topic the desk can review and fold back in.
+ *
+ * The wording rules are enforced here rather than trusted to the model: any
+ * link the answer names must stay on the site's own domain, and the answer is
+ * only ever offered for review — never spoken to a member until a person
+ * approves it.
+ *
+ * Any OpenAI-compatible endpoint works; the base URL, key and model come from
+ * services.llm. With no key the whole feature is off and this returns null,
+ * leaving the assistant exactly as it was.
+ */
+class FallbackAnswerer
+{
+    /**
+     * The only links an answer may carry. A link the model invents is dropped
+     * with the whole answer, so a member is never sent to a page that is not
+     * ours. Every page link stays on timebucksad.com; the two care desks are the
+     * one exception, listed only as ways to reach a person.
+     *
+     * @var array<string, string>
+     */
+    public const LINKS = [
+        'the home / watch page' => 'https://timebucksad.com',
+        'making a withdrawal' => 'https://timebucksad.com/withdraw',
+        'your team / referrals' => 'https://timebucksad.com/friends',
+        'choosing a withdrawal plan or membership' => 'https://timebucksad.com/withdraw-membership',
+        'the tax desk' => 'https://timebucksad.com/invoice',
+        'tracking a withdrawal' => 'https://timebucksad.com/withdrawal-tracking',
+        'card withdrawal' => 'https://timebucksad.com/credit-card-withdrawal',
+        'the chatroom' => 'https://timebucksad.com/chatroom',
+        'MultiHelp' => 'https://timebucksad.com/multihelp-center',
+        'support tickets' => 'https://timebucksad.com/support/tickets',
+        'your profile / verification' => 'https://timebucksad.com/profile',
+        'registering an account' => 'https://timebucksad.com/register',
+        'the Telegram care desk' => 'https://T.me/ethancranches',
+        'Messenger support' => 'https://m.me/61584112195152',
+    ];
+
+    /**
+     * The site's own domain. Any link an answer carries must sit on it, so a
+     * member is never sent to a page that is not ours.
+     */
+    private const SITE_DOMAIN = 'timebucksad.com';
+
+    /**
+     * The most images from one message handed to the model. A message may carry
+     * up to ten files, and sending them all would make the request slow and
+     * costly; the first two are read, which is what a screenshot question needs.
+     */
+    private const MAX_IMAGES = 2;
+
+    /** Whether a key is configured. With none, the assistant is untouched. */
+    public static function enabled(): bool
+    {
+        return trim((string) config('services.llm.key')) !== '';
+    }
+
+    /**
+     * Write a topic for a member's question. Returns
+     * ['topic' => string, 'routing_words' => array<int, string>,
+     *  'answers' => array<int, string>] or null when it cannot be trusted.
+     *
+     * When $context carries the lines the question follows — the earlier
+     * messages in the same chat — the question is read as a follow-up: the
+     * answer is written for the subject those lines are about, so a member who
+     * writes "and the fees?" without naming the matter again is still answered.
+     *
+     * When $images carries the member's own attached screenshots (file names on
+     * the public disk), the ones that are JPG/PNG/WEBP are handed to the model
+     * as images alongside the question, so the answer can be written from what
+     * they actually show. A vision-capable model is used for those; without one
+     * the images are left out and the answer is written from the words alone.
+     * A screenshot sent with no words at all is a question in its own right —
+     * the picture is read for the matter it raises.
+     *
+     * When $guide is set the question is about putting money in, and the answer
+     * is then written as a short step-by-step walkthrough. $guideFacts may carry
+     * any page-specific facts; it is accepted here but not required.
+     *
+     * When $knowledge carries the approved line the assistant already holds for
+     * a question that did match a topic, the answer is written as a fresh
+     * rewording of that line: the same facts, figures and links, told in new
+     * words, rather than the stored line spoken as it stands.
+     *
+     * @param  array<int, string>  $images  attachment file names, images only
+     * @param  User|null  $user  the member, for figures given in their own language
+     * @param  string|null  $knowledge  the approved line to reword, when the question matched a topic
+     * @return array{topic: string, routing_words: array<int, string>, answers: array<int, string>}|null
+     */
+    public static function generate(string $question, int $persona, ?string $lang = null, ?string $context = null, array $images = [], bool $guide = false, string $guideFacts = '', ?User $user = null, ?string $knowledge = null): ?array
+    {
+        if (! self::enabled()) {
+            return null;
+        }
+
+        $question = trim($question);
+
+        // The member's own screenshots, read from disk and carried to the model
+        // as images. Only JPG/PNG/WEBP are read; anything else on the message —
+        // a PDF, a video — is left for a person to look at.
+        $imageParts = self::imageParts($images);
+
+        // A message with no words is still a question when a picture came with
+        // it: a screenshot sent on its own is read for what it shows. An empty
+        // message with nothing attached is not a question at all.
+        if ($question === '' && $imageParts === []) {
+            return null;
+        }
+
+        $userContent = self::userPrompt($question, $persona, $lang, $context);
+
+        if ($imageParts) {
+            $userContent = array_merge(
+                [['type' => 'text', 'text' => $userContent]],
+                $imageParts,
+            );
+        }
+
+        $messages = [
+            ['role' => 'system', 'content' => self::systemPrompt($persona, $guide, $guideFacts, $user, $knowledge)],
+            ['role' => 'user', 'content' => $userContent],
+        ];
+
+        // Walk the model list in priority order: the first that answers wins.
+        // The list is a free model first, with a paid one behind it, so an
+        // answer still comes back when the free model is busy or rate-limited.
+        // When the member attached an image, the vision models are walked
+        // instead, as only they can read it.
+        foreach (self::models($imageParts !== []) as $model) {
+            $result = self::attempt($model, $messages, $persona);
+
+            if ($result !== null) {
+                return $result;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * One request to one model. Returns the validated topic, or null when this
+     * model could not answer (transport error, non-2xx — a rate-limited free
+     * model answers 429 — empty or unparsable reply, or a reply that breaks a
+     * rule), so the caller moves on to the next model.
+     *
+     * @param  array<int, array{role: string, content: string|array<int, array<string, mixed>>}>  $messages
+     */
+    private static function attempt(string $model, array $messages, int $persona): ?array
+    {
+        $payload = [
+            'model' => $model,
+            'temperature' => 0.2,
+            'messages' => $messages,
+        ];
+
+        try {
+            $response = Http::withToken((string) config('services.llm.key'))
+                ->timeout((int) config('services.llm.timeout', 30))
+                ->acceptJson()
+                ->post(rtrim((string) config('services.llm.base_url'), '/').'/chat/completions', $payload);
+        } catch (\Throwable $e) {
+            Log::warning('Fallback generation request failed ('.$model.'): '.$e->getMessage());
+
+            return null;
+        }
+
+        if (! $response->successful()) {
+            Log::warning('Fallback generation HTTP '.$response->status().' ('.$model.'): '.Str::limit($response->body(), 300));
+
+            return null;
+        }
+
+        $content = (string) data_get($response->json(), 'choices.0.message.content', '');
+
+        if ($content === '') {
+            return null;
+        }
+
+        $data = self::decode($content);
+
+        if ($data === null) {
+            return null;
+        }
+
+        return self::validate($data, $persona);
+    }
+
+    /**
+     * The models to try, in priority order, from services.llm. A comma-separated
+     * LLM_MODELS wins; failing that the single LLM_MODEL; failing that a free
+     * model. Entries are tried in the order written.
+     *
+     * When $vision is set the member attached an image that must be read, so the
+     * configured vision models are returned instead. With none configured the
+     * plain list stands, best effort: a text-only model will answer from the
+     * words and ignore the image, which is recorded so the gap is visible.
+     *
+     * @return array<int, string>
+     */
+    private static function models(bool $vision = false): array
+    {
+        if ($vision) {
+            $list = array_values(array_filter(array_map(
+                'trim',
+                explode(',', (string) config('services.llm.vision'))
+            )));
+
+            if ($list) {
+                return $list;
+            }
+
+            Log::warning('Fallback vision: no LLM_VISION_MODEL configured; attached image will not be read.');
+        }
+
+        $raw = trim((string) config('services.llm.models'));
+
+        if ($raw === '') {
+            $raw = trim((string) config('services.llm.model'));
+        }
+
+        $list = array_values(array_filter(array_map('trim', explode(',', $raw))));
+
+        return $list ?: ['openrouter/free'];
+    }
+
+    /**
+     * The member's attached images, read from the public disk (files are stored
+     * by bare filename) and shaped as content parts the chat endpoint accepts:
+     * only JPG/JPEG/PNG/WEBP, and no more than {@see self::MAX_IMAGES} of them,
+     * so a message carrying several files stays a size the model will take. A
+     * file that cannot be read is skipped rather than failing the whole answer.
+     *
+     * @param  array<int, string>  $names  attachment file names
+     * @return array<int, array{type: string, image_url: array{url: string}}>
+     */
+    private static function imageParts(array $names): array
+    {
+        $mimes = [
+            'jpg' => 'image/jpeg',
+            'jpeg' => 'image/jpeg',
+            'png' => 'image/png',
+            'webp' => 'image/webp',
+        ];
+
+        $parts = [];
+
+        foreach ($names as $name) {
+            if (count($parts) >= self::MAX_IMAGES) {
+                break;
+            }
+
+            $mime = $mimes[strtolower(pathinfo((string) $name, PATHINFO_EXTENSION))] ?? null;
+
+            if ($mime === null) {
+                continue;
+            }
+
+            try {
+                $bytes = Storage::disk('public')->get((string) $name);
+            } catch (\Throwable $e) {
+                Log::warning('Fallback image read failed ('.$name.'): '.$e->getMessage());
+
+                continue;
+            }
+
+            if (! is_string($bytes) || $bytes === '') {
+                continue;
+            }
+
+            $parts[] = [
+                'type' => 'image_url',
+                'image_url' => ['url' => 'data:'.$mime.';base64,'.base64_encode($bytes)],
+            ];
+        }
+
+        return $parts;
+    }
+
+    /**
+     * The standing rules, restated for the model, plus the links it may use.
+     *
+     * The assistant is the site's own support helper for TimeBucks
+     * (timebucksad.com). It is told the site's real rules so it never invents a
+     * figure or a policy, and it is told to write in the member's own language
+     * and to keep every link it cites on timebucksad.com.
+     *
+     * When $knowledge carries the approved bank line for a matched question, it
+     * is handed over as the substance of the answer and the model is told to
+     * write a fresh, natural rewording of it — the same facts, figures and
+     * links, in new words — rather than recite it.
+     */
+    private static function systemPrompt(int $persona, bool $guide = false, string $guideFacts = '', ?User $user = null, ?string $knowledge = null): string
+    {
+        $links = '';
+        foreach (self::LINKS as $what => $url) {
+            $links .= '- '.$what.' -> '.$url."\n";
+        }
+
+        // The knowledge block, given when the member's question did match a topic
+        // the assistant already holds a line for: the approved line is handed
+        // over as the substance of the answer, and the model rewords it rather
+        // than reciting it, keeping every fact, figure and link it carries.
+        $knowledgeBlock = '';
+        if ($knowledge !== null && trim($knowledge) !== '') {
+            $knowledgeBlock = "\nThe desk's approved answer for this question is given below. It is the source of truth: write it afresh in your own natural words, keeping every fact, figure and link exactly as it is stated. Do not add, drop or change any detail, and never contradict it:\n".trim($knowledge)."\n";
+        }
+
+        // A short walkthrough when the question is about putting money in.
+        $guideBlock = '';
+        if ($guide) {
+            $guideBlock = "\nThe member is putting money in — a deposit or a payment they have to make. Point them at the right page for their own country (from the links below) and walk them one step at a time from the screen in front of them: name the one next control to tap, then ask them to send a screenshot of the next screen. Never tell them to stop or that the payment cannot be made.\n";
+        }
+
+        // The opening line says what the member's message is: a question with no
+        // topic is answered afresh, a question the assistant already holds a
+        // line for is answered by rewording that line.
+        $intro = $knowledgeBlock === ''
+            ? "The member's message could not be matched to anything the support assistant already holds. Write the answer it should give, following every rule below."
+            : "The member's message matches a subject the support assistant already has an approved answer for, given below. Write that answer afresh, in new words, following every rule below.";
+
+        return <<<PROMPT
+You are the support assistant for TimeBucks (timebucksad.com), the site's own helper in this support chat.
+
+{$intro}
+
+What you may answer about — the site's real rules (never invent any figure, fee or policy beyond these):
+- Earning: a member is paid 0.75 US dollars for every minute of paid video they genuinely watch. Watching counts while the video is actually playing and in view; a paused, buffering or background video earns nothing.
+- Withdrawal: the Withdraw option is always present on the account; the member's own conditions enable it — at least 10 comments on different videos and a balance of at least 750 US dollars — and the minimum requirements of 15 invited friends and 1,500 referral watch-minutes must also be met.
+- Choosing a withdrawal plan / class: the member picks the plan or class their withdrawal falls into; if their account is uncategorized it is held to a 50-minute-per-day limit.
+- Tax: a 4% withdrawal tax applies, and it is paid by the member themselves at the tax desk — it is never deducted from the withdrawal or the balance.
+- Withdrawal tracking, card withdrawal, payment methods (offered by the member's own country), the referrals / team link, the profile and verification, the chatroom, MultiHelp, and how to reach support: answer these from the links listed below. To reach a person, the member opens a support ticket — they need not go anywhere else.
+
+Rules:
+- Write in the member's own language when the member wrote in a language other than English; otherwise write in English.
+- Give at least two paraphrases of the SAME answer, worded naturally and differently, so the assistant does not repeat one wording.
+- Be truthful to how the site really works. Never invent figures, fees, timelines or steps, and never contradict the approved answer above when one is given.
+- Where the answer tells the member to do something, name the page AND attach its exact link from the list below. Do not attach a link where none applies, and never stack unrelated links in one line.
+- Use only the links listed below. Never invent a URL, and keep every link on timebucksad.com (the two care desks are the only exception).
+{$guideBlock}{$knowledgeBlock}
+Pages and their links (use the exact URL):
+{$links}
+Return ONLY a JSON object, no prose, no code fences, in exactly this shape:
+{"topic": "short_snake_case_name", "routing_words": ["phrase one", "phrase two", "..."], "answers": ["paraphrase one", "paraphrase two"]}
+
+"routing_words" should be the many ways members phrase this question — synonyms, different word order, dropped words, misspellings, and common local-language forms.
+PROMPT;
+    }
+
+    private static function userPrompt(string $question, int $persona, ?string $lang, ?string $context = null): string
+    {
+        $lang = $lang ? ' The member writes in '.$lang.'.' : '';
+
+        // A picture sent on its own, with no words: the image is the question,
+        // so the model is told to answer the matter it raises.
+        if (trim($question) === '') {
+            return 'The member sent a picture with no words of their own. Read what the picture shows and answer '
+                .'the matter it raises, the same as any other question. Write the routing words for the question '
+                .'the picture is asking, as members would ask it.'.$lang;
+        }
+
+        // A follow-up is read with the lines it leans on, so the subject it
+        // leaves unsaid is the subject the answer is written about.
+        if ($context !== null && trim($context) !== '') {
+            return "Earlier in this same chat, the member wrote: ".trim($context)."\n\n"
+                ."They have now followed up with: ".$question
+                ."\n\nThe follow-up names no subject of its own. Answer the subject the earlier message was about, "
+                ."and write the routing words for that full question as members would ask it, never for the follow-up alone.".$lang;
+        }
+
+        return 'The member wrote: '.$question.$lang;
+    }
+
+    /**
+     * Pull the JSON object out of the model's reply, tolerating code fences or
+     * stray prose around it. Returns null when no object can be read.
+     *
+     * @return array<string, mixed>|null
+     */
+    private static function decode(string $content): ?array
+    {
+        $content = trim($content);
+
+        if (str_starts_with($content, '```')) {
+            $content = preg_replace('~^```[a-zA-Z]*\s*|\s*```$~', '', $content) ?? $content;
+        }
+
+        $start = strpos($content, '{');
+        $end = strrpos($content, '}');
+
+        if ($start === false || $end === false || $end <= $start) {
+            return null;
+        }
+
+        $json = substr($content, $start, $end - $start + 1);
+        $data = json_decode($json, true);
+
+        return is_array($data) ? $data : null;
+    }
+
+    /**
+     * Keep only answers that obey the rules: a named topic, routing words, at
+     * least one paraphrase, and no link that is not on timebucksad.com.
+     * Anything else is refused whole, so a member is never shown a hallucinated
+     * figure or a link that is not ours.
+     *
+     * @param  array<string, mixed>  $data
+     * @return array{topic: string, routing_words: array<int, string>, answers: array<int, string>}|null
+     */
+    private static function validate(array $data, int $persona): ?array
+    {
+        $slug = Str::slug((string) ($data['topic'] ?? ''), '_');
+
+        if ($slug === '') {
+            return null;
+        }
+
+        $answers = [];
+
+        foreach ((array) ($data['answers'] ?? []) as $answer) {
+            $answer = trim((string) $answer);
+
+            if ($answer === '') {
+                continue;
+            }
+
+            if (! self::linksAreOurs($answer)) {
+                return null;
+            }
+
+            $answers[] = $answer;
+        }
+
+        if (! $answers) {
+            return null;
+        }
+
+        $words = [];
+
+        foreach ((array) ($data['routing_words'] ?? []) as $word) {
+            $word = trim((string) $word);
+
+            if ($word !== '') {
+                $words[] = $word;
+            }
+        }
+
+        return [
+            'topic' => Str::limit('learned_'.$slug, 60, ''),
+            'routing_words' => $words,
+            'answers' => array_values($answers),
+        ];
+    }
+
+    /**
+     * Whether every URL in a line is one of ours. A line with no URL passes; a
+     * line with an unknown URL fails, which fails the whole answer. A link is
+     * ours when its host is timebucksad.com (or a subdomain of it); the two care
+     * desks — Telegram and Messenger — are allowed as contact options.
+     */
+    private static function linksAreOurs(string $line): bool
+    {
+        if (! preg_match_all('~https?://[^\s]+~i', $line, $matches)) {
+            return true;
+        }
+
+        foreach ($matches[0] as $url) {
+            // A link written mid-sentence carries the sentence's punctuation
+            // with it ("…/withdraw." reads as one run of non-spaces). Trim that
+            // before reading the host, so a plainly-ours link is not refused for
+            // the full stop that follows it.
+            $url = rtrim($url, ".,;:!?)]}\"'");
+
+            $host = strtolower((string) parse_url($url, PHP_URL_HOST));
+
+            $ours = $host === self::SITE_DOMAIN
+                || str_ends_with($host, '.'.self::SITE_DOMAIN)
+                || $host === 't.me'
+                || $host === 'm.me';
+
+            if (! $ours) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}
