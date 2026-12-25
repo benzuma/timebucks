@@ -19,8 +19,6 @@ use Illuminate\Support\Str;
 
 class TicketController extends Controller
 {
-    private const MAX_USER_MESSAGES_BEFORE_REPLY = 3;
-
     /**
      * Work out the language a ticket message was written in and, when it is not
      * English, produce the English translation that admins read alongside the
@@ -50,26 +48,6 @@ class TicketController extends Controller
             'lang' => $result['source'] ?: $userLang,
             'translated_content' => $result['text'],
         ];
-    }
-
-    private function unansweredUserMessageCount(Ticket $ticket): int
-    {
-        $count = 0;
-
-        foreach ($ticket->messages as $message) {
-            if ((int) $message->sent_by !== (int) $ticket->user_id) {
-                break;
-            }
-
-            $count++;
-        }
-
-        return $count;
-    }
-
-    private function userCanSendBeforeSupportReply(Ticket $ticket): bool
-    {
-        return $this->unansweredUserMessageCount($ticket) < self::MAX_USER_MESSAGES_BEFORE_REPLY;
     }
 
     private function isSupportUser(User $user): bool
@@ -205,6 +183,42 @@ class TicketController extends Controller
             })
 
             // havereferralloanandwithdrawal
+
+            // Bot chats: the assistant, not a person, has the last word, so its
+            // newest message is the one the member is waiting on. The unread set
+            // narrows that to chats holding a member message the desk has not
+            // opened yet.
+            ->when($request->botchats == 'true', function ($query) {
+                $query->whereRaw('(
+                    select tm.is_bot
+                    from ticket_messages tm
+                    where tm.ticket_id = tickets.id
+                    order by tm.created_at desc, tm.id desc
+                    limit 1
+                ) = 1');
+            })
+
+            ->when($request->unreadbotchats == 'true', function ($query) {
+                $query->whereRaw('(
+                    select tm.is_bot
+                    from ticket_messages tm
+                    where tm.ticket_id = tickets.id
+                    order by tm.created_at desc, tm.id desc
+                    limit 1
+                ) = 1')->whereExists(function ($query) {
+                    // A member message the desk has not read yet. The column is
+                    // left null rather than false on new messages, so "not yet
+                    // viewed" means null or false, not false alone.
+                    $query->select(DB::raw(1))
+                        ->from('ticket_messages')
+                        ->whereColumn('ticket_messages.ticket_id', '=', 'tickets.id')
+                        ->where('ticket_messages.sent_by', '=', DB::raw('tickets.user_id'))
+                        ->where(function ($query) {
+                            $query->whereNull('ticket_messages.viewed')
+                                ->orWhere('ticket_messages.viewed', false);
+                        });
+                });
+            })
 
             ->when($request->search, function ($query, $search) {
                 $query->where('subject', 'like', "%$search%");
@@ -349,18 +363,6 @@ class TicketController extends Controller
             abort(404);
         }
 
-        if (! $this->isSupportUser($request->user()) && $ticket->seen_by_admin == false && ! $this->userCanSendBeforeSupportReply($ticket)) {
-            $limitMessage = 'You have reached the limit of 3 messages before a support reply. Please wait for our team to respond before sending another message.';
-
-            // Sent from the chat itself: hand the refusal back as JSON so the
-            // member's page shows it in place, without leaving the conversation.
-            if ($request->expectsJson() || $request->ajax()) {
-                return response()->json(['ok' => false, 'message' => $limitMessage], 422);
-            }
-
-            return back()->with('fail', $limitMessage);
-        }
-
         if ($request->file('attachments')) {
             $savedFilePaths = [];
             foreach ($request->file('attachments') as $attachment) {
@@ -464,15 +466,6 @@ class TicketController extends Controller
     {
 
         $user = $request->user();
-        if (! $this->isSupportUser($user)) {
-            $latestTicket = $user->tickets()->latest()->first();
-            if ($latestTicket) {
-                if ($latestTicket->seen_by_admin == false) {
-
-                    return back()->with('fail', 'You already have an open ticket awaiting a support reply. You may add up to 3 messages on that ticket before our team responds.');
-                }
-            }
-        }
 
         $request->validate([
             'content' => 'required|string',

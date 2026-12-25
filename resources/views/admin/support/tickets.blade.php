@@ -32,6 +32,14 @@
                             label: 'HAVE REFERRAL LOAN & WITHDRAWAL',
                             name: 'havereferralloanandwithdrawal'
                         },
+                        {
+                            label: 'ALL BOT CHATS',
+                            name: 'botchats'
+                        },
+                        {
+                            label: 'UNREAD BOT CHATS',
+                            name: 'unreadbotchats'
+                        },
                     ],
 
                     // Pick the latest message by created_at (fallback to date)

@@ -226,8 +226,8 @@
                     <div class="rounded-xl border border-gray-200 p-4">
                         <h3 class="text-sm font-semibold text-gray-900">Support desk</h3>
                         <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm text-gray-700">
-                            <li>Open a ticket with a subject and message; attach up to <strong>10 files</strong> (5MB each; jpg/png/pdf/mp4).</li>
-                            <li>Only <strong>one open ticket</strong> at a time, and up to <strong>3 messages</strong> before support replies.</li>
+                            <li>Open a ticket with a message; attach up to <strong>10 files</strong> (5MB each; jpg/png/pdf/mp4).</li>
+                            <li>Open as many tickets as you like and send as many messages as you need — there are no limits.</li>
                         </ul>
                     </div>
                     <div class="rounded-xl border border-gray-200 p-4">
