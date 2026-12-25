@@ -511,6 +511,20 @@ class TicketController extends Controller
             'agent_name' => $this->isSupportUser($user) ? activeAgent() : null,
         ]);
 
+        // A member's opening message is answered by the assistant exactly as one
+        // sent later in the chat is: it posts its "looking it up" line at once —
+        // which the chat reads as a typing indicator — and queues the answer to
+        // follow. Without this the first message of a new chat was left
+        // unanswered, so no typing ever showed. Anything the assistant throws
+        // must never stop the member's own message landing.
+        if (! $this->isSupportUser($user)) {
+            try {
+                ChatBot::handleIncoming($ticket, (string) $request->content);
+            } catch (\Throwable $e) {
+                Log::warning('Support assistant failed to answer: '.$e->getMessage());
+            }
+        }
+
         // A member stays in the conversation they just started, so they can keep
         // typing there instead of being dropped back to the ticket list. The
         // desk still returns to its working list to pick up the next chat.
