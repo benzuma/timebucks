@@ -999,8 +999,6 @@ class ChatBot
             'attachments' => [],
             'sent_by' => $user->id,
             'translated_content' => $localized ? $english : null,
-            'translated_lang' => $localized ? 'en' : null,
-            'source_lang' => $localized ? ($localized['lang'] ?? null) : null,
         ]);
 
         // The assistant's acknowledgement, so the member knows a person is on
@@ -1041,8 +1039,6 @@ class ChatBot
                 'bot_topic' => 'human_requested_notice',
                 'bot_offer_human' => false,
                 'translated_content' => $localized['text'] ?? null,
-                'translated_lang' => $localized ? $lang : null,
-                'source_lang' => $localized ? 'en' : null,
             ]);
         } catch (\Throwable $e) {
             // The request still stands even if the acknowledgement could not be
@@ -1088,8 +1084,6 @@ class ChatBot
                 'bot_topic' => 'live_followup',
                 'bot_offer_human' => false,
                 'translated_content' => $localized['text'] ?? null,
-                'translated_lang' => $localized ? $lang : null,
-                'source_lang' => $localized ? 'en' : null,
             ]);
         } catch (\Throwable $e) {
             // The chat is already live even if the notice could not be written.
@@ -1310,8 +1304,6 @@ class ChatBot
                 'bot_topic' => $topic,
                 'bot_offer_human' => $offerHuman,
                 'translated_content' => $localized['text'] ?? null,
-                'translated_lang' => $localized ? $lang : null,
-                'source_lang' => $localized ? 'en' : null,
             ]);
 
             // Reaching here means the assistant is speaking again: a person had
@@ -1956,8 +1948,6 @@ class ChatBot
                 'bot_topic' => $topic,
                 'bot_offer_human' => $offerHuman,
                 'translated_content' => $localized['text'] ?? null,
-                'translated_lang' => $localized ? $lang : null,
-                'source_lang' => $localized ? 'en' : null,
             ]);
 
             if ($ticket->live_support_requested_at) {
@@ -4088,7 +4078,7 @@ class ChatBot
         $referralLink = optional($user->referral)->link ?: url('/team');
 
         return strtr($text, [
-            ':invites' => (string) $user->referees()->count(),
+            ':invites' => (string) $user->referrees()->count(),
             ':referral_link' => (string) $referralLink,
         ] + $tokens);
     }
@@ -4429,7 +4419,7 @@ class ChatBot
             // ready wording is picked instead, so the member is never told to
             // add invites they no longer owe.
             case 'invite_my_count':
-                $invites = $user->referees()->count();
+                $invites = $user->referrees()->count();
 
                 if ($invites >= 20) {
                     return ['invite_my_count_ready', []];
