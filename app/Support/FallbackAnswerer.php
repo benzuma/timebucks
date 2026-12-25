@@ -330,6 +330,27 @@ class FallbackAnswerer
             ? "The member's message could not be matched to anything the support assistant already holds. Write the answer it should give, following every rule below."
             : "The member's message matches a subject the support assistant already has an approved answer for, given below. Write that answer afresh, in new words, following every rule below.";
 
+        // What the member is told about the withdrawal turns on which assistant
+        // is speaking. Before a withdrawal the conditions are the member's own —
+        // a 750 USD balance, 350 minutes of personal watch time, and 10 comments
+        // — and inviting is never one of them; the later processing steps are
+        // not on the account at all. Once a withdrawal exists, the disbursement
+        // schedule applies, stage by stage and in order.
+        if ($persona >= ChatBot::AFTER_WITHDRAWAL) {
+            $withdrawalRules = <<<RULES
+- Withdrawing: a withdrawal stays open and is processed in the order of the disbursement schedule — the invites and marketing, then the classes and categorization, then the tracking scan, then the tax desk, then the help desk — and it takes up to 48 to 72 hours. The member follows each stage on their disbursement page (see the links below).
+- Invites and marketing: at the invites step the disbursement waits on 15 invited friends whose watching together totals 1,500 minutes. The member invites with their own referral link on their team page, or hires one of the site's marketers to bring the invites in. A marketer's fee is that step's own fee, never a deposit toward the withdrawal — a deposit is never required to withdraw.
+- Classes and categorization: an account that is uncategorized, or placed in a class that cannot carry its total withdrawal, is not disbursed until the right class is taken and any difference toward it is added.
+- Tax: a 4% tax applies to the withdrawal total and is paid by the member at the tax desk; it is never deducted from the withdrawal or the balance.
+- Tracking, MultiHelp, refunds and how to reach support: answer these from the links listed below.
+RULES;
+        } else {
+            $withdrawalRules = <<<RULES
+- Withdrawing: the Withdraw option is on the account, and what enables a withdrawal is the member's own three conditions — a balance of at least 750 US dollars, at least 350 minutes of their own watch time, and at least 10 comments on different videos. Inviting is NOT a requirement at this stage, and the member is told so plainly; the withdrawal opens before any invites. Say only these three conditions.
+- If the member asks about taxes, classes or categorization, tracking, MultiHelp, refunds, or an invite requirement, tell them there is no such requirement on their account at this stage — those come up only once a withdrawal is being processed.
+RULES;
+        }
+
         return <<<PROMPT
 You are the support assistant for TimeBucks (timebucksad.com), the site's own helper in this support chat.
 
@@ -337,10 +358,8 @@ You are the support assistant for TimeBucks (timebucksad.com), the site's own he
 
 What you may answer about — the site's real rules (never invent any figure, fee or policy beyond these):
 - Earning: a member is paid 0.75 US dollars for every minute of paid video they genuinely watch. Watching counts while the video is actually playing and in view; a paused, buffering or background video earns nothing.
-- Withdrawal: the Withdraw option is always present on the account; the member's own conditions enable it — at least 10 comments on different videos and a balance of at least 750 US dollars — and the minimum requirements of 15 invited friends and 1,500 referral watch-minutes must also be met.
-- Choosing a withdrawal plan / class: the member picks the plan or class their withdrawal falls into; if their account is uncategorized it is held to a 50-minute-per-day limit.
-- Tax: a 4% withdrawal tax applies, and it is paid by the member themselves at the tax desk — it is never deducted from the withdrawal or the balance.
-- Withdrawal tracking, card withdrawal, payment methods (offered by the member's own country), the referrals / team link, the profile and verification, the chatroom, MultiHelp, and how to reach support: answer these from the links listed below. To reach a person, the member opens a support ticket — they need not go anywhere else.
+{$withdrawalRules}
+- Card withdrawal, payment methods (offered by the member's own country), the profile and verification, and the chatroom: answer these from the links listed below. To reach a person, the member opens a support ticket — they need not go anywhere else.
 
 Rules:
 - Write in the member's own language when the member wrote in a language other than English; otherwise write in English.

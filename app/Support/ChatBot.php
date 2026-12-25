@@ -8,13 +8,11 @@ use App\Jobs\RecheckUncreditedDeposit;
 use App\Jobs\RequestLiveIfUnanswered;
 use App\Models\BotLearnedTopic;
 use App\Models\BotUnmatchedMessage;
-use App\Models\Kyc;
 use App\Models\PaymentMethod;
 use App\Models\Referral;
 use App\Models\Plan;
 use App\Models\Ticket;
 use App\Models\TicketMessage;
-use App\Models\TrackSyncInstallation;
 use App\Models\Transaction;
 use App\Models\User;
 use Carbon\Carbon;
@@ -46,10 +44,11 @@ use Illuminate\Support\Facades\Storage;
  *     more.
  *
  * Which assistant a member meets depends on the account: before any withdrawal
- * they meet the first; once a withdrawal exists they meet the second, and the
- * second speaks from its loan bank when the member also carries the referral
- * loan. The wording of both, and the answer flow that comes later, live in
- * {@see ChatBotKnowledge}; this class only decides whether to speak and how.
+ * they meet the first; once a withdrawal of more than a dollar exists on the
+ * account — whatever its status — they meet the second, which speaks from the
+ * step the dashboard modal the member is currently on. The wording of both, and
+ * the answer flow that comes later, live in {@see ChatBotKnowledge}; this class
+ * only decides whether to speak and how.
  */
 class ChatBot
 {
@@ -61,64 +60,67 @@ class ChatBot
 
     /**
      * The second assistant's loan track: a member who has withdrawn and still
-     * carries the referral loan meets the same assistant, speaking from its
-     * loan bank (see ChatBotKnowledge::afterWithdrawalLoan()).
+     * carries the referral (marketing) loan meets the same assistant, speaking
+     * from its loan bank. It mirrors the dashboard's postpaid-marketer steps
+     * (ModalsHelper::sixthModal() and seventhModal()), so the loan answers are
+     * only ever spoken to a member actually at that step.
      */
     public const AFTER_WITHDRAWAL_LOAN = 3;
 
     /**
      * The second assistant's fund-plan track: a member who has withdrawn, owes
-     * no referral loan, and has not yet been mapped into a withdrawal (fund)
-     * plan meets the same assistant, speaking from its fund-plan bank (see
-     * ChatBotKnowledge::afterWithdrawalPlan()). This is the dashboard's
-     * "Subscribe to a Plan" step, and the answers stay inside it.
+     * no referral loan (or has cleared it), and has not yet been mapped into a
+     * withdrawal (fund) plan meets the same assistant, speaking from its
+     * fund-plan bank. It mirrors the dashboard's classification step
+     * (ModalsHelper::eighthModal()), so the fund-plan answers are only ever
+     * spoken to a member actually at that step.
      */
     public const AFTER_WITHDRAWAL_PLAN = 4;
 
     /**
-     * The second assistant's plan-upgrade track: a member who has withdrawn,
-     * owes no referral loan, and has already paid part of a fund plan, but not
-     * yet enough to complete the plan their total withdrawal calls for. It
-     * mirrors the dashboard's "Upgrade Your Plan" step
-     * (ModalsHelper::sixthModal()), so the upgrade answers are only ever spoken
-     * to a member actually at that step.
+     * The second assistant's plan-upgrade track: a member who has withdrawn and
+     * has already paid part of a fund plan, but not yet enough to complete the
+     * plan their total withdrawal calls for. It mirrors the dashboard's "wrong
+     * class" step (ModalsHelper::ninethModal()), so the upgrade answers are only
+     * ever spoken to a member actually at that step.
      */
     public const AFTER_WITHDRAWAL_UPGRADE = 5;
 
     /**
-     * The second assistant's tax track: a member whose plan is complete and who
-     * is now at the tax step. It mirrors the dashboard's "Tax Payment Due" step
-     * (ModalsHelper::seventhModal()), so the tax answers are only ever spoken to
-     * a member actually at that step.
+     * The second assistant's TrackSync track: a member whose fund plan is
+     * complete and whose pre-payout tracking scan is running — it mirrors the
+     * dashboard's tracking steps (ModalsHelper::eleventhModal() and the
+     * completion window of twelfthModal()), so the TrackSync answers are only
+     * ever spoken to a member actually at that step. TrackSync follows the
+     * classification step and comes before the tax desk, so its number is lower
+     * than the tax step's.
      */
-    public const AFTER_WITHDRAWAL_TAX = 6;
+    public const AFTER_WITHDRAWAL_TRACKSYNC = 6;
+
+    /**
+     * The second assistant's tax track: a member whose tracking scan is
+     * complete and who is now at the tax step, with nothing yet paid. It mirrors
+     * the dashboard's "Tax Payment Due" step (ModalsHelper::thirteenthModal()),
+     * so the tax answers are only ever spoken to a member actually at that step.
+     */
+    public const AFTER_WITHDRAWAL_TAX = 7;
 
     /**
      * The second assistant's tax-balance track: a member who has started paying
      * the tax — a tax transaction is in processing — but has not yet paid
-     * enough for the tax desk to clear. It mirrors the dashboard's "Clear Your
-     * Pending Tax!" step (ModalsHelper::eighthModal()), so the remaining-balance
-     * answers are only ever spoken to a member actually at that step.
+     * enough for the tax desk to clear. It sits inside the same dashboard step
+     * as the tax track (ModalsHelper::thirteenthModal()), so the remaining-
+     * balance answers are only ever spoken to a member actually at that step.
      */
-    public const AFTER_WITHDRAWAL_TAX_BALANCE = 7;
+    public const AFTER_WITHDRAWAL_TAX_BALANCE = 8;
 
     /**
-     * The second assistant's TrackSync track: a member whose tax desk is
-     * cleared and who is now at the pre-payout TrackSync scan. It mirrors the
-     * dashboard's "TrackSync Review Required" step
-     * (ModalsHelper::trackSyncModal()), so the TrackSync answers — including
-     * why the scan paused and what the exact error at the top of the page is —
-     * are only ever spoken to a member actually at that step.
-     */
-    public const AFTER_WITHDRAWAL_TRACKSYNC = 8;
-
-    /**
-     * The second assistant's MultiHelp track: a member whose pre-payout scan is
-     * complete (100%) but whose withdrawal is still pending or processing, so
-     * the dashboard opens the "Withdrawal Not Received?" case desk. It mirrors
+     * The second assistant's MultiHelp track: a member whose tax has been
+     * cleared and whose latest tax payment is at least eighteen hours old, so
+     * the dashboard opens the MultiHelp Center booking step. It mirrors
      * ModalsHelper::multihelpModal(), so the case-desk answers — what the desk
-     * is, how to register, book a slot and build a bench — are only ever spoken
-     * to a member actually at that step.
+     * is and how to book a live meeting — are only ever spoken to a member
+     * actually at that step.
      */
     public const AFTER_WITHDRAWAL_MULTIHELP = 9;
 
@@ -217,19 +219,17 @@ class ChatBot
     private const MAX_IMAGE_ATTACHMENTS = 2;
 
     /** The smallest withdrawal request the desk accepts, in dollars. */
-    private const USD_MIN = 500;
+    private const USD_MIN = 750;
 
     /** The largest withdrawal request the desk accepts, in dollars. */
     private const USD_MAX = 3000;
 
     /**
-     * The balance below which the invitation requirement — the 20 invited
-     * friends and the 2,000 referral minutes — is not spoken to a member before
-     * their first withdrawal. Below it the conditions are named as the member's
-     * own watching, the comments and the balance alone; the full requirement is
-     * taught once the balance reaches this figure.
+     * The flat marketer (referral) loan fee, in dollars, that a member who has
+     * taken the postpaid marketing service owes. Mirrors ModalsHelper's own
+     * figure: the loan clears at 90% of it (see hasOutstandingReferralLoan()).
      */
-    private const INVITE_REQUIREMENT_BALANCE = 300;
+    private const REFERRAL_LOAN_AMOUNT = 100.0;
 
     /**
      * Words too common to name a payout method on their own. They sit in
@@ -354,72 +354,247 @@ class ChatBot
 
     public static function for(User $user): int
     {
-        // Bot 1 — the before-withdrawal assistant — is the only persona live
-        // for now: it carries every piece of general site information, so it
-        // answers every member. Bot 2 — the after-withdrawal assistant, met
-        // once the member carries a withdrawal of more than $1 on the account —
-        // is scaffolded and will be built out together later; the hook it will
-        // take is `Transaction::WITHDRAW` presence with an amount over $1.
-        return self::BEFORE_WITHDRAWAL;
+        // Bot 1 — the before-withdrawal assistant — meets a member with no
+        // withdrawal on the account. Bot 2 — the after-withdrawal assistant —
+        // meets a member once a withdrawal of more than a dollar exists,
+        // whatever its status, and speaks from the step of the disbursement
+        // schedule the dashboard modal they are currently on. The steps follow
+        // one another in order: the invites and marketing, then the classes and
+        // categorization plans, then TrackSync, then the tax desk, then
+        // MultiHelp. The furthest step reached wins, so a member who has moved
+        // past a step is no longer answered from it.
+        if (! self::hasWithdrawal($user)) {
+            return self::BEFORE_WITHDRAWAL;
+        }
+
+        if (self::isInMultihelpStage($user)) {
+            return self::AFTER_WITHDRAWAL_MULTIHELP;
+        }
+
+        if (self::isInTaxBalanceStage($user)) {
+            return self::AFTER_WITHDRAWAL_TAX_BALANCE;
+        }
+
+        if (self::isInTaxStage($user)) {
+            return self::AFTER_WITHDRAWAL_TAX;
+        }
+
+        if (self::isInTrackSyncStage($user)) {
+            return self::AFTER_WITHDRAWAL_TRACKSYNC;
+        }
+
+        if (self::isInUpgradeStage($user)) {
+            return self::AFTER_WITHDRAWAL_UPGRADE;
+        }
+
+        if (self::isInFundPlanStage($user)) {
+            return self::AFTER_WITHDRAWAL_PLAN;
+        }
+
+        // The invites step, which rides together with the marketing step: once
+        // the withdrawal is past its window and the team minimums are still
+        // short — fifteen invited friends whose watching totals 1,500 minutes —
+        // the member is on the invites modal (ModalsHelper::fourthModal()), and
+        // the disbursement waits on the team. A member who has hired a marketer
+        // to do the inviting for them, and still owes that fee, sits on the same
+        // step (the fifth, sixth and seventh modals), so both reach this bank.
+        if (self::isPastWithdrawalWindow($user) && ! self::hasMinimumRequirements($user)) {
+            return self::AFTER_WITHDRAWAL_LOAN;
+        }
+
+        if (self::hasOutstandingReferralLoan($user)) {
+            return self::AFTER_WITHDRAWAL_LOAN;
+        }
+
+        return self::AFTER_WITHDRAWAL;
+    }
+
+    /**
+     * Whether a withdrawal of more than a dollar sits on the account, of either
+     * kind and in any status. This is the line between the two assistants: a
+     * member with such a withdrawal meets Bot 2, whatever state the request is
+     * in.
+     */
+    private static function hasWithdrawal(User $user): bool
+    {
+        return $user->transactions()
+            ->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])
+            ->where('amount', '>', 1)
+            ->exists();
+    }
+
+    /**
+     * The member's most recent withdrawal, of either kind, or null when none
+     * exists. Read the way ModalsHelper reads it, so the assistant and the
+     * dashboard agree on which request is the member's current one.
+     */
+    private static function latestWithdrawal(User $user)
+    {
+        return $user->transactions()
+            ->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])
+            ->latest()
+            ->first();
+    }
+
+    /**
+     * How many minutes have passed since the member's most recent withdrawal.
+     * Mirrors ModalsHelper::withdrawalAgeInMinutes().
+     */
+    private static function withdrawalAgeInMinutes(User $user): int
+    {
+        $withdrawal = self::latestWithdrawal($user);
+
+        if (! $withdrawal) {
+            return PHP_INT_MAX;
+        }
+
+        return (int) Carbon::parse($withdrawal->created_at)->diffInMinutes(now(), true);
+    }
+
+    /**
+     * Whether the withdrawal is past the one-day window in which it is still
+     * simply being acknowledged. Mirrors ModalsHelper::isPastWithdrawalWindow().
+     */
+    private static function isPastWithdrawalWindow(User $user): bool
+    {
+        return self::hasWithdrawal($user) && self::withdrawalAgeInMinutes($user) >= 60 * 24;
+    }
+
+    /**
+     * The member's total requested withdrawal, of both kinds. Mirrors
+     * ModalsHelper::setTotalWithdrawalAmount().
+     */
+    private static function totalWithdrawalAmount(User $user): float
+    {
+        return (float) $user->transactions()
+            ->whereIn('type', [Transaction::WITHDRAW, Transaction::CARD_WITHDRAWAL])
+            ->sum('amount');
+    }
+
+    /**
+     * Whether the member's team meets the processing minimums: at least fifteen
+     * invited friends whose watching totals 1,500 minutes. Mirrors
+     * ModalsHelper::setMinimumRequirements().
+     */
+    private static function hasMinimumRequirements(User $user): bool
+    {
+        $user->loadMissing('referrees.user.account');
+        $referrees = $user->referrees ?? collect();
+
+        if ($referrees->count() < 15) {
+            return false;
+        }
+
+        $minutes = (int) floor($referrees->sum(static function ($referral): int {
+            return (int) optional(optional($referral->user)->account)->watch_time;
+        }) / 60);
+
+        return $minutes >= 1500;
+    }
+
+    /**
+     * Whether the member holds the postpaid (borrowed) marketing seat. Mirrors
+     * ModalsHelper::setHasPostpaidLoan().
+     */
+    private static function hasPostpaidLoan(User $user): bool
+    {
+        return (bool) optional($user->referral)->has_postpaid_loan;
+    }
+
+    /**
+     * What the member has paid toward the flat marketer loan. Mirrors
+     * ModalsHelper::setReferralLoanData().
+     */
+    private static function referralLoanPaid(User $user): float
+    {
+        return (float) $user->transactions()
+            ->where('type', Transaction::REFERRAL_LOAN)
+            ->where('status', Transaction::PROCESSING)
+            ->sum('amount');
     }
 
     /**
      * Whether the member still owes the referral (marketing) loan: they hold
-     * the postpaid loan seat and have not yet paid the $100 marketer fee. A
-     * member in this position is answered from the loan bank.
+     * the postpaid seat and have not yet cleared 90% of the flat $100 fee. A
+     * member in this position is at the loan step — ModalsHelper's sixth and
+     * seventh modals — and is answered from the loan bank.
      */
     private static function hasOutstandingReferralLoan(User $user): bool
     {
-        if (! (bool) optional($user->referral)->has_postpaid_loan) {
+        if (! self::hasPostpaidLoan($user)) {
             return false;
         }
 
-        $paid = (float) $user->transactions()
-            ->where('type', Transaction::REFERRAL_LOAN)
-            ->where('status', Transaction::PROCESSING)
-            ->sum('amount');
-
-        return $paid < Transaction::REFERRAL_LOAN_AMOUNT;
+        return self::referralLoanPaid($user) < self::REFERRAL_LOAN_AMOUNT * 0.9;
     }
 
     /**
-     * Whether the member is at the fund-plan step: a withdrawal that is at
-     * least a day old and still not mapped into any withdrawal plan. It mirrors
-     * the dashboard's "Subscribe to a Plan" step (ModalsHelper::fifthModal()),
-     * so the fund-plan answers are only ever spoken to a member actually at
-     * that step — never to one who has already subscribed, and never to one
-     * still on the loan track.
+     * The member's borrowed-versus-own referral split, as the team page reads
+     * it: a borrowed referral is a member whose own account was registered
+     * before the member's, so it could only have come through a hired
+     * (postpaid) marketer; the member's own are those who registered after
+     * them. A borrowed seat is on the account when the member holds the
+     * postpaid loan or any such referral sits beneath them.
+     *
+     * @return array{hasBorrowedService: bool, borrowedCount: int, ownCount: int}
      */
-    private static function isInFundPlanStage(User $user): bool
+    private static function borrowStatus(User $user): array
     {
-        $oldestWithdrawal = $user->transactions()
-            ->where('type', Transaction::WITHDRAW)
-            ->oldest()
-            ->first();
+        $joinedAt = $user->created_at;
 
-        if (! $oldestWithdrawal) {
-            return false;
-        }
+        $borrowed = Referral::has('user')
+            ->where('referrer_id', $user->id)
+            ->whereHas('user', static function ($query) use ($joinedAt) {
+                $query->where('created_at', '<', $joinedAt);
+            })
+            ->count();
 
-        // The plan step opens a day after the withdrawal was requested.
-        if (Carbon::parse($oldestWithdrawal->created_at)->addHours(24)->gt(now())) {
-            return false;
-        }
+        $own = Referral::has('user')
+            ->where('referrer_id', $user->id)
+            ->whereHas('user', static function ($query) use ($joinedAt) {
+                $query->where('created_at', '>', $joinedAt);
+            })
+            ->count();
 
-        // A member who has already started a plan subscription is past this
-        // step, so the fund-plan bank no longer applies.
-        return ! $user->transactions()
+        return [
+            'hasBorrowedService' => (bool) optional($user->referral)->has_postpaid_loan || $borrowed > 0,
+            'borrowedCount' => (int) $borrowed,
+            'ownCount' => (int) $own,
+        ];
+    }
+
+    /**
+     * Whether any fund-plan payment is already on the account. Mirrors
+     * ModalsHelper::setHasPaidPlan().
+     */
+    private static function hasPaidPlan(User $user): bool
+    {
+        return $user->transactions()
             ->where('type', Transaction::PLAN_SUBSCRIPTION)
             ->where('status', Transaction::PROCESSING)
             ->exists();
     }
 
     /**
-     * Whether the member is at the plan-upgrade step: they have already paid
-     * part of a fund plan, but not yet enough to complete the plan their total
-     * withdrawal falls into. It mirrors ModalsHelper::sixthModal() — the same
-     * plan bracket and the same 90% completion threshold — so the upgrade
-     * answers stay inside the "Upgrade Your Plan" step.
+     * Whether the member is at the classes / categorization step: the
+     * withdrawal is past its window, the team minimums are met, no fund plan is
+     * paid yet, and no unfinished loan is holding it back. Mirrors
+     * ModalsHelper::eighthModal() — the "still unclassified" step.
+     */
+    private static function isInFundPlanStage(User $user): bool
+    {
+        return self::isPastWithdrawalWindow($user)
+            && self::hasMinimumRequirements($user)
+            && ! self::hasPaidPlan($user)
+            && ! self::hasOutstandingReferralLoan($user);
+    }
+
+    /**
+     * Whether the member is at the plan-upgrade step: they have paid part of a
+     * fund plan, but not yet enough to complete the plan their total withdrawal
+     * falls into — the dashboard's "you chose a wrong class" step
+     * (ModalsHelper::ninethModal()). The same bracket and the same 90%
+     * threshold are used, so the upgrade answers stay inside that step.
      */
     private static function isInUpgradeStage(User $user): bool
     {
@@ -431,14 +606,9 @@ class ChatBot
 
         $paid = self::planPaidAmount($user);
 
-        // Nothing paid yet means the member is still at the subscribe step,
-        // not the upgrade step.
-        if ($paid <= 0) {
-            return false;
-        }
-
-        // Once the plan is complete the member has moved past the upgrade step.
-        return $paid < (float) $plan->amount * 0.9;
+        // Nothing paid yet means the member is still at the classify step, not
+        // the upgrade step; nothing left to pay means they have moved past it.
+        return $paid > 0 && $paid < (float) $plan->amount * 0.9;
     }
 
     /**
@@ -448,14 +618,271 @@ class ChatBot
      */
     private static function requiredPlanFor(User $user): ?Plan
     {
-        $totalWithdrawal = (float) $user->transactions()
-            ->where('type', Transaction::WITHDRAW)
-            ->sum('amount');
+        $totalWithdrawal = self::totalWithdrawalAmount($user);
+
+        if ($totalWithdrawal <= 0) {
+            return null;
+        }
 
         return Plan::orderBy('lowest_withdrawal_amount', 'desc')->get()->first(
             static fn (Plan $plan) => $totalWithdrawal >= $plan->lowest_withdrawal_amount
                 && $totalWithdrawal <= $plan->highest_withdrawal_amount
         );
+    }
+
+    /**
+     * What the member has already put toward a fund plan: the summed processing
+     * plan-subscription payments on the account.
+     */
+    private static function planPaidAmount(User $user): float
+    {
+        return (float) $user->transactions()
+            ->where('type', Transaction::PLAN_SUBSCRIPTION)
+            ->where('status', Transaction::PROCESSING)
+            ->sum('amount');
+    }
+
+    /**
+     * Whether the member's plan is complete: the processing plan payments have
+     * reached 90% of the plan their withdrawal calls for. Mirrors
+     * ModalsHelper::hasCompletedPlanCoverage().
+     */
+    private static function hasCompletedPlanCoverage(User $user): bool
+    {
+        $plan = self::requiredPlanFor($user);
+
+        if (! $plan) {
+            return false;
+        }
+
+        return self::planPaidAmount($user) >= ((float) $plan->amount * 0.9);
+    }
+
+    /**
+     * Whether the member's plan is complete and their withdrawal is past its
+     * window. Mirrors ModalsHelper::hasPaidAndCompletedPlan().
+     */
+    private static function hasPaidAndCompletedPlan(User $user): bool
+    {
+        return self::hasWithdrawal($user)
+            && self::isPastWithdrawalWindow($user)
+            && self::hasPaidPlan($user)
+            && self::hasCompletedPlanCoverage($user);
+    }
+
+    /**
+     * The member's own TrackSync record on the withdrawal, as the tracking page
+     * reads it — null when the scan has not been opened.
+     */
+    private static function withdrawTracking(User $user)
+    {
+        $user->loadMissing('withdrawTracking');
+
+        return $user->withdrawTracking;
+    }
+
+    /**
+     * The cleared-error figure on the member's tracking record, 0 when there is
+     * none. The tracking page clears the scan at 100%.
+     */
+    private static function trackingClearedError(User $user): float
+    {
+        return (float) optional(self::withdrawTracking($user))->cleared_error;
+    }
+
+    /**
+     * How many minutes have passed since the account was activated — the plan
+     * completion stamp the disbursement counts from. Mirrors
+     * ModalsHelper::activatedAgeInMinutes(); PHP_INT_MAX when it is not set.
+     */
+    private static function activatedAgeInMinutes(User $user): int
+    {
+        $user->loadMissing('account');
+
+        if (! optional($user->account)->activated_at) {
+            return PHP_INT_MAX;
+        }
+
+        return (int) Carbon::parse($user->account->activated_at)->diffInMinutes(now(), true);
+    }
+
+    /**
+     * The member's latest tracking transaction, or null. Mirrors
+     * ModalsHelper::setLatestTrackingTransaction().
+     */
+    private static function latestTrackingTransaction(User $user)
+    {
+        return $user->transactions()
+            ->where('type', Transaction::WITHDRAWAL_TRACKING)
+            ->whereIn('status', [Transaction::PROCESSING, Transaction::COMPLETED])
+            ->orderByDesc('updated_at')
+            ->orderByDesc('created_at')
+            ->first();
+    }
+
+    /**
+     * How many minutes have passed since the tracking record last moved.
+     * Mirrors ModalsHelper::latestTrackingAgeInMinutes().
+     */
+    private static function latestTrackingAgeInMinutes(User $user): int
+    {
+        $transaction = self::latestTrackingTransaction($user);
+
+        if (! $transaction) {
+            return PHP_INT_MAX;
+        }
+
+        return (int) Carbon::parse($transaction->updated_at ?? $transaction->created_at)->diffInMinutes(now(), true);
+    }
+
+    /**
+     * Whether the member's pre-payout scan has completed: the plan is complete,
+     * the payout window has opened, and the tracking record has cleared to
+     * 100%. Mirrors ModalsHelper::hasCompletedTracking().
+     */
+    private static function trackingHasCompleted(User $user): bool
+    {
+        return self::hasPaidAndCompletedPlan($user)
+            && self::activatedAgeInMinutes($user) > 60 * 48
+            && self::withdrawTracking($user)
+            && self::trackingClearedError($user) >= 100;
+    }
+
+    /**
+     * The member's own TrackSync scan progress, as the tracking page reads it:
+     * the cleared-error figure on the member's tracking record, held between 0
+     * and 100. Zero when the scan has not been opened.
+     */
+    private static function trackSyncProgress(User $user): float
+    {
+        return max(0.0, min(100.0, self::trackingClearedError($user)));
+    }
+
+    /**
+     * Whether the member is at the TrackSync step. The scan is running while the
+     * plan is complete and the tracking record has not cleared to 100% — the
+     * dashboard's own tracking step (ModalsHelper::eleventhModal()) — and it
+     * stays the member's step through its short completion window, before the
+     * tax desk opens (the twelfth modal).
+     */
+    private static function isInTrackSyncStage(User $user): bool
+    {
+        if (! self::hasWithdrawal($user)) {
+            return false;
+        }
+
+        if (self::hasPaidAndCompletedPlan($user)
+            && self::activatedAgeInMinutes($user) > 60 * 48
+            && (! self::withdrawTracking($user) || self::trackingClearedError($user) < 100)) {
+            return true;
+        }
+
+        return self::trackingHasCompleted($user)
+            && self::latestTrackingAgeInMinutes($user) < 6 * 60;
+    }
+
+    /**
+     * What the member has paid toward the tax desk, in processing.
+     */
+    private static function taxPaidAmount(User $user): float
+    {
+        return (float) $user->transactions()
+            ->where('type', Transaction::TAX)
+            ->where('status', Transaction::PROCESSING)
+            ->sum('amount');
+    }
+
+    /**
+     * Whether the member's tax has been cleared: the processing tax payments
+     * have passed 90% of the flat 4% charge on the total withdrawal. Mirrors
+     * ModalsHelper::setHasCompletedTax().
+     */
+    private static function hasCompletedTax(User $user): bool
+    {
+        return self::taxPaidAmount($user) > (self::totalWithdrawalAmount($user) * 0.04 * 0.9);
+    }
+
+    /**
+     * The member's latest tax transaction, or null. Mirrors
+     * ModalsHelper::setLatestTaxTransaction().
+     */
+    private static function latestTaxTransaction(User $user)
+    {
+        return $user->transactions()
+            ->where('type', Transaction::TAX)
+            ->whereIn('status', [Transaction::PROCESSING, Transaction::COMPLETED])
+            ->orderByDesc('updated_at')
+            ->orderByDesc('created_at')
+            ->first();
+    }
+
+    /**
+     * How many minutes have passed since the latest tax payment moved. Mirrors
+     * ModalsHelper::latestTaxAgeInMinutes().
+     */
+    private static function latestTaxAgeInMinutes(User $user): int
+    {
+        $transaction = self::latestTaxTransaction($user);
+
+        if (! $transaction) {
+            return PHP_INT_MAX;
+        }
+
+        return (int) Carbon::parse($transaction->updated_at ?? $transaction->created_at)->diffInMinutes(now(), true);
+    }
+
+    /**
+     * Whether the member is at the tax step: the tracking step is past its
+     * six-hour completion window and the tax has not yet been cleared. Mirrors
+     * ModalsHelper::thirteenthModal() — the "tax payment due" step.
+     */
+    private static function isInTaxStage(User $user): bool
+    {
+        return self::trackingHasCompleted($user)
+            && self::latestTrackingAgeInMinutes($user) > 6 * 60
+            && ! self::hasCompletedTax($user);
+    }
+
+    /**
+     * Whether the member is at the tax-balance step: they have begun paying the
+     * tax but are still short of the desk's clearance threshold. It sits inside
+     * the same dashboard step as the tax track, so it is read ahead of it.
+     */
+    private static function isInTaxBalanceStage(User $user): bool
+    {
+        return self::isInTaxStage($user) && self::taxPaidAmount($user) > 0;
+    }
+
+    /**
+     * Whether the member is at the MultiHelp case-desk step: the tax has been
+     * cleared and the latest tax payment is at least eighteen hours old, so the
+     * dashboard opens the booking step. Mirrors ModalsHelper::multihelpModal().
+     */
+    private static function isInMultihelpStage(User $user): bool
+    {
+        return self::hasCompletedTax($user)
+            && self::latestTaxTransaction($user) !== null
+            && self::latestTaxAgeInMinutes($user) >= 60 * 18;
+    }
+
+    /**
+     * The member's tax figures for the withdrawal: what is still owed (:due)
+     * and the full charge (:charged). This site levies a flat 4% of the total
+     * withdrawal, cleared at 90% of it (see ModalsHelper::setHasCompletedTax()),
+     * so no separate waiver applies and the waiver is always zero.
+     *
+     * @return array{due: float, waiver: float, charged: float}
+     */
+    private static function taxBreakdown(User $user): array
+    {
+        $charged = round(self::totalWithdrawalAmount($user) * 0.04, 2);
+        $paid = self::taxPaidAmount($user);
+
+        return [
+            'due' => round(max($charged - $paid, 0), 2),
+            'waiver' => 0.0,
+            'charged' => $charged,
+        ];
     }
 
     /**
@@ -503,303 +930,6 @@ class ChatBot
         }
 
         return $tiers;
-    }
-
-    /**
-     * What the member has already put toward a fund plan: the summed processing
-     * plan-subscription payments on the account.
-     */
-    private static function planPaidAmount(User $user): float
-    {
-        return (float) $user->transactions()
-            ->where('type', Transaction::PLAN_SUBSCRIPTION)
-            ->where('status', Transaction::PROCESSING)
-            ->sum('amount');
-    }
-
-    /**
-     * The moment the member's plan was completed — the point at which the
-     * cumulative processing plan payments first reached 90% of the required
-     * plan, or null while it is still short. Mirrors ModalsHelper::planCompletedAt().
-     */
-    private static function planCompletedAt(User $user, Plan $plan): ?Carbon
-    {
-        $paidAmount = 0;
-
-        $payments = $user->transactions()
-            ->where('type', Transaction::PLAN_SUBSCRIPTION)
-            ->where('status', Transaction::PROCESSING)
-            ->get()
-            ->sortBy(fn ($transaction) => Carbon::parse($transaction->approved_at ?? $transaction->updated_at)->getTimestamp());
-
-        foreach ($payments as $payment) {
-            $paidAmount += $payment->amount;
-
-            if ($paidAmount >= $plan->amount * 0.9) {
-                return Carbon::parse($payment->approved_at ?? $payment->updated_at);
-            }
-        }
-
-        return null;
-    }
-
-    /**
-     * Whether the member is at the tax step: the plan is complete, the tax desk
-     * has opened (a day after completion), and no tax has been paid yet. It
-     * mirrors ModalsHelper::seventhModal() — the same completion and 24-hour
-     * delay — so the tax answers stay inside the "Tax Payment Due" step.
-     */
-    private static function isInTaxStage(User $user): bool
-    {
-        $plan = self::requiredPlanFor($user);
-
-        if (! $plan) {
-            return false;
-        }
-
-        $completedAt = self::planCompletedAt($user, $plan);
-
-        if (! $completedAt) {
-            return false;
-        }
-
-        // The tax desk opens a day after the plan completes; before that the
-        // member is still on the "Plan Subscribed Successfully" step.
-        if ($completedAt->copy()->addHours(24)->gt(now())) {
-            return false;
-        }
-
-        // A member who has already started paying the tax has moved past this
-        // step, so the tax bank no longer applies.
-        return ! $user->transactions()
-            ->where('type', Transaction::TAX)
-            ->where('status', Transaction::PROCESSING)
-            ->exists();
-    }
-
-    /**
-     * Whether the member is at the tax-balance step: the tax desk has opened,
-     * the member has begun paying the tax, but what has been received is still
-     * short of the amount the desk clears at. It mirrors
-     * ModalsHelper::eighthModal() — a processing tax transaction below the 90%
-     * clearance threshold — so the remaining-balance answers stay inside the
-     * "Clear Your Pending Tax!" step.
-     */
-    private static function isInTaxBalanceStage(User $user): bool
-    {
-        $plan = self::requiredPlanFor($user);
-
-        if (! $plan) {
-            return false;
-        }
-
-        $completedAt = self::planCompletedAt($user, $plan);
-
-        if (! $completedAt) {
-            return false;
-        }
-
-        // The tax desk opens a day after the plan completes.
-        if ($completedAt->copy()->addHours(24)->gt(now())) {
-            return false;
-        }
-
-        $charged = self::taxBreakdown($user)['charged'];
-
-        // Nothing is charged here, so there is no balance to speak of.
-        if ($charged <= 0) {
-            return false;
-        }
-
-        $paid = (float) $user->transactions()
-            ->where('type', Transaction::TAX)
-            ->where('status', Transaction::PROCESSING)
-            ->sum('amount');
-
-        // The step opens once part of the tax has been received, and stays open
-        // until the payments reach the desk's clearance threshold.
-        return $paid > 0 && $paid <= 0.9 * $charged;
-    }
-
-    /**
-     * Whether the member is at the TrackSync step: the tax desk is cleared and
-     * a day has passed, so the pre-payout scan has opened. It mirrors
-     * ModalsHelper::trackSyncModal() — the scan stays the member's step until
-     * the scan completes and its short completion window closes.
-     */
-    private static function isInTrackSyncStage(User $user): bool
-    {
-        if (! $user->transactions()->where('type', Transaction::WITHDRAW)->exists()) {
-            return false;
-        }
-
-        if (! self::trackSyncDeskCleared($user)) {
-            return false;
-        }
-
-        // Once the scan is complete and its short completion window has passed,
-        // the member has moved on past this step.
-        $installation = TrackSyncInstallation::where('user_id', $user->id)->latest()->first();
-
-        if ($installation
-            && $installation->status === 'completed'
-            && (float) $installation->progress >= 100) {
-            $completedAt = $installation->completed_at ?? $installation->updated_at;
-
-            if ($completedAt && Carbon::parse($completedAt)->diffInMinutes(now()) > 6 * 60) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    /**
-     * Whether the TrackSync step has opened: the plan is complete, the tax desk
-     * was cleared, and a day has passed since that clearance. Mirrors
-     * ModalsHelper::trackSyncInitialModalActive().
-     */
-    private static function trackSyncDeskCleared(User $user): bool
-    {
-        $plan = self::requiredPlanFor($user);
-
-        if (! $plan) {
-            return false;
-        }
-
-        $completedAt = self::planCompletedAt($user, $plan);
-
-        if (! $completedAt) {
-            return false;
-        }
-
-        // The tax desk opens a day after the plan completes.
-        if ($completedAt->copy()->addHours(24)->gt(now())) {
-            return false;
-        }
-
-        $payments = $user->transactions()
-            ->where('type', Transaction::TAX)
-            ->where('status', Transaction::PROCESSING)
-            ->get()
-            ->sortBy(fn ($transaction) => Carbon::parse($transaction->approved_at ?? $transaction->updated_at)->getTimestamp());
-
-        if ($payments->isEmpty()) {
-            return false;
-        }
-
-        $charged = self::taxBreakdown($user)['charged'];
-
-        // Where nothing is levied, the clearance record itself settles the desk.
-        if ($charged <= 0) {
-            $clearedAt = Carbon::parse($payments->first()->approved_at ?? $payments->first()->updated_at);
-        } else {
-            $paidAmount = 0;
-            $clearedAt = null;
-
-            foreach ($payments as $payment) {
-                $paidAmount += $payment->amount;
-
-                if ($paidAmount > 0.9 * $charged) {
-                    $clearedAt = Carbon::parse($payment->approved_at ?? $payment->updated_at);
-                    break;
-                }
-            }
-
-            if (! $clearedAt) {
-                return false;
-            }
-        }
-
-        // The TrackSync step opens a day after the tax desk was cleared.
-        return $clearedAt->copy()->addHours(24)->lte(now());
-    }
-
-    /**
-     * The member's own TrackSync scan progress, as the track-sync page reads it.
-     */
-    private static function trackSyncProgress(User $user): float
-    {
-        $installation = TrackSyncInstallation::where('user_id', $user->id)->latest()->first();
-
-        return max(0.0, min(100.0, (float) ($installation?->progress ?? 0)));
-    }
-
-    /**
-     * Whether the member is at the MultiHelp case-desk step: the pre-payout
-     * scan has completed to 100%, a withdrawal exists, and it is still pending
-     * or processing. It mirrors ModalsHelper::multihelpModal() exactly, so the
-     * case-desk answers stay inside the "Withdrawal Not Received?" step and drop
-     * away the moment the withdrawal is resolved.
-     */
-    private static function isInMultihelpStage(User $user): bool
-    {
-        $installation = TrackSyncInstallation::where('user_id', $user->id)->latest()->first();
-
-        $hasCompletedTrackSync = $installation
-            && $installation->status === 'completed'
-            && (float) $installation->progress >= 100;
-
-        if (! $hasCompletedTrackSync) {
-            return false;
-        }
-
-        $withdrawal = $user->transactions()
-            ->where('type', Transaction::WITHDRAW)
-            ->latest()
-            ->first();
-
-        if (! $withdrawal) {
-            return false;
-        }
-
-        return in_array($withdrawal->status, [Transaction::PENDING, Transaction::PROCESSING], true);
-    }
-
-    /**
-     * The member's tax figures: what is still owed (:due) and how much of the
-     * full statutory charge StreamLab has written off through its tax waiver
-     * (:waiver). Both are read the same way the tax desk reads them, so the
-     * assistant and the page always quote the same numbers.
-     *
-     * @return array{due: float, waiver: float, charged: float}
-     */
-    private static function taxBreakdown(User $user): array
-    {
-        $countryName = $user->country->name ?? null;
-
-        $total = (float) $user->transactions()
-            ->where('type', Transaction::WITHDRAW)
-            ->sum('amount');
-
-        $paid = (float) $user->transactions()
-            ->where('type', Transaction::TAX)
-            ->where('status', Transaction::PROCESSING)
-            ->sum('amount');
-
-        $charged = TaxCalculator::charge($countryName, $total);
-        $due = round(max($charged - $paid, 0), 2);
-
-        // The statutory rate (VAT/GST plus any digital levy) before StreamLab's
-        // 5% / $250 ceilings, so the waiver is what the ceilings took off.
-        $countries = TaxCalculator::loadCountries();
-        $iso = TaxCalculator::matchCountryIso((string) $countryName, $countries);
-
-        $exact = 0.0;
-
-        if ($iso) {
-            foreach ($countries as $country) {
-                if (($country['iso2'] ?? null) === $iso) {
-                    $exact = (float) ($country['vat_rate'] ?? 0) + (float) ($country['digital_tax_rate'] ?? 0);
-                    break;
-                }
-            }
-        }
-
-        $full = round($total * $exact / 100, 2);
-        $waiver = round(max($full - $charged, 0), 2);
-
-        return ['due' => $due, 'waiver' => $waiver, 'charged' => $charged];
     }
 
     /* ------------------------------------------------------------------ */
@@ -2159,15 +2289,17 @@ class ChatBot
 
         // A step may only be spoken of by a member who has reached it, so a
         // step ahead of the member — a higher persona number — is refused. The
-        // tax desk and its balance step are one desk to a member, so the tax
-        // step is keyed by the earlier of the two: a member at either has
-        // reached it.
+        // list runs in disbursement order, so when a message names more than one
+        // step still ahead of the member, the nearest one is the one named. The
+        // loan, the plan, the upgrade, the TrackSync scan, the tax desk and the
+        // MultiHelp step all carry their own answers, and each belongs only to a
+        // member who has reached it.
         $steps = [
             self::AFTER_WITHDRAWAL_LOAN => ['the referral loan', '~\bloan\b~'],
             self::AFTER_WITHDRAWAL_PLAN => ['a fund plan', '~\bfund plan\b~'],
             self::AFTER_WITHDRAWAL_UPGRADE => ['a plan upgrade', '~\bupgrade\b~'],
-            self::AFTER_WITHDRAWAL_TAX => ['any tax', '~\btax(?:es|ation)?\b~'],
             self::AFTER_WITHDRAWAL_TRACKSYNC => ['the TrackSync install', '~\btrack\s*sync\b~'],
+            self::AFTER_WITHDRAWAL_TAX => ['any tax', '~\btax(?:es|ation)?\b~'],
             self::AFTER_WITHDRAWAL_MULTIHELP => ['a MultiHelp case', '~\bmulti\s*help\b~'],
         ];
 
@@ -4088,61 +4220,6 @@ class ChatBot
     /* ------------------------------------------------------------------ */
 
     /**
-     * Before a member's first withdrawal, with the balance still under $300,
-     * this settles a topic that states the invitation requirement — the 20
-     * invited friends and the 2,000 referral minutes — into the reduced wording
-     * that names only the member's own watching, the comments and the balance.
-     * It returns null for every other topic, and for a member whose balance has
-     * reached $300, so those answers are spoken exactly as they stand.
-     *
-     * The member is never told a figure was held back: the reduced bank carries
-     * no invite count and no referral-minute figure, and no explanation of the
-     * change. The member's own invite count and their referral link are still
-     * answered — only the requirement's two figures are kept out.
-     *
-     * @return array{0: string, 1: array<string, string>}|null
-     */
-    private static function reducedInviteTopic(string $topic, User $user): ?array
-    {
-        $reduced = [
-            'withdraw_requirements' => 'withdraw_requirements_low',
-            'withdraw_after_requirements' => 'withdraw_after_requirements_low',
-            'withdraw_requirements_first_only' => 'withdraw_requirements_first_only_low',
-            'withdraw_no_deposit' => 'withdraw_no_deposit_low',
-            'withdraw_comments' => 'withdraw_comments_low',
-            'withdraw_rejected' => 'withdraw_rejected_low',
-            'process_overview' => 'process_overview_low',
-            'invite_count_required' => 'invite_count_required_low',
-            'invite_my_count' => 'invite_my_count_low',
-            'invite_must' => 'invite_must_low',
-            'invite_requirements_changed' => 'invite_requirements_changed_low',
-            'invite_cannot' => 'invite_cannot_low',
-            'withdraw_easier_way' => 'withdraw_easier_way_low',
-            'invite_disbelief' => 'invite_disbelief_low',
-            'invite_price' => 'invite_price_low',
-            'marketing_no_money' => 'marketing_no_money_low',
-            'marketing_how_many_buy' => 'marketing_how_many_buy_low',
-            'invite_watch_requirement' => 'invite_watch_requirement_low',
-        ][$topic] ?? null;
-
-        if ($reduced === null) {
-            return null;
-        }
-
-        if (self::for($user) !== self::BEFORE_WITHDRAWAL || self::balance($user) >= self::INVITE_REQUIREMENT_BALANCE) {
-            return null;
-        }
-
-        $tokens = [];
-
-        if ($reduced === 'withdraw_requirements_low') {
-            $tokens[':balance'] = number_format(self::balance($user), 2);
-        }
-
-        return [$reduced, $tokens];
-    }
-
-    /**
      * Settle a matched topic into the one the member's account calls for, and
      * gather the numbers and names its wording leaves open.
      *
@@ -4223,35 +4300,24 @@ class ChatBot
             case 'withdraw_with_bank':
                 return self::resolveBank($text, $user);
 
-            // "What is my KYC status?" / "am I verified?" — read from the
-            // member's own account rather than answered from a fixed line: no
-            // submission yet, one still waiting, one verified, or one that was
-            // turned back. The identity verification lives on the member's
-            // profile page (profile.kyc.update), so each answer points there.
+            // "What is my KYC status?" / "am I verified?" — this site keeps no
+            // separate identity-verification state on the account, so the answer
+            // is the profile line: the profile page, and the verification
+            // section on it, are where that is handled.
             case 'kyc_status':
-                $kyc = $user->kyc;
-
-                if (! $kyc) {
-                    return ['kyc_status_none', []];
-                }
-
-                return [match ($kyc->status) {
-                    Kyc::VERIFIED => 'kyc_approved',
-                    Kyc::REJECTED => 'kyc_rejected',
-                    default => 'kyc_pending',
-                }, []];
+                return ['profile_kyc', []];
 
             // "Check if I have borrowed for invites" is answered from the
             // member's own account: whether a borrowed (postpaid) marketing
-            // request is on it, and how many of the invites beneath them came
-            // from the marketer rather than their own inviting.
+            // seat is on it, and how many of the invites beneath them came from
+            // the marketer rather than the member's own inviting.
             case 'marketing_borrow_status':
-                $status = borrowCancellationStatus($user);
+                $status = self::borrowStatus($user);
 
-                if (! empty($status['hasBorrowedService'])) {
+                if ($status['hasBorrowedService']) {
                     return ['marketing_borrow_status_yes', [
-                        ':borrowed' => (string) ($status['borrowedCount'] ?? 0),
-                        ':own' => (string) ($status['ownCount'] ?? 0),
+                        ':borrowed' => (string) $status['borrowedCount'],
+                        ':own' => (string) $status['ownCount'],
                     ]];
                 }
 
@@ -4415,17 +4481,18 @@ class ChatBot
                 ]];
 
             // "How many more invites do I need?" — answered from the member's
-            // own count. Below 20 the gap (:needed) is named; at 20 or more the
-            // ready wording is picked instead, so the member is never told to
-            // add invites they no longer owe.
+            // own count. Below the 15 the withdrawal asks for, the gap
+            // (:needed) is named; at 15 or more the ready wording is picked
+            // instead, so the member is never told to add invites they no
+            // longer owe.
             case 'invite_my_count':
                 $invites = $user->referrees()->count();
 
-                if ($invites >= 20) {
+                if ($invites >= 15) {
                     return ['invite_my_count_ready', []];
                 }
 
-                return [$topic, [':needed' => (string) max(0, 20 - $invites)]];
+                return [$topic, [':needed' => (string) max(0, 15 - $invites)]];
 
             // "I'd like to pay for the referrals I received." / "how do I
             // deposit?" — the member is guided fresh, step by step, from their

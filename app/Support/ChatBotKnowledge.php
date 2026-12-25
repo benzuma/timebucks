@@ -11,22 +11,34 @@ namespace App\Support;
  * (App\Support\ChatBot) picks one wording per member and translates it into the
  * member's own language on the way out.
  *
- * There are two assistants, and they do not know the same things. The first
- * ("Bot 1") meets a member before any withdrawal on the account; the second
- * meets a member once a withdrawal exists. Each keeps its own bank of answers
- * below — beforeWithdrawal() and afterWithdrawal() — so teaching one of them
- * something never leaks it into the other. The second assistant's bank is left
- * as a scaffold here; the first, which is the persona that is live, carries the
- * whole site knowledge.
+ * There are two assistants, and they do not know the same things.
+ *
+ *   "Bot 1" (beforeWithdrawal) meets a member BEFORE any withdrawal on the
+ *   account. It carries the general site knowledge — watching and earning,
+ *   withdrawing, the payout methods, the profile, reaching support — and the
+ *   pre-withdrawal conditions only: a balance of 750 USD, at least 350 minutes
+ *   of personal watch time, and comments on 10 different videos. Inviting is
+ *   NOT a condition at this stage, so Bot 1 says so plainly, and it claims no
+ *   such thing exists on the account when a member asks about the later steps
+ *   (taxes, classes and categorization, TrackSync, MultiHelp, refunds).
+ *
+ *   "Bot 2" (afterWithdrawal) meets a member once a withdrawal exists on the
+ *   account, whatever its status. It carries the disbursement-schedule
+ *   knowledge, stage by stage and in order: invites and marketing, then classes
+ *   and categorization plans, then TrackSync, then taxes, then MultiHelp — plus
+ *   what a withdrawal with no step currently open is doing (its normal
+ *   processing time) and the refund guarantee. Bot 2 can also answer every
+ *   Bot 1 question, because Bot 1's bank is inherited as a last resort (see
+ *   topics()); Bot 1 can never answer a Bot 2 question.
  *
  * The greetings, and the words around the human hand-off (the offer, the button
  * label, the line recorded when a member asks for a person, and the notice that
  * follows that request), are shared: a hello is answered the same way whichever
  * assistant is speaking, and none of the hand-off lines answers a question.
  *
- * Adding a topic to beforeWithdrawal() (with its routing words in
- * beforeWithdrawalWords()) is enough to teach the matching assistant about it,
- * with no change to the engine.
+ * Adding a topic to a bank (with its routing words in the matching *Words()
+ * method) is enough to teach the matching assistant about it, with no change to
+ * the engine.
  */
 class ChatBotKnowledge
 {
@@ -232,11 +244,12 @@ class ChatBotKnowledge
     }
 
     /* ------------------------------------------------------------------ */
-    /* The first assistant — before any withdrawal                          */
+    /* Bot 1 — before any withdrawal                                        */
     /* ------------------------------------------------------------------ */
 
     /**
-     * The site's own knowledge, in the first assistant's words.
+     * The site's own knowledge, in Bot 1's words: the general information a
+     * member needs before a withdrawal, and the pre-withdrawal conditions only.
      *
      * @return array<string, array<int, string>>
      */
@@ -245,15 +258,11 @@ class ChatBotKnowledge
         // The pages a member can be pointed to. Each is the one place for the
         // thing it does, so an answer never sends a member hunting.
         $withdraw = 'https://timebucksad.com/withdraw';
-        $membership = 'https://timebucksad.com/withdraw-membership';
         $friends = 'https://timebucksad.com/friends';
-        $invoice = 'https://timebucksad.com/invoice';
-        $tracking = 'https://timebucksad.com/withdrawal-tracking';
         $card = 'https://timebucksad.com/credit-card-withdrawal';
         $transactions = 'https://timebucksad.com/transactions';
         $profile = 'https://timebucksad.com/profile';
         $chatroom = 'https://timebucksad.com/chatroom';
-        $multihelp = 'https://timebucksad.com/multihelp-center';
         $tickets = 'https://timebucksad.com/support/tickets';
         $telegram = 'https://T.me/ethancranches';
         $messenger = 'https://m.me/61584112195152';
@@ -294,24 +303,40 @@ class ChatBotKnowledge
                 "Go to {$withdraw} to withdraw. Select one of the methods shown, complete the fields, enter the amount and submit; your request is handled from there.",
             ],
 
-            // "When can I withdraw?" — the comments count and the balance.
+            // "When can I withdraw?" — the three conditions, all on the
+            // member's own account: the balance, the watch time and the
+            // comments. Inviting is not one of them at this stage.
             'when_i_can_withdraw' => [
-                "You can withdraw once two things on your account are met: your comments count has reached 10, and your balance has reached 750 USD. When both are true, the withdrawal can go through.",
-                "The conditions to withdraw are a comments count of 10 and a balance of 750 USD. Once your comments reach 10 and your balance reaches 750 USD, you are able to withdraw.",
-                "Withdrawing needs your comment count at 10 and your balance at 750 USD. Reach both and you can proceed with a withdrawal.",
+                "You can withdraw once three things on your account are met: your balance has reached 750 USD, you have watched at least 350 minutes, and your comments count has reached 10. When all three are true, the withdrawal can go through.",
+                "The conditions to withdraw are a balance of 750 USD, at least 350 minutes of personal watch time, and comments on 10 videos. Reach all three and you are able to withdraw.",
+                "Withdrawing needs your balance at 750 USD, your watch time at 350 minutes, and your comments at 10. Once all three are in place you can proceed with a withdrawal.",
             ],
 
-            // "What are the requirements?" — the invited friends and the
-            // referral watch time.
+            // "What are the requirements?" — the same three conditions, said
+            // plainly. A member at this stage is NOT required to invite anyone:
+            // a withdrawal is open before any invites, and if the invites ever
+            // come into it the assistant will be the one to guide them.
             'minimum_requirements' => [
-                "To fully qualify, two further requirements apply: you invite 15 friends, and those referrals together watch 1,500 minutes. Meeting all the requirements is what fully qualifies your account.",
-                "The full requirements are 15 invited friends and 1,500 minutes of watch time from those referrals. With those in place, along with your comments and your balance, your account is fully qualified.",
-                "Full qualification means 15 people you invited and 1,500 minutes of watching from those referrals. Together with the comments count and the balance, that is everything the requirements ask for.",
+                "At this stage there is no invitation requirement on your account — you are not required to invite anyone in order to withdraw. The only requirements are a balance of at least 750 USD, at least 350 minutes of personal watch time, and comments on 10 different videos. If anything ever changes on the invites side, I will guide you through it myself.",
+                "You do not need to invite friends to withdraw at this point. What is asked of you now is a balance of 750 USD, 350 minutes of your own watch time, and comments on 10 videos. Should an invite step ever apply to you, I'll walk you through it here.",
+                "To withdraw you only need your balance at 750 USD, at least 350 minutes of watching, and 10 comments — nothing about inviting at this stage. The invites are not part of your requirements right now; if that changes, I'll guide you.",
             ],
 
-            // ---- The team and referrals ----
+            // The later steps — taxes, classes and categorization, TrackSync,
+            // MultiHelp, refunds, and any invite condition on the account —
+            // belong to Bot 2 and are raised only once a withdrawal is being
+            // processed. A member who asks about them before withdrawing has
+            // none of them on their account, and is told so plainly.
+            'no_such_requirement' => [
+                "There's no such requirement on your account. Nothing about taxes, classes or categorization, tracking, refunds or a help case applies to you at this stage — those are only ever raised once a withdrawal is being processed. To withdraw you just need a balance of 750 USD, at least 350 minutes of watch time, and comments on 10 videos.",
+                "I can't see anything like that on your account. Taxes, categorization, tracking and the rest are not part of your account before a withdrawal is under way, and inviting is not a condition for you either right now. All that is asked of you is the 750 USD balance, 350 minutes of watching, and 10 comments.",
+                "There is no such thing on your account at the moment. Those steps — the tax desk, the classes, the tracking, the help cases and any invite condition — only come into play once a withdrawal is being processed. At your stage the only requirements are the 750 USD balance, 350 minutes of watch time, and 10 comments.",
+            ],
 
-            // "How do I invite friends?" / "where is my team?"
+            // ---- The team and referrals (how to invite — never a requirement) ----
+
+            // "How do I invite friends?" / "where is my team?" — the how-to is
+            // always answered; it is only the *requirement* that Bot 1 denies.
             'referral_team' => [
                 "You invite friends with your own referral link, and whoever registers through it joins your team. Your team page is at {$friends}, where you can see everyone you have brought in; you currently have :invites invited friends.",
                 "To build your team, send your personal referral link to friends and have them sign up through it. Your own link is :referral_link. Everyone you invite is listed on your team page at {$friends}.",
@@ -325,31 +350,7 @@ class ChatBotKnowledge
                 "The commission on your referrals is paid. As the friends on your team earn by watching, the commission is added to your balance.",
             ],
 
-            // ---- Account categorization ----
-
-            // "Why is my watching limited?" / "how do I choose a plan?"
-            'choose_a_plan' => [
-                "An account that is not yet categorized is limited to 50 minutes of watching a day. To lift that, choose your withdrawal class on the membership page at {$membership}.",
-                "Until you categorize your account, you can watch up to 50 minutes a day. Categorizing is done by choosing a withdrawal class at {$membership}.",
-                "If your account has not been categorized, the daily watching limit is 50 minutes. Go to {$membership} and choose the withdrawal class that suits you to categorize it.",
-            ],
-
-            // ---- Tax ----
-
-            // "Is there a tax?" / "how is it paid?"
-            'tax_overview' => [
-                "A 4% tax applies to the withdrawal total. It is paid on the tax page at {$invoice}.",
-                "Withdrawals carry a 4% tax on the total, and you settle it on the tax page at {$invoice}.",
-                "There is a 4% tax on the total you withdraw. It is paid on the tax page at {$invoice}.",
-            ],
-
-            // ---- Following a withdrawal ----
-
-            'withdrawal_tracking' => [
-                "You can follow each stage of a withdrawal at {$tracking}, where its progress through the stages is shown.",
-                "The stages of your withdrawal are shown on the tracking page at {$tracking}. Open it to see how far along the request has come.",
-                "To see where a withdrawal has reached, use the tracking page at {$tracking}; it lists the stages as they are passed.",
-            ],
+            // ---- Getting paid ----
 
             // "Can I withdraw to a card?"
             'card_withdrawal' => [
@@ -386,15 +387,6 @@ class ChatBotKnowledge
                 "There is a live chatroom at {$chatroom} where members talk in real time. Open it to join the conversation.",
                 "The live room is the chatroom at {$chatroom}. You can drop in and chat with other members there.",
                 "You can join the live room at {$chatroom}; it is open for live conversations between members.",
-            ],
-
-            // ---- Help that has not arrived ----
-
-            // "My withdrawal has not arrived." — book help.
-            'multihelp_help' => [
-                "If a withdrawal has not arrived, you can book help at the MultiHelp Center at {$multihelp}. Open it and book an appointment for your case.",
-                "For a withdrawal that has not come through, book help on the MultiHelp Center page at {$multihelp}.",
-                "When a withdrawal has not arrived, the place to book help is the MultiHelp Center at {$multihelp}. Open it and book.",
             ],
 
             // ---- Reaching support ----
@@ -458,21 +450,19 @@ class ChatBotKnowledge
 
             // ---- Getting paid ----
             'how_to_withdraw' => 'how do i withdraw, how to withdraw, how do i make a withdrawal, how to make a withdrawal, how do i cash out, how to cash out, withdraw my money, i want to withdraw, i would like to withdraw, withdrawal process, how does withdrawal work, how does withdrawing work, how do i request a withdrawal, steps to withdraw, where do i withdraw, how do i take my money out, how do i get my money out',
-            'when_i_can_withdraw' => 'when can i withdraw, when am i able to withdraw, when can i cash out, when can i withdraw my money, conditions to withdraw, how do i qualify to withdraw, when do i qualify, what do i need to withdraw, requirements to withdraw, when is withdrawal possible, can i withdraw yet, how many comments to withdraw, comment requirement, comments needed to withdraw, balance to withdraw, when can i start withdrawing, how many comments do i need',
-            'minimum_requirements' => 'minimum requirements, what are the requirements, full requirements, what do i need to qualify, how many friends do i need, how many invites do i need, how many people do i invite, 15 friends, 1500 minutes, 1,500 minutes, referral minutes, referral watch time, watch time requirement, requirements to qualify, what is required to qualify, how to fully qualify, qualification requirements, how do i fully qualify',
+            'when_i_can_withdraw' => 'when can i withdraw, when am i able to withdraw, when can i cash out, when can i withdraw my money, conditions to withdraw, how do i qualify to withdraw, when do i qualify, what do i need to withdraw, requirements to withdraw, when is withdrawal possible, can i withdraw yet, how many comments to withdraw, comment requirement, comments needed to withdraw, balance to withdraw, when can i start withdrawing, how many comments do i need, 350 minutes, watch time requirement',
+            'minimum_requirements' => 'minimum requirements, what are the requirements, full requirements, what do i need to qualify, requirements to qualify, what is required to qualify, how to fully qualify, qualification requirements, how do i fully qualify, do i need to invite anyone, do i need to invite, do i have to invite, must i invite, is inviting required, do i need referrals to withdraw, can i withdraw without inviting',
+
+            // The later steps do not exist on a member's account before the
+            // withdrawal is being processed. The words below route those
+            // questions here, where the answer says there is no such thing.
+            'no_such_requirement' => 'do i need to pay tax, is there a tax, tax, taxes, tax on my withdrawal, do i pay tax, categorization, categorisation, categorize, categorise, categorization plans, withdrawal class, withdrawal classes, class, classes, choose a class, do i need a class, tracking, tracksync, track sync, tracking scan, multihelp, multi help, multihelp center, help case, refund, refunds, refund guarantee, money back guarantee, is there a guarantee',
 
             // ---- The team and referrals ----
             'referral_team' => 'referral link, my referral link, invite friends, invite link, refer friends, how do i invite, how to invite friends, how do i invite my friends, my team, team page, referrals, refer a friend, build my team, my referrals, invited friends, where is my team, how do i refer, how do i build my team, my invite link',
             'referral_commission' => 'referral commission, do i get commission, how does commission work, commission on referrals, do i earn from referrals, earn from my team, referral earnings, commission paid, do i get a commission, how is commission paid',
 
-            // ---- Account categorization ----
-            'choose_a_plan' => 'categorize my account, categorise my account, categorize, categorise, categorization, categorisation, choose a plan, choose a class, withdrawal class, withdraw class, choose membership, membership plan, 50 minutes a day, daily limit, account limit, how do i categorize my account, my account is not categorized, limit of 50 minutes, why is my limit 50 minutes, why can i only watch 50 minutes',
-
-            // ---- Tax ----
-            'tax_overview' => 'tax, taxes, the 4% tax, 4 percent tax, how much tax, do i pay tax, tax on withdrawal, tax on my withdrawal, how is tax paid, where do i pay tax, tax page, tax percentage, withdrawal tax, is there a tax',
-
-            // ---- Following a withdrawal ----
-            'withdrawal_tracking' => 'track my withdrawal, withdrawal tracking, track withdrawal, track my withdrawal status, where is my withdrawal, withdrawal status, withdrawal stage, stages of my withdrawal, follow my withdrawal, withdrawal progress, how do i track my withdrawal, check my withdrawal',
+            // ---- Getting paid ----
             'card_withdrawal' => 'credit card withdrawal, debit card withdrawal, card withdrawal, withdraw to card, withdraw to my card, card payout, withdraw to my credit card, withdraw to my debit card, can i withdraw to my card, can i withdraw to a card',
             'payment_methods_scope' => 'payment methods, which methods, what methods, withdrawal methods, payout methods, methods available, what methods can i use, which methods can i use, how can i get paid, methods by country, does it vary by country, what payment options, available payment methods',
             'transactions_page' => 'transactions, my transactions, transaction history, my history, payment history, withdrawal history, my records, where are my transactions, my activity, where can i see my history',
@@ -483,8 +473,7 @@ class ChatBotKnowledge
             // ---- The live room ----
             'chatroom_help' => 'chatroom, chat room, live room, the room, where is the chatroom, join the chatroom, live chatroom, where do members chat, is there a chatroom',
 
-            // ---- Help that has not arrived ----
-            'multihelp_help' => 'multihelp, multi help, multihelp center, book help, book an appointment, my withdrawal has not arrived, withdrawal has not arrived, i did not receive my withdrawal, withdrawal not arrived, i have not received my withdrawal, need help with my withdrawal, book a meeting',
+            // ---- Reaching support ----
             'contact_support' => 'contact support, how do i contact support, how do i reach support, how to reach support, reach your team, contact your team, telegram, messenger, facebook, support ticket, open a ticket, open a support ticket, how do i open a ticket, how to open a ticket, do you have telegram, do you have a messenger, do you have facebook, is there a telegram, is there a messenger, is there facebook, support channels, other ways to contact you, other ways to reach you, message you on telegram, message you on facebook',
 
             // ---- Account and login ----
@@ -495,37 +484,463 @@ class ChatBotKnowledge
     }
 
     /* ------------------------------------------------------------------ */
-    /* The second assistant — once a withdrawal exists (scaffold)           */
+    /* Bot 2 — once a withdrawal exists                                     */
     /* ------------------------------------------------------------------ */
 
     /**
-     * SCAFFOLD ONLY. The second assistant's bank is left minimal here; the
-     * before-withdrawal bank is inherited as a last resort (see topics()), so
-     * the site-wide answers still reach a member who has withdrawn. Only the
-     * fallback placeholder is defined for now.
+     * Bot 2's bank: the disbursement-schedule knowledge, written stage by stage
+     * and in the order the stages follow each other — invites and marketing,
+     * then classes and categorization plans, then TrackSync, then taxes, then
+     * MultiHelp — with the words for a withdrawal that has no step open yet (its
+     * normal processing time) and the refund guarantee alongside.
+     *
+     * Every line is authored from the app's own dashboard modals and the pages
+     * those modals point at (see App\Http\Controllers\Helpers\ModalsHelper), so
+     * the assistant and the screen the member is looking at agree. The engine
+     * (see ChatBot::beyondStage()) withholds any line that speaks of a step the
+     * member has not reached, so a member is only ever answered about their own
+     * step and the steps behind it.
      *
      * @return array<string, array<int, string>>
      */
     public static function afterWithdrawal(): array
     {
+        $disbursement = 'https://timebucksad.com/disbursement-attempt';
+        $friends = 'https://timebucksad.com/friends';
+        $marketers = 'https://timebucksad.com/postpaid-marketers';
+        $hire = 'https://timebucksad.com/hire-a-marketer';
+        $membership = 'https://timebucksad.com/withdraw-membership';
+        $tracking = 'https://timebucksad.com/withdrawal-tracking';
+        $invoice = 'https://timebucksad.com/invoice';
+        $multihelp = 'https://timebucksad.com/multihelp-center';
+        $refund = 'https://timebucksad.com/refund-agreement';
+        $support = 'https://T.me/ethancranches';
+
         return [
+            // Said when nothing more specific fits yet. Kept the same shape as
+            // Bot 1's, and pointed at the disbursement page so a member asking
+            // anything unplaceable still learns where their withdrawal stands.
             'fallback' => [
-                "Thanks for the message, I've noted it. If it needs a person, one of our team will pick it up shortly.",
-                "Got it. Keep going if there is more you'd like to add, and the team will see everything you have written.",
-                "Thanks, I have that. Ask me anything else and I'll help where I can.",
+                "Thanks for the message, I've noted it. If it needs a person, one of our team will pick it up shortly. In the meantime, your withdrawal's progress is on your disbursement page at {$disbursement}.",
+                "Got it. Keep going if there is more you'd like to add, and the team will see everything you have written. You can also follow each stage on your disbursement page at {$disbursement}.",
+                "Thanks, I have that. Ask me anything else and I'll help where I can; your disbursement page at {$disbursement} shows where your withdrawal has reached.",
+            ],
+
+            // ---- The withdrawal itself, and no step open yet ----
+
+            // A member on a withdrawal with no dashboard step currently open
+            // asks where their money is: the request is inside its normal
+            // processing time, and the disbursement page shows each stage.
+            'withdrawal_processing_normal' => [
+                "Your withdrawal is in its normal processing time, so there is nothing you need to do right now — it is moving through the queue as it should. To follow it, open your disbursement page at {$disbursement}; it shows each stage as your request passes it.",
+                "Everything is as it should be: your withdrawal is within its normal processing time and is being handled. For the full picture, view your disbursement page at {$disbursement}, where the stages are listed as they come.",
+                "There is no step open on your side at the moment — your withdrawal is simply in its normal processing time. Open your disbursement page at {$disbursement} to see the progress and what comes next.",
+            ],
+
+            // "How long will it take?" — the whole request, start to finish.
+            'withdrawal_timeframe' => [
+                "A withdrawal is processed within 48 to 72 hours at most. It moves through its steps in order, one after the other, and each step is shown on your disbursement page at {$disbursement}.",
+                "Withdrawals take up to 48 to 72 hours to be processed, at the most. You can follow every step of that on your disbursement page at {$disbursement}.",
+                "The maximum a withdrawal takes is 48 to 72 hours. The steps follow one another in order, and your disbursement page at {$disbursement} shows you where yours currently stands.",
+            ],
+
+            // "Where can I see the stages / the schedule?"
+            'disbursement_page' => [
+                "The stages of your withdrawal are on your disbursement page at {$disbursement}. Open it to see the schedule and where your request has reached.",
+                "Your disbursement page at {$disbursement} lists each stage in the order they follow and marks the one your withdrawal is on.",
+                "To see the schedule and follow your withdrawal, use the disbursement page at {$disbursement}.",
+            ],
+
+            // ---- Stage 1 — invites and marketing ----
+
+            // A member whose withdrawal is being processed is now at the
+            // invites step: 15 invited friends whose watching totals 1,500
+            // minutes. This is the step that opens once the withdrawal is under
+            // way — not before it.
+            'invite_requirement' => [
+                "Your withdrawal has reached the invites stage. For it to be processed, you need 15 invited friends, and those friends' watching together needs to total 1,500 minutes. Your team page at {$friends} shows everyone you have invited so far.",
+                "This step is about your team: the disbursement waits on 15 invited friends and 1,500 minutes of combined referral watching. Your referral link is :referral_link, and your team page at {$friends} shows who has joined.",
+                "At this stage your withdrawal needs 15 friends on your team and 1,500 minutes of their watching in total. Share your referral link :referral_link to grow the team, and track it on {$friends}.",
+            ],
+
+            // "How do I invite?" — the how-to, referral link and all.
+            'invite_how' => [
+                "You invite friends with your own referral link, which is :referral_link. Share it with people and have them register through it, and each one who joins is counted on your team. Your team page at {$friends} shows them as they come in.",
+                "Your personal referral link is :referral_link — send it to your friends and have them sign up through it, and they join your team. You can see everyone you have invited on {$friends}.",
+                "To invite, share your referral link :referral_link with your friends and have them register through it; they will appear on your team page at {$friends}.",
+            ],
+
+            // "How many more invites do I need?" — answered from the member's
+            // own count (see ChatBot::resolve()).
+            'invite_my_count' => [
+                "You currently have :invites friends on your team. You still need :needed more to reach the 15 your withdrawal asks for; when they join, their watching adds to the 1,500 minutes. Your team page at {$friends} shows them.",
+                "Your team stands at :invites invited friends, so :needed more are needed to reach the 15. Keep sharing your referral link :referral_link and they will show on {$friends}.",
+                "So far :invites friends have joined your team, and :needed more are still needed to make the 15. Watch them arrive on {$friends}.",
+            ],
+
+            'invite_my_count_ready' => [
+                "You already have :invites friends on your team, which meets the 15 the withdrawal asks for. What remains is the combined 1,500 minutes of their watching; your team page at {$friends} shows where that stands.",
+                "Your team is complete at :invites invited friends — well past the 15 needed. The withdrawal now waits only on the combined referral watching reaching 1,500 minutes.",
+                "You have :invites friends on your team, so the invites are settled. The step now is the 1,500 minutes of their watching together, which your disbursement page at {$friends} follows.",
+            ],
+
+            // "Can I withdraw without inviting?" — they already have. The point
+            // is that the invites are what the processing waits on now.
+            'invite_must' => [
+                "You did not need to invite anyone to make the withdrawal — a withdrawal is open before the invites come into it, and yours is already in. But now that it is being processed, the invites are what the disbursement waits on: 15 friends and 1,500 minutes of their watching. Your team page at {$friends} shows them.",
+                "To be clear, inviting was never required to withdraw — you withdrew already. The invites matter now, at the processing stage: 15 friends with 1,500 minutes of watching between them is what the disbursement rests on. Follow it on {$friends}.",
+                "Withdrawing never required the invites, and you have already withdrawn. It is at this processing step that the 15 friends and their 1,500 minutes of watching are needed. Your referral link :referral_link starts the team.",
+            ],
+
+            // "Where do I get the invites? Can I buy/borrow the service?" — the
+            // marketing stage that rides with the invites.
+            'marketing_overview' => [
+                "You do not have to do the inviting alone. There is a list of marketers on the site who carry out marketing services for members, and you can hire one from your own region to bring in the invites for you. Open the marketers page at {$marketers} to see them and their rates.",
+                "The invite step can be handled for you: TimeBucks has a list of marketers offering their services, and you can buy or borrow from one near you. Browse them at {$marketers}, or start the process on {$hire}.",
+                "If you would rather not invite the whole team yourself, hire one of the available marketers from your region to do the marketing for you. You can see the marketers and their services at {$marketers}.",
+            ],
+
+            'marketing_postpaid' => [
+                "You can borrow the marketing service now and pay later — this is the postpaid option. You take it up, the marketer does the work, and the fee is settled afterwards. See the postpaid marketers at {$marketers}.",
+                "The postpaid option lets you take the marketing on credit: the marketer works first, and you pay the fee after. Choose one from {$marketers}.",
+                "With the postpaid (borrow-now, pay-later) service, the marketers bring in the invites and the fee follows later. Open {$marketers} to see who is available.",
+            ],
+
+            'marketing_prepaid' => [
+                "You can also pay for the marketing up front, choosing a plan that suits the number of invites you want. The plans are on the marketers page at {$marketers}.",
+                "For the prepaid option you pay for the service as you take it; the available marketing plans are on {$marketers}.",
+                "The prepaid marketing plans let you pay for the invites directly. You can see the plans and prices at {$marketers}.",
+            ],
+
+            // "Do I have a marketer working for me? Have I borrowed?" — read
+            // from the member's own account (see ChatBot::resolve()).
+            'marketing_borrow_status' => [
+                "Let me check your account for that — the status of any borrowed marketing on it, and how many of your invites came from it.",
+            ],
+            'marketing_borrow_status_yes' => [
+                "Yes — you have a marketing service at work on your account. Of your team, :borrowed invite(s) came from the marketer and :own are your own. If the work is still under way, please allow the marketer time to finish; your team page at {$friends} shows the arrivals.",
+                "You do have a borrowed marketing service running. :borrowed of your invites came from the marketer and :own are your own inviting. Give the marketer the time to complete the work; watch it on {$friends}.",
+                "There is a marketer's service on your account: :borrowed invite(s) from them, :own from you. While it is being carried out, please allow it time to finish, and follow it on {$friends}.",
+            ],
+            'marketing_borrow_status_no' => [
+                "I can't see a borrowed marketing service on your account — the invites on your team are your own. If you would like one to do the inviting for you, the marketers are listed at {$marketers}.",
+                "There is no marketer's service on your account at the moment. Every invite is your own. If you want the work handled for you, you can hire a marketer from {$marketers}.",
+                "No borrowed marketing is on your account; your invites came from your own link. You can take up a marketer's service at {$marketers} if you wish.",
+            ],
+
+            // "Can I pay the loan after I get my money?"
+            'loan_pay_after_withdrawal' => [
+                "The marketer's fee is not paid out of the withdrawal, so it cannot wait on the money arriving — it is settled on its own so the fieldwork can be completed. You can pay it on the payment page, and the amount stays the same whichever way you clear it.",
+                "The fee is separate from your withdrawal and is paid for the work itself, so it is not taken from the money you are waiting on. Settle it and the marketer completes the invites.",
+                "The fee does not come out of the withdrawal, so it is cleared on its own rather than after the money lands. Paying it lets the marketing work finish.",
+            ],
+
+            // "Can I pay the loan in instalments / a little at a time?"
+            'loan_installments' => [
+                "The fee can be paid down in parts — you can clear it in stages rather than all at once, and whatever you pay goes against the one amount so it always shows what is left. When it is complete the account moves on.",
+                "Yes, you can pay it a bit at a time; the payments add up against the single amount and the balance falls as you go. Once it is cleared the step is done.",
+                "You may settle it in instalments — pay what you can when you can, and the outstanding balance drops with each payment until it is met.",
+            ],
+
+            'loan_clear' => [
+                "There is an outstanding marketer's fee on your account. Clear it on the payment page and the marketing work proceeds; your disbursement page at {$disbursement} shows where the step stands once it is paid.",
+                "To move the step on, the marketer's fee needs clearing. Pay it on the payment page — the amount is fixed — and the invites follow.",
+                "The step waits on the marketer's fee being paid. Once it is cleared, the marketing work completes and your withdrawal moves forward.",
+            ],
+
+            'marketer_support' => [
+                "If you need to reach the marketing desk about a marketer's work, you can write to the referral support line on Telegram at {$support}.",
+                "The marketing desk is reachable on Telegram at {$support} if you have a question about a marketer's service.",
+                "For anything about a marketer or their work, the referral support line is at {$support}.",
+            ],
+
+            // ---- Refund guarantee ----
+
+            'refund_guarantee' => [
+                "Your withdrawal carries a refund guarantee — the terms are set out in the refund agreement at {$refund}, so you can read exactly what it covers.",
+                "There is a guarantee behind the withdrawal. Its full terms are in the refund agreement at {$refund}, where you can review them.",
+                "The refund guarantee and its conditions are written in the agreement at {$refund}; open it to read what it provides.",
+            ],
+
+            // ---- Stage 2 — classes and categorization plans ----
+
+            // A withdrawal that is not yet categorized: the member chooses a
+            // class, and the class must be able to carry their total withdrawal.
+            'plan_overview' => [
+                "Your withdrawal is not yet categorized, and only categorized accounts are disbursed. To categorize it, choose the withdrawal class that fits your total on the membership page at {$membership}. If the class cannot carry your total, you will be asked to add the difference to move up to one that can.",
+                "The step here is categorizing your account. Open {$membership} and choose a withdrawal class; the class has to be able to accommodate your total withdrawal, and any shortfall toward the right class is shown there.",
+                "You need to categorize the withdrawal by choosing a class on {$membership}. Pick the class that supports your total — if it falls short, you add the difference to be placed in a class that can carry it.",
+            ],
+
+            'plan_amount' => [
+                "Your total withdrawal falls into :plan, whose amount is :plan_amount USD. The full set of classes is :plans. You can pay the amount in your own currency — about :local :currency — at checkout.",
+                "The class your withdrawal needs is :plan, at :plan_amount USD. The classes run :plans. In your own currency the amount is about :local :currency.",
+                ":plan is the class that covers your withdrawal, and its amount is :plan_amount USD. The classes are :plans; the amount converts to about :local :currency at checkout.",
+            ],
+
+            'plan_local_currency' => [
+                "The class amount is fixed in US dollars — :plan_amount USD for :plan — but you are not limited to dollars: you can pay it in your own currency, about :local :currency, through the card and local-payment option at checkout.",
+                "You can pay the class in your local currency. :plan is :plan_amount USD, which is about :local :currency where you are, and the checkout converts it for you.",
+                "The amount is :plan_amount USD for :plan, and you can settle it in your own currency — roughly :local :currency — at checkout.",
+            ],
+
+            // The upgrade step: the class chosen cannot carry the total, so the
+            // difference is added to move up. The member's own plan and the
+            // amount still open are filled in (see ChatBot::resolve()).
+            'upgrade_which_plan' => [
+                "Your chosen class cannot carry your total withdrawal, so you need to move up to :plan, which supports it. To do that, add the outstanding :add USD and you will be placed in :plan.",
+                "To be disbursed, your withdrawal has to sit in :plan, which can support your total. Add the remaining :add USD and it will be placed there.",
+                "The class that fits your total is :plan. Adding the :add USD still open moves you into it.",
+            ],
+
+            'upgrade_whole_amount' => [
+                "You can pay the outstanding :add USD in one go to move into :plan; the whole amount can be paid at once on the payment page.",
+                "Yes — the :add USD can be settled in full in a single payment, and you are placed in :plan.",
+                "The full :add USD outstanding for :plan can be paid as one amount if you prefer.",
+            ],
+
+            'upgrade_cancel' => [
+                "The step can't simply be cancelled — the withdrawal has to be categorized to be disbursed, so the class stands. If the amount is the difficulty, the outstanding :add USD can be paid in parts, and help is available if you need it.",
+                "There is no cancelling this step: an uncategorized withdrawal is not disbursed, so the class is needed. If the :add USD is hard right now, it can be paid gradually, or you can ask for a hand.",
+                "The categorization cannot be skipped — without a class the withdrawal is not paid out. What still stands is the :add USD toward :plan, which can be paid little by little.",
+            ],
+
+            'upgrade_no_money' => [
+                "If the outstanding :add USD is difficult right now, it can be paid in parts rather than all at once, and you are free to reach out for help if you need it. The step only moves when the amount is met.",
+                "The :add USD does not have to be found all at once — pay what you can, when you can, until it is met. If you are stuck, support can help you find the way.",
+                "You can build the :add USD up in instalments rather than in one payment, and support is here if you would like help with the options.",
+            ],
+
+            'upgrade_help' => [
+                "If you need a hand with this step, the plan you are being moved into and the amount still open are both shown on your membership page at {$membership}. Tell me what you are seeing and I'll help you through it.",
+                "For help with the categorization, open {$membership} — your class and the amount outstanding are shown there. Ask me anything about it and I'll take you through.",
+                "I can help with the class step: your plan and the outstanding amount are on {$membership}. Let me know what you need.",
+            ],
+
+            // ---- Stage 3 — TrackSync ----
+
+            // The pre-payout scan on the withdrawal once the class is complete.
+            'tracksync_overview' => [
+                "Your withdrawal is now at the tracking stage, where a scan is run against the request before payout. You can follow the scan on the tracking page at {$tracking}. If it pauses part way, the page shows exactly where and why.",
+                "The step here is the withdrawal tracking scan. Watch it on {$tracking}; when it completes, the payout follows. If it stops short, the reason is shown there.",
+                "A tracking scan runs on your withdrawal at this stage. Open {$tracking} to see its progress — where it is, and any part that still needs attention.",
+            ],
+
+            // "My tracking stopped at X%" — the exact point and reason are
+            // named from the member's own scan (see ChatBot::resolve()).
+            'tracksync_stopped_at' => [
+                "Let me read your tracking and name exactly where it paused and why.",
+            ],
+
+            'tracksync_stop_1' => [
+                "Your tracking has stopped early in the scan, around :progress% complete. That is the first check on the request, and it usually means a detail on the withdrawal does not yet match the account. Open the tracking page at {$tracking} to see the exact point, and I'll help you clear it.",
+                "The scan paused in its first stretch, at about :progress%. This is normally a mismatch in the request details; the tracking page at {$tracking} shows the exact stop, and we can put it right from there.",
+                "It has stopped in the opening part of the scan, around :progress%. That early a pause is a request detail that needs correcting — the tracking page at {$tracking} shows what, and I'll walk you through it.",
+            ],
+
+            'tracksync_stop_2' => [
+                "Your tracking paused at about :progress%, a little way into the scan. This is usually a second-stage check on the withdrawal; the tracking page at {$tracking} names the exact stop so it can be cleared.",
+                "The scan stopped around :progress% — part way in. That point in the scan is where the next check sits; open {$tracking} to see the reason at once.",
+                "It has stopped at roughly :progress%, part way through. The tracking page at {$tracking} shows the precise check it is on, and we take it from there.",
+            ],
+
+            'tracksync_stop_3' => [
+                "Your tracking stopped near the middle of the scan, at about :progress%. This is a mid-scan check on the request, and the tracking page at {$tracking} shows the exact point so it can be resolved.",
+                "The scan paused around :progress%, midway. A mid-scan stop is a specific check the request has not yet passed; see {$tracking} for the exact stop.",
+                "It has stopped at about :progress%, half way. The reason is on the tracking page at {$tracking}; open it and I'll help you clear it.",
+            ],
+
+            'tracksync_stop_4' => [
+                "Your tracking stopped late in the scan, at about :progress%. It is close to completing, with one of the final checks left; the tracking page at {$tracking} shows the exact point.",
+                "The scan paused at roughly :progress% — near the end. Only the last checks remain, and the tracking page at {$tracking} names the one it stopped on.",
+                "It has stopped at about :progress%, late in the process. The tracking page at {$tracking} shows the final check it is on, and we finish it from there.",
+            ],
+
+            'tracksync_stop_5' => [
+                "Your tracking stopped very near the end, at about :progress%, with the last check of the scan remaining. The tracking page at {$tracking} shows the exact point, and once it is cleared the payout follows.",
+                "The scan paused at about :progress% — almost complete. One final check is left, shown on {$tracking}; clear it and the withdrawal moves to payout.",
+                "It has stopped at roughly :progress%, right at the finish. The tracking page at {$tracking} names the last check, after which the payout proceeds.",
+            ],
+
+            // ---- Stage 4 — taxes ----
+
+            // The tax desk, opened once the tracking step is passed.
+            'tax_overview' => [
+                "Your withdrawal has reached the tax stage. A tax is collected on the withdrawal before it is released — the amount due, after any waiver, is shown on the tax page at {$invoice}, where you can clear it.",
+                "This step is the tax on the withdrawal. The tax desk at {$invoice} shows exactly what is due for your account, and the payment clears it.",
+                "A tax applies to the withdrawal before payout. Open the tax page at {$invoice} to see the amount for your account and settle it.",
+            ],
+
+            // "How much is the tax?" — the member's own figure (see
+            // ChatBot::resolve()).
+            'tax_amount' => [
+                "Let me read the exact amount from your tax desk.",
+            ],
+
+            'tax_amount_due' => [
+                "The amount still due on your tax desk is :amount USD, after a waiver of :waiver USD has already been applied in your favour. You can clear it on the tax page at {$invoice}.",
+                "Your tax desk shows :amount USD still due, with :waiver USD already waived for you. Settle it at {$invoice} and the withdrawal moves on.",
+                "What remains is :amount USD, once the :waiver USD waiver is taken into account. Pay it on the tax page at {$invoice}.",
+            ],
+
+            'tax_amount_zero' => [
+                "Nothing is levied for your account at this stage, so there is no tax amount to pay — the desk is clear for you. Your withdrawal continues on its own.",
+                "Good news: no tax applies to your account here, so there is nothing to pay. The withdrawal carries on.",
+                "There is no tax due on your account — the desk shows nothing to pay, so nothing is owed at this step.",
+            ],
+
+            // "Can it be taken from my withdrawal/balance?"
+            'tax_deduct' => [
+                "The tax cannot be taken out of the withdrawal or your balance — it is paid on its own. A waiver of :waiver USD has already been applied, leaving :amount USD to settle at {$invoice}.",
+                "It is not deducted from the withdrawal; the tax is cleared separately. :waiver USD has already been waived, so :amount USD remains to pay.",
+                "The tax is settled on its own rather than subtracted from your money. With the :waiver USD waiver applied, :amount USD is left to pay.",
+            ],
+
+            'tax_no_money' => [
+                "If the :amount USD is difficult right now, it can be paid in parts rather than at once, and support can help you find the best way — the tax desk at {$invoice} shows the figure and accepts the payment when you are ready.",
+                "You do not have to find the :amount USD in one go; it can be paid bit by bit, and support is here to help. The amount and its waiver are on {$invoice}.",
+                "The :amount USD can be built up over several payments if that is easier, and help is available. Your tax page at {$invoice} shows exactly what is owed.",
+            ],
+
+            // "How much do I add / what is the balance?"
+            'taxbal_amount' => [
+                "The amount still open on your tax desk is :amount USD, after the :waiver USD waiver already applied. You can pay it on the tax page at {$invoice}.",
+                "What remains to add is :amount USD, with :waiver USD waived for you. Settle it at {$invoice}.",
+                "The outstanding balance is :amount USD, once the :waiver USD waiver is counted. Clear it on {$invoice}.",
+            ],
+
+            'taxbal_missing' => [
+                "What is missing is :amount USD on your tax desk; :waiver USD has already been waived. Once you pay it on {$invoice}, the balance clears.",
+                "The part still missing is :amount USD — the :waiver USD waiver has been applied. Pay the remainder at {$invoice}.",
+                "The missing amount is :amount USD after the :waiver USD waiver. Clear it on the tax page at {$invoice}.",
+            ],
+
+            'taxbal_why' => [
+                "The balance is the part of the tax still open on your account: :amount USD, after :waiver USD was waived. It stands because the desk clears only once the full amount is received.",
+                "What you see is the outstanding tax — :amount USD once the :waiver USD waiver is taken off — which stays until the full payment is in.",
+                "The balance is simply what is left of the tax: :amount USD, with :waiver USD already waived. It clears when the payment completes.",
+            ],
+
+            'taxbal_deduct' => [
+                "This balance cannot be taken from your withdrawal or your balance; it is settled on its own. A :waiver USD waiver has been applied, leaving :amount USD, paid at {$invoice}.",
+                "The balance is not deducted from your money — it is paid separately. With the :waiver USD waiver, :amount USD remains at {$invoice}.",
+                "It is cleared on its own rather than subtracted from your money: :amount USD left after the :waiver USD waiver, paid on {$invoice}.",
+            ],
+
+            'taxbal_no_money' => [
+                "If the :amount USD is hard right now, it can be paid gradually, and support can help with the options. Your tax desk at {$invoice} shows the figure and the waiver.",
+                "The :amount USD does not have to be paid all at once — instalments are fine, and support is here to help. See {$invoice} for the figures.",
+                "You can spread the :amount USD over several payments, and reach out if you would like help. The amount and waiver are on {$invoice}.",
+            ],
+
+            // ---- Stage 5 — MultiHelp ----
+
+            // The final desk: once the tax is cleared, the member books a case
+            // with the MultiHelp Center to complete the disbursement.
+            'multihelp_overview' => [
+                "Your withdrawal is at its final step. To complete the disbursement, you now book a case with the MultiHelp Center and reserve your live meeting. Open {$multihelp} and book with the MultiHelp Center.",
+                "You are at the last stage: book a case with the MultiHelp Center to finish the disbursement and reserve your live meeting. The desk is at {$multihelp}.",
+                "To complete the payout, a case has to be booked with the MultiHelp Center. Open {$multihelp} and reserve your live meeting to finish up.",
+            ],
+
+            // ---- Bot 1 questions Bot 2 must still answer ----
+
+            'withdraw_requirements' => [
+                "You have already withdrawn, so the starting conditions are behind you. What your withdrawal now follows is the disbursement schedule, shown on your disbursement page at {$disbursement}. Your balance stands at :balance USD.",
+                "The withdrawal is already made, so the question now is the disbursement steps, which your page at {$disbursement} shows in order. Your balance is :balance USD.",
+                "Since the withdrawal is in, the stages on your disbursement page at {$disbursement} are what follow. Your current balance is :balance USD.",
+            ],
+
+            'withdraw_no_deposit' => [
+                "A deposit is never required to withdraw — it is not part of the process. Any payment at a later step, such as a class or a marketer's fee, is for that step itself, not a deposit to unlock the withdrawal.",
+                "You do not need to deposit anything to withdraw. Where a later step asks for a payment, it is the fee for that step alone, never a deposit required for the payout.",
+                "No deposit is ever needed to withdraw. Any amount asked for at a step is that step's own fee, not a deposit toward the withdrawal.",
+            ],
+
+            'withdraw_now' => [
+                "Let me check what your balance allows right now.",
+                "One moment while I read your balance and what you can take now.",
+                "Let me look at your account balance and see.",
+            ],
+
+            'withdraw_now_ready' => [
+                "You can withdraw now: your balance is :balance USD, and a single request can take up to :now USD. Open the Withdraw page to send the request in.",
+                "Your balance of :balance USD is ready to draw on — a request can carry up to :now USD at a time. Start it on the Withdraw page.",
+                "With :balance USD available, you can withdraw up to :now USD in one request. Submit it from the Withdraw page.",
+            ],
+
+            'withdraw_now_low' => [
+                "Your balance is :balance USD at the moment, so there is :short USD still to reach before a withdrawal can be sent. Keep watching and it will build toward that.",
+                "You have :balance USD so far — :short USD short of the amount a withdrawal needs. Watching adds to it, so it will get there.",
+                "At :balance USD, you are :short USD away from being able to withdraw. Keep at it and the balance will rise to meet it.",
             ],
         ];
     }
 
     /**
-     * SCAFFOLD ONLY. No routing words are defined for the second assistant yet,
-     * so its messages fall through to the inherited site knowledge.
+     * The routing words for Bot 2. Each entry sends the member's own phrasing to
+     * the matching answer in afterWithdrawal(). Bot 1's words are read as a
+     * second pass by the engine (see ChatBot::matchTopic()), so Bot 2 answers
+     * every Bot 1 question without those words being repeated here.
      *
      * @return array<string, string>
      */
     public static function afterWithdrawalWords(): array
     {
-        return [];
+        return [
+            // ---- The withdrawal itself, and no step open yet ----
+            'withdrawal_processing_normal' => 'normal processing time, in normal processing, still in processing, why is my withdrawal taking so long, my withdrawal is taking long, taking too long, still processing, when will my money come, where is my money, processing time, is it normal',
+            'withdrawal_timeframe' => 'how long does withdrawal take, how long will my withdrawal take, how long will it take, when will i receive my withdrawal, when will i get my payment, how many days, 48 hours, 72 hours, 48 to 72 hours, how long is processing',
+            'disbursement_page' => 'disbursement, disbursement page, disbursement link, disbursement schedule, disbursement process, stages, the schedule, list of stages, view disbursement',
+
+            // ---- Stage 1 — invites and marketing ----
+            'invite_requirement' => 'invite, invites, inviting, invited, invitation, invitations, referral, referrals, refer, referred, friends, friend, team, my team, 15 friends, fifteen friends, 1500 minutes, 1,500 minutes, referral minutes, referral watch time, invite requirement, invites required',
+            'invite_how' => 'referral link, my referral link, invite link, invite links, how do i invite, how to invite, refer friends, my invite link, my link, share my link',
+            'invite_my_count' => 'how many more invites, how many invites do i have, how many invites do i need, my invite count, how many referrals do i have, how many friends do i have, invite count',
+            'invite_must' => 'without referring, without inviting, without invites, without friends, without referral, do i have to invite, do i need to invite, must i invite, invite required, why do i need to invite',
+            'marketing_overview' => 'marketer, marketers, marketing, hire a marketer, hire marketers, buy marketing, marketing services, sponsored referrals, marketing service, how do i get invites, do the invites for me',
+            'marketing_postpaid' => 'borrow, borrowed, postpaid, post paid, pay later, borrow marketing, marketing loan, borrow invites, take a loan for invites',
+            'marketing_prepaid' => 'prepaid, pre paid, pay for marketing, marketing plans, buy referrals, purchase invites, pay for invites',
+            'marketing_borrow_status' => 'check if i borrowed, have i borrowed, did the marketer, borrowed invites, status of my marketing, is a marketer working, has the marketer finished, marketer working for me',
+            'loan_pay_after_withdrawal' => 'pay after, pay later after withdrawal, pay when i receive, pay after withdrawal, pay after i get my money',
+            'loan_installments' => 'installments, instalments, in small amounts, pay slowly, bit by bit, little by little, minimum amount to pay, pay in parts, pay in stages',
+            'loan_clear' => 'clear the loan, pay the loan, marketer fee, marketing fee, 100 dollars, hundred dollars, outstanding fee, marketing arrears',
+            'marketer_support' => 'contact the marketer, marketer support, marketing agent, referral support, talk to the marketer',
+            'refund_guarantee' => 'refund, refunds, refund guarantee, money back, money back guarantee, guarantee, refund agreement',
+
+            // ---- Stage 2 — classes and categorization plans ----
+            'plan_overview' => 'categorize, categorise, categorization, categorisation, categorized, categorised, uncategorized, unclassified, class, classes, withdrawal class, withdrawal classes, choose a class, choose a plan, membership, my class, what class',
+            'plan_amount' => 'how much is the plan, plan amount, how much do i pay for the plan, cost of the plan, fund plan, how much is the class, how much for the class',
+            'plan_local_currency' => 'plan in my currency, pay the plan in zar, local currency for the plan, plan in rands, class in my currency',
+            'upgrade_which_plan' => 'which plan, what plan do i choose, upgrade to which plan, suitable plan, right plan, plan for my withdrawal, which class',
+            'upgrade_whole_amount' => 'pay the whole amount, pay in full, whole plan amount, pay it all at once, full amount',
+            'upgrade_cancel' => 'cancel the plan, cancel my plan, stop the plan, refund the plan, cancel the class',
+            'upgrade_no_money' => 'no money for the plan, cannot afford the plan, i have no money, no money for the class, cannot afford it',
+            'upgrade_help' => 'help with the plan, help me with my plan, plan help, help with the class, help with categorization',
+
+            // ---- Stage 3 — TrackSync ----
+            'tracksync_overview' => 'tracksync, track sync, tracking, tracking scan, withdrawal tracking, tracking progress, the scan, scan, tracking has stopped, tracking is stuck, tracking paused',
+            'tracksync_stopped_at' => 'stopped at, it stopped at, tracking stopped, paused at, why has tracking stopped, tracking stopped at, it paused, scan stopped',
+
+            // ---- Stage 4 — taxes ----
+            'tax_overview' => 'tax, taxes, taxation, 4 percent tax, four percent tax, tax on my withdrawal, do i pay tax, how is tax paid, tax page, invoice, tax desk',
+            'tax_amount' => 'how much tax, how much tax do i pay, tax amount, how much is the tax, what is the tax',
+            'tax_deduct' => 'deduct the tax, take tax from my withdrawal, subtract the tax, deduct from my withdrawal, tax from my balance',
+            'tax_no_money' => 'no money for tax, cannot afford the tax, i have no money for tax, no money to pay tax',
+            'taxbal_amount' => 'how much do i add, tax balance, how much is left for tax, missing tax, outstanding tax, how much do i pay',
+            'taxbal_missing' => 'what is missing, tax missing, what is missing from tax',
+            'taxbal_why' => 'why do i have a tax balance, why the balance, why is there a balance, why a tax balance',
+            'taxbal_deduct' => 'deduct from my balance, deduct the balance, take the tax balance from my balance',
+            'taxbal_no_money' => 'no money for the balance, cannot afford the balance, no money for the tax balance',
+
+            // ---- Stage 5 — MultiHelp ----
+            'multihelp_overview' => 'multihelp, multi help, multihelp center, book a case, book a meeting, live meeting, reserve a meeting, my withdrawal has not arrived, withdrawal not received, i did not receive my withdrawal, book with multihelp, final step',
+
+            // ---- Bot 1 questions Bot 2 must still answer ----
+            'withdraw_requirements' => 'requirements to withdraw, what are the requirements, conditions to withdraw, do i still need to invite, do i need comments, what do i need, how do i qualify',
+            'withdraw_no_deposit' => 'do i need a deposit, deposit required, is a deposit needed, do i have to deposit, do i need to deposit, is a deposit necessary, must i deposit',
+            'withdraw_now' => 'can i withdraw now, am i able to withdraw, can i cash out now, withdraw now, can i withdraw again, can i make another withdrawal',
+        ];
     }
 
     /**
