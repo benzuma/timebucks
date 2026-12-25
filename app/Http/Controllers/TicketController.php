@@ -270,6 +270,62 @@ class TicketController extends Controller
         return view('pages.tickets-show', compact('data'));
     }
 
+    /**
+     * The conversation as the viewer should see it right now, for the live
+     * refresh that keeps the chat current without a page reload.
+     */
+    public function ticketMessages($id)
+    {
+        $ticket = Ticket::findOrFail($id);
+
+        if ($ticket->user_id != auth()->id()
+            && ! in_array(auth()->user()->email, config('app.superadmins'))
+            && ! in_array(auth()->user()->email, config('app.customer-cares'))) {
+            abort(404);
+        }
+
+        return response()->json($this->threadPayload($ticket));
+    }
+
+    /**
+     * Render the conversation, as the current viewer sees it, together with a
+     * fingerprint the client compares to decide whether anything changed, and
+     * the id of a reply that has just been read. Shared by the live refresh and
+     * the no-reload message submit, so the two always agree on what is shown.
+     */
+    private function threadPayload(Ticket $ticket): array
+    {
+        $data['ticket'] = $ticket;
+
+        $viewerIsSupport = in_array(auth()->user()->email, config('app.superadmins'))
+            || in_array(auth()->user()->email, config('app.customer-cares'));
+
+        $html = view('components.ticket-thread', compact('data', 'viewerIsSupport'))->render();
+
+        // The conversation is on screen, so a reply the viewer has not read yet
+        // is stamped seen on the way through.
+        $latest = $ticket->messages()->first();
+
+        $viewedId = null;
+
+        if ($latest) {
+            if ($viewerIsSupport) {
+                if (! $ticket->seen_by_admin
+                    || ($latest->sent_by == $ticket->user_id && ! $latest->viewed)) {
+                    $viewedId = $latest->id;
+                }
+            } elseif ($latest->sent_by != $ticket->user_id && ! $latest->viewed) {
+                $viewedId = $latest->id;
+            }
+        }
+
+        return [
+            'html' => $html,
+            'fingerprint' => ($latest?->id ?? 0).':'.$ticket->messages()->count(),
+            'viewed_id' => $viewedId,
+        ];
+    }
+
     public function editTicket(Request $request)
     {
         $request->validate([
@@ -326,6 +382,14 @@ class TicketController extends Controller
             // agent that sent them even after the rota rotates.
             'agent_name' => $this->isSupportUser(auth()->user()) ? activeAgent() : null,
         ]);
+
+        // Sent from the chat itself: hand back the conversation as it now
+        // stands, so the page can redraw it in place with no reload.
+        if ($request->expectsJson() || $request->ajax()) {
+            $ticket->load('messages');
+
+            return response()->json(array_merge(['ok' => true], $this->threadPayload($ticket)));
+        }
 
         $ticketsPage = Cookie::get('ticketsPage');
 
