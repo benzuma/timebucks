@@ -89,7 +89,13 @@ class TicketController extends Controller
                     ->from('ticket_messages')
                     ->whereColumn('ticket_messages.ticket_id', '=', 'tickets.id')
                     ->where('ticket_messages.sent_by', '=', DB::raw('tickets.user_id'))
-                    ->where('ticket_messages.viewed', false);
+                    ->where(function ($query) {
+                        // A new message leaves the column null rather than false,
+                        // so "not yet viewed" is null or false — the same reading
+                        // the UNREAD BOT CHATS filter and the card colour use.
+                        $query->whereNull('ticket_messages.viewed')
+                            ->orWhere('ticket_messages.viewed', false);
+                    });
             })->count();
 
             $data['tickets'] = $this->adminTickets();

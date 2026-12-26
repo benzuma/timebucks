@@ -57,13 +57,16 @@
                         });
                     },
 
-                    // A chat is unread while the member's own newest word has not
-                    // been opened by the desk. Read and unread are told apart by
-                    // colour on the card itself, so a waiting chat stands out at a
-                    // glance without reading a badge.
+                    // A chat is unread while the member has a word of their own the
+                    // desk has not opened yet. This reads the very set the desk
+                    // already calls unread — the UNREAD BOT CHATS filter and the
+                    // header count both mean "any member message not yet viewed" —
+                    // so the colour and the filter never disagree, and a waiting
+                    // chat still stands out when the assistant has since replied
+                    // under the member's word.
                     isUnread(ticket) {
-                        const m = this.latestMsg(ticket);
-                        return !!(m && m.sent_by == ticket.user_id && !m.viewed);
+                        const msgs = ticket?.messages || [];
+                        return msgs.some(m => m.sent_by != null && m.sent_by == ticket.user_id && !m.viewed);
                     },
 
                     // Open a chat carrying the filter the list is showing, so the
@@ -193,7 +196,7 @@
                                     </span>
                                 </template>
 
-                                <!-- UNREAD badge uses latest message -->
+                                <!-- UNREAD badge: a member word the desk has not opened -->
                                 <template x-if="isUnread(ticket)">
                                     <span
                                         class="inline-flex items-center gap-1 rounded-full bg-rose-600 px-2 py-0.5 text-[10px] font-semibold text-white">
@@ -213,7 +216,7 @@
 
                             <!-- Chevron color based on unread (latest) -->
                             <template x-if="isUnread(ticket)">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="ml-auto mt-2 h-5 w-5 text-rose-600"
+                                <svg xmlns="http://www.w3.org/2000/svg" class="ml-auto mt-2 h-5 w-5 text-rose-700"
                                     viewBox="0 0 24 24" fill="currentColor">
                                     <path fill-rule="evenodd"
                                         d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm4.28 10.28a.75.75 0 0 0 0-1.06l-3-3a.75.75 0 1 0-1.06 1.06l1.72 1.72H8.25a.75.75 0 0 0 0 1.5h5.69l-1.72 1.72a.75.75 0 1 0 1.06 1.06l3-3Z"
