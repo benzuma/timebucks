@@ -256,7 +256,10 @@ class ChatBotKnowledge
     private static function beforeWithdrawal(): array
     {
         // The pages a member can be pointed to. Each is the one place for the
-        // thing it does, so an answer never sends a member hunting.
+        // thing it does, so an answer never sends a member hunting. Every
+        // answer that tells the member to do something names that page here,
+        // so the member always sees where to act (a standing bank rule).
+        $watch = 'https://timebucksad.com/';
         $withdraw = 'https://timebucksad.com/withdraw';
         $friends = 'https://timebucksad.com/friends';
         $card = 'https://timebucksad.com/credit-card-withdrawal';
@@ -267,6 +270,8 @@ class ChatBotKnowledge
         $telegram = 'https://T.me/ethancranches';
         $messenger = 'https://m.me/61584112195152';
         $register = 'https://timebucksad.com/register';
+        $login = 'https://timebucksad.com/login';
+        $forgot = 'https://timebucksad.com/forgot-password';
 
         return [
             // Said when the member writes in and there is nothing more specific
@@ -279,19 +284,19 @@ class ChatBotKnowledge
 
             // ---- What the site is and how to earn ----
 
-            // "What is this site?" / "how do I earn here?"
+            // "What is this site?" / "how do I earn here?" / "how it works?"
             'watch_and_earn' => [
-                "TimeBucks is a site where members earn by watching paid videos. Open your dashboard, and the videos you can watch for pay are on the home page. Play them and your earnings add up as you watch.",
-                "You earn here by watching the paid videos. The videos are on your dashboard home, and the payment for each minute you watch is credited to your balance as you go.",
-                "The way to earn on TimeBucks is to watch the paid videos on your dashboard home page. Each video pays you for the time you spend watching it.",
-                "Open the home page of your dashboard and you'll find the videos you can watch for money. Watching them is how your balance grows here.",
+                "TimeBucks is a site where members earn by watching paid videos. Open your dashboard home at {$watch} and the videos you can watch for pay are there. Play them and your earnings add up as you watch.",
+                "You earn here by watching the paid videos. They are on your dashboard home at {$watch}, and the payment for each minute you watch is credited to your balance as you go.",
+                "The way to earn on TimeBucks is to watch the paid videos on your dashboard home page at {$watch}. Each video pays you for the time you spend watching it.",
+                "Open the home page at {$watch} and you'll find the videos you can watch for money. Watching them is how your balance grows here.",
             ],
 
             // "How much do I earn?" / "what is the rate?"
             'earn_rate' => [
-                "Watching pays 0.75 USD for every minute you watch, so your balance grows as you keep watching. Across your account, the total your earnings can reach is up to 100,000 USD.",
-                "Each minute of watching is paid at 0.75 USD. Keep watching and the earnings build up; the overall total you can reach on your account is up to 100,000 USD.",
-                "The rate is 0.75 USD per minute watched, and the total your earnings can reach is up to 100,000 USD.",
+                "Watching pays 0.75 USD for every minute you watch, so your balance grows as you keep watching. The videos are on your home page at {$watch}. Across your account, the total your earnings can reach is up to 100,000 USD.",
+                "Each minute of watching is paid at 0.75 USD. You watch the paid videos at {$watch}, and the earnings build up; the overall total you can reach on your account is up to 100,000 USD.",
+                "The rate is 0.75 USD per minute watched, on the videos at {$watch}, and the total your earnings can reach is up to 100,000 USD.",
             ],
 
             // ---- Getting paid ----
@@ -307,9 +312,9 @@ class ChatBotKnowledge
             // member's own account: the balance and the comments. Inviting is
             // not one of them at this stage, and neither is a watch-time figure.
             'when_i_can_withdraw' => [
-                "You can withdraw once two things on your account are met: your balance has reached 750 USD, and your comments count has reached 10. When both are true, the withdrawal can go through.",
-                "The conditions to withdraw are a balance of 750 USD and comments on 10 videos. Reach both and you are able to withdraw.",
-                "Withdrawing needs your balance at 750 USD and your comments at 10. Once both are in place you can proceed with a withdrawal.",
+                "You can withdraw once two things on your account are met: your balance has reached 750 USD, and your comments count has reached 10. When both are true, the withdrawal can go through, and you send the request from the Withdraw page at {$withdraw}.",
+                "The conditions to withdraw are a balance of 750 USD and comments on 10 videos. Reach both and you are able to withdraw from the Withdraw page at {$withdraw}.",
+                "Withdrawing needs your balance at 750 USD and your comments at 10. Once both are in place you can proceed on the Withdraw page at {$withdraw}.",
             ],
 
             // "What are the requirements?" — the same two conditions, said
@@ -318,9 +323,9 @@ class ChatBotKnowledge
             // invite step ever coming later, so no future requirement is
             // promised in either direction.
             'minimum_requirements' => [
-                "There is no invitation requirement on your account — you are not required to invite anyone in order to withdraw. The only requirements are a balance of at least 750 USD and comments on 10 different videos.",
-                "You do not need to invite friends to withdraw. What is asked of you is a balance of 750 USD and comments on 10 videos.",
-                "To withdraw you only need your balance at 750 USD and 10 comments — nothing about inviting. The invites are not part of your requirements.",
+                "There is no invitation requirement on your account — you are not required to invite anyone in order to withdraw. The only requirements are a balance of at least 750 USD and comments on 10 different videos. When you are ready, the Withdraw page at {$withdraw} is where you send the request.",
+                "You do not need to invite friends to withdraw. What is asked of you is a balance of 750 USD and comments on 10 videos, and the Withdraw page at {$withdraw} is where you withdraw.",
+                "To withdraw you only need your balance at 750 USD and 10 comments — nothing about inviting. The Withdraw page at {$withdraw} is where you make the request.",
             ],
 
             // The later steps — taxes, classes and categorization, TrackSync,
@@ -331,9 +336,9 @@ class ChatBotKnowledge
             // when or whether such a thing might ever apply, so no later
             // payment is ever promised.
             'no_such_requirement' => [
-                "There's no such requirement on your account. Nothing about taxes, classes or categorization, tracking, refunds or a help case applies to your account. To withdraw you just need a balance of 750 USD and comments on 10 videos.",
-                "I can't see anything like that on your account. Taxes, categorization, tracking and the rest are not part of your account, and inviting is not a condition for you. All that is asked of you is the 750 USD balance and 10 comments.",
-                "There is no such thing on your account. The tax desk, the classes, the tracking, the help cases and any invite condition are not part of your account. The only requirements are the 750 USD balance and 10 comments.",
+                "There's no such requirement on your account. Nothing about taxes, classes or categorization, tracking, refunds or a help case applies to your account. To withdraw you just need a balance of 750 USD and comments on 10 videos, then send the request from the Withdraw page at {$withdraw}.",
+                "I can't see anything like that on your account. Taxes, categorization, tracking and the rest are not part of your account, and inviting is not a condition for you. All that is asked of you is the 750 USD balance and 10 comments, and the Withdraw page at {$withdraw} is where you withdraw.",
+                "There is no such thing on your account. The tax desk, the classes, the tracking, the help cases and any invite condition are not part of your account. The only requirements are the 750 USD balance and 10 comments, and the Withdraw page at {$withdraw} is where you send the request.",
             ],
 
             // ---- The team and referrals (how to invite — never a requirement) ----
@@ -348,9 +353,9 @@ class ChatBotKnowledge
 
             // "Do I get a commission from referrals?"
             'referral_commission' => [
-                "Yes, the referral commission is paid. When the friends you invite earn by watching, you receive a commission on their activity, credited to your account.",
-                "Referral commission is paid to you: once your invited friends start earning from watching, your share is credited automatically.",
-                "The commission on your referrals is paid. As the friends on your team earn by watching, the commission is added to your balance.",
+                "Yes, the referral commission is paid. When the friends you invite earn by watching, you receive a commission on their activity, credited to your account. You can see your team on your team page at {$friends}.",
+                "Referral commission is paid to you: once your invited friends start earning from watching, your share is credited automatically. Your team page at {$friends} shows everyone you brought in.",
+                "The commission on your referrals is paid. As the friends on your team earn by watching, the commission is added to your balance. Your team is listed at {$friends}.",
             ],
 
             // ---- Getting paid ----
@@ -403,9 +408,9 @@ class ChatBotKnowledge
             // ---- Account and login ----
 
             'account_help' => [
-                "For account and login help, you can reset your password from the sign-in page: use the Forgot password link and follow the email. If you are still stuck signing in, tell me what happens when you try and I'll help you through it.",
-                "If you cannot sign in, use the Forgot password link on the sign-in page to set a new password from the email we send. For anything else about your account, write it here and I'll help.",
-                "Login and account problems are handled here. Reset your password through the Forgot password link at sign-in, or tell me what is going wrong and I'll take you through it.",
+                "For account and login help, you can reset your password from the sign-in page at {$login}: use the Forgot password link at {$forgot} and follow the email. If you are still stuck signing in, tell me what happens when you try and I'll help you through it.",
+                "If you cannot sign in, open {$login} and use the Forgot password link at {$forgot} to set a new password from the email we send. For anything else about your account, write it here and I'll help.",
+                "Login and account problems are handled here. Sign in at {$login} and reset your password through the Forgot password link at {$forgot}, or tell me what is going wrong and I'll take you through it.",
             ],
 
             'register_help' => [
@@ -415,9 +420,9 @@ class ChatBotKnowledge
             ],
 
             'language_help' => [
-                "TimeBucks supports many languages, so write to me in whichever language you are most comfortable with. The site can show its pages in your language too.",
-                "You can use the site in many languages. The interface supports them, and I can read what you write whichever language you choose.",
-                "The platform works with many languages. Pick the language you prefer for the site, and feel free to message me in it.",
+                "TimeBucks supports many languages, so write to me in whichever language you are most comfortable with. You can set the language for your account on your profile page at {$profile}.",
+                "You can use the site in many languages. Choose your language on your profile page at {$profile}, and I can read what you write whichever language you choose.",
+                "The platform works with many languages. Pick the language you prefer for the site on your profile page at {$profile}, and feel free to message me in it.",
             ],
 
             // ---- Payout methods, in the member's own country ----
@@ -551,13 +556,13 @@ class ChatBotKnowledge
             'contact_here' => 'how to contact you, how can i contact you, how do i contact you, how to contact us, how can i contact us, how does one contact you, i want to contact you, how to reach you, how can i reach you, how do i reach you, how to reach us, how can i reach us, reach out to you, how do i get in touch, how can i get in touch, how to get in touch, get in touch, get in touch with you, your contact, your contact details, what is your contact, your number, contact number, do you have a phone number, what is your email',
 
             // ---- What the site is and how to earn ----
-            'watch_and_earn' => 'what is timebucks, what is this site, what is this website, what is this platform, how do i earn, how to earn, how do i make money, how to make money, how do i earn money, how does this work, how does timebucks work, what can i do here, where do i earn, how do i get paid on timebucks, watch videos to earn, paid videos, watch and earn, where are the videos, where do i watch videos, how do i watch videos, how do i start earning, how do i begin earning',
+            'watch_and_earn' => 'what is timebucks, what is this site, what is this website, what is this platform, how do i earn, how to earn, how do i make money, how to make money, how do i earn money, how does this work, how it works, how this works, how does it work, how does timebucks work, how does timebucksad work, how does the site work, how does this site work, how does this website work, how does the website work, how does the platform work, how do i use this site, how do i use this website, how do i use timebucks, how do i get started, how do i start, how do i begin, where do i start, what can i do here, what can i do on this site, what does this site do, what is this about, what is the site about, where do i earn, how do i earn here, how do i make money here, how to earn here, how do i get paid on timebucks, watch videos to earn, paid videos, watch and earn, where are the videos, where do i watch videos, how do i watch videos, how do i start earning, how do i begin earning',
             'earn_rate' => 'how much do i earn, how much per minute, how much per video, what is the rate, earning rate, pay rate, how much for watching, how much can i earn, how much can i make, how much will i earn, total earnings, maximum earnings, how much per minute do i get, how much do videos pay, what is the earning rate, how much do i get per minute',
 
             // ---- Getting paid ----
             'how_to_withdraw' => 'how do i withdraw, how to withdraw, how do i make a withdrawal, how to make a withdrawal, how do i cash out, how to cash out, withdraw my money, i want to withdraw, i would like to withdraw, withdrawal process, how does withdrawal work, how does withdrawing work, how do i request a withdrawal, steps to withdraw, where do i withdraw, how do i take my money out, how do i get my money out',
             'when_i_can_withdraw' => 'when can i withdraw, when am i able to withdraw, when can i cash out, when can i withdraw my money, conditions to withdraw, how do i qualify to withdraw, when do i qualify, what do i need to withdraw, requirements to withdraw, when is withdrawal possible, can i withdraw yet, how many comments to withdraw, comment requirement, comments needed to withdraw, balance to withdraw, when can i start withdrawing, how many comments do i need, watch time requirement, do i need watch time',
-            'minimum_requirements' => 'minimum requirements, what are the requirements, full requirements, what do i need to qualify, requirements to qualify, what is required to qualify, how to fully qualify, qualification requirements, how do i fully qualify, do i need to invite anyone, do i need to invite, do i have to invite, must i invite, is inviting required, do i need referrals to withdraw, can i withdraw without inviting',
+            'minimum_requirements' => 'minimum requirements, what are the requirements, full requirements, what do i need to qualify, requirements to qualify, what is required to qualify, how to fully qualify, qualification requirements, how do i fully qualify, do i need to invite anyone, do i need to invite, do i have to invite, do i have to invite anyone, must i invite, is inviting required, is an invite required, is an invitation required, invite required, invitation required, required to invite, am i required to invite, will i be required to invite, will i need to invite, will i be asked to invite, do i need to invite people, do i need referrals to withdraw, can i withdraw without inviting',
 
             // The later steps do not exist on a member's account before the
             // withdrawal is being processed. The words below route those

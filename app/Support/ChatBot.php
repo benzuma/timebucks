@@ -2899,12 +2899,18 @@ class ChatBot
      */
     private static function topicInFlow(Ticket $ticket, string $text, int $persona): string
     {
-        // The flow first. Most of a conversation carries on the matter already
-        // in hand, so the subject the chat has been following is read before
-        // the message is taken on its own: a follow-up is answered from the
-        // thread it belongs to, and only a message that stands apart from that
-        // subject is read as a new question below.
-        $context = self::followedContext($ticket, $text);
+        // What the message names on its own, read against the member's own
+        // bank. A message that names a subject of its own — "how it works",
+        // "how do I invite", "what is the tax" — stands on its own, and the
+        // chat's thread is not read over it: the word "it" inside a whole
+        // question is part of that question, not a reference back to the line
+        // above. Only a message that names nothing of its own is read against
+        // the thread it follows.
+        $own = self::matchTopic($text, $persona);
+
+        $context = $own === ChatBotKnowledge::FALLBACK_TOPIC
+            ? self::followedContext($ticket, $text)
+            : '';
 
         if ($context !== '') {
             // A greeting said earlier in the chat is not part of the matter in
@@ -2950,9 +2956,10 @@ class ChatBot
             return $flow;
         }
 
-        // A message that stands apart from the flow is read as a new one: the
-        // step the member is on, then Bot 1's own bank (see matchTopic()).
-        return self::matchTopic($text, $persona);
+        // A message that stands apart from the flow is read as a new one, and
+        // one that already named its own subject keeps that answer (see the
+        // reading at the top of this method).
+        return $own;
     }
 
     /**
