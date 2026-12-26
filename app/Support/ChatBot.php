@@ -2477,7 +2477,15 @@ class ChatBot
         // It is dropped here, the same way a step ahead is refused, so the
         // message reads on to the step the member is actually on rather than
         // being met with the step behind them.
-        if ($topic !== ChatBotKnowledge::FALLBACK_TOPIC && self::topicPassedStep($topic, $persona)) {
+        // An invite the member says has not shown is a live matter of their own,
+        // not a step already behind them: a member on the class step who writes
+        // that a friend they invited has not been added is answered about that
+        // friend, and never sent on to the class step to be met with nothing.
+        // Only the invite family is spared this way; every other topic from a
+        // step already passed is dropped.
+        if ($topic !== ChatBotKnowledge::FALLBACK_TOPIC
+            && self::topicPassedStep($topic, $persona)
+            && ! (str_starts_with($topic, 'invite_') && self::readsAsMissingInvite($text))) {
             $topic = ChatBotKnowledge::FALLBACK_TOPIC;
         }
 
@@ -2891,54 +2899,60 @@ class ChatBot
      */
     private static function topicInFlow(Ticket $ticket, string $text, int $persona): string
     {
-        $topic = self::matchTopic($text, $persona);
-
-        if ($topic !== ChatBotKnowledge::FALLBACK_TOPIC) {
-            return $topic;
-        }
-
+        // The flow first. Most of a conversation carries on the matter already
+        // in hand, so the subject the chat has been following is read before
+        // the message is taken on its own: a follow-up is answered from the
+        // thread it belongs to, and only a message that stands apart from that
+        // subject is read as a new question below.
         $context = self::followedContext($ticket, $text);
 
-        if ($context === '') {
-            return self::flowTopic($ticket, $text, $persona);
+        if ($context !== '') {
+            // A greeting said earlier in the chat is not part of the matter in
+            // hand, so it is set aside before those lines give the follow-up
+            // its subject. The newest message reached the fallback on its own —
+            // it is not itself a hello — and a "good morning" two lines up must
+            // not answer the question written below it (see matchTopic() for
+            // the same guard inside a single message). When the earlier lines
+            // were nothing but a greeting there is no subject left to lean on,
+            // so the follow-up stands on its own rather than being met with a
+            // hello.
+            $context = trim(self::stripGreeting(
+                self::normalize($context),
+                ChatBotKnowledge::topicWords($persona)
+            ));
+
+            if ($context !== '') {
+                // Read the follow-up together with the lines before it, so the
+                // words the member left out are found in the earlier message.
+                $withContext = self::matchTopic($context.' '.$text, $persona);
+
+                if ($withContext !== ChatBotKnowledge::FALLBACK_TOPIC) {
+                    return $withContext;
+                }
+
+                // Even then, the thread has a subject of its own: the follow-up
+                // is answered from whatever the earlier messages were about, so
+                // a short line that names nothing stays on the matter in hand
+                // rather than dropping to the fallback.
+                $thread = self::matchTopic($context, $persona);
+
+                if ($thread !== ChatBotKnowledge::FALLBACK_TOPIC) {
+                    return $thread;
+                }
+            }
         }
 
-        // A greeting said earlier in the chat is not part of the matter in
-        // hand, so it is set aside before those lines give the follow-up its
-        // subject. The newest message reached the fallback on its own — it is
-        // not itself a hello — and a "good morning" two lines up must not
-        // answer the question written below it (see matchTopic() for the same
-        // guard inside a single message). When the earlier lines were nothing
-        // but a greeting there is no subject left to lean on, so the follow-up
-        // stands on its own rather than being met with a hello.
-        $context = trim(self::stripGreeting(
-            self::normalize($context),
-            ChatBotKnowledge::topicWords($persona)
-        ));
+        // The stages this very ticket's conversation has been through — the
+        // flow of the chat itself — read for the newest message.
+        $flow = self::flowTopic($ticket, $text, $persona);
 
-        if ($context === '') {
-            return self::flowTopic($ticket, $text, $persona);
+        if ($flow !== ChatBotKnowledge::FALLBACK_TOPIC) {
+            return $flow;
         }
 
-        // Read the follow-up together with the lines before it, so the words
-        // the member left out are found in the earlier message.
-        $withContext = self::matchTopic($context.' '.$text, $persona);
-
-        if ($withContext !== ChatBotKnowledge::FALLBACK_TOPIC) {
-            return $withContext;
-        }
-
-        // Even then, the thread has a subject of its own: the follow-up is
-        // answered from whatever the earlier messages were about, so a short
-        // line that names nothing stays on the matter in hand rather than
-        // dropping to the fallback.
-        $thread = self::matchTopic($context, $persona);
-
-        if ($thread !== ChatBotKnowledge::FALLBACK_TOPIC) {
-            return $thread;
-        }
-
-        return self::flowTopic($ticket, $text, $persona);
+        // A message that stands apart from the flow is read as a new one: the
+        // step the member is on, then Bot 1's own bank (see matchTopic()).
+        return self::matchTopic($text, $persona);
     }
 
     /**
