@@ -2469,7 +2469,66 @@ class ChatBot
             $topic = self::matchTopicIn($text, self::BEFORE_WITHDRAWAL);
         }
 
+        // A member is answered from the step they are on, never from one they
+        // have already passed. The steps follow one another in order and the
+        // furthest reached wins (see for()), so an answer that belongs to an
+        // earlier step — the marketing loan once the class step is open, the
+        // class once the tax desk is open — is no longer the member's answer.
+        // It is dropped here, the same way a step ahead is refused, so the
+        // message reads on to the step the member is actually on rather than
+        // being met with the step behind them.
+        if ($topic !== ChatBotKnowledge::FALLBACK_TOPIC && self::topicPassedStep($topic, $persona)) {
+            $topic = ChatBotKnowledge::FALLBACK_TOPIC;
+        }
+
         return $topic;
+    }
+
+    /**
+     * Whether a matched topic belongs to a disbursement step the member has
+     * already moved past.
+     *
+     * The steps follow one another in order — the invites and marketing, then
+     * the classes and categorization, then the plan upgrade, then the tracking
+     * scan, then the tax desk and its balance, then MultiHelp — and the
+     * furthest reached wins (see {@see for()}). So a topic that belongs to an
+     * earlier step is not the member's answer any more: a member on the class
+     * step is not answered from the marketing loan, and a member at the tax
+     * desk is not answered from the class. The other side of the same rule —
+     * a topic from a step still ahead — is caught in {@see respond()} by
+     * {@see beyondStage()}, which declines it rather than dropping it.
+     *
+     * Topics that belong to no single step — the withdrawal's own processing
+     * and schedule, the requirements, the deposit and cash-out questions, the
+     * refund guarantee, and the whole of Bot 1's general knowledge — are never
+     * dropped, so a member keeps every answer that still holds for them
+     * wherever they are on the schedule.
+     */
+    private static function topicPassedStep(string $topic, int $persona): bool
+    {
+        // The step each family of topics belongs to, in disbursement order. A
+        // family claims a topic by the prefix its name begins with; the first
+        // family that recognises the topic decides whether it is behind the
+        // member. A topic no family claims belongs to no step and is kept.
+        $stages = [
+            self::AFTER_WITHDRAWAL_LOAN => ['invite_', 'marketing_', 'loan_', 'marketer_'],
+            self::AFTER_WITHDRAWAL_PLAN => ['plan_'],
+            self::AFTER_WITHDRAWAL_UPGRADE => ['upgrade_'],
+            self::AFTER_WITHDRAWAL_TRACKSYNC => ['tracksync_'],
+            self::AFTER_WITHDRAWAL_TAX => ['tax_'],
+            self::AFTER_WITHDRAWAL_TAX_BALANCE => ['taxbal_'],
+            self::AFTER_WITHDRAWAL_MULTIHELP => ['multihelp_'],
+        ];
+
+        foreach ($stages as $stage => $prefixes) {
+            foreach ($prefixes as $prefix) {
+                if (str_starts_with($topic, $prefix)) {
+                    return $stage < $persona;
+                }
+            }
+        }
+
+        return false;
     }
 
     /**

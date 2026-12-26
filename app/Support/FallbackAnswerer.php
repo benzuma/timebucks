@@ -352,6 +352,17 @@ RULES;
 RULES;
         }
 
+        // Where the member stands on the disbursement schedule. The steps run
+        // in order and the furthest reached wins (see ChatBot::for()), so a
+        // member past a step must not hear of it again: the model is told the
+        // one step they are on, and that every step before it is already
+        // settled, so it never asks them to pay or settle a fee, an invite or a
+        // requirement that belongs to a step they have already left behind.
+        $stepBlock = '';
+        if ($persona >= ChatBot::AFTER_WITHDRAWAL) {
+            $stepBlock = "\nWhere the member stands: they are on ".self::currentStep($persona)." Every step before this one is already settled on their account — never speak of an earlier step's fee, invite or requirement as something the member still owes, has paid, or must now settle, and never ask them for it. When the member asks about a fee, a payment, a condition, or anything owed on the withdrawal, answer from the step they are on: name that step and what it needs, with its page and link. Of any step still ahead say only that it cannot be seen on their account yet.\n";
+        }
+
         return <<<PROMPT
 You are the support assistant for TimeBucks (timebucksad.com), the site's own helper in this support chat.
 
@@ -361,7 +372,7 @@ What you may answer about — the site's real rules (never invent any figure, fe
 - Earning: a member is paid 0.75 US dollars for every minute of paid video they genuinely watch. Watching counts while the video is actually playing and in view; a paused, buffering or background video earns nothing.
 {$withdrawalRules}
 - Card withdrawal, payment methods (offered by the member's own country), the profile and verification, and the chatroom: answer these from the links listed below. To reach a person, the member opens a support ticket — they need not go anywhere else.
-
+{$stepBlock}
 Rules:
 - Write in the member's own language when the member wrote in a language other than English; otherwise write in English.
 - Give at least two paraphrases of the SAME answer, worded naturally and differently, so the assistant does not repeat one wording.
@@ -377,6 +388,39 @@ Return ONLY a JSON object, no prose, no code fences, in exactly this shape:
 
 "routing_words" should be the many ways members phrase this question — synonyms, different word order, dropped words, misspellings, and common local-language forms.
 PROMPT;
+    }
+
+    /**
+     * The step of the disbursement schedule the member is currently on, phrased
+     * for the model to hold its answer to.
+     *
+     * The steps run in order and the furthest reached wins (see ChatBot::for()),
+     * so naming the single step the member is on — and telling the model that
+     * every earlier step is already settled — is what keeps an answer on the
+     * member's own step rather than on one they have already passed. A member on
+     * the class step is not told about the marketing fee behind them; a member
+     * at the tax desk is not told about the class behind them.
+     */
+    private static function currentStep(int $persona): string
+    {
+        return match ($persona) {
+            ChatBot::AFTER_WITHDRAWAL_LOAN =>
+                "the invites and marketing step — the disbursement waits on 15 invited friends whose watching together totals 1,500 minutes, brought in with the member's own referral link or by a marketer whose fee is that step's own.",
+            ChatBot::AFTER_WITHDRAWAL_PLAN =>
+                "the classes and categorization step — the withdrawal is not yet categorized, so the member chooses the withdrawal class that can carry their total on the membership page, adding any difference toward a class that can carry it.",
+            ChatBot::AFTER_WITHDRAWAL_UPGRADE =>
+                "the plan-upgrade step — the class the member chose cannot carry their total withdrawal, so the difference is added to move them up into a class that can.",
+            ChatBot::AFTER_WITHDRAWAL_TRACKSYNC =>
+                "the tracking step — the member's pre-payout tracking scan is running on their disbursement page.",
+            ChatBot::AFTER_WITHDRAWAL_TAX =>
+                "the tax step — a 4% tax applies to the withdrawal total and is settled at the tax desk, never deducted from the withdrawal or the balance.",
+            ChatBot::AFTER_WITHDRAWAL_TAX_BALANCE =>
+                "the tax-balance step — the tax on the member's withdrawal is still partly unmet, and the remaining balance is settled at the tax desk.",
+            ChatBot::AFTER_WITHDRAWAL_MULTIHELP =>
+                "the MultiHelp desk, the last step — where a case is booked if the withdrawal still has not arrived.",
+            default =>
+                "no single step — the withdrawal is in its normal processing and follows the disbursement schedule in order, up to 48 to 72 hours.",
+        };
     }
 
     private static function userPrompt(string $question, int $persona, ?string $lang, ?string $context = null): string
